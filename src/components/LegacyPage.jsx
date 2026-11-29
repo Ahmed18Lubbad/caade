@@ -2,8 +2,8 @@
 import { useEffect, useState } from 'react';
 
 const scripts = {
-  home: ['/header-scroll.js', '/content.js', '/site.js?v=homepage-section-nav-20261129'],
-  subpage: ['/header-scroll.js', '/content.js', '/subpage.js?v=homepage-section-nav-20261129'],
+  home: ['/header-scroll.js', '/content.js', '/site.js?v=homepage-news-feature-20261129'],
+  subpage: ['/header-scroll.js', '/content.js', '/subpage.js?v=subpage-hero-compact-20261129'],
   detail: ['/header-scroll.js', '/content.js', '/detail.js?v=homepage-section-nav-20261129'],
 };
 

@@ -633,15 +633,6 @@ function initIdentityAccordion() {
   const cards = [...document.querySelectorAll('.feature-story .feature-story-card')];
   if (!cards.length) return;
 
-  // Uses a small inline icon set so each identity heading has a clear visual meaning without extra assets.
-  const identityIcons = [
-    '<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="3"/><path d="M5 20c.8-3.2 3.3-5 7-5s6.2 1.8 7 5"/><path d="M4 5h3M17 5h3"/></svg>',
-    '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20h16M6 20V9l6-5 6 5v11M9 20v-5h6v5"/><path d="M3 9h18"/></svg>',
-    '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h16M4 12h11M4 18h16"/><circle cx="18" cy="12" r="2"/></svg>',
-    '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="m12 3 2.2 5.3L20 10l-5.8 1.7L12 17l-2.2-5.3L4 10l5.8-1.7L12 3Z"/><path d="m19 16 .8 2.2L22 19l-2.2.8L19 22l-.8-2.2L16 19l2.2-.8L19 16Z"/></svg>',
-    '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v18M4.5 7.5h15M6 16.5h12"/><path d="M7 7.5c0 3 2.2 5 5 5s5-2 5-5M8 16.5c0-2 1.8-3.5 4-3.5s4 1.5 4 3.5"/></svg>',
-  ];
-
   cards.forEach((card, index) => {
     const title = card.querySelector('.feature-story-copy h3');
     const copy = card.querySelector('.feature-story-copy');
@@ -651,11 +642,6 @@ function initIdentityAccordion() {
     const panelId = `identity-copy-${card.dataset.index || index + 1}`;
     copy.id = panelId;
     title.dataset.accordionInitialized = 'true';
-    const icon = document.createElement('span');
-    icon.className = 'feature-story-title-icon';
-    icon.setAttribute('aria-hidden', 'true');
-    icon.innerHTML = identityIcons[index] || identityIcons[0];
-    title.prepend(icon);
     title.setAttribute('role', 'button');
     title.tabIndex = 0;
     title.setAttribute('aria-controls', panelId);
@@ -746,12 +732,12 @@ function createEditorialCard(item, index) {
   } else art.append(make('span', '', ['✳', '⌁', '❋'][index % 3]));
   const copy = make('div', 'editorial-copy');
   copy.append(make('span', 'content-tag', localized(item, 'category') || (currentLanguage === 'en' ? 'Association news' : 'أخبار الجمعية')));
-  copy.append(make('h3', '', localized(item, 'title')));
   if (item.date) {
     const date = make('time', 'content-date', item.date);
     date.dateTime = item.date;
     copy.append(date);
   }
+  copy.append(make('h3', '', localized(item, 'title')));
   if (localized(item, 'excerpt')) copy.append(make('p', '', localized(item, 'excerpt')));
   const detailLink = make('a', 'detail-link', currentLanguage === 'en' ? 'Read full story →' : 'اقرأ الخبر كاملًا ←');
   detailLink.href = `/news/${encodeURIComponent(item.id)}`;
@@ -803,13 +789,15 @@ function renderNews() {
     return;
   }
   section.hidden = false;
-  const track = make('div', 'editorial-track');
   const newsItems = uniqueItemsByImage(siteData.news);
-  newsItems.forEach((item, index) => {
-    track.append(createEditorialCard(item, index));
-  });
-  grid.append(track);
-  attachCarouselNav('#news', '#newsGrid', '.editorial-track');
+  const featured = createEditorialCard(newsItems[0], 0);
+  featured.classList.add('news-featured');
+  const featuredImage = featured.querySelector('.editorial-art img');
+  if (featuredImage) {
+    featuredImage.loading = 'eager';
+    featuredImage.fetchPriority = 'high';
+  }
+  grid.append(featured);
 }
 
 function renderProjects() {
@@ -1093,17 +1081,11 @@ function getHeroImages() {
 function showHeroImage(index) {
   const photos = $$('.hero-photo', $('#heroImageTrack'));
   if (!photos.length) return;
-  const dots = $$('.hero-image-dot', $('#heroImageDots'));
   activeHeroImage = (index + photos.length) % photos.length;
   photos.forEach((photo, photoIndex) => {
     const active = photoIndex === activeHeroImage;
     photo.classList.toggle('is-active', active);
     photo.setAttribute('aria-hidden', String(!active));
-  });
-  dots.forEach((dot, dotIndex) => {
-    const active = dotIndex === activeHeroImage;
-    dot.classList.toggle('is-active', active);
-    dot.setAttribute('aria-pressed', String(active));
   });
   const activeItem = photos[activeHeroImage].heroItem;
   if (activeItem) {
@@ -1125,56 +1107,77 @@ function restartHeroImageRotation() {
   }
 }
 
-function positionHeroImageControls() {
-  const controls = $('#heroImageControls');
-  if (!controls) return;
-  controls.style.removeProperty('top');
-  controls.style.removeProperty('bottom');
-  controls.style.removeProperty('left');
-  controls.style.removeProperty('right');
+const heroImageTrack = $('#heroImageTrack');
+let heroPointerStart = null;
+
+heroImageTrack?.addEventListener('keydown', event => {
+  if ($$('.hero-photo', heroImageTrack).length < 2) return;
+  if (event.key === 'ArrowRight') {
+    showHeroImage(activeHeroImage + 1);
+    restartHeroImageRotation();
+    event.preventDefault();
+  } else if (event.key === 'ArrowLeft') {
+    showHeroImage(activeHeroImage - 1);
+    restartHeroImageRotation();
+    event.preventDefault();
+  }
+});
+
+heroImageTrack?.addEventListener('pointerdown', event => {
+  if (!event.isPrimary || event.button !== 0 || $$('.hero-photo', heroImageTrack).length < 2) return;
+  heroPointerStart = { pointerId: event.pointerId, x: event.clientX };
+  if (event.pointerType === 'mouse') event.preventDefault();
+  heroImageTrack.classList.add('is-dragging');
+  heroImageTrack.setPointerCapture(event.pointerId);
+  window.clearInterval(heroImageTimer);
+});
+
+function finishHeroPointer(event, commit) {
+  if (!heroPointerStart || heroPointerStart.pointerId !== event.pointerId) return;
+  const distance = event.clientX - heroPointerStart.x;
+  heroPointerStart = null;
+  heroImageTrack.classList.remove('is-dragging');
+  const threshold = Math.max(32, Math.min(72, heroImageTrack.clientWidth * 0.08));
+  if (commit && Math.abs(distance) >= threshold) showHeroImage(activeHeroImage + (distance < 0 ? 1 : -1));
+  restartHeroImageRotation();
 }
+
+heroImageTrack?.addEventListener('pointerup', event => finishHeroPointer(event, true));
+heroImageTrack?.addEventListener('pointercancel', event => finishHeroPointer(event, false));
+heroImageTrack?.addEventListener('dragstart', event => event.preventDefault());
 
 function renderHeroImages() {
   const track = $('#heroImageTrack');
-  const controls = $('#heroImageControls');
-  const dots = $('#heroImageDots');
-  if (!track || !controls || !dots) return;
+  if (!track) return;
   const images = getHeroImages();
   track.replaceChildren();
-  dots.replaceChildren();
   $('.hero').classList.toggle('has-hero-photos', images.length > 0);
   if (!images.length) {
-    controls.hidden = true;
+    track.tabIndex = -1;
     $('#heroLandscape').setAttribute('aria-label', currentLanguage === 'en' ? 'Illustration of agricultural fields and plants' : 'رسم توضيحي لحقول زراعية ونباتات');
     window.clearInterval(heroImageTimer);
     return;
   }
+  track.tabIndex = images.length > 1 ? 0 : -1;
+  track.setAttribute('role', 'region');
+  track.setAttribute('aria-roledescription', currentLanguage === 'en' ? 'carousel' : 'عرض صور');
+  track.setAttribute('aria-label', currentLanguage === 'en' ? 'Agricultural photo carousel; use the arrow keys to change images' : 'عرض صور زراعية؛ استخدم مفاتيح الأسهم لتغيير الصور');
   images.forEach(({ item, src }, index) => {
     const photo = make('div', 'hero-photo');
     photo.heroItem = item;
     const image = make('img');
     image.alt = localized(item, 'title') || (currentLanguage === 'en' ? 'Agricultural project' : 'مشهد زراعي');
+    image.draggable = false;
     image.loading = index === 0 ? 'eager' : 'lazy';
     image.decoding = 'async';
     if (index > 0) image.fetchPriority = 'low';
     if (index === 0) image.fetchPriority = 'high';
     photo.append(image);
     track.append(photo);
-    let dot = null;
-    if (images.length > 1) {
-      dot = make('button', 'hero-image-dot');
-      dot.type = 'button';
-      dot.setAttribute('aria-label', currentLanguage === 'en' ? 'Image ' + (index + 1) : 'الصورة ' + (index + 1));
-      dot.setAttribute('aria-pressed', 'false');
-      dot.addEventListener('click', () => { showHeroImage(index); restartHeroImageRotation(); });
-      dots.append(dot);
-    }
     CAADEImageQuality.validate(image, src, 'hero', () => {
       photo.remove();
-      dot?.remove();
       const remaining = $$('.hero-photo', track).length;
-      controls.hidden = remaining < 2;
-      dots.hidden = remaining < 2;
+      track.tabIndex = remaining > 1 ? 0 : -1;
       if (!remaining) {
         $('.hero').classList.remove('has-hero-photos');
         $('#heroLandscape').setAttribute('aria-label', currentLanguage === 'en' ? 'Illustration of agricultural fields and plants' : 'رسم توضيحي لحقول زراعية ونباتات');
@@ -1185,27 +1188,20 @@ function renderHeroImages() {
       }
     });
   });
-  controls.hidden = images.length < 2;
   $('#heroPattern').setAttribute('aria-label', currentLanguage === 'en' ? 'Agricultural photo carousel' : 'عرض صور زراعية متتابعة');
   showHeroImage(Math.min(activeHeroImage, images.length - 1));
   restartHeroImageRotation();
-  positionHeroImageControls();
 }
-
-window.addEventListener('resize', positionHeroImageControls, { passive: true });
 
 function addSectionPageLinks() {
   const sections = [
     ['about', 'about'],
-    ['impact', 'about'],
     ['programs', 'programs'],
     ['news', 'news'],
     ['stories', 'stories'],
     ['projects', 'projects'],
-    ['support', 'support'],
     ['gallery', 'gallery'],
     ['partners', 'partners'],
-    ['contact', 'contact'],
   ];
   sections.forEach(([sectionId, page]) => {
     const section = $(`#${sectionId}`);
@@ -1213,7 +1209,9 @@ function addSectionPageLinks() {
     const existingLink = section.querySelector('.section-page-link')
       || (sectionId === 'projects' ? $('#projectMore') : null)
       || (sectionId === 'gallery' ? $('#galleryMore') : null);
-    const label = currentLanguage === 'en' ? 'View more' : 'عرض المزيد';
+    const label = sectionId === 'news'
+      ? (currentLanguage === 'en' ? 'More news' : 'مزيد من الأخبار')
+      : (currentLanguage === 'en' ? 'View more' : 'عرض المزيد');
     if (existingLink) {
       existingLink.textContent = label;
       existingLink.classList.add('section-page-link');
