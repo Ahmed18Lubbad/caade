@@ -93,12 +93,12 @@ function renderDetail(item, profile = {}, data = {}) {
     languageToggle.textContent = language === 'en' ? 'العربية' : 'English';
     languageToggle.addEventListener('click', () => { location.href = `/${language === 'en' ? 'ar' : 'en'}/detail/${location.search}`; }, { once: true });
   }
-  const headerLabels={home:language==='en'?'Home':'',about:language==='en'?'About':'',programs:language==='en'?'Programmes':'',projects:language==='en'?'Projects':'',news:language==='en'?'News':'',gallery:language==='en'?'Photo gallery':'',support:language==='en'?'Support':'',contact:language==='en'?'Contact':''};
-  document.querySelectorAll('.detail-header [data-nav]').forEach(link=>{const key=link.dataset.nav;if(language==='en')link.textContent=headerLabels[key]||'';if(key==='home')link.href=`/${language}/`;else if(['about','programs','projects','news','gallery','support','contact'].includes(key))link.href=`/${language}/subpage/?page=${key}`;});
+  const headerLabels={home:language==='en'?'Home':'',about:language==='en'?'About us':'',programs:language==='en'?'Programmes':'',projects:language==='en'?'Projects':'',news:language==='en'?'News':'',gallery:language==='en'?'Photo gallery':'',partners:language==='en'?'Partners':'',support:language==='en'?'Support us':'',contact:language==='en'?'Contact us':''};
+  document.querySelectorAll('.detail-header [data-nav]').forEach(link=>{const key=link.dataset.nav;if(language==='en')link.textContent=headerLabels[key]||'';if(['home','about','programs','projects','news','gallery','partners','support','contact'].includes(key))link.href=`/${language}/#${key}`;});
   if (language === 'en') {
     const utility = document.querySelectorAll('.detail-header .header-utility-links a');
-    if (utility[0]) { utility[0].textContent = 'News'; utility[0].href = '/en/subpage/?page=news'; }
-    if (utility[1]) { utility[1].textContent = 'Contact us'; utility[1].href = '/en/subpage/?page=contact'; }
+    if (utility[0]) { utility[0].textContent = 'News'; utility[0].href = '/en/#news'; }
+    if (utility[1]) { utility[1].textContent = 'Contact us'; utility[1].href = '/en/#contact'; }
     const detailNav = document.querySelector('.detail-header .detail-nav');
     if (detailNav) detailNav.setAttribute('aria-label', 'Main navigation');
     const brandName = document.querySelector('.detail-header [data-detail-name]');
@@ -118,7 +118,7 @@ function renderDetail(item, profile = {}, data = {}) {
     backHome.href = `/${language}/`;
     backHome.textContent = language === 'en' ? 'Back to website' : 'العودة إلى الموقع';
   }
-  document.querySelectorAll('.brand,.footer-brand').forEach(link => { link.href = `/${language}/`; });
+  document.querySelectorAll('.brand,.footer-brand').forEach(link => { link.href = `/${language}/#home`; });
   const footerLabels = language === 'en'
     ? ['Home', 'About', 'Programmes', 'Projects', 'News', 'Impact stories', 'Photo gallery', 'Partners', 'Support us', 'Contact us']
     : ['الرئيسية', 'من نحن', 'البرامج', 'المشاريع', 'الأخبار', 'قصص الأثر', 'معرض الصور', 'الشركاء', 'ادعمنا', 'تواصل معنا'];

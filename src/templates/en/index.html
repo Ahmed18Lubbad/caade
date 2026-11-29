@@ -14,13 +14,13 @@
   <link rel="stylesheet" href="/site.css?v=featured-project-stack-four-end-20261129">
   <script src="/header-scroll.js?v=header-reference-20261025" defer></script>
   <script src="/content.js" defer></script>
-  <script src="/site.js?v=featured-project-stack-four-end-20261129" defer></script>
+  <script src="/site.js?v=homepage-section-nav-20261129" defer></script>
 </head>
 <body>
   <div id="pageLoadProgress" aria-hidden="true"></div>
   <a class="skip-link" href="#main">Skip to content</a>
   <header class="site-header">
-    <div class="header-utility"><div class="header-utility-inner"><nav class="header-utility-links" aria-label="Quick links"><a href="/news" data-nav="news">News</a><a href="/contact" data-nav="contact">Contact us</a></nav><div class="header-utility-actions"><button class="language-toggle" id="languageToggle" type="button">العربية</button></div></div></div>
+    <div class="header-utility"><div class="header-utility-inner"><nav class="header-utility-links" aria-label="Quick links"><a href="#news" data-nav="news">News</a><a href="#contact" data-nav="contact">Contact us</a></nav><div class="header-utility-actions"><button class="language-toggle" id="languageToggle" type="button">العربية</button></div></div></div>
     <div class="header-inner">
       <a class="brand" href="#home" aria-label="Homepage">
         <span class="brand-mark" aria-hidden="true"><svg viewBox="0 0 48 48"><path d="M24 40V18M24 28C14 28 9 22 9 14c9 0 15 5 15 14Zm0-8c0-9 5-15 15-15 0 9-5 15-15 15Z"/><path d="M11 39h26M15 35h18"/></svg></span>
@@ -28,14 +28,14 @@
       </a>
       <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="mainNav" aria-label="Open menu"><span></span><span></span><span></span></button>
       <nav class="main-nav" id="mainNav" aria-label="Main navigation">
-        <a class="nav-link is-current" href="#home">Home</a>
-        <details class="nav-dropdown"><summary>About us</summary><div class="dropdown-panel"><a href="/about">About the Association</a><a href="/about">Vision and mission</a><a href="/about">Cooperative values</a><a href="/about">Board of directors</a><a href="/about">Supervisory committee</a></div></details>
-        <details class="nav-dropdown"><summary>Programmes</summary><div class="dropdown-panel" data-menu-items="programs"><a href="/programs">Browse programmes</a></div></details>
-        <details class="nav-dropdown"><summary>Projects</summary><div class="dropdown-panel" data-menu-items="projects"><a href="/projects">Browse projects</a></div></details>
-        <details class="nav-dropdown"><summary>News &amp; media</summary><div class="dropdown-panel"><a href="/news">News</a><a href="/stories" hidden>Impact stories</a><a href="/gallery">Photo gallery</a></div></details>
-        <details class="nav-dropdown"><summary>Partners</summary><div class="dropdown-panel"><a href="/partners">Partners and supporters</a><a href="/support">Become a partner</a></div></details>
-
-        <a class="nav-cta" href="/support">Become a partner</a>
+        <a class="nav-link is-current" data-nav="home" href="#home">Home</a>
+        <a class="nav-link" data-nav="about" href="#about">About us</a>
+        <a class="nav-link" data-nav="programs" href="#programs">Programmes</a>
+        <a class="nav-link" data-nav="projects" href="#projects">Projects</a>
+        <a class="nav-link" data-nav="news" href="#news">News</a>
+        <a class="nav-link" data-nav="gallery" href="#gallery">Photo gallery</a>
+        <a class="nav-link" data-nav="partners" href="#partners">Partners</a>
+        <a class="nav-cta" data-nav="support" href="#support">Support us</a>
       </nav>
     </div>
   </header>
@@ -49,7 +49,6 @@
           <p class="eyebrow">Cooperative Association for Agricultural Development and Environment – Gaza</p>
           <h1 id="heroTitle">Cooperative Association for Agricultural Development and Environment – Gaza</h1>
           <p class="hero-description" id="heroDescription">A Palestinian cooperative advancing sustainable agricultural and environmental development in Gaza.</p>
-          <div class="hero-actions"><a class="button button-gold" id="heroAboutLink" href="/about">Learn more about us <span aria-hidden="true">→</span></a></div>
         </div>
         <div class="hero-visual">
           <div class="hero-landscape" id="heroLandscape" role="img" aria-label="Illustration of agricultural fields and plants"></div>
@@ -59,7 +58,7 @@
       </div>
     </section>
 
-    <section class="feature-story section-pad" aria-label="About the Association">
+    <section class="feature-story section-pad" id="about" aria-label="About the Association">
       <div class="container feature-story-grid">
         <article class="feature-story-card" data-index="01">
           <span class="feature-story-index" aria-hidden="true">01</span>
@@ -104,7 +103,7 @@
       </div>
     </section>
 
-    <section class="impact-band" aria-labelledby="impactTitle">
+    <section class="impact-band" id="impact" aria-labelledby="impactTitle">
       <div class="container impact-inner">
         <div class="impact-heading">
           <p class="eyebrow eyebrow-dark">Our impact in numbers</p>
@@ -146,7 +145,7 @@
       </div>
     </section>
 
-    <section class="projects-section section-pad" id="projects"><div class="container"><div class="section-heading"><div><p class="eyebrow eyebrow-dark">Our Projects</p><h2>Featured Implemented Projects</h2></div><p class="section-summary">Key agricultural development, food security, and emergency relief projects implemented by the Association.</p></div><div class="project-placeholder-grid" id="projectGrid"></div><button class="btn button button-outline" id="projectMore" type="button" hidden>Show more</button></div></section>
+    <section class="projects-section section-pad" id="projects"><div class="container"><div class="section-heading"><div><p class="eyebrow eyebrow-dark">Our Projects</p><h2>Featured Implemented Projects</h2></div><p class="section-summary">Key agricultural development, food security, and emergency relief projects implemented by the Association.</p></div><div class="project-placeholder-grid" id="projectGrid"></div><button class="btn button button-outline" id="projectMore" type="button" hidden>View more</button></div></section>
 
     <section class="support-section section-pad" id="support">
       <div class="container">

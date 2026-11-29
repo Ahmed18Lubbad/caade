@@ -145,8 +145,6 @@ function renderAbout() {
     String(copy||'').split(/\n+/).map(value=>value.trim()).filter(Boolean).forEach(value=>body.append(node('p','',value)));
     card.append(number,body); grid.append(card);
   });
-  const facts=section(text('بيانات أساسية','Key facts')); const factsGrid=node('div','subpage-facts'); facts.append(factsGrid);
-  (data.institutionFacts||[]).forEach(fact=>{const card=node('article','subpage-fact');card.append(node('span','',get(fact,'label')),node('strong','',get(fact,'value')));factsGrid.append(card);});
   renderBoard();
 }
 function renderBoard() {
@@ -376,13 +374,11 @@ function render() {
   if (language === 'en') {
     const skip = document.querySelector('.skip-link'); if (skip) skip.textContent = 'Skip to content';
     const utility = document.querySelectorAll('.header-utility-links a');
-    if (utility[0]) { utility[0].textContent = 'News'; utility[0].href = '/en/subpage/?page=news'; }
-    if (utility[1]) { utility[1].textContent = 'Contact us'; utility[1].href = '/en/subpage/?page=contact'; }
+    if (utility[0]) { utility[0].textContent = 'News'; utility[0].href = '/en/#news'; }
+    if (utility[1]) { utility[1].textContent = 'Contact us'; utility[1].href = '/en/#contact'; }
     const brand = document.querySelector('.subpage-header .brand'); if (brand) brand.setAttribute('aria-label', 'Homepage');
     const nav = document.querySelector('#subpageNav'); if (nav) nav.setAttribute('aria-label', 'Main navigation');
     const menu = document.querySelector('#subpageMenuToggle'); if (menu) menu.setAttribute('aria-label', 'Open menu');
-    const summaries = document.querySelectorAll('.subpage-nav-dropdown summary');
-    ['About us', 'Programmes', 'Projects', 'News & media', 'Partners'].forEach((label, index) => { if (summaries[index]) summaries[index].textContent = label; });
   }
   // Keep the document title in the active interface language.
   document.title=`${page.title[language==='en'?1:0]} – ${language==='en'?(get(p,'nameEn')||data.name):data.name}`;
@@ -397,7 +393,7 @@ function render() {
     const backToTop=document.querySelector('.footer-bottom a');if(backToTop)backToTop.textContent='Back to top ↑';
   }
   document.querySelectorAll('[data-home-label]').forEach(el=>el.textContent=text('الرئيسية','Home'));
-  const labels={home:text('الرئيسية','Home'),about:text('من نحن','About'),programs:text('البرامج','Programmes'),projects:text('المشاريع','Projects'),partners:text('الشركاء','Partners'),news:text('الأخبار','News'),stories:text('قصص الأثر','Impact stories'),gallery:text('الصور','Photos'),support:text('ادعمنا','Support'),contact:text('تواصل معنا','Contact')};
+  const labels={home:text('الرئيسية','Home'),about:text('من نحن','About us'),programs:text('البرامج','Programmes'),projects:text('المشاريع','Projects'),partners:text('الشركاء','Partners'),news:text('الأخبار','News'),stories:text('قصص الأثر','Impact stories'),gallery:text('معرض الصور','Photo gallery'),support:text('ادعمنا','Support us'),contact:text('تواصل معنا','Contact us')};
   document.querySelectorAll('[data-nav]').forEach(el=>{const k=el.dataset.nav;el.textContent=labels[k];if(k===pageKey)el.setAttribute('aria-current','page');});
   $('#languageToggle').textContent=language==='en'?'العربية':'English';$('#languageToggle').setAttribute('aria-label',language==='en'?'Switch to Arabic':'Switch to English');
   $('#pageContent').classList.toggle('english-layout', language === 'en');

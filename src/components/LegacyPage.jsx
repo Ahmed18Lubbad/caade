@@ -2,9 +2,9 @@
 import { useEffect, useState } from 'react';
 
 const scripts = {
-  home: ['/header-scroll.js', '/content.js', '/site.js?v=featured-project-stack-four-end-20261129'],
-  subpage: ['/header-scroll.js', '/content.js', '/subpage.js'],
-  detail: ['/header-scroll.js', '/content.js', '/detail.js'],
+  home: ['/header-scroll.js', '/content.js', '/site.js?v=homepage-section-nav-20261129'],
+  subpage: ['/header-scroll.js', '/content.js', '/subpage.js?v=homepage-section-nav-20261129'],
+  detail: ['/header-scroll.js', '/content.js', '/detail.js?v=homepage-section-nav-20261129'],
 };
 
 // Load the legacy page scripts in dependency order after the template mounts.

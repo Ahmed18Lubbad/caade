@@ -1195,23 +1195,36 @@ function renderHeroImages() {
 window.addEventListener('resize', positionHeroImageControls, { passive: true });
 
 function addSectionPageLinks() {
-  const links = [
-    ['programs', '/programs', 'استكشف جميع البرامج', 'Explore all programmes'],
-    
-    ['stories', '/stories', 'جميع قصص الأثر', 'All impact stories'],
-    ['partners', '/partners', 'استعرض الشركاء', 'View partners'],
+  const sections = [
+    ['about', 'about'],
+    ['impact', 'about'],
+    ['programs', 'programs'],
+    ['news', 'news'],
+    ['stories', 'stories'],
+    ['projects', 'projects'],
+    ['support', 'support'],
+    ['gallery', 'gallery'],
+    ['partners', 'partners'],
+    ['contact', 'contact'],
   ];
-  links.forEach(([sectionId, href, labelAr, labelEn]) => {
+  sections.forEach(([sectionId, page]) => {
     const section = $(`#${sectionId}`);
     if (!section || section.hidden) return;
-    const existingLink = section.querySelector('.section-page-link');
+    const existingLink = section.querySelector('.section-page-link')
+      || (sectionId === 'projects' ? $('#projectMore') : null)
+      || (sectionId === 'gallery' ? $('#galleryMore') : null);
+    const label = currentLanguage === 'en' ? 'View more' : 'عرض المزيد';
     if (existingLink) {
-      existingLink.textContent = sectionId === 'programs' ? (currentLanguage === 'en' ? 'View more' : '\u0639\u0631\u0636 \u0627\u0644\u0645\u0632\u064a\u062f') : (currentLanguage === 'en' ? labelEn : labelAr);
+      existingLink.textContent = label;
+      existingLink.classList.add('section-page-link');
+      if (existingLink.tagName === 'A') existingLink.href = `/${currentLanguage}/subpage/?page=${page}`;
       return;
     }
-    const link = make('a', 'btn button button-outline section-page-link', sectionId === 'programs' ? (currentLanguage === 'en' ? 'View more' : '\u0639\u0631\u0636 \u0627\u0644\u0645\u0632\u064a\u062f') : (currentLanguage === 'en' ? labelEn : labelAr));
-    link.href = href;
-    section.querySelector('.container')?.append(link);
+    const link = make('a', 'btn button button-outline section-page-link', label);
+    link.href = `/${currentLanguage}/subpage/?page=${page}`;
+    const container = section.querySelector('.container');
+    if (container) container.insertAdjacentElement('afterend', link);
+    else section.append(link);
   });
 }
 
@@ -1222,21 +1235,14 @@ function applyEnglishHomepageLabels() {
   set('.skip-link', 'Skip to content');
   set('.header-utility-links a[data-nav="news"]', 'News');
   set('.header-utility-links a[data-nav="contact"]', 'Contact us');
-  set('.main-nav > a[href="#home"]', 'Home');
-  set('.main-nav .nav-dropdown:nth-of-type(1) summary', 'About us');
-  setAll('.main-nav .nav-dropdown:nth-of-type(1) .dropdown-panel a', ['About the Association', 'Vision and mission', 'Cooperative values', 'Board of directors', 'Supervisory committee']);
-  set('.main-nav .nav-dropdown:nth-of-type(2) summary', 'Programmes');
-  set('.main-nav .nav-dropdown:nth-of-type(3) summary', 'Projects');
-  set('.main-nav .nav-dropdown:nth-of-type(4) summary', 'News & media');
-  document.querySelectorAll('.main-nav .nav-dropdown:nth-of-type(4) .dropdown-panel a').forEach(link => {
-      const href = link.getAttribute('href') || '';
-      if (href.includes('news')) link.textContent = 'News';
-      else if (href.includes('stories')) link.textContent = 'Impact stories';
-      else if (href.includes('gallery')) link.textContent = 'Photo gallery';
-    });
-  set('.main-nav .nav-dropdown:nth-of-type(5) summary', 'Partners');
-  setAll('.main-nav .nav-dropdown:nth-of-type(5) .dropdown-panel a', ['Partners and supporters', 'Become a partner']);
-  set('.nav-cta', 'Become a partner');
+  set('.main-nav [data-nav="home"]', 'Home');
+  set('.main-nav [data-nav="about"]', 'About us');
+  set('.main-nav [data-nav="programs"]', 'Programmes');
+  set('.main-nav [data-nav="projects"]', 'Projects');
+  set('.main-nav [data-nav="news"]', 'News');
+  set('.main-nav [data-nav="gallery"]', 'Photo gallery');
+  set('.main-nav [data-nav="partners"]', 'Partners');
+  set('.main-nav [data-nav="support"]', 'Support us');
   set('.hero-landscape', '');
   set('.feature-kicker', 'From the field');
   set('.feature-card strong', 'Association news and initiatives');
@@ -1249,7 +1255,7 @@ function applyEnglishHomepageLabels() {
   setAll('.impact-label', ['Years of work', 'Implemented projects', 'Direct beneficiaries']);
   set('.program-section .eyebrow', 'Areas of work'); set('.program-section h2', 'Strategic programmes'); set('.program-section .section-summary', 'This section presents the Association’s approved programmes and areas of work.');
   set('.news-section .eyebrow', 'Latest updates'); set('.news-section h2', 'News and events');
-  set('.projects-section .eyebrow', 'Our projects'); set('.projects-section h2', 'Featured projects'); set('.projects-section .section-summary', 'Projects and activities added by the Association will appear here.'); set('#projectMore', 'Show more');
+  set('.projects-section .eyebrow', 'Our projects'); set('.projects-section h2', 'Featured projects'); set('.projects-section .section-summary', 'Projects and activities added by the Association will appear here.'); set('#projectMore', 'View more');
   set('.support-section .eyebrow', 'Support us'); set('.support-section h2', 'To strengthen agriculture'); const supportTitle = document.querySelector('.support-section h2'); if (supportTitle) supportTitle.innerHTML = 'To strengthen agriculture<br><em>and sustainable development</em>'; set('.support-section .section-summary', 'Your support enables the Association to carry out more agricultural and environmental projects and improve the lives of families and communities.');
   setAll('.stories-heading .eyebrow, .stories-heading h2, .stories-heading > p, .stories-heading a, .story-placeholder p', ['Stories from the field', 'Impact stories', 'Told by the people behind them', 'Add stories and testimonials with the authors’ consent and approved wording.', 'Share a story', 'No stories have been published yet.']);
   set('.gallery-section .eyebrow', 'Moments from the field'); set('.gallery-section h2', 'Photo gallery'); set('.gallery-section .text-link', 'Explore the gallery ←'); set('#galleryMore', 'View more'); set('.gallery-section .section-footnote', 'Photos documenting the Association’s activities and projects.');
@@ -1276,41 +1282,6 @@ function applyEnglishHomepageLabels() {
  set('.location-card h3', 'Location and office hours'); set('#mapLink', 'Open location in maps ↗'); set('.footer-bottom a', 'Back to top ↑');
 }
 
-function populateMainNavMenus() {
-  const groups = {
-    programs: (siteData.programs || []).map(item => ({ href: `/programs#${encodeURIComponent(item.id || '')}`, label: localized(item, 'title') })),
-    projects: (siteData.projects || []).map(item => ({ href: `/projects/${encodeURIComponent(item.id)}`, label: localized(item, 'title') })),
-  };
-  Object.entries(groups).forEach(([key, items]) => {
-    document.querySelectorAll(`.main-nav [data-menu-items="${key}"]`).forEach(panel => {
-      panel.querySelectorAll('.generated-menu-link').forEach(link => link.remove());
-      items.forEach(item => {
-        const link = document.createElement('a');
-        link.className = 'generated-menu-link';
-        link.href = item.href;
-        link.textContent = item.label;
-        panel.append(link);
-      });
-    });
-  });
-}
-
-function initHoverDropdowns(selector) {
-  document.querySelectorAll(selector).forEach(dropdown => {
-    dropdown.addEventListener('pointerenter', event => {
-      if (event.pointerType === 'mouse' && matchMedia('(hover: hover) and (pointer: fine)').matches) dropdown.open = true;
-    });
-    dropdown.addEventListener('pointerleave', () => {
-      if (!dropdown.contains(document.activeElement)) dropdown.open = false;
-    });
-    dropdown.addEventListener('focusin', () => { dropdown.open = true; });
-    dropdown.addEventListener('focusout', event => {
-      if (!dropdown.contains(event.relatedTarget)) dropdown.open = false;
-    });
-  });
-}
-initHoverDropdowns('.main-nav .nav-dropdown');
-
 function renderSite() {
   updateOrganizationName();
   fillText('heroTitle', currentLanguage === 'en' ? siteData.profile.nameEn || siteData.nameEn || siteData.name : siteData.name, siteData.name);
@@ -1330,8 +1301,6 @@ function renderSite() {
     }
   }
   fillText('heroDescription', localized(siteData.profile, 'heroIntro'), '');
-  const heroAboutLink = $('#heroAboutLink');
-  if (heroAboutLink) heroAboutLink.textContent = currentLanguage === 'en' ? 'Learn more about us →' : 'تعرّف على المزيد ←';
   renderAboutText();
   initIdentityAccordion();
   fillText('visionCopy', localized(siteData.profile, 'vision'), currentLanguage === 'en' ? 'Add the vision in data/en.json.' : 'أضف الرؤية في data/ar.json.');
@@ -1342,7 +1311,6 @@ function renderSite() {
   fillText('statBeneficiaries', siteData.profile.statBeneficiaries, '—');
   renderHeroImages();
   renderPrograms(); renderNews(); renderStories(); renderGallery(); renderProjects(); renderPartners(); renderContact();
-  populateMainNavMenus();
   addSectionPageLinks();
   const sectionsToCheck = [
     { id: 'programs', count: (siteData.programs || []).length },
@@ -1388,19 +1356,6 @@ function renderSite() {
     });
   });
 
-  document.querySelectorAll('.main-nav .nav-dropdown, .subpage-nav .subpage-nav-dropdown').forEach(dropdown => {
-    const childLinks = [...dropdown.querySelectorAll('.dropdown-panel a, div a')];
-    const visibleLinks = childLinks.filter(l => !l.hidden && l.style.display !== 'none');
-    if (childLinks.length > 0 && visibleLinks.length === 0) {
-      dropdown.hidden = true;
-      dropdown.style.display = 'none';
-      dropdown.setAttribute('hidden', '');
-    } else {
-      dropdown.hidden = false;
-      dropdown.style.removeProperty('display');
-      dropdown.removeAttribute('hidden');
-    }
-  });
   normalizeLocalLinks();
   applyLanguage();
   applyEnglishHomepageLabels();
