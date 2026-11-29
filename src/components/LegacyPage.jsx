@@ -2,7 +2,7 @@
 import { useEffect, useState } from 'react';
 
 const scripts = {
-  home: ['/header-scroll.js', '/content.js', '/site.js?v=20261115-github-release'],
+  home: ['/header-scroll.js', '/content.js', '/site.js?v=featured-project-stack-four-final-20261129'],
   subpage: ['/header-scroll.js', '/content.js', '/subpage.js'],
   detail: ['/header-scroll.js', '/content.js', '/detail.js'],
 };

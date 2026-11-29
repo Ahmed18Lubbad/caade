@@ -35,6 +35,7 @@ const CAADEImageQuality = Object.freeze({
 
 const $ = (selector, scope = document) => scope.querySelector(selector);
 const $$ = (selector, scope = document) => [...scope.querySelectorAll(selector)];
+let projectCardObserver = null;
 
 // Project-specific image fallbacks supplement gallery paths stored in JSON.
 const PROJECT_GALLERY_IMAGES = Object.freeze({
@@ -812,9 +813,9 @@ function renderNews() {
 }
 
 function renderProjects() {
-  // Render a compact project preview; the dedicated subpage contains the full collection.
   const section = document.querySelector('#projects');
   const grid = $('#projectGrid');
+  if (projectCardObserver) projectCardObserver.disconnect();
   grid.replaceChildren();
   const toolbar = $('#projectToolbar');
   const more = $('#projectMore');
@@ -826,7 +827,8 @@ function renderProjects() {
   }
   section.hidden = false;
   if (toolbar) toolbar.hidden = false;
-  const track = make('div', 'project-track');
+  const stack = make('div', 'project-stack');
+  const list = make('div', 'project-list');
   let filtered = siteData.projects.slice().sort((left, right) => dateValue(right.date) - dateValue(left.date));
   if (toolbar) {
     const categories = new Map();
@@ -848,8 +850,17 @@ function renderProjects() {
   }
   const projectItems = uniqueItemsByImage(currentLanguage === 'en' ? filtered : filtered.slice(0, 4));
   const usedProjectImages = new Set();
-  projectItems.forEach(item => {
-    const card = make('article', 'project-card');
+  projectItems.forEach((item, index) => {
+    const card = make('article', 'project-card project-featured-card');
+    card.dataset.index = String(index + 1);
+    if (index < 4) {
+      card.classList.add('is-stacked-project');
+      card.style.setProperty('--stack-top', `${98 + index * 12}px`);
+      card.style.zIndex = String(index + 1);
+    }
+    const number = make('span', 'project-card-number', String(index + 1).padStart(2, '0'));
+    number.setAttribute('aria-hidden', 'true');
+    card.append(number);
     let imageSrc = safeImage(item.image);
     if (imageSrc && usedProjectImages.has(imageSrc)) imageSrc = '';
     if (imageSrc) usedProjectImages.add(imageSrc);
@@ -877,26 +888,53 @@ function renderProjects() {
     }
     gallerySources.forEach(source => appendArtworkImage(source, ''));
     card.append(artwork);
-    card.append(make('span', '', localized(item, 'category') || (currentLanguage === 'en' ? 'Project' : 'مشروع')));
-    card.append(make('h3', '', localized(item, 'title')));
-    if (item.date) card.append(make('time', '', item.date));
-    appendSdgs(card, item);
-    if (localized(item, 'description')) card.append(make('p', '', localized(item, 'description')));
+    const copy = make('div', 'project-card-copy');
+    copy.dir = currentLanguage === 'en' ? 'ltr' : 'rtl';
+    copy.append(make('span', 'project-card-category', localized(item, 'category') || (currentLanguage === 'en' ? 'Project' : 'مشروع')));
+    copy.append(make('h3', 'project-card-title', localized(item, 'title')));
+    if (item.date) {
+      const date = new Date(`${item.date}T00:00:00`);
+      const formattedDate = Number.isNaN(date.getTime())
+        ? item.date
+        : new Intl.DateTimeFormat(currentLanguage === 'en' ? 'en-US' : 'ar', { year: 'numeric', month: 'long', day: 'numeric' }).format(date);
+      const time = make('time', 'project-card-date', formattedDate);
+      if (!Number.isNaN(date.getTime())) time.dateTime = item.date;
+      copy.append(time);
+    }
+    appendSdgs(copy, item);
+    if (localized(item, 'description')) copy.append(make('p', 'project-card-description', localized(item, 'description')));
+    const links = make('div', 'project-card-links');
     const detail = make('a', 'detail-link', currentLanguage === 'en' ? 'Project details →' : 'تفاصيل المشروع ←');
     detail.href = '/projects/' + encodeURIComponent(item.id);
-    card.append(detail);
+    links.append(detail);
     const href = safeHref(item.url);
     if (href && /^https?:/i.test(href)) {
       const link = make('a', 'external-link', currentLanguage === 'en' ? 'External link ↗' : 'رابط خارجي ↗');
       link.href = href;
       link.target = '_blank';
       link.rel = 'noopener noreferrer';
-      card.append(link);
+      links.append(link);
     }
-    track.append(card);
+    copy.append(links);
+    card.append(copy);
+    (index < 4 ? stack : list).append(card);
   });
-  grid.append(track);
-  attachCarouselNav('#projects', '#projectGrid', '.project-track');
+  grid.append(stack);
+  if (list.childElementCount) grid.append(list);
+  const stackedCards = $$('.project-featured-card.is-stacked-project', stack);
+  if (window.IntersectionObserver && !window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+    document.documentElement.classList.add('has-project-stack-motion');
+    projectCardObserver = new IntersectionObserver(entries => entries.forEach(entry => {
+      if (entry.isIntersecting) {
+        entry.target.classList.add('is-entered');
+        projectCardObserver.unobserve(entry.target);
+      }
+    }), { threshold: 0.12, rootMargin: '0px 0px -8% 0px' });
+    stackedCards.forEach(card => projectCardObserver.observe(card));
+  } else {
+    document.documentElement.classList.remove('has-project-stack-motion');
+    stackedCards.forEach(card => card.classList.add('is-entered'));
+  }
   const count = $('#projectCount');
   if (count) count.textContent = currentLanguage === 'en' ? projectItems.length + ' of ' + filtered.length + ' projects' : 'عرض ' + Math.min(filtered.length, 4) + ' من ' + filtered.length + ' مشروع';
   more.hidden = false;
