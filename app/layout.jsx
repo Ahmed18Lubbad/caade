@@ -70,7 +70,7 @@ export default function RootLayout({ children }) {
         <link rel="preconnect" href="https://fonts.googleapis.com" />
         <link rel="preconnect" href="https://fonts.gstatic.com" crossOrigin="anonymous" />
         <link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@400;500;600;700&display=swap" rel="stylesheet" />
-        <link rel="stylesheet" href="/site.css?v=transparent-header-v14-20261129" />
+        <link rel="stylesheet" href="/site.css?v=transparent-header-v15-20261129" />
         <link rel="stylesheet" href="/subpage.css?v=transparent-header-v11-20261129" />
       </head>
       <body>{children}</body>
