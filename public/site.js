@@ -848,15 +848,16 @@ function renderProjects() {
   if (!filtered.length) {
     grid.append(make('p', 'empty-content', currentLanguage === 'en' ? 'No projects match the selected filters.' : 'لا توجد نتائج مطابقة للفلاتر.'));
   }
+  const stackedProjectCount = 4;
   const projectItems = uniqueItemsByImage(currentLanguage === 'en' ? filtered : filtered.slice(0, 4));
   const usedProjectImages = new Set();
   projectItems.forEach((item, index) => {
     const card = make('article', 'project-card project-featured-card');
     card.dataset.index = String(index + 1);
-    if (index < 4) {
+    if (index < stackedProjectCount) {
       card.classList.add('is-stacked-project');
       card.style.setProperty('--stack-top', `${98 + index * 12}px`);
-      card.style.zIndex = String(index + 1);
+      card.style.zIndex = String(index === stackedProjectCount - 1 ? 0 : index + 1);
     }
     const number = make('span', 'project-card-number', String(index + 1).padStart(2, '0'));
     number.setAttribute('aria-hidden', 'true');
@@ -917,7 +918,7 @@ function renderProjects() {
     }
     copy.append(links);
     card.append(copy);
-    (index < 4 ? stack : list).append(card);
+    (index < stackedProjectCount ? stack : list).append(card);
   });
   grid.append(stack);
   if (list.childElementCount) grid.append(list);
