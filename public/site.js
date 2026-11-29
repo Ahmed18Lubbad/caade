@@ -856,8 +856,9 @@ function renderProjects() {
     card.dataset.index = String(index + 1);
     if (index < stackedProjectCount) {
       card.classList.add('is-stacked-project');
-      card.style.setProperty('--stack-top', `${98 + index * 12}px`);
-      card.style.zIndex = String(index === stackedProjectCount - 1 ? 0 : index + 1);
+      const stackIndex = Math.min(index, stackedProjectCount - 2);
+      card.style.setProperty('--stack-top', `${98 + stackIndex * 12}px`);
+      card.style.zIndex = String(index + 1);
     }
     const number = make('span', 'project-card-number', String(index + 1).padStart(2, '0'));
     number.setAttribute('aria-hidden', 'true');

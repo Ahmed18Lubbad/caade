@@ -67,7 +67,7 @@ export default function RootLayout({ children }) {
     <html lang="ar" dir="rtl">
       <head>
         <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(organizationSchema) }} />
-        <link rel="stylesheet" href="/site.css?v=featured-project-stack-four-layer-20261129" />
+        <link rel="stylesheet" href="/site.css?v=featured-project-stack-four-stop-20261129" />
         <link rel="stylesheet" href="/subpage.css?v=responsive-20261119" />
       </head>
       <body>{children}</body>
