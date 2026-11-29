@@ -1413,7 +1413,7 @@ main,.container,.section-heading,.section-heading>div,.program-grid,.program-tra
 
 /* Editorial featured-project stack */
 #projectGrid{direction:ltr}
-.project-stack{display:grid;grid-template-columns:minmax(0,1fr);align-items:start;gap:0;padding-block:4px}
+.project-stack{--stack-overlap:clamp(220px,38vh,320px);display:grid;grid-template-columns:minmax(0,1fr);align-items:start;gap:0;padding-block:4px var(--stack-overlap)}
 .project-list{display:grid;grid-template-columns:minmax(0,1fr);gap:clamp(16px,3vw,28px)}
 .project-placeholder-grid .project-featured-card{
   position:relative;
@@ -1439,9 +1439,8 @@ main,.container,.section-heading,.section-heading>div,.program-grid,.program-tra
 .project-placeholder-grid .project-featured-card.is-stacked-project{
   position:sticky;
   top:var(--stack-top,98px);
-  margin-bottom:clamp(-320px,-38vh,-220px);
+  margin-bottom:calc(0px - var(--stack-overlap));
 }
-#projectGrid .project-stack > .project-featured-card.is-stacked-project:last-child{margin-bottom:0}
 .project-placeholder-grid .project-featured-card:nth-child(3n + 2){border-top-color:var(--gold)}
 .project-placeholder-grid .project-featured-card:nth-child(3n){border-top-color:var(--bright)}
 .project-featured-card:last-child{margin-bottom:0}
