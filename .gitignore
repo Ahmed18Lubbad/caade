@@ -6,3 +6,7 @@ node_modules/
 out/
 cookies.txt
 *.docx
+tmp/*.mjs
+tmp/*.png
+tmp/*.json
+tmp/chrome-profile*/

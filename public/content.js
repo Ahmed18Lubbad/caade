@@ -1,12 +1,19 @@
-// Loads the two editable language files and restores paired fields used by the pages.
+// Reads the site content. The static build embeds it in the page, so this normally
+// needs no network request; the fetch path stays as a fallback for local drafts.
 async function loadSiteContent() {
-  const [arResponse, enResponse, fieldGalleryResponse] = await Promise.all([
-    fetch('/data/ar.json'),
-    fetch('/data/en.json'),
-    fetch('/data/field-gallery.json'),
-  ]);
-  if (!arResponse.ok || !enResponse.ok || !fieldGalleryResponse.ok) throw new Error('Unable to load the language content files.');
-  const [ar, en, fieldGallery] = await Promise.all([arResponse.json(), enResponse.json(), fieldGalleryResponse.json()]);
+  let ar, en, fieldGallery;
+  const inline = document.getElementById('caade-content-data');
+  if (inline && inline.textContent.trim()) {
+    ({ ar, en, fieldGallery } = JSON.parse(inline.textContent));
+  } else {
+    const [arResponse, enResponse, fieldGalleryResponse] = await Promise.all([
+      fetch('/data/ar.json'),
+      fetch('/data/en.json'),
+      fetch('/data/field-gallery.json'),
+    ]);
+    if (!arResponse.ok || !enResponse.ok || !fieldGalleryResponse.ok) throw new Error('Unable to load the language content files.');
+    [ar, en, fieldGallery] = await Promise.all([arResponse.json(), enResponse.json(), fieldGalleryResponse.json()]);
+  }
 
   function combine(arValue, enValue) {
     if (arValue === undefined) return enValue;

@@ -1,3 +1,5 @@
+import { readContentPayload, serializeContent } from '../src/lib/content';
+
 const siteName = 'الجمعية التعاونية للتنمية الزراعية والبيئة – غزة';
 const siteDescription = 'الجمعية التعاونية للتنمية الزراعية والبيئة في غزة (CAADE): جمعية فلسطينية تدعم المزارعين والأمن الغذائي وسبل العيش والزراعة المستدامة في شمال غزة.';
 const siteKeywords = [
@@ -62,7 +64,8 @@ export const metadata = {
   icons: { icon: [{ url: '/favicon.ico', sizes: 'any' }, { url: '/favicon.png', type: 'image/png' }], apple: '/media/caade-logo.png' },
 };
 
-export default function RootLayout({ children }) {
+export default async function RootLayout({ children }) {
+  const content = await readContentPayload();
   return (
     <html lang="ar" dir="rtl">
       <head>
@@ -70,10 +73,14 @@ export default function RootLayout({ children }) {
         <link rel="preconnect" href="https://fonts.googleapis.com" />
         <link rel="preconnect" href="https://fonts.gstatic.com" crossOrigin="anonymous" />
         <link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@400;500;600;700&display=swap" rel="stylesheet" />
-        <link rel="stylesheet" href="/site.css?v=transparent-header-v15-20261129" />
-        <link rel="stylesheet" href="/subpage.css?v=transparent-header-v11-20261129" />
+        <link rel="stylesheet" href="/site.css?v=vertical-support-tab-flipped-20261130" />
+        <link rel="stylesheet" href="/subpage.css?v=large-screen-project-cards-20261130" />
       </head>
-      <body>{children}</body>
+      <body>
+        {/* Site content travels with the page; the legacy scripts read it from here. */}
+        <script id="caade-content-data" type="application/json" dangerouslySetInnerHTML={{ __html: serializeContent(content) }} />
+        {children}
+      </body>
     </html>
   );
 }

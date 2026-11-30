@@ -1411,7 +1411,7 @@ main,.container,.section-heading,.section-heading>div,.program-grid,.program-tra
 
 /* Editorial featured-project stack */
 #projectGrid{direction:ltr}
-.project-stack{--stack-overlap:clamp(220px,38vh,320px);display:grid;grid-template-columns:minmax(0,1fr);align-items:start;gap:0;padding-block:4px var(--stack-overlap)}
+.project-stack{--stack-overlap:clamp(48px,5vh,88px);display:grid;grid-template-columns:minmax(0,1fr);align-items:start;gap:0;padding-block:4px var(--stack-overlap)}
 .project-list{display:grid;grid-template-columns:minmax(0,1fr);gap:clamp(16px,3vw,28px)}
 .project-placeholder-grid .project-featured-card{
   position:relative;
@@ -1420,7 +1420,7 @@ main,.container,.section-heading,.section-heading>div,.program-grid,.program-tra
   grid-template-areas:"copy media";
   grid-template-columns:minmax(0,1.05fr) minmax(0,.95fr);
   align-items:stretch;
-  min-height:clamp(440px,66vh,620px);
+  min-height:clamp(340px,38vh,420px);
   margin-bottom:0;
   padding:0;
   overflow:hidden;
@@ -1437,7 +1437,9 @@ main,.container,.section-heading,.section-heading>div,.program-grid,.program-tra
 .project-placeholder-grid .project-featured-card.is-stacked-project{
   position:sticky;
   top:var(--stack-top,98px);
-  margin-bottom:calc(0px - var(--stack-overlap));
+  /* Cards keep their full height in the flow and are only covered once the next
+     card scrolls up over them; the overlap is a scroll effect, not a static one. */
+  margin-bottom:0;
 }
 .project-placeholder-grid .project-featured-card:nth-child(3n + 2){border-top-color:var(--gold)}
 .project-placeholder-grid .project-featured-card:nth-child(3n){border-top-color:var(--bright)}
@@ -1476,12 +1478,12 @@ main,.container,.section-heading,.section-heading>div,.program-grid,.program-tra
   align-items:flex-start;
   justify-content:center;
   min-width:0;
-  padding:clamp(28px,5vw,68px);
+  padding:clamp(20px,2.2vw,40px);
   direction:inherit;
   text-align:start;
 }
 .project-featured-card .project-card-category{position:relative;z-index:2;color:var(--leaf);font-size:clamp(12px,1vw,15px);font-weight:700}
-.project-featured-card .project-card-title{position:relative;z-index:2;margin:14px 0 12px;color:var(--deep);font-size:clamp(25px,3.2vw,42px);line-height:1.45}
+.project-featured-card .project-card-title{position:relative;z-index:2;margin:10px 0 8px;color:var(--deep);font-size:clamp(20px,1.7vw,28px);line-height:1.4}
 .project-featured-card .project-card-date{margin:0 0 16px;color:#778174;font-size:13px;font-weight:600}
 .project-featured-card .project-card-description{position:relative;z-index:2;margin:18px 0 0;color:#526156;font-size:clamp(14px,1.1vw,16px);line-height:1.9}
 .project-featured-card .sdg-list{position:relative;z-index:2;margin-top:8px}
@@ -3050,4 +3052,92 @@ html[dir="ltr"] #newsGrid .news-featured .editorial-copy{direction:ltr;text-alig
 @media(prefers-reduced-motion:reduce){
   #newsGrid .editorial-card{transition:none!important}
   #newsGrid .editorial-card:hover{transform:none}
+}
+
+/* ===== Homepage header at the top of the page: solid white, fully opaque ===== */
+html body:not(.subpage-body):not(.detail-body) .site-header:not(.is-compact){
+  background:#fff!important;
+  background-color:#fff!important;
+  background-image:none!important;
+  border:0!important;
+  box-shadow:0 6px 20px rgba(23,61,44,.08)!important;
+  backdrop-filter:none!important;
+  -webkit-backdrop-filter:none!important;
+}
+html body:not(.subpage-body):not(.detail-body) .site-header:not(.is-compact) .header-utility{
+  background:#fff!important;
+  background-image:none!important;
+  border:0!important;
+  backdrop-filter:none!important;
+  -webkit-backdrop-filter:none!important;
+}
+html body:not(.subpage-body):not(.detail-body) .site-header:not(.is-compact) .header-utility-inner{
+  background:transparent!important;
+  border:0!important;
+  box-shadow:none!important;
+  backdrop-filter:none!important;
+  -webkit-backdrop-filter:none!important;
+}
+html body:not(.subpage-body):not(.detail-body) .site-header:not(.is-compact) .header-inner{
+  margin-top:0!important;
+  background:transparent!important;
+  background-image:none!important;
+  border:0!important;
+  border-radius:0!important;
+  box-shadow:none!important;
+  backdrop-filter:none!important;
+  -webkit-backdrop-filter:none!important;
+}
+html body:not(.subpage-body):not(.detail-body) .site-header:not(.is-compact) :is(.brand-name,.nav-link,.nav-dropdown summary,.header-utility-links a,.language-toggle){
+  color:#1d3d2b!important;
+  text-shadow:none!important;
+}
+html body:not(.subpage-body):not(.detail-body) .site-header:not(.is-compact) :is(.nav-link,.nav-dropdown summary,.header-utility-links a,.language-toggle):hover,
+html body:not(.subpage-body):not(.detail-body) .site-header:not(.is-compact) .nav-link.is-current,
+html body:not(.subpage-body):not(.detail-body) .site-header:not(.is-compact) .nav-dropdown[open]>summary{
+  color:#1c743a!important;
+}
+html body:not(.subpage-body):not(.detail-body) .site-header:not(.is-compact) .nav-link:hover,
+html body:not(.subpage-body):not(.detail-body) .site-header:not(.is-compact) .nav-dropdown summary:hover{
+  background:rgba(23,61,44,.06)!important;
+}
+html body:not(.subpage-body):not(.detail-body) .site-header:not(.is-compact) .nav-link.is-current,
+html body:not(.subpage-body):not(.detail-body) .site-header:not(.is-compact) .nav-dropdown[open]>summary{
+  background:rgba(23,61,44,.08)!important;
+}
+html body:not(.subpage-body):not(.detail-body) .site-header:not(.is-compact) .language-toggle{
+  border:1px solid #d7ded4!important;
+  background:#fff!important;
+  color:#1d3d2b!important;
+}
+html body:not(.subpage-body):not(.detail-body) .site-header:not(.is-compact) .menu-toggle{
+  border:1px solid #d7ded4!important;
+  background:#fff!important;
+}
+html body:not(.subpage-body):not(.detail-body) .site-header:not(.is-compact) .menu-toggle span{background:#1d3d2b!important}
+
+/* No borders anywhere on the homepage header, in any scroll state. */
+html body:not(.subpage-body):not(.detail-body) .site-header,
+html body:not(.subpage-body):not(.detail-body) .site-header .header-inner,
+html body:not(.subpage-body):not(.detail-body) .site-header .header-utility,
+html body:not(.subpage-body):not(.detail-body) .site-header .header-utility-inner{
+  border:0!important;
+}
+
+/* Support button reads vertically, like a side tab (tilt your head to the left). */
+.site-floating-actions .floating-action--primary{
+  writing-mode:vertical-rl;
+  direction:rtl;
+  text-orientation:mixed;
+  transform:rotate(180deg);
+  min-height:0;
+  height:auto;
+  padding:14px 9px;
+  border-radius:999px;
+  line-height:1;
+  letter-spacing:.02em;
+  white-space:nowrap;
+}
+.site-floating-actions .floating-action--primary:hover{
+  transform:rotate(180deg) translateY(-2px);
 }

@@ -704,7 +704,6 @@ function renderPrograms() {
   });
   grid.append(track);
   duplicateLoopCards(track);
-  attachCarouselNav('#programs', '#programGrid', '.program-track');
 }
 
 function duplicateLoopCards(track) {
@@ -992,7 +991,6 @@ function renderGallery() {
     duplicateLoopCards(track);
     track.style.setProperty('--carousel-duration', `${Math.max(90, galleryItems.length * 18)}s`);
   }
-  attachCarouselNav('#gallery', '#galleryGrid', '.gallery-track');
   more.hidden = false;
 }
 function renderPartners() {
@@ -1103,7 +1101,11 @@ function showHeroImage(index) {
 function restartHeroImageRotation() {
   window.clearInterval(heroImageTimer);
   if ($$('.hero-photo', $('#heroImageTrack')).length > 1 && !window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
-    heroImageTimer = window.setInterval(() => showHeroImage(activeHeroImage + 1), 5000);
+    heroImageTimer = window.setInterval(() => {
+      // Stop the rotation when client-side navigation has replaced this page.
+      if (!document.querySelector('#heroImageTrack')) { window.clearInterval(heroImageTimer); return; }
+      showHeroImage(activeHeroImage + 1);
+    }, 5000);
   }
 }
 
@@ -1201,7 +1203,6 @@ function addSectionPageLinks() {
     ['stories', 'stories'],
     ['projects', 'projects'],
     ['gallery', 'gallery'],
-    ['partners', 'partners'],
   ];
   sections.forEach(([sectionId, page]) => {
     const section = $(`#${sectionId}`);

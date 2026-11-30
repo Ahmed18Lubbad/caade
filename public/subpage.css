@@ -642,7 +642,10 @@ body.subpage-body .site-header.subpage-header.is-over-light .language-toggle{bor
   .section-pad{padding-block:var(--section-block)}
   .section-heading h2,.section-lead h2,.stories-heading h2,.partners-layout h2{font-size:var(--section-title)}
   .section-summary,.section-lead>p,.stories-heading>p,.partners-layout>div:first-child>p:not(.eyebrow){font-size:clamp(17px,.95vw,21px)}
-  .program-card,.project-placeholder-grid .project-card,.gallery-tile,.editorial-track .editorial-card{flex-basis:min(430px,calc((min(86vw,1780px) - 2 * var(--layout-gap))/3));width:min(430px,calc((min(86vw,1780px) - 2 * var(--layout-gap))/3))}
+  /* Featured project cards are full-width horizontal cards inside a single-column
+     stack/list, so they must not take the three-column card width. */
+  .program-card,.gallery-tile,.editorial-track .editorial-card{flex-basis:min(430px,calc((min(86vw,1780px) - 2 * var(--layout-gap))/3));width:min(430px,calc((min(86vw,1780px) - 2 * var(--layout-gap))/3))}
+  .project-placeholder-grid .project-featured-card{width:100%;flex-basis:auto}
   .editorial-copy h3,.program-card h3,.project-card h3{font-size:clamp(18px,1vw,23px)}
   .editorial-copy p,.program-card p,.project-card p{font-size:clamp(15px,.8vw,19px)}
   .subpage-header .header-inner{width:min(86vw,1780px)!important;max-width:1780px!important;min-height:clamp(104px,6vw,124px)!important}
