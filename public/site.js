@@ -638,7 +638,7 @@ function renderPrograms() {
   }
   section.hidden = false;
   const track = make('div', 'program-track');
-  const programItems = currentLanguage === 'en' ? siteData.programs : siteData.programs.slice(0, 4);
+  const programItems = siteData.programs.slice(0, 4);
   programItems.forEach(item => {
     const card = make('article', 'program-card');
     if (item.id) card.id = item.id;
