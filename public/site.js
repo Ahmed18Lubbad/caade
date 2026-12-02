@@ -628,55 +628,6 @@ function initScrollReveal() {
   }
 }
 
-// Turns the identity cards into an accessible accordion and keeps one answer open at a time.
-function initIdentityAccordion() {
-  const cards = [...document.querySelectorAll('.feature-story .feature-story-card')];
-  if (!cards.length) return;
-
-  cards.forEach((card, index) => {
-    const title = card.querySelector('.feature-story-copy h3');
-    const copy = card.querySelector('.feature-story-copy');
-    if (!title || !copy) return;
-    if (title.dataset.accordionInitialized === 'true') return;
-
-    const panelId = `identity-copy-${card.dataset.index || index + 1}`;
-    copy.id = panelId;
-    title.dataset.accordionInitialized = 'true';
-    title.setAttribute('role', 'button');
-    title.tabIndex = 0;
-    title.setAttribute('aria-controls', panelId);
-
-    const setOpen = (isOpen) => {
-      cards.forEach(otherCard => {
-        const otherTitle = otherCard.querySelector('.feature-story-copy h3');
-        const otherIsOpen = otherCard === card && isOpen;
-        otherCard.classList.toggle('is-open', otherIsOpen);
-        if (otherTitle) otherTitle.setAttribute('aria-expanded', String(otherIsOpen));
-      });
-    };
-
-    const toggle = () => setOpen(!card.classList.contains('is-open'));
-    title.addEventListener('click', toggle);
-    title.addEventListener('keydown', event => {
-      if (event.key === 'Enter' || event.key === ' ') {
-        event.preventDefault();
-        toggle();
-      }
-    });
-
-  });
-
-  cards.forEach(card => {
-    card.classList.remove('is-open');
-    const title = card.querySelector('.feature-story-copy h3');
-    if (title) title.setAttribute('aria-expanded', 'false');
-  });
-
-  const firstTitle = cards[0].querySelector('.feature-story-copy h3');
-  cards[0].classList.add('is-open');
-  if (firstTitle) firstTitle.setAttribute('aria-expanded', 'true');
-}
-
 function renderPrograms() {
   const section = document.querySelector('#programs');
   const grid = $('#programGrid');
@@ -688,18 +639,21 @@ function renderPrograms() {
   section.hidden = false;
   const track = make('div', 'program-track');
   const programItems = currentLanguage === 'en' ? siteData.programs : siteData.programs.slice(0, 4);
-  programItems.forEach((item, index) => {
+  programItems.forEach(item => {
     const card = make('article', 'program-card');
     if (item.id) card.id = item.id;
-    card.append(make('span', 'program-icon', item.icon || '✳'));
-    card.append(make('span', 'program-number', String(index + 1).padStart(2, '0')));
-    card.append(make('h3', '', localized(item, 'title')));
-    card.append(make('p', '', localized(item, 'description')));
-    appendSdgs(card, item);
+    const content = make('div', 'program-content');
+    content.append(make('h3', '', localized(item, 'title')));
+    content.append(make('p', '', localized(item, 'description')));
+    appendSdgs(content, item);
     const link = make('a', '', '↗');
     link.href = '#contact';
     link.setAttribute('aria-label', `${currentLanguage === 'en' ? 'Ask about' : 'استفسر عن'} ${localized(item, 'title')}`);
-    card.append(link);
+    content.append(link);
+    card.append(content);
+    const leaf = make('span', 'program-tree-leaf');
+    leaf.setAttribute('aria-hidden', 'true');
+    card.append(leaf);
     track.append(card);
   });
   grid.append(track);
@@ -1217,13 +1171,17 @@ function addSectionPageLinks() {
       existingLink.textContent = label;
       existingLink.classList.add('section-page-link');
       if (existingLink.tagName === 'A') existingLink.href = `/${currentLanguage}/subpage/?page=${page}`;
+      if (sectionId === 'programs') $('#programGrid')?.append(existingLink);
       return;
     }
     const link = make('a', 'btn button button-outline section-page-link', label);
     link.href = `/${currentLanguage}/subpage/?page=${page}`;
-    const container = section.querySelector('.container');
-    if (container) container.insertAdjacentElement('afterend', link);
-    else section.append(link);
+    if (sectionId === 'programs') $('#programGrid')?.append(link);
+    else {
+      const container = section.querySelector('.container');
+      if (container) container.insertAdjacentElement('afterend', link);
+      else section.append(link);
+    }
   });
 }
 
@@ -1301,7 +1259,6 @@ function renderSite() {
   }
   fillText('heroDescription', localized(siteData.profile, 'heroIntro'), '');
   renderAboutText();
-  initIdentityAccordion();
   fillText('visionCopy', localized(siteData.profile, 'vision'), currentLanguage === 'en' ? 'Add the vision in data/en.json.' : 'أضف الرؤية في data/ar.json.');
   fillText('missionCopy', localized(siteData.profile, 'mission'), currentLanguage === 'en' ? 'Add the mission in data/en.json.' : 'أضف الرسالة في data/ar.json.');
   fillText('valuesCopy', localized(siteData.profile, 'values'), currentLanguage === 'en' ? 'Add the values in data/en.json.' : 'أضف القيم في data/ar.json.');
