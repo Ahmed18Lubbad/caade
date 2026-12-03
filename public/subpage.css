@@ -685,14 +685,22 @@ body.subpage-body .site-header.subpage-header.is-over-light .language-toggle{bor
 
 body.subpage-body .site-header.subpage-header:not(.is-compact),
 body.subpage-body .site-header.subpage-header.is-over-light:not(.is-compact){
-  background:transparent!important;
-  background-color:transparent!important;
+  background:#fff!important;
+  background-color:#fff!important;
   background-image:none!important;
   box-shadow:none!important;
   backdrop-filter:none!important;
   -webkit-backdrop-filter:none!important;
 }
-body.subpage-body .site-header.subpage-header .header-utility,
+body.subpage-body .site-header.subpage-header:not(.is-compact) .header-utility{
+  background:#173d2c!important;
+  background-color:#173d2c!important;
+  background-image:none!important;
+  border-color:transparent!important;
+  box-shadow:none!important;
+  backdrop-filter:none!important;
+  -webkit-backdrop-filter:none!important;
+}
 body.subpage-body .site-header.subpage-header .header-utility-inner,
 body.subpage-body .site-header.subpage-header:not(.is-compact) .header-inner,
 body.subpage-body .site-header.subpage-header.is-over-light:not(.is-compact) .header-inner,
@@ -715,28 +723,39 @@ html body.subpage-body .site-header.subpage-header.is-over-light .header-inner,
 html body.subpage-body .site-header.subpage-header:not(.is-compact) .header-inner,
 html body.subpage-body .site-header.subpage-header.is-over-light:not(.is-compact) .header-inner,
 html body.subpage-body .site-header.subpage-header.is-compact.is-over-light .header-inner{
-  border:1px solid #d4ad4c!important;
-  border-inline:1px solid #d4ad4c!important;
-  border-block:1px solid #d4ad4c!important;
+  border:0!important;
+  border-inline:0!important;
+  border-block:0!important;
 }
-html body.subpage-body .site-header.subpage-header .brand-name,
-html body.subpage-body .site-header.subpage-header .subpage-nav>a,
-html body.subpage-body .site-header.subpage-header .subpage-nav-dropdown>summary,
-html body.subpage-body .site-header.subpage-header .header-utility-links a,
-html body.subpage-body .site-header.subpage-header .language-toggle{
-  color:#fff!important;
-  text-shadow:0 1px 3px rgba(0,0,0,.78)!important;
+html body.subpage-body .site-header.subpage-header:not(.is-compact) .brand-name,
+html body.subpage-body .site-header.subpage-header:not(.is-compact) .subpage-nav>a,
+html body.subpage-body .site-header.subpage-header:not(.is-compact) .subpage-nav-dropdown>summary{
+  color:#1d3d2b!important;
+  text-shadow:none!important;
 }
 html body.subpage-body .site-header.subpage-header.is-compact .brand-name,
-html body.subpage-body .site-header.subpage-header.is-over-light .brand-name,
 html body.subpage-body .site-header.subpage-header.is-compact .subpage-nav>a,
-html body.subpage-body .site-header.subpage-header.is-over-light .subpage-nav>a,
 html body.subpage-body .site-header.subpage-header.is-compact .subpage-nav-dropdown>summary,
-html body.subpage-body .site-header.subpage-header.is-over-light .subpage-nav-dropdown>summary,
-html body.subpage-body .site-header.subpage-header.is-compact .language-toggle,
-html body.subpage-body .site-header.subpage-header.is-over-light .language-toggle{
+html body.subpage-body .site-header.subpage-header.is-compact .language-toggle{
   color:#fff!important;
   text-shadow:0 1px 3px rgba(0,0,0,.78)!important;
+}
+html body.subpage-body .site-header.subpage-header:not(.is-compact) .header-utility-links a{
+  color:#f3f5ef!important;
+  text-shadow:none!important;
+}
+html body.subpage-body .site-header.subpage-header:not(.is-compact) .header-utility-links a:hover{
+  color:#ffda6d!important;
+}
+html body.subpage-body .site-header.subpage-header:not(.is-compact) .header-utility .language-toggle{
+  border-color:rgba(255,255,255,.35)!important;
+  background:rgba(255,255,255,.1)!important;
+  color:#fff!important;
+}
+html body.subpage-body .site-header.subpage-header:not(.is-compact) .header-utility .language-toggle:hover{
+  border-color:#ffda6d!important;
+  background:rgba(255,218,109,.18)!important;
+  color:#ffda6d!important;
 }
 html body.subpage-body .site-header.subpage-header.is-compact,
 html body.subpage-body .site-header.subpage-header.is-compact .header-inner{
@@ -766,5 +785,46 @@ body.subpage-body .subpage-hero{
 @media(max-width:700px){
   body.subpage-body{--subpage-header-height:111px}
   body.subpage-body .subpage-hero{padding-block-start:calc(var(--subpage-header-height) + clamp(36px,9vw,48px))!important}
+}
+
+/* Keep the subpage header colors, surfaces, and frame in sync with the homepage. */
+html body.subpage-body .site-header.subpage-header:not(.is-compact){
+  background:transparent!important;
+  background-color:transparent!important;
+  background-image:none!important;
+  box-shadow:none!important;
+  backdrop-filter:none!important;
+  -webkit-backdrop-filter:none!important;
+}
+html body.subpage-body .site-header.subpage-header.is-compact{
+  background-color:#174b31!important;
+  background-image:none!important;
+}
+html body.subpage-body .site-header.subpage-header .header-utility,
+html body.subpage-body .site-header.subpage-header .header-utility-inner,
+html body.subpage-body .site-header.subpage-header .header-inner{
+  background:transparent!important;
+  background-color:transparent!important;
+  background-image:none!important;
+  box-shadow:none!important;
+  backdrop-filter:none!important;
+  -webkit-backdrop-filter:none!important;
+}
+html body.subpage-body .site-header.subpage-header.is-compact .header-inner{
+  background-color:#174b31!important;
+}
+html body.subpage-body .site-header.subpage-header .header-inner,
+html body.subpage-body .site-header.subpage-header.is-compact .header-inner{
+  border:1px solid #d4ad4c!important;
+  border-inline:1px solid #d4ad4c!important;
+  border-block:1px solid #d4ad4c!important;
+}
+html body.subpage-body .site-header.subpage-header .brand-name,
+html body.subpage-body .site-header.subpage-header .subpage-nav>a,
+html body.subpage-body .site-header.subpage-header .subpage-nav-dropdown>summary,
+html body.subpage-body .site-header.subpage-header .header-utility-links a,
+html body.subpage-body .site-header.subpage-header .language-toggle{
+  color:#fff!important;
+  text-shadow:0 1px 3px rgba(0,0,0,.78)!important;
 }
 
