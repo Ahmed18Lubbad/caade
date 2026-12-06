@@ -138,7 +138,8 @@ function renderSdgBlock(item) {
     const itemNode = node('li', 'sdg-badge');
     const code = (goal.code || goal.id || '').trim();
     const label = language === 'en' ? (goal.nameEn || goal.name || code) : (goal.name || goal.nameEn || code);
-    const icon = node('img', 'subpage-sdg-icon');
+    // Use the homepage SDG icon class so the image stays inside its circular badge.
+    const icon = node('img', 'sdg-badge-icon');
     const iconSrc = sdgIconUrl(goal);
     icon.src = iconSrc || 'data:image/gif;base64,R0lGODlhAQABAAAAACw=';
     icon.alt = label || code || 'SDG';
