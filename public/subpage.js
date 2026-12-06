@@ -159,7 +159,7 @@ function renderSdgBlock(item) {
   return block;
 }
 
-function section(title) { const el=node('section','subpage-section'); el.append(node('h2','',title)); $('#pageContent').append(el); return el; }
+function section(title) { const el=node('section','subpage-section'); if(title) el.append(node('h2','',title)); $('#pageContent').append(el); return el; }
 function renderAbout() {
   const p=data.profile||{};
   const aboutText=get(p,'about');
@@ -375,7 +375,7 @@ function enhanceGallery(items, section, grid) {
 
 function renderCollection(collection, kind) {
   const titles={news:text('آخر الأخبار والأنشطة','Latest news and activities'),stories:text('حكايات من الميدان','Stories from the field'),gallery:text('صور توثق أنشطة الجمعية ومشاريعها','Photos documenting the Association’s work')};
-  const s=section(titles[kind]);s.classList.add(`${kind}-section`);
+  const s=section(kind==='news'?'':titles[kind]);s.classList.add(`${kind}-section`);
   const rawItems=kind==='gallery'?[...(data[collection]||[]),...FEATURED_GALLERY_IMAGES]:data[collection]||[];
   const items=kind==='gallery'?rawItems.filter((item,index,all)=>item.image&&all.findIndex(candidate=>candidate.image===item.image)===index).sort((a,b)=>galleryYearRank(b)-galleryYearRank(a)||galleryQualityRank(a)-galleryQualityRank(b)):rawItems.filter((item,index,all)=>!item.image||all.findIndex(candidate=>candidate.image===item.image)===index);
   if(kind==='news'){
