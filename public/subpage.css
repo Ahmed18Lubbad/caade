@@ -958,6 +958,13 @@ body.subpage-news-page #newsGrid .news-featured:hover {
   transform: translateY(-4px);
 }
 
+body.subpage-news-page .subpage-hero-copy,
+body.subpage-news-page .subpage-hero-copy > h1,
+body.subpage-news-page .subpage-hero-copy > p:not(.eyebrow),
+body.subpage-news-page #newsGrid .news-featured .editorial-copy p {
+  text-align: right;
+}
+
 @media (max-width: 700px) {
   body.subpage-news-page #newsGrid .news-stack {
     gap: 16px;
