@@ -966,6 +966,12 @@ body.subpage-news-page #newsGrid .news-featured .editorial-copy p {
   text-align: right;
 }
 
+body.subpage-body.subpage-news-page .subpage-hero #pageIntro {
+  max-width: 900px;
+  margin-inline-start: 0;
+  margin-inline-end: auto;
+}
+
 @media (max-width: 700px) {
   body.subpage-news-page #newsGrid .news-stack {
     gap: 16px;
