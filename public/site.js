@@ -1278,14 +1278,12 @@ function applyEnglishHomepageLabels() {
       'news': 'News', 'stories': 'Impact stories', 'gallery': 'Photo gallery',
       'partners': 'Partners', 'support': 'Support us', 'contact': 'Contact us'
     };
-    document.querySelectorAll('.footer-sitemap nav a').forEach(link => {
+  document.querySelectorAll('.footer-sitemap nav a').forEach(link => {
       const href = link.getAttribute('href') || '';
-      for (const [key, label] of Object.entries(footerLabelMap)) {
-        if (href === key || (key !== '/' && href.includes(key))) {
-          link.textContent = label;
-          break;
-        }
-      }
+      const hash = href.split('#')[1] ? `#${href.split('#')[1]}` : '';
+      const page = new URL(href, window.location.origin).searchParams.get('page');
+      const label = hash && footerLabelMap[hash] || page && footerLabelMap[page] || (/^\/en\/?$/.test(href) ? 'Home' : '');
+      if (label) link.textContent = label;
     });
   set('.location-card h3', 'Location and office hours'); set('#mapLink', 'Open location in maps ↗');
 }
