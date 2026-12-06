@@ -195,7 +195,8 @@ function renderPrograms() {
   grid.id='programGrid';
   const track=node('div','program-track');
   (data.programs||[]).forEach((program,i)=>{
-    const card=node('article','program-card subpage-program-card');
+    // Reuse the homepage card component exactly so typography, spacing, and SDG badges stay in sync.
+    const card=node('article','program-card');
     if(program.id) card.id=program.id;
     const content=node('div','program-content');
     content.append(node('h3','',get(program,'title')),node('p','',get(program,'description')));
