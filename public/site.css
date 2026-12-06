@@ -3668,6 +3668,7 @@ html[dir="ltr"] #newsGrid .news-featured .editorial-copy{direction:ltr;text-alig
   align-self:flex-start;
   max-width:100%;
   padding:6px 11px;
+  background:rgba(255,218,109,.14);
   border:1px solid rgba(255,218,109,.42);
   border-radius:999px;
   color:#ffda6d;
