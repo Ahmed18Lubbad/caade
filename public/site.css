@@ -3995,6 +3995,9 @@ html[dir="ltr"] .hero.has-hero-photos .hero-copy :is(.eyebrow,h1,.hero-descripti
   height: 85px;
   max-width: none;
   object-fit: fill;
+  position: absolute;
+  inset: 50% auto auto 50%;
+  transform: translate(-50%, -50%);
 }
 .footer-contact-compact .contact-icon-symbol {
   display: block;
@@ -4002,4 +4005,12 @@ html[dir="ltr"] .hero.has-hero-photos .hero-copy :is(.eyebrow,h1,.hero-descripti
   height: 56px;
   max-width: none;
   object-fit: fill;
+  position: absolute;
+  inset: 50% auto auto 50%;
+  transform: translate(-50%, -50%);
+}
+.footer-contact .contact-icon,
+.footer-contact-compact .contact-icon {
+  position: relative;
+  overflow: hidden;
 }
