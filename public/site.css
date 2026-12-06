@@ -1,6 +1,6 @@
 [hidden]{display:none!important}
 /* الأنماط العامة للموقع: الهوية البصرية والتخطيط والاستجابة للشاشات. */
-:root{--forest:#245c38;--deep:#173d2c;--leaf:#3b863d;--moss:#5da744;--bright:#92c543;--gold:#ffda6d;--black:#000;--cream:#f6f1e7;--paper:#fffdf8;--ink:#26372d;--muted:#657269;--line:#e1d8c5;--sans:'Tajawal',Arial,sans-serif;--shadow:0 18px 48px #173d2c14;--bs-primary:#173d2c;--bs-primary-rgb:23,61,44;--bs-success:#356b40;--bs-success-rgb:53,107,64;--bs-body-font-family:var(--sans);--bs-border-radius:.8rem;--section-block:clamp(64px,7vw,96px);--section-title:clamp(1.9rem,3.4vw,2.75rem);--card-title:1.0625rem;--layout-gap:clamp(14px,2vw,22px)}
+:root{--forest:#245c38;--deep:#173d2c;--leaf:#3b863d;--moss:#5da744;--bright:#92c543;--gold:#ffda6d;--black:#000;--cream:#f6f1e7;--paper:#fffdf8;--ink:#26372d;--muted:#657269;--line:#e1d8c5;--sans:'Tajawal';--shadow:0 18px 48px #173d2c14;--bs-primary:#173d2c;--bs-primary-rgb:23,61,44;--bs-success:#356b40;--bs-success-rgb:53,107,64;--bs-body-font-family:var(--sans);--bs-border-radius:.8rem;--section-block:clamp(64px,7vw,96px);--section-title:clamp(1.9rem,3.4vw,2.75rem);--card-title:1.0625rem;--layout-gap:clamp(14px,2vw,22px)}
 *{box-sizing:border-box}
 html{scroll-behavior:smooth;scroll-padding-top:92px}
 body{margin:0;min-width:320px;background:transparent;color:var(--ink);font-family:var(--sans);font-size:15px;line-height:1.7;overflow-x:clip}
@@ -76,7 +76,7 @@ body:has(.utility-bar) .site-header{top:40px}
 .eyebrow{display:flex;align-items:center;gap:10px;margin:0 0 14px;color:var(--gold);font-size:11px;font-weight:600;line-height:1.4;letter-spacing:.02em}
 .eyebrow-dark{color:var(--leaf)}
 h1,h2,h3,p{margin-top:0}
-p{margin-block:0 .8em;text-align:start;line-height:1.9}
+p{margin-block:0 .8em;text-align:justify;text-justify:inter-word;line-height:1.9}
 .hero h1{margin:0 0 20px;font-size:clamp(43px,5.2vw,68px);line-height:1.2;letter-spacing:-.04em}
 .hero h1 em,.section-heading h2 em,.section-lead h2 em,.stories-heading h2 em,.contact-layout h2 em{font-style:normal;color:var(--gold)}
 .hero-description{max-width:500px;margin-bottom:26px;color:#d7e2d7;font-size:15px;line-height:2;text-align:center}
@@ -153,7 +153,7 @@ html[dir="ltr"] .identity-panel-header h3{letter-spacing:.08em}
 .program-card:nth-child(2){border-bottom-color:var(--gold)}.program-card:nth-child(3){border-bottom-color:var(--bright)}.program-card:nth-child(4){border-bottom-color:var(--deep)}
 .program-card:hover{transform:translateY(-6px);box-shadow:0 20px 44px #164f2d17}
 .program-icon{display:grid;place-items:center;width:46px;height:46px;margin-bottom:21px;border-radius:14px;background:#edf3e8;color:var(--forest);font-size:21px}
-.program-number{position:absolute;top:20px;inset-inline-end:21px;color:#a0ad9a;font:10px 'Tajawal',Arial,sans-serif}
+.program-number{position:absolute;top:20px;inset-inline-end:21px;color:#a0ad9a;font:10px 'Tajawal'}
 .program-card h3{margin:0 0 7px;color:var(--deep);font-size:15px}
 .program-card p{margin:0;color:var(--muted);font-size:10px;line-height:1.9}
 .program-card>a{position:absolute;bottom:14px;inset-inline-end:20px;color:var(--forest);font-size:18px}
@@ -273,7 +273,7 @@ main > section + section::before{content:"";position:absolute;top:-2px;left:0;wi
 .impact-card:hover{transform:translateY(-4px);border-color:#cfddc7;box-shadow:0 18px 36px #173d2c12}
 .impact-icon{display:grid;place-items:center;width:42px;height:42px;margin-bottom:3px;border-radius:13px;background:#eff5eb;color:var(--forest)}
 .impact-icon svg{width:25px;height:25px;stroke:currentColor;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}
-.impact-number{color:var(--deep);font:700 clamp(25px,2.6vw,34px)/1 'Tajawal',Arial,sans-serif;font-variant-numeric:tabular-nums}
+.impact-number{color:var(--deep);font:700 clamp(25px,2.6vw,34px)/1 'Tajawal';font-variant-numeric:tabular-nums}
 .impact-label{color:#68756a;font-size:11px;font-weight:600;line-height:1.6}
 .impact-note{grid-column:2;margin:-28px 0 26px;color:#68756a;font-size:11px;line-height:1.8}
 .news-section{background:transparent}
@@ -295,7 +295,7 @@ main > section + section::before{content:"";position:absolute;top:-2px;left:0;wi
 .stories-heading p:not(.eyebrow){max-width:400px;color:#c7d6c7;font-size:12px;line-height:2}
 .button-light{margin-top:9px;background:#fff;color:var(--deep)}
 .story-placeholder{position:relative;min-height:220px;padding:36px;background:#ffffff0e;border:1px solid #ffffff3a;border-radius:16px}
-.quote-mark{display:block;color:var(--gold);font:70px/.7 Georgia,serif}
+.quote-mark{display:block;color:var(--gold);font:70px/.7 'Tajawal'}
 .story-placeholder p{margin:10px 0 25px;font-size:18px}
 .story-credit{color:#c4d3c2;font-size:10px}
 .gallery-section{background:transparent}
@@ -1367,7 +1367,7 @@ body{font-size:14px}
 }
 
 /* Keep body copy readable across languages and narrow cards. */
-p{text-align:start;text-wrap:pretty}
+p{text-align:justify;text-justify:inter-word;text-wrap:pretty}
 
 .detail-body{padding-top:104px;background:#f8faf6}
 .detail-page{min-height:calc(100vh - 240px)}
@@ -2474,7 +2474,6 @@ main>section:not(.hero):not(.stories-section){background-color:rgba(248,243,233,
   color:#fff !important;
 }
 
-/* Sustainable Development Goals: small image-only markers. */
 .sdg-heading,
 .subpage-sdg-title,
 .detail-sdg-title,
@@ -2541,6 +2540,37 @@ main>section:not(.hero):not(.stories-section){background-color:rgba(248,243,233,
   padding:0;
   background:#fff;
   box-shadow:0 2px 7px rgba(23,61,44,.14);
+}
+
+.sdg-hover-preview {
+  position:fixed;
+  z-index:9999;
+  inset:auto;
+  display:grid;
+  place-items:center;
+  width:90px;
+  height:90px;
+  transform:translate(-50%,-50%);
+  background:transparent;
+  opacity:0;
+  visibility:hidden;
+  pointer-events:none;
+  transition:opacity .18s ease,visibility .18s ease;
+}
+.sdg-hover-preview.is-visible {
+  opacity:1;
+  visibility:visible;
+}
+.sdg-hover-preview img {
+  display:block;
+  width:90px;
+  height:90px;
+  max-width:21vw;
+  max-height:21vh;
+  object-fit:contain;
+  border-radius:16px;
+  background:#fff;
+  box-shadow:0 18px 54px rgba(15,42,27,.32);
 }
 
 /* Keep project SDG icons identical to the programme cards. */
@@ -2641,6 +2671,7 @@ main>section:not(.hero):not(.stories-section){background-color:rgba(248,243,233,
   background:radial-gradient(ellipse at 50% 82%,rgba(190,216,180,.72),transparent 56%),radial-gradient(ellipse at 8% 12%,rgba(233,220,181,.38),transparent 36%),linear-gradient(155deg,#eaf2e6 0%,#f7f2e5 52%,#e8f1e5 100%);
 }
 #programGrid{position:relative;overflow:visible;--tree-seed-cta-bottom:24px}
+#programGrid .program-content>a{display:none!important}
 #programGrid .program-track{
   width:100%;
   margin:0;
@@ -2816,6 +2847,17 @@ main>section:not(.hero):not(.stories-section){background-color:rgba(248,243,233,
     padding:11px 16px;
     text-align:start;
   }
+  /* Keep each program's SDG icons on the side facing the tree trunk. */
+  #programGrid .program-content{direction:ltr}
+  #programGrid .program-track>.program-card:nth-child(odd) .program-content{grid-template-columns:66px minmax(0,1fr)}
+  #programGrid .program-track>.program-card:nth-child(odd) .program-content .sdg-list{grid-column:1}
+  #programGrid .program-track>.program-card:nth-child(odd) .program-content h3,
+  #programGrid .program-track>.program-card:nth-child(odd) .program-content p{grid-column:2}
+  #programGrid .program-track>.program-card:nth-child(even) .program-content .sdg-list{grid-column:2}
+  #programGrid .program-track>.program-card:nth-child(even) .program-content h3,
+  #programGrid .program-track>.program-card:nth-child(even) .program-content p{grid-column:1}
+  html[dir="rtl"] #programGrid .program-content h3,
+  html[dir="rtl"] #programGrid .program-content p{direction:rtl;text-align:justify;text-justify:inter-word}
   #programGrid .program-content h3{
     grid-column:1;
     grid-row:1;

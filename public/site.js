@@ -285,6 +285,38 @@ function sdgImageUrl(goal) {
   return `https://www.un.org/sustainabledevelopment/ar/wp-content/uploads/sites/2/2018/07/A_SDG-goals_icons-individual-rgb-${number}.png`;
 }
 
+function showSdgHoverPreview(icon) {
+  let preview = document.getElementById('sdg-hover-preview');
+  if (!preview) {
+    preview = document.createElement('div');
+    preview.id = 'sdg-hover-preview';
+    preview.className = 'sdg-hover-preview';
+    preview.setAttribute('aria-hidden', 'true');
+    preview.innerHTML = '<img alt="">';
+    document.body.append(preview);
+  }
+  const image = preview.querySelector('img');
+  const bounds = icon.getBoundingClientRect();
+  preview.style.left = `${bounds.left + bounds.width / 2}px`;
+  preview.style.top = `${bounds.top + bounds.height / 2}px`;
+  image.src = icon.currentSrc || icon.src;
+  image.alt = icon.alt || '';
+  preview.classList.add('is-visible');
+}
+
+function hideSdgHoverPreview() {
+  document.getElementById('sdg-hover-preview')?.classList.remove('is-visible');
+}
+
+function bindSdgHoverPreview(icon) {
+  if (!icon.dataset.previewBound) {
+    icon.dataset.previewBound = 'true';
+    icon.addEventListener('pointerenter', () => showSdgHoverPreview(icon));
+    icon.addEventListener('pointerleave', hideSdgHoverPreview);
+    icon.addEventListener('error', hideSdgHoverPreview);
+  }
+}
+
 function formatGoal(goal) {
   if (!goal || typeof goal === 'string') {
     const text = goal || '';
@@ -301,8 +333,6 @@ function appendSdgs(container, item) {
   const goals = getSdgs(item);
   if (!goals.length) return;
   const list = make('ul', 'sdg-list');
-  const heading = make('li', 'sdg-heading', currentLanguage === 'en' ? 'Sustainable Development Goals' : 'أهداف التنمية المستدامة');
-  list.append(heading);
   goals.forEach(goal => {
     const chip = make('li', 'sdg-badge');
     const code = (goal.code || goal.id || '').trim();
@@ -314,7 +344,10 @@ function appendSdgs(container, item) {
     icon.loading = 'lazy';
     icon.decoding = 'async';
     if (!iconSrc) icon.style.display = 'none';
-    else icon.onerror = () => { icon.style.display = 'none'; };
+    else {
+      icon.onerror = () => { icon.style.display = 'none'; hideSdgHoverPreview(); };
+      bindSdgHoverPreview(icon);
+    }
     chip.append(icon);
     chip.title = label || code || 'SDG';
     chip.setAttribute('aria-label', label || code || 'SDG');
@@ -336,7 +369,7 @@ function formatEnglishBrandName(node, text) {
   const style = getComputedStyle(node);
   const context = document.createElement('canvas').getContext('2d');
   const available = Math.max(1, node.getBoundingClientRect().width || 260);
-  const family = style.fontFamily || 'sans-serif';
+  const family = style.fontFamily || 'Tajawal';
   const baseSize = parseFloat(style.fontSize) || 10;
   let selected = null;
   for (let size = baseSize; size >= 6.5; size -= .25) {

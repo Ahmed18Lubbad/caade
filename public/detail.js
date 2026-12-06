@@ -52,12 +52,43 @@ function sgdIconUrl(goal) {
   return `https://www.un.org/sustainabledevelopment/ar/wp-content/uploads/sites/2/2018/07/A_SDG-goals_icons-individual-rgb-${number}.png`;
 }
 
+function showSdgHoverPreview(icon) {
+  let preview = document.getElementById('sdg-hover-preview');
+  if (!preview) {
+    preview = document.createElement('div');
+    preview.id = 'sdg-hover-preview';
+    preview.className = 'sdg-hover-preview';
+    preview.setAttribute('aria-hidden', 'true');
+    preview.innerHTML = '<img alt="">';
+    document.body.append(preview);
+  }
+  const image = preview.querySelector('img');
+  const bounds = icon.getBoundingClientRect();
+  preview.style.left = `${bounds.left + bounds.width / 2}px`;
+  preview.style.top = `${bounds.top + bounds.height / 2}px`;
+  image.src = icon.currentSrc || icon.src;
+  image.alt = icon.alt || '';
+  preview.classList.add('is-visible');
+}
+
+function hideSdgHoverPreview() {
+  document.getElementById('sdg-hover-preview')?.classList.remove('is-visible');
+}
+
+function bindSdgHoverPreview(icon) {
+  if (!icon.dataset.previewBound) {
+    icon.dataset.previewBound = 'true';
+    icon.addEventListener('pointerenter', () => showSdgHoverPreview(icon));
+    icon.addEventListener('pointerleave', hideSdgHoverPreview);
+    icon.addEventListener('error', hideSdgHoverPreview);
+  }
+}
+
 function renderSdgSection(item) {
   if (collection === 'news') return;
   const goals = getSdgGoals(item);
   if (!goals.length) return;
   const block = element('div', 'detail-sdg-icons');
-  const heading = element('h2', 'detail-sdg-title', language === 'en' ? 'Sustainable Development Goals' : 'أهداف التنمية المستدامة');
   const list = element('div', 'detail-sdg-icon-list');
   goals.forEach(goal => {
     const chip = element('div', 'detail-sdg-icon-item');
@@ -69,12 +100,13 @@ function renderSdgSection(item) {
     icon.alt = label || code || 'SDG';
     icon.loading = 'lazy';
     icon.decoding = 'async';
-    icon.onerror = () => { icon.style.display = 'none'; };
+    icon.onerror = () => { icon.style.display = 'none'; hideSdgHoverPreview(); };
     icon.title = label || code || 'SDG';
+    bindSdgHoverPreview(icon);
     chip.append(icon);
     list.append(chip);
   });
-  block.append(heading, list);
+  block.append(list);
   return block;
 }
 

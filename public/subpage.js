@@ -97,11 +97,42 @@ function sdgIconUrl(goal) {
   return `https://www.un.org/sustainabledevelopment/ar/wp-content/uploads/sites/2/2018/07/A_SDG-goals_icons-individual-rgb-${number}.png`;
 }
 
+function showSdgHoverPreview(icon) {
+  let preview = document.getElementById('sdg-hover-preview');
+  if (!preview) {
+    preview = document.createElement('div');
+    preview.id = 'sdg-hover-preview';
+    preview.className = 'sdg-hover-preview';
+    preview.setAttribute('aria-hidden', 'true');
+    preview.innerHTML = '<img alt="">';
+    document.body.append(preview);
+  }
+  const image = preview.querySelector('img');
+  const bounds = icon.getBoundingClientRect();
+  preview.style.left = `${bounds.left + bounds.width / 2}px`;
+  preview.style.top = `${bounds.top + bounds.height / 2}px`;
+  image.src = icon.currentSrc || icon.src;
+  image.alt = icon.alt || '';
+  preview.classList.add('is-visible');
+}
+
+function hideSdgHoverPreview() {
+  document.getElementById('sdg-hover-preview')?.classList.remove('is-visible');
+}
+
+function bindSdgHoverPreview(icon) {
+  if (!icon.dataset.previewBound) {
+    icon.dataset.previewBound = 'true';
+    icon.addEventListener('pointerenter', () => showSdgHoverPreview(icon));
+    icon.addEventListener('pointerleave', hideSdgHoverPreview);
+    icon.addEventListener('error', hideSdgHoverPreview);
+  }
+}
+
 function renderSdgBlock(item) {
   const goals = getSdgGoals(item);
   if (!goals.length) return null;
   const block = node('div', 'subpage-sdg-icons');
-  block.append(node('h3', 'subpage-sdg-title', text('أهداف التنمية المستدامة', 'Sustainable Development Goals')));
   const list = node('ul', 'sdg-list');
   goals.forEach(goal => {
     const itemNode = node('li', 'sdg-badge');
@@ -114,7 +145,10 @@ function renderSdgBlock(item) {
     icon.loading = 'lazy';
     icon.decoding = 'async';
     if (!iconSrc) icon.style.display = 'none';
-    else icon.onerror = () => { icon.style.display = 'none'; };
+    else {
+      icon.onerror = () => { icon.style.display = 'none'; hideSdgHoverPreview(); };
+      bindSdgHoverPreview(icon);
+    }
     icon.title = label || code || 'SDG';
     itemNode.append(icon);
     list.append(itemNode);
@@ -154,13 +188,35 @@ function renderBoard() {
   (data.oversightCommittee||[]).forEach(member=>{const card=node('article','board-card');card.append(node('h3','',get(member,'name')),node('p','',get(member,'role')));og.append(card);});
 }
 function renderPrograms() {
-  const s=section(text('البرامج الاستراتيجية','Strategic programmes'));const grid=node('div','subpage-cards');s.append(grid);
-  (data.programs||[]).forEach((program,i)=>{const card=node('article','subpage-card');if(program.id)card.id=program.id;card.append(node('span','program-number',String(i+1).padStart(2,'0')),node('h2','',get(program,'title')),node('p','',get(program,'description')));const sdgBlock=renderSdgBlock(program);if(sdgBlock) card.append(sdgBlock); grid.append(card);});
+  const s=section(text('البرامج الاستراتيجية','Strategic programmes'));
+  s.classList.add('program-section','subpage-program-section');
+  s.id='programs';
+  const grid=node('div','program-grid');
+  grid.id='programGrid';
+  const track=node('div','program-track');
+  (data.programs||[]).forEach((program,i)=>{
+    const card=node('article','program-card subpage-program-card');
+    if(program.id) card.id=program.id;
+    const content=node('div','program-content');
+    content.append(node('h3','',get(program,'title')),node('p','',get(program,'description')));
+    const sdgBlock=renderSdgBlock(program);
+    if(sdgBlock){
+      const list=sdgBlock.querySelector('.sdg-list');
+      if(list) content.append(list);
+    }
+    card.append(content);
+    const leaf=node('span','program-tree-leaf');
+    leaf.setAttribute('aria-hidden','true');
+    card.append(leaf);
+    track.append(card);
+  });
+  grid.append(track);
+  s.append(grid);
 }
 function renderProjects() {
-  const s=section(text('المشاريع والتدخلات','Projects and interventions'));const grid=node('div','subpage-projects');s.append(grid);
+  const s=section(text('المشاريع والتدخلات','Projects and interventions'));s.classList.add('projects-section');const grid=node('div','subpage-projects subpage-home-projects');s.append(grid);
   [...(data.projects||[])].sort((a,b)=>String(b.date||'').localeCompare(String(a.date||''))).forEach(project=>{
-    const card=node('article','subpage-project');const year=String(project.date||'').slice(0,4);
+    const card=node('article','subpage-project subpage-home-project-card');const year=String(project.date||'').slice(0,4);
     const projectImages=[project.image,...(PROJECT_GALLERY_IMAGES[project.id]||[]),...(project.gallery||'').split(/\r?\n/)]
       .map(source=>String(source||'').trim())
       .filter((source,index,sources)=>(source.startsWith('/media/')||source.startsWith('https://'))&&sources.indexOf(source)===index)
@@ -196,7 +252,7 @@ function renderProjects() {
   });
 }
 function renderPartners() {
-  const s=section(text('الجهات الواردة في سجل المشاريع','Organizations named in the project portfolio'));
+  const s=section(text('الجهات الواردة في سجل المشاريع','Organizations named in the project portfolio'));s.classList.add('partners-section');
   s.append(node('p','partners-lead',text('تضم القائمة الجهات الممولة والمنفذة والشريكة المذكورة في بيانات المشاريع المنشورة، ولا تعني وحدها وجود اتفاقية شراكة حالية.','This list includes funders, implementers, and partners named in the published project records. Inclusion does not by itself imply a current partnership agreement.')));
   const organizations=language==='en' ? [
     ['ANERA','Funder and project partner'],['Al-Mustaqbal Foundation for Development','Project partner'],['Swedish International Development Cooperation Agency (Sida)','Funder'],['Gaza Culture Group','Implementing partner'],['Islamic Relief','Funder and implementing partner'],['GIZ','Funder'],['Oxfam','Project and implementation partner'],['Palestinian Center for Economic and Social Development','Implementing partner'],['Spanish Agency for International Development Cooperation (AECID)','Funder'],['European Union','Funder'],['Rural Women’s Development Society','Implementing partner'],['Taawon (Welfare Association)','Funder'],['Women’s Affairs Center','Project partner'],['Arab Fund for Economic and Social Development – Kuwait','Funder']
@@ -229,7 +285,7 @@ function renderPartners() {
     return {name,role,logo:partnerLogos[index],...(official||{})};
   });
   partners.forEach(item=>{
-    const card=node('article',`subpage-card partner-subpage-card partner-subpage-${item.id||''}`);
+    const card=node('article',`subpage-card partner-logo partner-subpage-card partner-subpage-${item.id||''}`);
     const logoSrc=String(item.logo||'').trim();
     if(logoSrc){
       const image=node('img','partner-subpage-logo');
@@ -308,19 +364,19 @@ function enhanceGallery(items, section, grid) {
 
 function renderCollection(collection, kind) {
   const titles={news:text('آخر الأخبار والأنشطة','Latest news and activities'),stories:text('حكايات من الميدان','Stories from the field'),gallery:text('صور توثق أنشطة الجمعية ومشاريعها','Photos documenting the Association’s work')};
-  const s=section(titles[kind]), grid=node('div',kind==='gallery'?'subpage-gallery':'subpage-cards');s.append(grid);
+  const s=section(titles[kind]);s.classList.add(`${kind}-section`);const grid=node('div',kind==='gallery'?'subpage-gallery subpage-home-gallery':`subpage-cards subpage-home-${kind}`);s.append(grid);
   const rawItems=kind==='gallery'?[...(data[collection]||[]),...FEATURED_GALLERY_IMAGES]:data[collection]||[];
   const items=kind==='gallery'?rawItems.filter((item,index,all)=>item.image&&all.findIndex(candidate=>candidate.image===item.image)===index).sort((a,b)=>galleryYearRank(b)-galleryYearRank(a)||galleryQualityRank(a)-galleryQualityRank(b)):rawItems.filter((item,index,all)=>!item.image||all.findIndex(candidate=>candidate.image===item.image)===index);
   (kind==='gallery'?items:items.slice(0,4)).forEach((item,index)=>{
     if(kind==='gallery'){
-      const figure=node('figure','subpage-gallery-item'),open=node('button','subpage-gallery-open'),image=node('img','');
+      const figure=node('figure','subpage-gallery-item gallery-tile'),open=node('button','subpage-gallery-open'),image=node('img','');
       open.type='button';open.setAttribute('aria-label',text(`فتح الصورة: ${get(item,'title')}`,`Open image: ${get(item,'title')}`));
       image.src=item.image;image.alt=get(item,'title');image.loading='lazy';image.decoding='async';
       open.append(image);open.addEventListener('click',()=>openGalleryImage(item.image,get(item,'title'),items.map(candidate=>({image:candidate.image,alt:get(candidate,'title')}))));
       const year = galleryYear(item); figure.dataset.year = year;
       figure.append(open,node('figcaption','',year ? `${get(item,'title')} · ${year}` : get(item,'title')));grid.append(figure);return;
     }
-    const card=node('article',kind==='stories'?'subpage-card subpage-story':'subpage-card');
+    const card=node('article',kind==='stories'?'subpage-card subpage-story story-card':'subpage-card subpage-news-card editorial-card');
     if(item.image){const image=node('img','subpage-card-image');image.src=item.image;image.alt=get(item,'title');image.loading='lazy';image.decoding='async';card.append(image);}
     if(item.date){const time=node('time','subpage-pill',item.date);time.dateTime=item.date;card.append(time);}
     card.append(node('h2','',get(item,'title')));
@@ -334,9 +390,9 @@ function renderCollection(collection, kind) {
   if(!items.length) grid.append(node('p','empty-page',text('لا يوجد محتوى منشور في هذا القسم حاليًا.','There is no published content in this section yet.')));
 }
 function renderSupport(){
-  const s=section(text('طرق دعم الجمعية','Ways to support the Association')),grid=node('div','subpage-cards');s.append(grid);
+  const s=section(text('طرق دعم الجمعية','Ways to support the Association'));s.classList.add('support-section');const grid=node('div','subpage-cards support-grid');s.append(grid);
   const options=language==='en'?[['Financial support','Support seeds, supplies, irrigation, and essential agricultural equipment.'],['Strategic partnership','Work with local and international organizations to expand project impact.'],['In-kind support','Contribute equipment, agricultural materials, or environmental project support.']]:[['الدعم المالي','المساهمة في تمويل البذور والإمدادات والري والتجهيزات الأساسية للمشاريع الزراعية.'],['الشراكة الاستراتيجية','التعاون مع المؤسسات المحلية والدولية لتوسيع نطاق المشاريع وتعزيز أثرها.'],['الدعم العيني','المساهمة بالمعدات والمواد الزراعية ودعم مشاريع البيئة والتربة.']];
-  options.forEach(([title,copy])=>{const card=node('article','subpage-card');card.append(node('h2','',title),node('p','',copy));grid.append(card);});
+  options.forEach(([title,copy])=>{const card=node('article','subpage-card support-card');card.append(node('h2','',title),node('p','',copy));grid.append(card);});
   const link=node('a','detail-link',text('تواصل معنا بشأن الدعم ←','Contact us about support →'));link.href='/contact';s.append(link);
 }
 // Builds the contact page cards and adds the direct WhatsApp call-to-action.
