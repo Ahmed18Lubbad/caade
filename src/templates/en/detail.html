@@ -25,15 +25,23 @@
   <main class="detail-page container" id="detailContent" aria-live="polite">
     <p class="empty-content">Loading content…</p>
   </main>
-<footer class="site-footer shared-page-footer">
+<footer class="site-footer">
   <div class="container footer-main">
     <div class="footer-identity"><a class="footer-brand" href="/en/"><span class="brand-mark" aria-hidden="true"><img src="/media/caade-logo.png" alt=""></span></a></div>
     <div class="footer-sitemap"><nav aria-label="Site navigation"><a href="/en/">Home</a><a href="/about">About us</a><a href="/programs">Programmes</a><a href="/projects">Projects</a><a href="/news">News</a><a href="/stories" hidden>Impact stories</a><a href="/gallery">Photo gallery</a><a href="/partners">Partners</a><a href="/support">Support us</a><a href="/contact">Contact us</a></nav></div>
   </div>
-  <div class="footer-bottom-wrap"><div class="container footer-bottom"><span>© <span id="year"></span> <span data-detail-name>Cooperative Association for Agricultural Development and Environment – Gaza</span></span><a href="#top">Back to top ↑</a></div></div>
+  <div class="footer-bottom-wrap" id="contact" role="region" aria-label="Contact information">
+    <div class="container footer-bottom">
+      <div class="footer-contact-compact">
+        <div class="public-contact" id="publicContact"></div>
+        <div class="location-card" id="locationCard" hidden><h3>Location and office hours</h3><p id="officeHoursText"></p><a class="btn button button-outline" id="mapLink" target="_blank" rel="noopener noreferrer">Open location in maps ↗</a></div>
+      </div>
+      <span class="footer-copyright">© <span id="year"></span> <span data-detail-name>Cooperative Association for Agricultural Development and Environment – Gaza</span></span>
+    </div>
+  </div>
 </footer>
   <script src="/header-scroll.js?v=header-reference-20261025" defer></script>
   <script src="/content.js" defer></script>
-  <script src="/detail.js?v=homepage-section-nav-20261129" defer></script>
+  <script src="/detail.js?v=homepage-section-nav-20261129" defer></script><script src="/footer.js?v=shared-footer-20261206" defer></script>
 </body>
 </html>

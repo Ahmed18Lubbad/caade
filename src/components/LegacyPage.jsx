@@ -3,8 +3,8 @@ import { useEffect, useRef, useState } from 'react';
 
 const scripts = {
   home: ['/header-scroll.js', '/content.js?v=inline-data-20261130', '/site.js?v=program-seed-visible-label-20261203'],
-  subpage: ['/header-scroll.js', '/content.js?v=inline-data-20261130', '/subpage.js?v=subpage-hero-compact-20261129'],
-  detail: ['/header-scroll.js', '/content.js?v=inline-data-20261130', '/detail.js?v=homepage-section-nav-20261129'],
+  subpage: ['/header-scroll.js', '/content.js?v=inline-data-20261130', '/subpage.js?v=subpage-hero-compact-20261129', '/footer.js?v=shared-footer-20261206'],
+  detail: ['/header-scroll.js', '/content.js?v=inline-data-20261130', '/detail.js?v=homepage-section-nav-20261129', '/footer.js?v=shared-footer-20261206'],
 };
 
 // Body classes are set by the legacy templates themselves, not by the exported HTML.
@@ -112,7 +112,7 @@ export default function LegacyPage({ html, language, kind }) {
       history.pushState({ caade: true }, '', url.href);
       viewRef.current = target;
       window.scrollTo({ top: 0, behavior: 'auto' });
-      await runPageScript(scripts[targetKind][2]);
+      for (const src of scripts[targetKind].slice(2)) await runPageScript(src);
       if (disposed) return;
       if (url.hash) document.querySelector(url.hash)?.scrollIntoView({ behavior: 'auto' });
     };
