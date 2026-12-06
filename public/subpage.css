@@ -961,6 +961,7 @@ body.subpage-news-page #newsGrid .news-featured:hover {
 body.subpage-news-page .subpage-hero-copy,
 body.subpage-news-page .subpage-hero-copy > h1,
 body.subpage-news-page .subpage-hero-copy > p:not(.eyebrow),
+body.subpage-body.subpage-news-page .subpage-hero #pageIntro,
 body.subpage-news-page #newsGrid .news-featured .editorial-copy p {
   text-align: right;
 }
