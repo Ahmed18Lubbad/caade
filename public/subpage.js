@@ -222,16 +222,14 @@ function renderProjects() {
   // Reuse the homepage project grid layout so the stack and card widths stay identical.
   grid.id='projectGrid';
   const stack=node('div','project-stack');
-  const list=node('div','project-list');
   const projects=[...(data.projects||[])].sort((a,b)=>String(b.date||'').localeCompare(String(a.date||'')));
   projects.forEach((project,index)=>{
     const card=node('article','project-card project-featured-card');
     card.dataset.index=String(index+1);
-    if(index<4){
-      card.classList.add('is-stacked-project');
-      card.style.setProperty('--stack-top',`${98+Math.min(index,3)*12}px`);
-      card.style.zIndex=String(index+1);
-    }
+    // Keep every subpage card in the same sticky stack motion as the homepage cards.
+    card.classList.add('is-stacked-project');
+    card.style.setProperty('--stack-top',`${98+index*12}px`);
+    card.style.zIndex=String(index+1);
     const number=node('span','project-card-number',String(index+1).padStart(2,'0'));
     number.setAttribute('aria-hidden','true');
     card.append(number);
@@ -258,10 +256,9 @@ function renderProjects() {
     const external=String(project.url||'').trim();
     if(/^https?:\/\//i.test(external)){const link=node('a','external-link',text('رابط خارجي ↗','External link ↗'));link.href=external;link.target='_blank';link.rel='noopener noreferrer';links.append(link);}
     copy.append(links);card.append(copy);
-    (index<4?stack:list).append(card);
+    stack.append(card);
   });
   grid.append(stack);
-  if(list.childElementCount) grid.append(list);
   s.append(grid);
 }
 function renderPartners() {
