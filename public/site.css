@@ -3962,3 +3962,28 @@ html[dir="ltr"] .hero.has-hero-photos .hero-copy :is(.eyebrow,h1,.hero-descripti
   .footer-contact-compact .contact-entry--address{max-width:100%}
   .footer-contact-compact .location-card{align-items:flex-start}
 }
+/* Logo variants and header surfaces: dark mark on the initial white header, light mark after scrolling. */
+.site-header .brand-mark.has-logo,
+.site-header .brand-mark.has-logo img {
+  background: transparent !important;
+  border: 0 !important;
+  border-radius: 0 !important;
+  box-shadow: none !important;
+}
+.site-header:not(.is-compact) .header-inner {
+  background: #fff !important;
+  background-image: none !important;
+  border-color: transparent !important;
+  box-shadow: 0 8px 24px rgba(23, 61, 44, .12) !important;
+}
+.site-header:not(.is-compact) .brand-name,
+.site-header:not(.is-compact) .nav-link,
+.site-header:not(.is-compact) .nav-dropdown summary {
+  color: #244532 !important;
+  text-shadow: none !important;
+}
+.site-header.is-compact .header-inner {
+  background: #174b31 !important;
+  background-image: none !important;
+  border-color: transparent !important;
+}

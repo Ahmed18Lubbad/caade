@@ -7,7 +7,13 @@
   let framePending = false;
   const updateHeader = () => {
     framePending = false;
-    header.classList.toggle('is-compact', window.scrollY > 24);
+    const isCompact = window.scrollY > 24;
+    header.classList.toggle('is-compact', isCompact);
+    headerSurface.style.setProperty('background-color', isCompact ? '#174b31' : '#fff', 'important');
+    headerSurface.style.setProperty('background-image', 'none', 'important');
+    header.querySelectorAll('.brand-mark img').forEach(image => {
+      image.src = isCompact ? '/media/caade-logo-light.png' : '/media/caade-logo-dark.png';
+    });
     // Keep the scroll state fixed; it must not become darker as the page continues scrolling.
     header.style.setProperty('--header-opacity', '0.25');
     header.style.setProperty('--header-light-opacity', '0.25');

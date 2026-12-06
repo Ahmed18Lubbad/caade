@@ -1,4 +1,7 @@
 // منطق الواجهة العامة: عرض المحتوى، التنقل، الترجمة والتفاعل مع خادم الموقع.
+const CAADE_LOGO_DARK = '/media/caade-logo-dark.png';
+const CAADE_LOGO_LIGHT = '/media/caade-logo-light.png';
+
 const CAADEImageQuality = Object.freeze({
   validate(image, source, _context, onInvalid = () => {}) {
     if (!(image instanceof HTMLImageElement) || !source) {
@@ -465,14 +468,16 @@ function normalizeLocalLinks(root = document) {
 function updateOrganizationName() {
   document.querySelectorAll('[data-organization-name]').forEach(node => { node.textContent = siteData.name; });
   const favicon = $('#siteFavicon');
-  const logoSrc = safeImage(siteData.profile.logo);
+  const logoSrc = document.querySelector('.site-header')?.classList.contains('is-compact')
+    ? CAADE_LOGO_LIGHT
+    : CAADE_LOGO_DARK;
   if (favicon) {
     favicon.href = logoSrc || '/favicon.png';
     if (logoSrc) favicon.removeAttribute('type');
     else favicon.type = 'image/png';
   }
   document.querySelectorAll('.brand-mark').forEach(mark => {
-    const src = safeImage(siteData.profile.logo);
+    const src = logoSrc;
     const current = $('img', mark);
     if (src) {
       mark.classList.add('has-logo');

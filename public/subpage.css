@@ -983,3 +983,26 @@ body.subpage-body.subpage-news-page .subpage-hero #pageIntro {
     margin-bottom: 0;
   }
 }
+/* Keep the same two logo/header states on every subpage. */
+body.subpage-body .site-header .brand-mark.has-logo,
+body.subpage-body .site-header .brand-mark.has-logo img,
+body.subpage-body .site-header .brand-mark {
+  background: transparent !important;
+  border: 0 !important;
+  border-radius: 0 !important;
+  box-shadow: none !important;
+}
+body.subpage-body .site-header.subpage-header:not(.is-compact) .header-inner {
+  background: #fff !important;
+  background-image: none !important;
+}
+body.subpage-body .site-header.subpage-header:not(.is-compact) .brand-name,
+body.subpage-body .site-header.subpage-header:not(.is-compact) .subpage-nav > a,
+body.subpage-body .site-header.subpage-header:not(.is-compact) .subpage-nav-dropdown > summary {
+  color: #1d3d2b !important;
+  text-shadow: none !important;
+}
+body.subpage-body .site-header.subpage-header.is-compact .header-inner {
+  background: #174b31 !important;
+  background-image: none !important;
+}

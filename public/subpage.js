@@ -456,7 +456,7 @@ const pages={
 function render() {
   const page=pages[pageKey]||pages.about, p=data.profile||{};
   const logoValue=String(p.logo||'').trim();
-  const logoSrc=logoValue.startsWith('/media/')||/^https:\/\//i.test(logoValue)?logoValue:'/media/caade-logo.png';
+  const logoSrc='/media/caade-logo-dark.png';
   document.querySelectorAll('.brand-mark img').forEach(image=>{image.src=logoSrc;});
   const favicon=$('#siteFavicon');if(favicon){favicon.href=logoSrc;if(logoValue)favicon.removeAttribute('type');}
   document.documentElement.lang=language;document.documentElement.dir=language==='en'?'ltr':'rtl';
