@@ -790,7 +790,7 @@ function renderProjects() {
     grid.append(make('p', 'empty-content', currentLanguage === 'en' ? 'No projects match the selected filters.' : 'لا توجد نتائج مطابقة للفلاتر.'));
   }
   const stackedProjectCount = 4;
-  const projectItems = uniqueItemsByImage(currentLanguage === 'en' ? filtered : filtered.slice(0, 4));
+  const projectItems = uniqueItemsByImage(filtered.slice(0, 4));
   const usedProjectImages = new Set();
   projectItems.forEach((item, index) => {
     const card = make('article', 'project-card project-featured-card');
@@ -879,7 +879,7 @@ function renderProjects() {
     stackedCards.forEach(card => card.classList.add('is-entered'));
   }
   const count = $('#projectCount');
-  if (count) count.textContent = currentLanguage === 'en' ? projectItems.length + ' of ' + filtered.length + ' projects' : 'عرض ' + Math.min(filtered.length, 4) + ' من ' + filtered.length + ' مشروع';
+  if (count) count.textContent = currentLanguage === 'en' ? projectItems.length + ' of ' + filtered.length + ' projects' : 'عرض ' + projectItems.length + ' من ' + filtered.length + ' مشروع';
   more.hidden = false;
 }
 function renderStories() {
@@ -992,9 +992,9 @@ function renderContact() {
   mapLink.hidden = !mapUrl;
   if (mapUrl) mapLink.href = mapUrl;
   const entries = [
-    ['phone', 'الاتصال الهاتفي', value => `tel:${value.replace(/[^+\d]/g, '')}`, '☎'],
-    ['email', 'البريد الإلكتروني', value => `mailto:${value}`, '✉'],
-    ['address', 'العنوان', () => '', '⌖'],
+    ['phone', currentLanguage === 'en' ? 'Phone' : 'الاتصال الهاتفي', value => `tel:${value.replace(/[^+\d]/g, '')}`, 'phone'],
+    ['email', currentLanguage === 'en' ? 'Email' : 'البريد الإلكتروني', value => `mailto:${value}`, 'email'],
+    ['address', currentLanguage === 'en' ? 'Address' : 'العنوان', () => '', 'location'],
   ];
   let count = 0;
   entries.forEach(([key, label, getHref, icon]) => {
@@ -1002,19 +1002,25 @@ function renderContact() {
     if (!value) return;
     count++;
     const href = getHref(value);
-    const node = href ? make('a', 'contact-entry') : make('p', 'contact-entry');
+    const entryClass = key === 'address' ? 'contact-entry contact-entry--address' : 'contact-entry';
+    const node = href ? make('a', entryClass) : make('p', entryClass);
     if (href) {
       node.href = href;
     }
     const iconNode = make('span', 'contact-icon');
     iconNode.setAttribute('aria-hidden', 'true');
-    iconNode.textContent = icon;
+    const iconImage = make('img', 'contact-icon-symbol');
+    iconImage.src = `/media/contact-icons/${icon}.png`;
+    iconImage.alt = '';
+    iconImage.loading = 'lazy';
+    iconImage.decoding = 'async';
+    iconNode.append(iconImage);
     node.append(iconNode);
     node.append(make('span', '', label));
     node.append(make('strong', '', value));
     host.append(node);
   });
-  if (!count) host.append(make('p', 'contact-entry', 'أضف بيانات التواصل من لوحة إدارة المحتوى.'));
+  if (!count) host.append(make('p', 'contact-entry', currentLanguage === 'en' ? 'Add contact details from the content management panel.' : 'أضف بيانات التواصل من لوحة إدارة المحتوى.'));
 }
 $('#projectCategory')?.addEventListener('change', () => { renderProjects(); applyLanguage($('#projectToolbar')); });
 $('#projectYear')?.addEventListener('change', () => { renderProjects(); applyLanguage($('#projectToolbar')); });
@@ -1170,13 +1176,21 @@ function addSectionPageLinks() {
     if (existingLink) {
       existingLink.textContent = label;
       existingLink.classList.add('section-page-link');
+      if (sectionId === 'programs') {
+        existingLink.classList.remove('btn', 'button', 'button-outline');
+        existingLink.removeAttribute('aria-label');
+        existingLink.replaceChildren(make('span', 'program-seed-label', label));
+      }
       if (existingLink.tagName === 'A') existingLink.href = `/${currentLanguage}/subpage/?page=${page}`;
       if (sectionId === 'programs') $('#programGrid')?.append(existingLink);
       return;
     }
-    const link = make('a', 'btn button button-outline section-page-link', label);
+    const link = make('a', sectionId === 'programs' ? 'section-page-link' : 'btn button button-outline section-page-link', label);
     link.href = `/${currentLanguage}/subpage/?page=${page}`;
-    if (sectionId === 'programs') $('#programGrid')?.append(link);
+    if (sectionId === 'programs') {
+      link.replaceChildren(make('span', 'program-seed-label', label));
+      $('#programGrid')?.append(link);
+    }
     else {
       const container = section.querySelector('.container');
       if (container) container.insertAdjacentElement('afterend', link);
@@ -1235,8 +1249,7 @@ function applyEnglishHomepageLabels() {
         }
       }
     });
-  set('.footer-contact .eyebrow', 'Contact us'); set('#footerContactTitle', 'Let’s work together'); set('.footer-contact-heading > p', 'We welcome your questions, suggestions, and partnership requests.');
- set('.location-card h3', 'Location and office hours'); set('#mapLink', 'Open location in maps ↗'); set('.footer-bottom a', 'Back to top ↑');
+  set('.location-card h3', 'Location and office hours'); set('#mapLink', 'Open location in maps ↗');
 }
 
 function renderSite() {

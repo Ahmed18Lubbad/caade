@@ -118,7 +118,7 @@ html[lang="en"] .subpage-header .brand-name{white-space:normal;overflow-wrap:nor
 .subpage-menu-toggle:focus-visible,.subpage-nav a:focus-visible,.subpage-nav summary:focus-visible{outline:3px solid #8ab46f;outline-offset:3px}
 .subpage-hero{background:radial-gradient(ellipse at 12% 10%,#ffffff13,transparent 38%),linear-gradient(118deg,#123d27,#1c743a 62%,#347a3d)}
 .subpage-content{max-width:1180px}
-.subpage-content.english-layout .feature-story-grid{direction:rtl}
+.subpage-content.english-layout .feature-story-grid{direction:ltr}
 .subpage-content.english-layout .feature-story-card{direction:ltr}
 .subpage-content.english-layout .subpage-facts,
 .subpage-content.english-layout .subpage-cards,
@@ -126,7 +126,7 @@ html[lang="en"] .subpage-header .brand-name{white-space:normal;overflow-wrap:nor
 .subpage-content.english-layout .board-grid,
 .subpage-content.english-layout .subpage-gallery,
 .subpage-content.english-layout .gallery-filters,
-.subpage-content.english-layout .gallery-thumbnails{direction:rtl}
+.subpage-content.english-layout .gallery-thumbnails{direction:ltr}
 .subpage-content.english-layout .subpage-facts > *,
 .subpage-content.english-layout .subpage-cards > *,
 .subpage-content.english-layout .subpage-projects > *,
@@ -827,4 +827,12 @@ html body.subpage-body .site-header.subpage-header .language-toggle{
   color:#fff!important;
   text-shadow:0 1px 3px rgba(0,0,0,.78)!important;
 }
+
+body.subpage-body .subpage-hero-copy{text-align:center}
+body.subpage-body .subpage-hero h1,
+body.subpage-body .subpage-hero #pageIntro,
+body.subpage-body .subpage-section h2{
+  text-align:center;
+}
+body.subpage-body .subpage-hero #pageIntro{margin-inline:auto}
 
