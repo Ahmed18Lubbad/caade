@@ -4063,3 +4063,23 @@ html[dir="ltr"] .hero.has-hero-photos .hero-copy :is(.eyebrow,h1,.hero-descripti
     font-size: 13px;
   }
 }
+
+/* Show partner branding in its original colors and give every logo a readable canvas. */
+.partner-logo {
+  min-height: 112px;
+  padding: 10px 14px;
+}
+.partner-logo img {
+  width: 100%;
+  height: 78px;
+  max-width: none;
+  max-height: none;
+  object-fit: contain;
+  filter: none;
+  opacity: 1;
+}
+.partner-logo:hover img {
+  filter: none;
+  opacity: 1;
+  transform: scale(1.05);
+}
