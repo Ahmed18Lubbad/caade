@@ -3987,3 +3987,19 @@ html[dir="ltr"] .hero.has-hero-photos .hero-copy :is(.eyebrow,h1,.hero-descripti
   background-image: none !important;
   border-color: transparent !important;
 }
+
+/* The supplied contact images include generous transparent padding; enlarge the image canvas so the symbol remains legible. */
+.footer-contact .contact-icon-symbol {
+  display: block;
+  width: 128px;
+  height: 85px;
+  max-width: none;
+  object-fit: fill;
+}
+.footer-contact-compact .contact-icon-symbol {
+  display: block;
+  width: 84px;
+  height: 56px;
+  max-width: none;
+  object-fit: fill;
+}
