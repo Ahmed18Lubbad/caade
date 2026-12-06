@@ -216,42 +216,53 @@ function renderPrograms() {
   s.append(grid);
 }
 function renderProjects() {
-  const s=section(text('المشاريع والتدخلات','Projects and interventions'));s.classList.add('projects-section');const grid=node('div','subpage-projects subpage-home-projects');s.append(grid);
-  [...(data.projects||[])].sort((a,b)=>String(b.date||'').localeCompare(String(a.date||''))).forEach(project=>{
-    const card=node('article','subpage-project subpage-home-project-card');const year=String(project.date||'').slice(0,4);
-    const projectImages=[project.image,...(PROJECT_GALLERY_IMAGES[project.id]||[]),...(project.gallery||'').split(/\r?\n/)]
-      .map(source=>String(source||'').trim())
-      .filter((source,index,sources)=>(source.startsWith('/media/')||source.startsWith('https://'))&&sources.indexOf(source)===index)
-      .slice(0,1);
-    if(projectImages.length>1){
-      const gallery=node('div','subpage-project-gallery');
-      projectImages.forEach((source,index)=>{const image=node('img','');image.src=source;image.alt=index===0?get(project,'title'):'';image.loading='lazy';image.decoding='async';gallery.append(image);});
-      card.append(gallery);
-    } else if(projectImages.length===1){
-      const image=node('img','');
-      image.src=projectImages[0];
-      image.alt=get(project,'title');
-      image.loading='lazy';
-      image.decoding='async';
-      card.append(image);
-    } else {
-      const artwork=node('div','subpage-project-art subpage-project-art--placeholder');
-      const image=node('img','subpage-project-logo');
-      const logo=String(data.profile?.logo||'/media/caade-logo.png').trim();
-      image.src=logo.startsWith('/media/')||/^https:\/\//i.test(logo)?logo:'/media/caade-logo.png';
-      image.alt=text('شعار الجمعية','Association logo');
-      image.loading='lazy';
-      image.decoding='async';
-      artwork.append(image);
-      card.append(artwork);
+  const s=section(text('المشاريع والتدخلات','Projects and interventions'));
+  s.classList.add('projects-section');
+  const grid=node('div','project-placeholder-grid subpage-home-project-grid');
+  // Reuse the homepage project grid layout so the stack and card widths stay identical.
+  grid.id='projectGrid';
+  const stack=node('div','project-stack');
+  const list=node('div','project-list');
+  const projects=[...(data.projects||[])].sort((a,b)=>String(b.date||'').localeCompare(String(a.date||'')));
+  projects.forEach((project,index)=>{
+    const card=node('article','project-card project-featured-card');
+    card.dataset.index=String(index+1);
+    if(index<4){
+      card.classList.add('is-stacked-project');
+      card.style.setProperty('--stack-top',`${98+Math.min(index,3)*12}px`);
+      card.style.zIndex=String(index+1);
     }
-    card.append(node('span','subpage-pill',get(project,'category')||text('مشروع','Project')));
-    if(year) card.append(node('time','',year));
-    card.append(node('h2','',get(project,'title')),node('p','',get(project,'description')));
+    const number=node('span','project-card-number',String(index+1).padStart(2,'0'));
+    number.setAttribute('aria-hidden','true');
+    card.append(number);
+
+    const imageSource=String(project.image||'').trim();
+    const artwork=node('div',`project-card-art${imageSource?'':' project-card-art--placeholder'}`);
+    if(imageSource){
+      const image=node('img','');image.src=imageSource;image.alt=get(project,'title');image.loading='lazy';image.decoding='async';artwork.append(image);
+    }else{
+      const logo=node('img','project-card-logo');logo.src=String(data.profile?.logo||'/media/caade-logo.png');logo.alt='';logo.loading='lazy';logo.decoding='async';artwork.append(logo);
+    }
+    card.append(artwork);
+
+    const copy=node('div','project-card-copy');
+    copy.dir=language==='en'?'ltr':'rtl';
+    copy.append(node('span','project-card-category',get(project,'category')||text('مشروع','Project')));
+    copy.append(node('h3','project-card-title',get(project,'title')));
+    if(project.date){const time=node('time','project-card-date',String(project.date).slice(0,4));time.dateTime=project.date;copy.append(time);}
     const sdgBlock=renderSdgBlock(project);
-    if(sdgBlock) card.append(sdgBlock);
-    const link=node('a','detail-link',text('تفاصيل المشروع ←','Project details →'));link.href=`/projects/${encodeURIComponent(project.id)}`;card.append(link);grid.append(card);
+    if(sdgBlock){const sdgList=sdgBlock.querySelector('.sdg-list');if(sdgList)copy.append(sdgList);}
+    if(get(project,'description')) copy.append(node('p','project-card-description',get(project,'description')));
+    const links=node('div','project-card-links');
+    const detail=node('a','detail-link',text('تفاصيل المشروع ←','Project details →'));detail.href=`/projects/${encodeURIComponent(project.id)}`;links.append(detail);
+    const external=String(project.url||'').trim();
+    if(/^https?:\/\//i.test(external)){const link=node('a','external-link',text('رابط خارجي ↗','External link ↗'));link.href=external;link.target='_blank';link.rel='noopener noreferrer';links.append(link);}
+    copy.append(links);card.append(copy);
+    (index<4?stack:list).append(card);
   });
+  grid.append(stack);
+  if(list.childElementCount) grid.append(list);
+  s.append(grid);
 }
 function renderPartners() {
   const s=section(text('الجهات الواردة في سجل المشاريع','Organizations named in the project portfolio'));s.classList.add('partners-section');
