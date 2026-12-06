@@ -935,3 +935,37 @@ body.subpage-body .subpage-section h2{
 }
 body.subpage-body .subpage-hero #pageIntro{margin-inline:auto}
 
+/* Keep every news card on the subpage in the same scrolling stack as the featured homepage card. */
+body.subpage-news-page #newsGrid.news-content {
+  display: block;
+  overflow: visible;
+}
+
+body.subpage-news-page #newsGrid .news-stack {
+  display: grid;
+  gap: 0;
+}
+
+body.subpage-news-page #newsGrid .news-featured {
+  position: sticky;
+  top: var(--news-stack-top, 98px);
+  z-index: 1;
+  margin-bottom: 24px;
+  transition: transform 0.28s cubic-bezier(0.16, 1, 0.3, 1), box-shadow 0.28s ease;
+}
+
+body.subpage-news-page #newsGrid .news-featured:hover {
+  transform: translateY(-4px);
+}
+
+@media (max-width: 700px) {
+  body.subpage-news-page #newsGrid .news-stack {
+    gap: 16px;
+  }
+
+  body.subpage-news-page #newsGrid .news-featured {
+    position: relative;
+    top: auto;
+    margin-bottom: 0;
+  }
+}
