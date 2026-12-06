@@ -4014,3 +4014,30 @@ html[dir="ltr"] .hero.has-hero-photos .hero-copy :is(.eyebrow,h1,.hero-descripti
   position: relative;
   overflow: hidden;
 }
+
+/* Keep the footer logo and sitemap on the same row after removing the text identity. */
+.footer-main {
+  grid-template-columns: auto minmax(0, 1fr);
+  align-items: center;
+}
+.footer-identity {
+  max-width: none;
+}
+.footer-brand {
+  display: block;
+}
+.footer-sitemap {
+  width: auto;
+}
+@media (max-width: 900px) {
+  .footer-main {
+    grid-template-columns: auto minmax(0, 1fr);
+    align-items: center;
+  }
+}
+@media (max-width: 600px) {
+  .footer-main {
+    grid-template-columns: 1fr;
+    align-items: start;
+  }
+}
