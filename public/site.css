@@ -4040,7 +4040,7 @@ html[dir="ltr"] .hero.has-hero-photos .hero-copy :is(.eyebrow,h1,.hero-descripti
   align-items: center;
   justify-content: space-between;
   gap: 14px;
-  overflow-x: auto;
+  overflow-x: visible;
   padding-bottom: 4px;
   white-space: nowrap;
   font-size: 15px;
@@ -4077,6 +4077,82 @@ html[dir="ltr"] .hero.has-hero-photos .hero-copy :is(.eyebrow,h1,.hero-descripti
   object-fit: contain;
   filter: none;
   opacity: 1;
+}
+
+/* Keep the compact footer on one horizontal line at every viewport width. */
+.footer-bottom {
+  display: flex !important;
+  flex-wrap: nowrap !important;
+  flex-direction: row !important;
+  align-items: center !important;
+  justify-content: space-between;
+  overflow-x: visible;
+  white-space: nowrap;
+  scrollbar-width: none;
+}
+.footer-contact-compact,
+.footer-contact-compact .public-contact {
+  flex: 0 0 auto;
+  width: max-content !important;
+  max-width: none !important;
+  flex-wrap: nowrap !important;
+  white-space: nowrap;
+}
+.footer-contact-compact .location-card {
+  flex: 0 0 auto;
+  width: max-content !important;
+  flex-wrap: nowrap !important;
+  white-space: nowrap;
+}
+.footer-copyright {
+  flex: 0 0 auto;
+  white-space: nowrap;
+}
+
+@media (max-width: 600px) {
+  .footer-bottom {
+    flex-wrap: wrap !important;
+    overflow-x: visible;
+    white-space: normal;
+  }
+  .footer-contact-compact,
+  .footer-contact-compact .public-contact {
+    width: 100% !important;
+    max-width: 100% !important;
+    flex-wrap: wrap !important;
+    white-space: normal;
+  }
+  .footer-contact-compact .location-card,
+  .footer-copyright {
+    white-space: normal;
+  }
+  .footer-contact-compact .location-card {
+    width: 100% !important;
+    max-width: 100% !important;
+  }
+  .footer-copyright {
+    flex: 0 0 100%;
+    width: 100%;
+    overflow-wrap: anywhere;
+  }
+}
+
+/* Avoid horizontal scrollbars under the footer navigation. */
+.footer-sitemap nav {
+  overflow-x: visible;
+  scrollbar-width: none;
+}
+.site-footer {
+  overflow-x: clip;
+}
+.footer-bottom {
+  overflow-x: hidden;
+}
+@media (max-width: 600px) {
+  .footer-sitemap nav {
+    flex-wrap: wrap;
+    white-space: normal;
+  }
 }
 .partner-logo:hover img {
   filter: none;

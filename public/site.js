@@ -477,7 +477,7 @@ function updateOrganizationName() {
     else favicon.type = 'image/png';
   }
   document.querySelectorAll('.brand-mark').forEach(mark => {
-    const src = logoSrc;
+    const src = mark.closest('.site-footer') ? CAADE_LOGO_LIGHT : logoSrc;
     const current = $('img', mark);
     if (src) {
       mark.classList.add('has-logo');
