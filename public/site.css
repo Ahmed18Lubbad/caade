@@ -4029,6 +4029,18 @@ html[dir="ltr"] .hero.has-hero-photos .hero-copy :is(.eyebrow,h1,.hero-descripti
 .footer-sitemap {
   width: auto;
 }
+.footer-sitemap nav {
+  display: flex;
+  flex-wrap: nowrap;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 10px 18px;
+  overflow-x: auto;
+  padding-bottom: 4px;
+  white-space: nowrap;
+  font-size: 13px;
+  scrollbar-width: thin;
+}
 @media (max-width: 900px) {
   .footer-main {
     grid-template-columns: auto minmax(0, 1fr);
@@ -4039,5 +4051,10 @@ html[dir="ltr"] .hero.has-hero-photos .hero-copy :is(.eyebrow,h1,.hero-descripti
   .footer-main {
     grid-template-columns: 1fr;
     align-items: start;
+  }
+  .footer-sitemap nav {
+    justify-content: flex-start;
+    gap: 8px 12px;
+    font-size: 12px;
   }
 }
