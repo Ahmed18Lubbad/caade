@@ -1814,7 +1814,7 @@ body.menu-open{overflow:hidden}
 
 /* Lighten the logo mark surface without changing the header palette. */
 .site-header .brand-mark.has-logo{background:rgba(214,232,203,.86)}
-.partner-logo.partner-taawon{background:#b51f3a}
+.partner-logo.partner-taawon{background:#fff}
 
 /* Let the logo blend directly into the header surface. */
 .site-header .brand-mark.has-logo,
@@ -2837,14 +2837,14 @@ main>section:not(.hero):not(.stories-section){background-color:rgba(248,243,233,
     inset:auto;
     display:grid;
     grid-template-columns:minmax(0,1fr) 66px;
-    grid-template-rows:auto minmax(0,1fr);
+    grid-template-rows:auto auto;
     align-content:center;
     align-items:center;
     gap:3px 10px;
     width:100%;
     height:100%;
     margin:0;
-    padding:11px 16px;
+    padding:14px;
     text-align:start;
   }
   /* Keep each program's SDG icons on the side facing the tree trunk. */
@@ -2989,7 +2989,7 @@ main>section:not(.hero):not(.stories-section){background-color:rgba(248,243,233,
   #programGrid .program-content{
     grid-template-columns:minmax(0,1fr) 56px;
     gap:2px 6px;
-    padding:10px 12px
+    padding:12px
   }
   #programGrid .program-content h3{font-size:clamp(14px,1.6vw,16px)}
   #programGrid .program-content p{font-size:clamp(11px,1.25vw,13px)}
@@ -3065,7 +3065,7 @@ main>section:not(.hero):not(.stories-section){background-color:rgba(248,243,233,
     margin-inline-start:40px;
     transform:none;
     opacity:1;
-    padding:16px 14px;
+    padding:16px;
     border:1px solid #e3eae0;
     border-bottom:3px solid var(--leaf);
     border-radius:18px;
@@ -3123,7 +3123,7 @@ main>section:not(.hero):not(.stories-section){background-color:rgba(248,243,233,
   #programGrid .program-content{
     display:grid;
     grid-template-columns:minmax(0,1fr) 50px;
-    grid-template-rows:auto minmax(0,1fr) auto;
+    grid-template-rows:auto auto auto;
     align-content:center;
     align-items:center;
     gap:4px 8px;
@@ -3192,7 +3192,7 @@ main>section:not(.hero):not(.stories-section){background-color:rgba(248,243,233,
 }
 @media(max-width:560px){
   #programGrid .program-track{gap:12px;padding-bottom:70px}
-  #programGrid .program-track>.program-card{margin-inline-start:36px;padding:15px 12px}
+  #programGrid .program-track>.program-card{margin-inline-start:36px;padding:16px}
   #programGrid .program-track::before{inset-inline-start:12px;width:10px;bottom:36px}
   #programGrid .program-track::after{inset-inline-start:-12px;width:58px;height:56px}
   #programGrid>.section-page-link{bottom:7px;width:52px;height:42px;font-size:9px}
@@ -4158,4 +4158,14 @@ html[dir="ltr"] .hero.has-hero-photos .hero-copy :is(.eyebrow,h1,.hero-descripti
   filter: none;
   opacity: 1;
   transform: scale(1.05);
+}
+
+/* Align the compact contact bar's RTL start with the main footer on wide displays. */
+@media (min-width: 2200px) {
+  .footer-bottom-wrap > .container {
+    width: min(94vw, 3600px);
+    max-width: 3600px;
+    padding-inline-start: calc(min(47vw, 1800px) - min(43vw, 890px));
+    padding-inline-end: clamp(32px, 3.2vw, 120px);
+  }
 }

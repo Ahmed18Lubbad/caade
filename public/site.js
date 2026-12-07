@@ -181,7 +181,7 @@ const PROJECT_PHOTO_GALLERY = Object.freeze([
 const DEFAULT_NAME = document.documentElement.dataset.siteName || 'الجمعية التعاونية للتنمية الزراعية والبيئة – غزة';
 const EN_TRANSLATIONS = {
   'تواصل معنا': 'Contact us', 'تعرّف على الجمعية': 'About the association', 'الرئيسية': 'Home', 'من نحن': 'About us', 'نبذة عن الجمعية': 'About the association', 'الرؤية والرسالة': 'Vision and mission', 'الشراكات': 'Partners', 'برامجنا': 'Our programs', 'المشاريع': 'Projects', 'الإعلانات': 'Announcements', 'المعرفة': 'Resources', 'التقارير والحوكمة': 'Reports and governance', 'الأخبار': 'News', 'قصص الأثر': 'Impact stories', 'معرض الصور': 'Photo gallery',   'الإصدارات': 'Publications', 'اتصل بنا': 'Contact', 'كن شريكًا': 'Become a partner', 'ادعمنا': 'Support us', 'لنُعزّز الزراعة': 'To strengthen agriculture', 'والتنمية المستدامة': 'and sustainable development', 'مساهمتكم تُمكّن الجمعية من تنفيذ المزيد من المشاريع الزراعية والبيئية وتحسين حياة الأسر والمجتمعات.': 'Your support enables the association to carry out more agricultural and environmental projects and improve the lives of families and communities.', 'دعم مالي': 'Financial support', 'تمويل البذور، الإمدادات، الري، والتجهيزات الأساسية للمشاريع الزراعية.': 'Funding for seeds, supplies, irrigation, and essential equipment for agricultural projects.', 'اطلب تفاصيل التبرع': 'Request donation details', 'شراكة استراتيجية': 'Strategic partnership', 'تعاون مع مؤسسات محلية ودولية لتوسيع نطاق المشاريع ومضاعفة الأثر.': 'Partner with local and international institutions to expand projects and multiply impact.', 'تواصل مع الإدارة': 'Contact the administration', 'دعم مادي': 'Material support', 'مساهمة في المعدات، المواد الزراعية، أو دعم مشاريع التربة والبيئة.': 'Support through equipment, agricultural materials, or soil and environmental project support.', 'أرسل طلبك اليوم': 'Send your request today', 'البحث': 'Search', 'ابحث داخل الأخبار': 'Search news', 'ابحث عن مشروع أو كلمة مفتاحية': 'Search for a project or keyword', 'كل التصنيفات': 'All categories', 'كل الأنواع': 'All types', 'كل السنوات': 'All years',  'الجمعية التعاونية للتنمية الزراعية والبيئة': 'Agricultural and Environmental Development Cooperative Association', 'معًا نحو': 'Together towards', 'أرضٍ أكثر خضرة': 'a greener land', 'منصة الجمعية للتعريف ببرامجها ومشاريعها ومبادراتها الزراعية والبيئية.': 'The association’s platform for sharing its agricultural and environmental programs, projects, and initiatives.', 'استكشف المشاريع': 'Explore projects', 'التنمية تبدأ من الأرض': 'Development begins with the land', 'وتنمو بالعمل المشترك': 'and grows through collaboration', 'شرائح الواجهة': 'Hero slides', 'الشريحة السابقة': 'Previous slide', 'الشريحة التالية': 'Next slide', 'رسم توضيحي لحقول زراعية ونباتات': 'Illustration of agricultural fields and plants', 'من الميدان': 'From the field', 'أخبار ومبادرات الجمعية': 'Association news and initiatives', 'انتقل إلى الأخبار': 'Go to news', 'نزرع اليوم، لننمو معًا': 'We plant today to grow together', 'اكتشف الموقع': 'Explore the site', 'للتنمية الزراعية والبيئة': 'for Agricultural and Environmental Development', 'اكتشف رؤيتنا': 'Discover our vision', 'رؤيتنا': 'Our vision', 'أضف الرؤية من لوحة إدارة المحتوى.': 'Add the vision in the content management panel.', 'رسالتنا': 'Our mission', 'أضف الرسالة من لوحة إدارة المحتوى.': 'Add the mission in the content management panel.', 'قيمنا': 'Our values', 'أضف القيم من لوحة إدارة المحتوى.': 'Add the values in the content management panel.', 'غزة': 'Gaza',
-  'مجالات العمل': 'Areas of work', 'برامج تنموية': 'Development programs', 'قريبة من المجتمع': 'Rooted in the community', 'تُعرض في هذا القسم البرامج والمجالات المعتمدة للجمعية.': 'This section presents the association’s approved programs and areas of work.', 'أثرنا بالأرقام': 'Our impact in numbers', 'مسيرة تنموية': 'A journey of development', 'تُثمر أثرًا': 'creating lasting impact', 'مؤشرات موجزة عن مسيرة الجمعية ومشاريعها وخدمة المجتمع.': 'A snapshot of the association’s journey, projects, and service to the community.', 'عامًا من العمل': 'years of work', 'مشروعًا ومبادرة': 'projects and initiatives', 'مستفيدًا ومستفيدة': 'people reached', 'آخر المستجدات': 'Latest updates', 'الأخبار والفعاليات': 'News and events', 'جميع الأخبار': 'All news', 'قصص من الميدان': 'Stories from the field', 'قصص أثر': 'Impact stories', 'تُروى من أصحابها': 'Told by the people behind them', 'أضف القصص والشهادات بعد موافقة أصحابها واعتماد نصوصها.': 'Add stories and testimonials with the authors’ consent and approved wording.', 'شاركنا قصة': 'Share a story', 'لا توجد قصص منشورة حاليًا.': 'No stories have been published yet.',   'لحظات من الميدان': 'Moments from the field', 'استكشف المعرض': 'Explore the gallery', 'أضف الصور من لوحة إدارة المحتوى.': 'Add photos in the content management panel.', 'صور توثق أنشطة الجمعية ومشاريعها.': 'Photos documenting the Association’s activities and projects.', 'أبرز المشاريع المنفذة': 'Featured projects', 'تُعرض هنا المشاريع والأنشطة التي تضيفها الجمعية.': 'Projects and activities added by the association will appear here.', 'المعرفة والشفافية': 'Knowledge and transparency', 'التقارير والإصدارات': 'Reports and publications', 'أضف التقارير والمواد التعريفية من لوحة إدارة المحتوى.': 'Add reports and information materials in the content management panel.', 'معًا نصنع الأثر': 'Creating impact together', 'الشركاء والداعمون': 'Partners and supporters', 'أضف أسماء الجهات الشريكة وشعاراتها من لوحة إدارة المحتوى.': 'Add partner names and logos in the content management panel.', 'لنعمل معًا': 'Let’s work together', 'من أجل تنمية مستدامة': 'for sustainable development', 'العودة إلى الأعلى': 'Back to top', 'إدارة المحتوى': 'Manage content', 'انتقل إلى المحتوى': 'Skip to content',
+  'مجالات العمل': 'Areas of work', 'برامج تنموية': 'Development programs', 'قريبة من المجتمع': 'Rooted in the community', 'تُعرض في هذا القسم البرامج والمجالات المعتمدة للجمعية.': 'This section presents the association’s approved programs and areas of work.', 'أثرنا بالأرقام': 'Our impact in numbers', 'مسيرة تنموية': 'A journey of development', 'تُثمر أثرًا': 'creating lasting impact', 'مؤشرات موجزة عن مسيرة الجمعية ومشاريعها وخدمة المجتمع.': 'A snapshot of the association’s journey, projects, and service to the community.', 'عامًا من العمل': 'years of work', 'مشروعًا ومبادرة': 'projects and initiatives', 'مستفيدًا ومستفيدة': 'people reached', 'آخر المستجدات': 'Latest updates', 'الأخبار والفعاليات': 'News and events', 'جميع الأخبار': 'All news', 'قصص من الميدان': 'Stories from the field', 'قصص أثر': 'Impact stories', 'تُروى من أصحابها': 'Told by the people behind them', 'أضف القصص والشهادات بعد موافقة أصحابها واعتماد نصوصها.': 'Add stories and testimonials with the authors’ consent and approved wording.', 'شاركنا قصة': 'Share a story', 'لا توجد قصص منشورة حاليًا.': 'No stories have been published yet.',   'استكشف المعرض': 'Explore the gallery', 'أضف الصور من لوحة إدارة المحتوى.': 'Add photos in the content management panel.', 'صور توثق أنشطة الجمعية ومشاريعها.': 'Photos documenting the Association’s activities and projects.', 'أبرز المشاريع المنفذة': 'Featured projects', 'تُعرض هنا المشاريع والأنشطة التي تضيفها الجمعية.': 'Projects and activities added by the association will appear here.', 'المعرفة والشفافية': 'Knowledge and transparency', 'التقارير والإصدارات': 'Reports and publications', 'أضف التقارير والمواد التعريفية من لوحة إدارة المحتوى.': 'Add reports and information materials in the content management panel.', 'معًا نصنع الأثر': 'Creating impact together', 'الشركاء والداعمون': 'Partners and supporters', 'أضف أسماء الجهات الشريكة وشعاراتها من لوحة إدارة المحتوى.': 'Add partner names and logos in the content management panel.', 'لنعمل معًا': 'Let’s work together', 'من أجل تنمية مستدامة': 'for sustainable development', 'العودة إلى الأعلى': 'Back to top', 'إدارة المحتوى': 'Manage content', 'انتقل إلى المحتوى': 'Skip to content',
   'لا توجد برامج منشورة حاليًا. أضف البرامج من لوحة إدارة المحتوى.': 'No programs yet. Add programs in the content management panel.', 'لا توجد أخبار منشورة حاليًا. أضف الأخبار من لوحة إدارة المحتوى.': 'No news yet. Add news in the content management panel.', 'لا توجد صور منشورة حاليًا. أضف الصور من لوحة إدارة المحتوى.': 'No photos yet. Add photos in the content management panel.', 'لا توجد مشاريع منشورة حاليًا. أضف المشاريع من لوحة إدارة المحتوى.': 'No projects yet. Add projects in the content management panel.', 'لا توجد تقارير منشورة حاليًا. أضف الإصدارات من لوحة إدارة المحتوى.': 'No reports yet. Add publications in the content management panel.', 'ستظهر أسماء الشركاء هنا عند إضافتها.': 'Partner names will appear here once added.', 'أضف نبذة الجمعية من لوحة إدارة المحتوى.': 'Add the association profile in the content management panel.', 'عرض الملف ↗': 'View file ↗', 'أخبار الجمعية': 'Association news', 'اقرأ التفاصيل ←': 'Read more ←', 'التفاصيل ↗': 'Details ↗', 'تابعونا على واتساب': 'Follow us on WhatsApp', 'تابعونا على فيسبوك': 'Follow us on Facebook', 'تابعونا على إنستغرام': 'Follow us on Instagram', 'اتصل بنا': 'Call us', 'البريد الإلكتروني': 'Email', 'العنوان': 'Address',
   'لوحة الموقع': 'Site dashboard', 'إدارة محتوى الموقع': 'Manage website content', 'إغلاق': 'Close', 'بيانات الجمعية': 'Association details', 'الأقسام والمحتوى': 'Sections and content', 'اسم الجمعية': 'Association name', 'شعار الجمعية (JPG أو PNG أو WEBP أو SVG، حتى 8 ميغابايت)': 'Association logo (JPG, PNG, WEBP, or SVG, up to 8 MB)', 'اختر شعارًا بصيغة JPG أو PNG أو WEBP أو SVG.': 'Choose a JPG, PNG, WEBP, or SVG logo.', 'يُحفظ الشعار ويظهر بجانب اسم الجمعية في أعلى الموقع وتذييله.': 'The logo is saved and shown beside the association name in the header and footer.', 'نبذة الجمعية':  'About the association', 'الرؤية': 'Vision', 'الرسالة': 'Mission', 'القيم': 'Values', 'سنوات العمل': 'Years of work', 'المشاريع والمبادرات': 'Projects and initiatives', 'عدد المستفيدين': 'People reached', 'رقم الهاتف': 'Phone number', 'البريد الإلكتروني': 'Email address', 'صفحة فيسبوك': 'Facebook page', 'صفحة إنستغرام': 'Instagram page', 'واتساب': 'WhatsApp', 'حفظ بيانات الجمعية': 'Save association details', 'القسم': 'Section', 'البرامج': 'Programs', 'الأخبار والإعلانات': 'News and announcements', 'قصص الأثر': 'Impact stories', 'معرض الصور': 'Photo gallery', 'المشاريع والأنشطة': 'Projects and activities', 'الشركاء': 'Partners', 'إضافة محتوى': 'Add content', 'حفظ التعديل': 'Save changes', 'إلغاء التعديل': 'Cancel editing', 'تعديل': 'Edit', 'حذف': 'Delete', 'لا يوجد محتوى في هذا القسم بعد. استخدم النموذج أعلاه لإضافة أول عنصر.': 'There is no content in this section yet. Use the form above to add the first item.', 'اكتب اسم الجمعية قبل الحفظ.': 'Enter the association name before saving.', 'جارٍ الحفظ…': 'Saving…', 'تم حفظ بيانات الجمعية بنجاح.': 'Association details saved successfully.', 'تم حفظ البيانات بنجاح': 'Data saved successfully', 'تعذر الحفظ:': 'Unable to save:', 'لم يتم اختيار ملف.': 'No file selected.',
   'المعرفة تنمو': 'Knowledge grows', 'بالعمل المشترك': 'through collaboration', 'تعرّف على مجالات التنمية الزراعية والبيئية من خلال أقسام الموقع.': 'Explore agricultural and environmental development through the sections of this website.', 'برامج ومجالات العمل': 'Programs and areas of work', 'إلى المجتمع': 'to the community', 'تابع الأخبار والأنشطة والمشاريع التي تُنشر عبر المنصة.': 'Follow the news, activities, and projects published on this platform.',
@@ -224,7 +224,7 @@ const originalAttributes = new WeakMap();
 const EMPTY_DATA = {
   name: DEFAULT_NAME,
   profile: { logo: '', nameEn: '', about: '', aboutEn: '', vision: '', visionEn: '', mission: '', missionEn: '', values: '', valuesEn: '', statYears: '', statProjects: '', statBeneficiaries: '', phone: '', email: '', address: '', addressEn: '', mapUrl: '', officeHours: '', officeHoursEn: '', facebook: '', instagram: '', whatsapp: '' },
-  programs: [], news: [], stories: [], gallery: [], projects: [], partners: [], heroImages: [],
+  programs: [], news: [], stories: [], gallery: [], projects: [], partners: [], board: [], heroImages: [],
 };
 let siteData = structuredClone(EMPTY_DATA);
 let currentLanguage = location.pathname === '/en' || location.pathname.startsWith('/en/') ? 'en' : 'ar';
@@ -238,7 +238,7 @@ function normalizeData(data = {}) {
   // Provide predictable collection shapes so rendering remains defensive.
   const normalized = { ...structuredClone(EMPTY_DATA), ...data };
   normalized.profile = { ...EMPTY_DATA.profile, ...(data.profile || {}) };
-  ['programs', 'news', 'stories', 'gallery', 'projects', 'partners', 'heroImages'].forEach(key => { normalized[key] = Array.isArray(data[key]) ? data[key] : []; });
+  ['programs', 'news', 'stories', 'gallery', 'projects', 'partners', 'board', 'heroImages'].forEach(key => { normalized[key] = Array.isArray(data[key]) ? data[key] : []; });
   return normalized;
 }
 
@@ -468,16 +468,17 @@ function normalizeLocalLinks(root = document) {
 function updateOrganizationName() {
   document.querySelectorAll('[data-organization-name]').forEach(node => { node.textContent = siteData.name; });
   const favicon = $('#siteFavicon');
-  const logoSrc = document.querySelector('.site-header')?.classList.contains('is-compact')
+  const profileLogo = safeImage(siteData.profile.logo);
+  const logoSrc = profileLogo || (document.querySelector('.site-header')?.classList.contains('is-compact')
     ? CAADE_LOGO_LIGHT
-    : CAADE_LOGO_DARK;
+    : CAADE_LOGO_DARK);
   if (favicon) {
     favicon.href = logoSrc || '/favicon.png';
     if (logoSrc) favicon.removeAttribute('type');
     else favicon.type = 'image/png';
   }
   document.querySelectorAll('.brand-mark').forEach(mark => {
-    const src = mark.closest('.site-footer') ? CAADE_LOGO_LIGHT : logoSrc;
+    const src = profileLogo || (mark.closest('.site-footer') ? CAADE_LOGO_LIGHT : logoSrc);
     const current = $('img', mark);
     if (src) {
       mark.classList.add('has-logo');
@@ -1015,6 +1016,54 @@ function renderPartners() {
   });
 }
 
+function boardInitials(name) {
+  const words = String(name || '').trim().split(/\s+/).filter(Boolean);
+  if (currentLanguage === 'en') {
+    while (/^(?:mr|mrs|ms|miss|eng|dr|prof)\.?$/i.test(words[0] || '')) words.shift();
+  }
+  const firstName = (words[0] || '').replace(/[^\p{L}\p{N}]/gu, '');
+  return currentLanguage === 'en' ? firstName.slice(0, 2).toUpperCase() : firstName.slice(0, 2);
+}
+
+function boardInitialsNode(name) {
+  const initials = make('div', 'board-profile-image board-profile-initials', boardInitials(name));
+  initials.setAttribute('aria-hidden', 'true');
+  return initials;
+}
+
+function renderBoardProfiles() {
+  const section = $('#board');
+  const grid = $('#boardGrid');
+  if (!section || !grid) return;
+  grid.replaceChildren();
+  const members = siteData.board || [];
+  section.hidden = members.length === 0;
+  grid.setAttribute('aria-label', currentLanguage === 'en' ? 'Board of Directors' : 'أعضاء مجلس الإدارة');
+  members.forEach(member => {
+    const name = localized(member, 'name');
+    const role = localized(member, 'role');
+    const card = make('article', 'board-profile-card');
+    const source = safeImage(member.image);
+    let image = null;
+    if (source) {
+      image = make('img', 'board-profile-image');
+      image.alt = '';
+      image.loading = 'lazy';
+      image.decoding = 'async';
+      image.fetchPriority = 'low';
+      card.append(image);
+    } else card.append(boardInitialsNode(name));
+    const caption = make('div', 'board-profile-caption');
+    if (name) caption.append(make('h3', '', name));
+    if (role) caption.append(make('p', '', role));
+    card.append(caption);
+    grid.append(card);
+    if (image) CAADEImageQuality.validate(image, source, 'board-profile', () => image.replaceWith(boardInitialsNode(name)));
+  });
+  const more = $('#boardMore');
+  if (more) more.href = `/${currentLanguage}/subpage/?page=about#board`;
+}
+
 // Renders the footer contact cards from the localized profile data.
 function renderContact() {
   const host = $('#publicContact');
@@ -1268,6 +1317,14 @@ function applyEnglishHomepageLabels() {
   set('.support-section .eyebrow', 'Support us'); set('.support-section h2', 'To strengthen agriculture'); const supportTitle = document.querySelector('.support-section h2'); if (supportTitle) supportTitle.innerHTML = 'To strengthen agriculture<br><em>and sustainable development</em>'; set('.support-section .section-summary', 'Your support enables the Association to carry out more agricultural and environmental projects and improve the lives of families and communities.');
   setAll('.stories-heading .eyebrow, .stories-heading h2, .stories-heading > p, .stories-heading a, .story-placeholder p', ['Stories from the field', 'Impact stories', 'Told by the people behind them', 'Add stories and testimonials with the authors’ consent and approved wording.', 'Share a story', 'No stories have been published yet.']);
   set('.gallery-section .eyebrow', 'Moments from the field'); set('.gallery-section h2', 'Photo gallery'); set('.gallery-section .text-link', 'Explore the gallery ←'); set('#galleryMore', 'View more'); set('.gallery-section .section-footnote', 'Photos documenting the Association’s activities and projects.');
+  set('#boardTitle', 'Board of Directors'); set('#boardSummary', 'Guiding cooperative action and advancing sustainable agricultural and environmental development.');
+  const boardMore = document.querySelector('#boardMore');
+  if (boardMore) {
+    const arrow = make('span', '', '→');
+    arrow.setAttribute('aria-hidden', 'true');
+    boardMore.replaceChildren(document.createTextNode('Board and Oversight Committee '), arrow);
+  }
+  document.querySelector('#boardGrid')?.setAttribute('aria-label', 'Board of Directors');
   set('.partners-section .eyebrow', 'Creating impact together'); set('.partners-section h2', 'Partners and supporters'); set('.partners-section .section-summary', 'Partner names and logos added through the content management panel will appear here.');
   document.querySelector('.partner-slots')?.setAttribute('aria-label', 'Association partners');
   document.querySelector('.footer-sitemap nav')?.setAttribute('aria-label', 'Site map');
@@ -1315,7 +1372,7 @@ function renderSite() {
   fillText('statProjects', siteData.profile.statProjects, '—');
   fillText('statBeneficiaries', siteData.profile.statBeneficiaries, '—');
   renderHeroImages();
-  renderPrograms(); renderNews(); renderStories(); renderGallery(); renderProjects(); renderPartners(); renderContact();
+  renderPrograms(); renderNews(); renderStories(); renderGallery(); renderProjects(); renderBoardProfiles(); renderPartners(); renderContact();
   addSectionPageLinks();
   const sectionsToCheck = [
     { id: 'programs', count: (siteData.programs || []).length },
@@ -1323,6 +1380,7 @@ function renderSite() {
     { id: 'stories', count: (siteData.stories || []).filter(item => localized(item, 'quote') || localized(item, 'description') || localized(item, 'title')).length },
     { id: 'gallery', count: (siteData.gallery || []).filter(item => safeImage(item.image)).length },
     { id: 'projects', count: (siteData.projects || []).length },
+    { id: 'board', count: (siteData.board || []).length },
     { id: 'partners', count: (siteData.partners || []).length },
   ];
   sectionsToCheck.forEach(({ id, count }) => {

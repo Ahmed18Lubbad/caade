@@ -645,7 +645,7 @@
       "id": "taawon",
       "name": "مؤسسة التعاون (Taawon)",
       "nameEn": "Taawon (Welfare Association)",
-      "logo": "/media/partners/taawon.png",
+      "logo": "/media/partners/taawon.png?v=taawon-official-20261207",
       "url": "https://www.taawon.org/"
     },
     {
@@ -827,22 +827,26 @@
     {
       "id": "jehad",
       "name": "Mr. Jihad Mohammed Hassan Al-Kafarneh",
-      "role": "Chairperson of the Management Committee"
+      "role": "Chairperson of the Management Committee",
+      "image": "/media/board/jehad.webp"
     },
     {
       "id": "issa",
       "name": "Eng. Issa Waleed Issa Khalifa",
-      "role": "Vice-Chairperson of the Management Committee"
+      "role": "Vice-Chairperson of the Management Committee",
+      "image": "/media/board/issa.webp"
     },
     {
       "id": "abdul-qader",
       "name": "Mr. Abdul Qader Atiya Al-Kilani",
-      "role": "Treasurer"
+      "role": "Treasurer",
+      "image": "/media/board/abdul-qader.webp"
     },
     {
       "id": "kamla",
       "name": "Ms. Kamelah Ahmed Abu Banat",
-      "role": "Secretary"
+      "role": "Secretary",
+      "image": "/media/board/kamla.webp"
     },
     {
       "id": "nasser",
@@ -857,7 +861,8 @@
     {
       "id": "mohammad-al-shafie",
       "name": "Mr. Mohammed Ahmed Al-Shafei",
-      "role": "Board Member"
+      "role": "Board Member",
+      "image": "/media/board/mohammad-al-shafie.webp"
     }
   ],
   "oversightCommittee": [

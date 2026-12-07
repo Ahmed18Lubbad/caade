@@ -1,6 +1,9 @@
 // Reads the site content. The static build embeds it in the page, so this normally
 // needs no network request; the fetch path stays as a fallback for local drafts.
 async function loadSiteContent() {
+  if (window.__caadeSiteContentPromise) return window.__caadeSiteContentPromise;
+
+  window.__caadeSiteContentPromise = (async () => {
   let ar, en, fieldGallery;
   const inline = document.getElementById('caade-content-data');
   if (inline && inline.textContent.trim()) {
@@ -13,6 +16,33 @@ async function loadSiteContent() {
     ]);
     if (!arResponse.ok || !enResponse.ok || !fieldGalleryResponse.ok) throw new Error('Unable to load the language content files.');
     [ar, en, fieldGallery] = await Promise.all([arResponse.json(), enResponse.json(), fieldGalleryResponse.json()]);
+  }
+
+  // Pull the latest published JSON from Supabase when configured. The static
+  // files remain the fallback so deployments keep working before setup.
+  try {
+    const configElement = document.getElementById('caade-cms-config');
+    const config = configElement?.textContent ? JSON.parse(configElement.textContent) : {};
+    const baseUrl = String(config.supabaseUrl || '').trim().replace(/\/+$/, '');
+    if (baseUrl && config.supabaseAnonKey) {
+      const response = await fetch(`${baseUrl}/rest/v1/site_content?id=eq.1&select=payload`, {
+        headers: {
+          apikey: config.supabaseAnonKey,
+          Authorization: `Bearer ${config.supabaseAnonKey}`,
+        },
+        cache: 'no-store',
+        signal: AbortSignal.timeout(4000),
+      });
+      if (response.ok) {
+        const rows = await response.json();
+        const published = rows[0]?.payload;
+        if (published?.ar && published?.en && Array.isArray(published.fieldGallery)) {
+          ({ ar, en, fieldGallery } = published);
+        }
+      }
+    }
+  } catch {
+    // Use the last built-in version if the shared store is unavailable.
   }
 
   function combine(arValue, enValue) {
@@ -64,4 +94,7 @@ async function loadSiteContent() {
   combined.gallery = fieldGallery;
   combined.heroImages = [...(combined.heroImages || []), ...fieldGallery.filter(item => item.featured)];
   return combined;
+  })();
+
+  return window.__caadeSiteContentPromise;
 }

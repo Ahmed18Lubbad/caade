@@ -645,7 +645,7 @@
       "id": "taawon",
       "name": "مؤسسة التعاون (Taawon)",
       "nameEn": "Taawon (Welfare Association)",
-      "logo": "/media/partners/taawon.png",
+      "logo": "/media/partners/taawon.png?v=taawon-official-20261207",
       "url": "https://www.taawon.org/"
     },
     {
@@ -827,22 +827,26 @@
     {
       "id": "jehad",
       "name": "جهاد محمد حسن الكفارنة",
-      "role": "رئيس لجنة الإدارة"
+      "role": "رئيس لجنة الإدارة",
+      "image": "/media/board/jehad.webp"
     },
     {
       "id": "issa",
       "name": "م. عيسى وليد عيسى خليفة",
-      "role": "نائب رئيس لجنة الإدارة"
+      "role": "نائب رئيس لجنة الإدارة",
+      "image": "/media/board/issa.webp"
     },
     {
       "id": "abdul-qader",
       "name": "عبد القادر عطية عبد القادر الكيلاني",
-      "role": "أمين الصندوق"
+      "role": "أمين الصندوق",
+      "image": "/media/board/abdul-qader.webp"
     },
     {
       "id": "kamla",
       "name": "كاملة أحمد محمد أبو بنات",
-      "role": "أمينة السر"
+      "role": "أمينة السر",
+      "image": "/media/board/kamla.webp"
     },
     {
       "id": "nasser",
@@ -857,7 +861,8 @@
     {
       "id": "mohammad-al-shafie",
       "name": "محمد أحمد فؤاد الشافعي",
-      "role": "عضو مجلس الإدارة"
+      "role": "عضو مجلس الإدارة",
+      "image": "/media/board/mohammad-al-shafie.webp"
     }
   ],
   "oversightCommittee": [

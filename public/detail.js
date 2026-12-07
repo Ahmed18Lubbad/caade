@@ -150,7 +150,7 @@ function renderDetail(item, profile = {}, data = {}) {
     backHome.href = `/${language}/`;
     backHome.textContent = language === 'en' ? 'Back to website' : 'العودة إلى الموقع';
   }
-  document.querySelectorAll('.brand,.footer-brand').forEach(link => { link.href = `/${language}/#home`; });
+  document.querySelectorAll('.brand').forEach(link => { link.href = `/${language}/#home`; });
   const footerLabels = language === 'en'
     ? ['Home', 'About', 'Programmes', 'Projects', 'News', 'Impact stories', 'Photo gallery', 'Partners', 'Support us', 'Contact us']
     : ['الرئيسية', 'من نحن', 'البرامج', 'المشاريع', 'الأخبار', 'قصص الأثر', 'معرض الصور', 'الشركاء', 'ادعمنا', 'تواصل معنا'];

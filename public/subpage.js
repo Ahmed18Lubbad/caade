@@ -183,11 +183,54 @@ function renderAbout() {
   });
   renderBoard();
 }
+function boardInitials(name) {
+  const words=String(name||'').trim().split(/\s+/).filter(Boolean);
+  if(language==='en') while(/^(?:mr|mrs|ms|miss|eng|dr|prof)\.?$/i.test(words[0]||'')) words.shift();
+  const firstName=(words[0]||'').replace(/[^\p{L}\p{N}]/gu,'');
+  return language==='en'?firstName.slice(0,2).toUpperCase():firstName.slice(0,2);
+}
+function boardInitialsNode(name) {
+  const initials=node('div','board-profile-image board-profile-initials',boardInitials(name));
+  initials.setAttribute('aria-hidden','true');
+  return initials;
+}
 function renderBoard() {
-  const s=section(text('مجلس الإدارة','Board of Directors')); const grid=node('div','board-grid');s.append(grid);
-  (data.board||[]).forEach(member=>{const card=node('article','board-card');card.append(node('h3','',get(member,'name')),node('p','',get(member,'role')));grid.append(card);});
-  const os=section(text('لجنة الرقابة','Supervisory Committee'));const og=node('div','board-grid');os.append(og);
-  (data.oversightCommittee||[]).forEach(member=>{const card=node('article','board-card');card.append(node('h3','',get(member,'name')),node('p','',get(member,'role')));og.append(card);});
+  const s=section(text('مجلس الإدارة','Board of Directors')); s.id='board';
+  const grid=node('div','board-grid board-profile-grid');s.append(grid);
+  (data.board||[]).forEach(member=>{
+    const name=get(member,'name'), role=get(member,'role');
+    const card=node('article','board-card board-profile-card');
+    const source=get(member,'image');
+    let image=null;
+    if(source){
+      image=node('img','board-profile-image');
+      image.alt=''; image.loading='lazy'; image.decoding='async'; image.fetchPriority='low';
+      image.src=source;
+      image.addEventListener('error',()=>image.replaceWith(boardInitialsNode(name)),{once:true});
+      card.append(image);
+    }else card.append(boardInitialsNode(name));
+    const caption=node('div','board-profile-caption');
+    if(name) caption.append(node('h3','',name));
+    if(role) caption.append(node('p','',role));
+    card.append(caption); grid.append(card);
+  });
+  const os=section(text('لجنة الرقابة','Supervisory Committee'));const og=node('div','board-grid board-profile-grid oversight-profile-grid');os.append(og);
+  (data.oversightCommittee||[]).forEach(member=>{
+    const name=get(member,'name'), role=get(member,'role');
+    const card=node('article','board-card board-profile-card');
+    const source=get(member,'image');
+    if(source){
+      const image=node('img','board-profile-image');
+      image.alt=''; image.loading='lazy'; image.decoding='async'; image.fetchPriority='low';
+      image.src=source;
+      image.addEventListener('error',()=>image.replaceWith(boardInitialsNode(name)),{once:true});
+      card.append(image);
+    }else card.append(boardInitialsNode(name));
+    const caption=node('div','board-profile-caption');
+    if(name) caption.append(node('h3','',name));
+    if(role) caption.append(node('p','',role));
+    card.append(caption); og.append(card);
+  });
 }
 function renderPrograms() {
   const s=section(text('البرامج الاستراتيجية','Strategic programmes'));
@@ -284,7 +327,7 @@ function renderPartners() {
     '/media/partners/aecid.png',
     '/media/partners/european-union.png',
     '/media/partners/rural-womens-development-society.png',
-    '/media/partners/taawon.png',
+    '/media/partners/taawon.png?v=taawon-official-20261207',
     '/media/partners/womens-affairs-center.png',
     '/media/partners/arab-fund.png'
   ];
@@ -456,7 +499,7 @@ const pages={
 function render() {
   const page=pages[pageKey]||pages.about, p=data.profile||{};
   const logoValue=String(p.logo||'').trim();
-  const logoSrc='/media/caade-logo-dark.png';
+  const logoSrc=logoValue.startsWith('/media/')||/^https:\/\//i.test(logoValue)?logoValue:'/media/caade-logo-dark.png';
   document.querySelectorAll('.brand-mark img').forEach(image=>{image.src=logoSrc;});
   const favicon=$('#siteFavicon');if(favicon){favicon.href=logoSrc;if(logoValue)favicon.removeAttribute('type');}
   document.documentElement.lang=language;document.documentElement.dir=language==='en'?'ltr':'rtl';
