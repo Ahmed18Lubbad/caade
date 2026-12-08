@@ -1342,3 +1342,64 @@ main .subpage-content { background-color: transparent !important; }
   #board .board-profile-caption h3 { font-size: 12px; }
   #board .board-profile-caption p { font-size: 10px; }
 }
+
+#boardGrid {
+  flex-wrap: nowrap;
+  justify-content: safe center;
+  overflow-x: auto;
+  overflow-y: hidden;
+  overscroll-behavior-inline: contain;
+  scroll-snap-type: x mandatory;
+  scrollbar-width: none;
+}
+#boardGrid::-webkit-scrollbar { display: none; }
+#boardGrid > .board-profile-card {
+  flex: 0 0 clamp(148px, 16vw, 176px);
+  max-width: none;
+  scroll-snap-align: start;
+}
+#board .board-profile-card > .board-profile-image { width: clamp(96px, 10vw, 114px); }
+.board-carousel-controls {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 9px;
+  margin: 14px auto 0;
+}
+.board-carousel-btn {
+  display: grid;
+  width: 34px;
+  height: 34px;
+  padding: 0;
+  place-items: center;
+  border: 1px solid #d9e3d4;
+  border-radius: 50%;
+  background: #fff;
+  color: #31553a;
+  cursor: pointer;
+  font: inherit;
+  font-size: 18px;
+  line-height: 1;
+}
+.board-carousel-btn:hover { border-color: #aebf9f; background: #f3f7ef; }
+.board-carousel-btn:focus-visible { outline: 3px solid #c79c4c; outline-offset: 3px; }
+
+@media (max-width: 900px) {
+  #boardGrid > .board-profile-card { flex-basis: clamp(144px, 20vw, 166px); }
+}
+
+@media (max-width: 700px) {
+  #boardGrid { justify-content: flex-start; gap: 12px; }
+  #boardGrid > .board-profile-card { flex-basis: clamp(132px, 40vw, 158px); }
+  #board .board-profile-card > .board-profile-image { width: clamp(90px, 24vw, 108px); }
+}
+
+@media (max-width: 420px) {
+  #boardGrid > .board-profile-card { flex-basis: clamp(126px, 42vw, 148px); }
+  #board .board-profile-card > .board-profile-image { width: clamp(84px, 25vw, 100px); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  #boardGrid { scroll-behavior: auto; }
+  .board-carousel-btn { transition: none; }
+}

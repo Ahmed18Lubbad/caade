@@ -1031,14 +1031,89 @@ function boardInitialsNode(name) {
   return initials;
 }
 
+let boardCarouselTimer;
+
+function setupBoardCarousel(section, grid, cards, more) {
+  window.clearInterval(boardCarouselTimer);
+  document.querySelector('#boardCarouselControls')?.remove();
+  grid.onkeydown = null;
+  grid.onscroll = null;
+  if (cards.length < 2) return;
+
+  const controls = make('div', 'board-carousel-controls');
+  controls.id = 'boardCarouselControls';
+  controls.setAttribute('role', 'group');
+  controls.setAttribute('aria-label', currentLanguage === 'en' ? 'Board carousel controls' : 'أزرار تحريك صور مجلس الإدارة');
+
+  const previous = make('button', 'board-carousel-btn', currentLanguage === 'en' ? '←' : '→');
+  previous.type = 'button';
+  previous.setAttribute('aria-label', currentLanguage === 'en' ? 'Previous board member' : 'العضو السابق');
+  const next = make('button', 'board-carousel-btn', currentLanguage === 'en' ? '→' : '←');
+  next.type = 'button';
+  next.setAttribute('aria-label', currentLanguage === 'en' ? 'Next board member' : 'العضو التالي');
+  controls.append(previous, next);
+  section.insertBefore(controls, more || null);
+
+  let activeIndex = 0;
+  let scrollTimer;
+  const closestIndex = () => {
+    const rtl = window.getComputedStyle(grid).direction === 'rtl';
+    const start = rtl ? grid.getBoundingClientRect().right : grid.getBoundingClientRect().left;
+    return cards.reduce((closest, card, index) => {
+      const bounds = card.getBoundingClientRect();
+      const edge = rtl ? bounds.right : bounds.left;
+      const distance = Math.abs(edge - start);
+      return distance < closest.distance ? { index, distance } : closest;
+    }, { index: 0, distance: Number.POSITIVE_INFINITY }).index;
+  };
+  const goTo = index => {
+    activeIndex = (index + cards.length) % cards.length;
+    cards[activeIndex].scrollIntoView({
+      behavior: window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth',
+      block: 'nearest',
+      inline: 'start',
+    });
+  };
+
+  grid.onscroll = () => {
+    window.clearTimeout(scrollTimer);
+    scrollTimer = window.setTimeout(() => { activeIndex = closestIndex(); }, 120);
+  };
+  grid.onkeydown = event => {
+    const rtl = window.getComputedStyle(grid).direction === 'rtl';
+    const forwardKey = rtl ? 'ArrowLeft' : 'ArrowRight';
+    const backwardKey = rtl ? 'ArrowRight' : 'ArrowLeft';
+    if (event.key === forwardKey) { goTo(closestIndex() + 1); event.preventDefault(); }
+    else if (event.key === backwardKey) { goTo(closestIndex() - 1); event.preventDefault(); }
+  };
+  previous.addEventListener('click', () => goTo(closestIndex() - 1));
+  next.addEventListener('click', () => goTo(closestIndex() + 1));
+
+  if (!window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+    boardCarouselTimer = window.setInterval(() => {
+      if (!section.isConnected) { window.clearInterval(boardCarouselTimer); return; }
+      const bounds = section.getBoundingClientRect();
+      const sectionIsVisible = bounds.bottom > 0 && bounds.top < window.innerHeight;
+      const userIsInteracting = grid.matches(':hover') || controls.matches(':hover') || grid.contains(document.activeElement) || controls.contains(document.activeElement);
+      if (document.hidden || !sectionIsVisible || userIsInteracting) return;
+      goTo(closestIndex() + 1);
+    }, 3000);
+  }
+}
+
 function renderBoardProfiles() {
   const section = $('#board');
   const grid = $('#boardGrid');
   if (!section || !grid) return;
+  window.clearInterval(boardCarouselTimer);
   grid.replaceChildren();
   const members = siteData.board || [];
   section.hidden = members.length === 0;
   grid.setAttribute('aria-label', currentLanguage === 'en' ? 'Board of Directors' : 'أعضاء مجلس الإدارة');
+  grid.setAttribute('aria-roledescription', currentLanguage === 'en' ? 'carousel' : 'شريط متحرك');
+  grid.setAttribute('role', 'region');
+  grid.tabIndex = members.length > 1 ? 0 : -1;
+  const cards = [];
   members.forEach(member => {
     const name = localized(member, 'name');
     const role = localized(member, 'role');
@@ -1058,10 +1133,12 @@ function renderBoardProfiles() {
     if (role) caption.append(make('p', '', role));
     card.append(caption);
     grid.append(card);
+    cards.push(card);
     if (image) CAADEImageQuality.validate(image, source, 'board-profile', () => image.replaceWith(boardInitialsNode(name)));
   });
   const more = $('#boardMore');
   if (more) more.href = `/${currentLanguage}/subpage/?page=about#board`;
+  setupBoardCarousel(section, grid, cards, more);
 }
 
 // Renders the footer contact cards from the localized profile data.
