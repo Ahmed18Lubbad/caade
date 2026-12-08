@@ -36,6 +36,7 @@ const sections = [
     { key: 'title', label: 'اسم البرنامج', enLabel: 'Program name', localized: true },
     { key: 'description', label: 'نبذة البرنامج', enLabel: 'Program summary', type: 'textarea', localized: true },
     { key: 'icon', label: 'رمز مختصر', type: 'text', shared: true },
+    { key: 'sdgs', label: 'أهداف التنمية المستدامة', type: 'sdgs', shared: true },
   ] },
   { key: 'news', label: 'الأخبار', fields: [
     { key: 'title', label: 'عنوان الخبر', enLabel: 'News title', localized: true },
@@ -53,6 +54,7 @@ const sections = [
     { key: 'image', label: 'الصورة الرئيسية', type: 'image', shared: true },
     { key: 'gallery', label: 'روابط الصور الإضافية، رابط في كل سطر', type: 'textarea', shared: true },
     { key: 'url', label: 'رابط التفاصيل', enLabel: 'Details link', type: 'url', shared: true },
+    { key: 'sdgs', label: 'أهداف التنمية المستدامة', type: 'sdgs', shared: true },
   ] },
   { key: 'stories', label: 'قصص الأثر', fields: [
     { key: 'title', label: 'عنوان القصة', enLabel: 'Story title', localized: true },
@@ -118,6 +120,19 @@ function itemLabel(item, section) {
 
 function createId() {
   return globalThis.crypto?.randomUUID?.() || `item-${Date.now()}-${Math.random().toString(36).slice(2, 9)}`;
+}
+
+function formatSdgGoals(goals) {
+  return Array.isArray(goals)
+    ? goals.map(goal => [goal.code, goal.name, goal.nameEn].filter(Boolean).join(' | ')).join('\n')
+    : '';
+}
+
+function parseSdgGoals(value) {
+  return String(value || '').split(/\r?\n/).map(line => line.trim()).filter(Boolean).map(line => {
+    const [code = '', name = '', nameEn = ''] = line.split('|').map(part => part.trim());
+    return { code, name, nameEn: nameEn || name };
+  });
 }
 
 function getTablePayload(row) {
@@ -323,6 +338,8 @@ export default function AdminPanel() {
             arabicFields[field.key] = String(formData.get(`ar.${field.key}`) || '').trim();
             const englishKey = field.specialEnKey || field.key;
             englishFields[englishKey] = String(formData.get(`en.${field.key}`) || '').trim();
+          } else if (field.type === 'sdgs') {
+            sharedFields[field.key] = parseSdgGoals(formData.get(`shared.${field.key}`));
           } else {
             let value = String(formData.get(`shared.${field.key}`) || '').trim();
             const file = formData.get(`file.${field.key}`);
@@ -331,7 +348,7 @@ export default function AdminPanel() {
           }
         }
 
-        if (!active.gallery && !arabicFields.title && !arabicFields.name && !arabicFields.label) {
+        if (!arabicFields.title && !arabicFields.name && !arabicFields.label) {
           throw new Error('اكتب العنوان أو الاسم بالعربية قبل الحفظ.');
         }
         if (active.gallery) {
@@ -347,7 +364,15 @@ export default function AdminPanel() {
             const fieldValues = language === 'ar' ? arabicFields : englishFields;
             const old = nextPayload[language][active.key] || [];
             const previous = old.find(item => item.id === id) || {};
-            const saved = { ...previous, ...fieldValues, ...sharedFields, id };
+            const languageSharedFields = { ...sharedFields };
+            if (Array.isArray(languageSharedFields.sdgs)) {
+              languageSharedFields.sdgs = languageSharedFields.sdgs.map(goal => ({
+                ...goal,
+                name: language === 'en' ? goal.nameEn || goal.name : goal.name,
+              }));
+            }
+            const saved = { ...previous, ...fieldValues, ...languageSharedFields, id };
+            if (active.key === 'partners') saved.nameEn = englishFields.name || '';
             nextPayload[language][active.key] = editingId
               ? old.map(item => item.id === id ? saved : item)
               : [...old, saved];
@@ -386,10 +411,10 @@ export default function AdminPanel() {
 
   function renderField(field) {
     const renderInput = (name, label, value, type = 'text') => (
-      <label className={field.type === 'textarea' ? 'wide-field' : ''} key={name}>
+      <label className={field.type === 'textarea' || field.type === 'sdgs' ? 'wide-field' : ''} key={name}>
         {label}
-        {field.type === 'textarea'
-          ? <textarea name={name} defaultValue={value || ''} rows={4} />
+        {field.type === 'textarea' || field.type === 'sdgs'
+          ? <textarea name={name} defaultValue={field.type === 'sdgs' ? formatSdgGoals(value) : value || ''} rows={field.type === 'sdgs' ? 6 : 4} placeholder={field.type === 'sdgs' ? 'SDG 1 | الاسم بالعربية | English name' : undefined} />
           : field.type === 'image'
             ? <ImageField name={name} fileName={`file.${field.key}`} label={label} value={value} />
             : <input name={name} type={type} defaultValue={value || ''} />}
