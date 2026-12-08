@@ -1403,3 +1403,8 @@ main .subpage-content { background-color: transparent !important; }
   #boardGrid { scroll-behavior: auto; }
   .board-carousel-btn { transition: none; }
 }
+
+/* Keep the board carousel transparent against the page background. */
+#board.board-showcase-section { background: transparent !important; }
+#board.board-showcase-section::before { background: none; }
+#boardGrid { background: transparent !important; background-image: none !important; }
