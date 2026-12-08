@@ -1409,3 +1409,8 @@ main .subpage-content { background-color: transparent !important; }
 #board.board-showcase-section { background: transparent !important; }
 #board.board-showcase-section::before { background: none; }
 #boardGrid { background: transparent !important; background-image: none !important; }
+#board .board-showcase-inner { width: 100%; margin-inline: auto; }
+#board .board-showcase-heading { display: grid; width: 100%; grid-template-columns: minmax(0, 1fr); justify-items: center; text-align: center; }
+#board .board-showcase-heading > div { width: min(100%, 760px); margin-inline: auto; text-align: center; }
+#board .board-showcase-heading h2,
+#board .board-showcase-heading p { width: 100%; margin-inline: auto; text-align: center; }
