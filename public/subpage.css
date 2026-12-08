@@ -1302,3 +1302,43 @@ main .subpage-content { background-color: transparent !important; }
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { scroll-behavior: auto !important; }
 }
+
+/* Keep the homepage board showcase compact while preserving centered rows. */
+#board.board-showcase-section { padding-block: clamp(44px, 5vw, 68px); }
+#board .board-showcase-inner { max-width: 1040px; }
+#board .board-showcase-heading { margin-bottom: clamp(22px, 3.2vw, 34px); }
+#board .board-showcase-heading h2 { margin-bottom: 6px; font-size: clamp(23px, 2.8vw, 32px); }
+#board .board-showcase-heading h2::after { width: 42px; height: 2px; margin-top: 8px; }
+#board .board-showcase-heading p { font-size: 13px; line-height: 1.65; }
+#boardGrid { gap: clamp(20px, 3vw, 32px) clamp(14px, 2.2vw, 26px); }
+#boardGrid > .board-profile-card { max-width: 220px; }
+#board .board-profile-card > .board-profile-image { width: clamp(104px, 11vw, 142px); padding: 4px; border-width: 3px; }
+#board .board-profile-card > .board-profile-initials { font-size: clamp(28px, 3vw, 38px); }
+#board .board-profile-caption { padding-top: 10px; }
+#board .board-profile-caption h3 { font-size: clamp(13px, 1vw, 15px); line-height: 1.45; }
+#board .board-profile-caption p { font-size: 11px; line-height: 1.5; }
+#board .board-more { gap: 8px; margin-top: 24px; font-size: 13px; }
+
+@media (max-width: 900px) {
+  #boardGrid { gap: 22px 16px; }
+  #boardGrid > .board-profile-card { max-width: 210px; }
+  #board .board-profile-card > .board-profile-image { width: clamp(100px, 14vw, 124px); }
+}
+
+@media (max-width: 700px) {
+  #board.board-showcase-section { padding-block: 42px; }
+  #board .board-showcase-heading { margin-bottom: 24px; }
+  #boardGrid { gap: 24px 12px; }
+  #boardGrid > .board-profile-card { max-width: none; }
+  #board .board-profile-card > .board-profile-image { width: clamp(90px, 21vw, 118px); }
+  #board .board-more { margin-top: 20px; }
+}
+
+@media (max-width: 420px) {
+  #board.board-showcase-section { padding-block: 36px; }
+  #board .board-showcase-heading h2 { font-size: 22px; }
+  #board .board-showcase-heading p { font-size: 12px; }
+  #board .board-profile-card > .board-profile-image { width: clamp(84px, 25vw, 104px); }
+  #board .board-profile-caption h3 { font-size: 12px; }
+  #board .board-profile-caption p { font-size: 10px; }
+}
