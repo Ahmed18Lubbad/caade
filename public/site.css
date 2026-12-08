@@ -4174,3 +4174,9 @@ html[dir="ltr"] .hero.has-hero-photos .hero-copy :is(.eyebrow,h1,.hero-descripti
     padding-inline-end: clamp(32px, 3.2vw, 120px);
   }
 }
+
+/* Keep the impact heading and its supporting sentence centered at every viewport width. */
+#impact .impact-heading { width: 100%; max-width: 100%; justify-self: stretch; text-align: center; }
+#impact .impact-heading h2,
+#impact .impact-heading > p:last-child { width: 100%; margin-inline: auto; text-align: center; }
+#impact .impact-heading > p:last-child { max-width: min(100%, 560px); }
