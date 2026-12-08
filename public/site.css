@@ -4242,46 +4242,60 @@ html body:not(.subpage-body):not(.detail-body) .site-header.is-compact .header-i
   display: flex;
   flex-direction: column;
   align-items: flex-start;
-  gap: 8px;
-  max-width: 650px;
+  gap: 5px;
+  width: 100%;
   padding: clamp(15px, 1.8vw, 23px);
   text-shadow: 0 1px 8px rgba(0, 0, 0, .28);
 }
+.support-gallery-copy-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  width: 100%;
+  min-width: 0;
+}
 .support-gallery-copy h3 {
+  min-width: 0;
   margin: 0;
+  overflow: hidden;
   color: #fff;
   font-size: clamp(16px, 1.45vw, 20px);
   line-height: 1.45;
+  text-overflow: ellipsis;
+  white-space: nowrap;
 }
 .support-gallery-copy p {
-  display: -webkit-box;
+  display: block;
+  width: 100%;
   overflow: hidden;
-  -webkit-box-orient: vertical;
-  -webkit-line-clamp: 2;
-  line-clamp: 2;
   max-width: 58ch;
   margin: 0;
   color: rgba(255, 255, 255, .94);
   font-size: clamp(11px, .96vw, 13px);
   line-height: 1.65;
   text-align: start;
+  text-overflow: ellipsis;
+  white-space: nowrap;
 }
-.support-gallery-copy a {
+.support-gallery-copy-top a {
   display: inline-flex;
   align-items: center;
   gap: 8px;
+  flex: 0 0 auto;
   min-height: 0;
   margin-top: 1px;
   padding-bottom: 2px;
   border-bottom: 1px solid rgba(255, 223, 132, .68);
   color: #ffdf84;
-  font-size: 12px;
+  font-size: clamp(10px, .88vw, 12px);
   font-weight: 800;
   line-height: 1.5;
+  white-space: nowrap;
   transition: color .18s ease, border-color .18s ease;
 }
-.support-gallery-copy a:hover { border-color: #fff; color: #fff; }
-.support-gallery-copy a:focus-visible { outline: 2px solid #fff; outline-offset: 4px; }
+.support-gallery-copy-top a:hover { border-color: #fff; color: #fff; }
+.support-gallery-copy-top a:focus-visible { outline: 2px solid #fff; outline-offset: 4px; }
 @media (hover: hover) and (prefers-reduced-motion: no-preference) {
   .support-gallery-item:hover img { transform: scale(1.035); }
 }
@@ -4303,7 +4317,7 @@ html body:not(.subpage-body):not(.detail-body) .site-header.is-compact .header-i
   .support-gallery-copy { gap: 7px; padding: clamp(14px, 4vw, 20px); }
   .support-gallery-copy h3 { font-size: 18px; }
   .support-gallery-copy p { font-size: clamp(11px, 3.2vw, 13px); line-height: 1.5; }
-  .support-gallery-copy a { font-size: 12px; }
+  .support-gallery-copy-top a { font-size: 11px; }
 }
 @media (max-width: 360px) {
   .support-gallery-item--partnership { aspect-ratio: 1.8 / 1; }
