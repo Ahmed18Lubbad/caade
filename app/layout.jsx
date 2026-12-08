@@ -74,7 +74,7 @@ export default async function RootLayout({ children }) {
         <link rel="preconnect" href="https://fonts.gstatic.com" crossOrigin="anonymous" />
         <link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@400;500;600;700&display=swap" rel="stylesheet" />
         <link rel="stylesheet" href="/site.css?v=palette-60-30-10-20261207" />
-        <link rel="stylesheet" href="/subpage.css?v=palette-60-30-10-20261207" />
+        <link rel="stylesheet" href="/subpage.css?v=homepage-board-center-20261208" />
       </head>
       <body>
         {/* Site content travels with the page; the legacy scripts read it from here. */}
