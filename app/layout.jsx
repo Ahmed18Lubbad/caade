@@ -73,7 +73,7 @@ export default async function RootLayout({ children }) {
         <link rel="preconnect" href="https://fonts.googleapis.com" />
         <link rel="preconnect" href="https://fonts.gstatic.com" crossOrigin="anonymous" />
         <link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@400;500;600;700&display=swap" rel="stylesheet" />
-        <link rel="stylesheet" href="/site.css?v=header-flat-color-surface-20261208" />
+        <link rel="stylesheet" href="/site.css?v=support-images-gallery-20261208" />
         <link rel="stylesheet" href="/subpage.css?v=board-heading-centered-20261208" />
       </head>
       <body>
