@@ -47,6 +47,13 @@ export default function LegacyPage({ html, language, kind }) {
   const [showActions, setShowActions] = useState(false);
 
   useEffect(() => {
+    const authParams = new URLSearchParams(window.location.hash.slice(1));
+    if (authParams.has('error_code') || authParams.get('type') === 'recovery') {
+      window.location.replace(`/admin/${window.location.hash}`);
+    }
+  }, []);
+
+  useEffect(() => {
     setShowActions(true);
   }, []);
 

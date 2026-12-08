@@ -149,12 +149,34 @@ export default function AdminPanel() {
   const [profileRevision, setProfileRevision] = useState(0);
   const [token, setToken] = useState(null);
   const [pin, setPin] = useState('');
+  const [showRecoveryRequest, setShowRecoveryRequest] = useState(false);
+  const [recoverySent, setRecoverySent] = useState(false);
+  const [recoveryAccessToken, setRecoveryAccessToken] = useState('');
+  const [newPin, setNewPin] = useState('');
   const [busy, setBusy] = useState(false);
   const [loading, setLoading] = useState(true);
   const [notice, setNotice] = useState(null);
   const [loginError, setLoginError] = useState('');
 
   useEffect(() => {
+    const authParams = new URLSearchParams(window.location.hash.slice(1));
+    const authError = authParams.get('error_code');
+    const accessToken = authParams.get('access_token');
+    if (authError) {
+      setShowRecoveryRequest(true);
+      setNotice({
+        type: 'error',
+        text: authError === 'otp_expired'
+          ? 'انتهت صلاحية رابط البريد. اطلب رابط استعادة جديداً من هنا.'
+          : authParams.get('error_description') || 'تعذر التحقق من رابط البريد. اطلب رابطاً جديداً.',
+      });
+      window.history.replaceState(null, '', `${window.location.pathname}${window.location.search}`);
+    } else if (authParams.get('type') === 'recovery' && accessToken) {
+      setRecoveryAccessToken(accessToken);
+      setNotice({ type: 'success', text: 'تم التحقق من الرابط. أدخل رمز PIN جديداً لا يقل عن 8 خانات.' });
+      window.history.replaceState(null, '', `${window.location.pathname}${window.location.search}`);
+    }
+
     const cmsConfig = readInlineJson('caade-cms-config', {});
     const fallback = readInlineJson('caade-content-data', null);
     setConfig(cmsConfig);
@@ -217,6 +239,20 @@ export default function AdminPanel() {
     return refreshSession(session.refresh_token);
   }
 
+  async function signInWithPassword(password) {
+    const response = await fetch(`${normalizeBaseUrl(config.supabaseUrl)}/auth/v1/token?grant_type=password`, {
+      method: 'POST',
+      headers: { apikey: config.supabaseAnonKey, 'Content-Type': 'application/json' },
+      body: JSON.stringify({ email: config.adminEmail, password }),
+    });
+    const result = await response.json();
+    if (!response.ok) throw new Error('رمز الدخول غير صحيح أو حساب الإدارة غير مفعّل.');
+    const session = { access_token: result.access_token, refresh_token: result.refresh_token, expires_at: result.expires_at || Date.now() / 1000 + result.expires_in };
+    sessionStorage.setItem(SESSION_KEY, JSON.stringify(session));
+    setToken(session.access_token);
+    setPin('');
+  }
+
   async function login(event) {
     event.preventDefault();
     clearNotice();
@@ -227,19 +263,75 @@ export default function AdminPanel() {
     }
     setBusy(true);
     try {
-      const response = await fetch(`${normalizeBaseUrl(config.supabaseUrl)}/auth/v1/token?grant_type=password`, {
-        method: 'POST',
-        headers: { apikey: config.supabaseAnonKey, 'Content-Type': 'application/json' },
-        body: JSON.stringify({ email: config.adminEmail, password: pin }),
-      });
-      const result = await response.json();
-      if (!response.ok) throw new Error('رمز الدخول غير صحيح أو حساب الإدارة غير مفعّل.');
-      const session = { access_token: result.access_token, refresh_token: result.refresh_token, expires_at: result.expires_at || Date.now() / 1000 + result.expires_in };
-      sessionStorage.setItem(SESSION_KEY, JSON.stringify(session));
-      setToken(session.access_token);
-      setPin('');
+      await signInWithPassword(pin);
     } catch (error) {
       setLoginError(error.message || 'تعذر تسجيل الدخول.');
+    } finally {
+      setBusy(false);
+    }
+  }
+
+  async function requestPasswordReset(event) {
+    event.preventDefault();
+    clearNotice();
+    setLoginError('');
+    setBusy(true);
+    try {
+      const configuredSiteUrl = normalizeBaseUrl(config.siteUrl);
+      const callbackBase = configuredSiteUrl || window.location.origin;
+      const redirectTo = `${callbackBase}/admin/`;
+      const response = await fetch(`${normalizeBaseUrl(config.supabaseUrl)}/auth/v1/recover?redirect_to=${encodeURIComponent(redirectTo)}`, {
+        method: 'POST',
+        headers: { apikey: config.supabaseAnonKey, 'Content-Type': 'application/json' },
+        body: JSON.stringify({ email: config.adminEmail }),
+      });
+      const result = await response.json().catch(() => ({}));
+      if (!response.ok) throw new Error(result.msg || result.message || 'تعذر إرسال رابط الاستعادة. تحقق من إعداد رابط إعادة التوجيه في Supabase.');
+      setRecoverySent(true);
+      setNotice({ type: 'success', text: `أرسلنا رابط استعادة إلى ${config.adminEmail}. افتحه خلال ساعة، ثم عيّن PIN جديداً.` });
+    } catch (error) {
+      setLoginError(error.message || 'تعذر إرسال رابط الاستعادة.');
+    } finally {
+      setBusy(false);
+    }
+  }
+
+  async function updateRecoveryPassword(event) {
+    event.preventDefault();
+    clearNotice();
+    setLoginError('');
+    if (newPin.length < 8) {
+      setLoginError('اجعل رمز PIN الجديد 8 خانات على الأقل.');
+      return;
+    }
+    setBusy(true);
+    try {
+      const response = await fetch(`${normalizeBaseUrl(config.supabaseUrl)}/auth/v1/user`, {
+        method: 'PUT',
+        headers: {
+          apikey: config.supabaseAnonKey,
+          Authorization: `Bearer ${recoveryAccessToken}`,
+          'Content-Type': 'application/json',
+        },
+        body: JSON.stringify({ password: newPin }),
+      });
+      const result = await response.json().catch(() => ({}));
+      if (!response.ok) throw new Error(result.msg || result.message || 'انتهت صلاحية رابط الاستعادة. اطلب رابطاً جديداً.');
+
+      const passwordToUse = newPin;
+      setRecoveryAccessToken('');
+      setNewPin('');
+      setShowRecoveryRequest(false);
+      setRecoverySent(false);
+      try {
+        await signInWithPassword(passwordToUse);
+        setNotice({ type: 'success', text: 'تم تغيير PIN والدخول بنجاح.' });
+      } catch {
+        setPin(passwordToUse);
+        setNotice({ type: 'success', text: 'تم تغيير PIN. اضغط دخول بالرمز الجديد.' });
+      }
+    } catch (error) {
+      setLoginError(error.message || 'تعذر تحديث رمز PIN.');
     } finally {
       setBusy(false);
     }
@@ -467,12 +559,29 @@ export default function AdminPanel() {
 
         {loading && <p role="status" className={styles.sectionIntro}>جارٍ تحميل المحتوى…</p>}
 
-        {isConfigured && !loading && !token && <form className="admin-login-form" onSubmit={login}>
+        {isConfigured && !loading && !token && recoveryAccessToken && <form className="admin-login-form" onSubmit={updateRecoveryPassword}>
+          <h1 className={styles.sectionHeading}>تعيين PIN جديد</h1>
+          <p className="admin-login-intro">أدخل رمزاً جديداً لا يقل عن 8 خانات.</p>
+          <label>رمز PIN الجديد<input type="password" value={newPin} onChange={event => setNewPin(event.target.value)} autoComplete="new-password" minLength={8} required autoFocus /></label>
+          {loginError && <p className={styles.loginError} role="alert">{loginError}</p>}
+          <button className="button button-gold" type="submit" disabled={busy}>{busy ? 'جارٍ تحديث الرمز…' : 'حفظ PIN الجديد'}</button>
+        </form>}
+
+        {isConfigured && !loading && !token && showRecoveryRequest && !recoveryAccessToken && <form className="admin-login-form" onSubmit={requestPasswordReset}>
+          <h1 className={styles.sectionHeading}>استعادة PIN</h1>
+          <p className="admin-login-intro">سنرسل رابط الاستعادة إلى بريد حساب الإدارة المسجل في إعدادات الموقع.</p>
+          {loginError && <p className={styles.loginError} role="alert">{loginError}</p>}
+          <button className="button button-gold" type="submit" disabled={busy}>{busy ? 'جارٍ إرسال الرابط…' : recoverySent ? 'إرسال رابط جديد' : 'إرسال رابط الاستعادة'}</button>
+          <button className="button admin-cancel" type="button" onClick={() => { setShowRecoveryRequest(false); setLoginError(''); clearNotice(); }}>العودة لتسجيل الدخول</button>
+        </form>}
+
+        {isConfigured && !loading && !token && !recoveryAccessToken && !showRecoveryRequest && <form className="admin-login-form" onSubmit={login}>
           <h1 className={styles.sectionHeading}>تسجيل الدخول</h1>
           <p className="admin-login-intro">أدخل رمز PIN المخصص لإدارة الموقع.</p>
           <label>رمز الدخول<input type="password" value={pin} onChange={event => setPin(event.target.value)} autoComplete="current-password" required autoFocus /></label>
           {loginError && <p className={styles.loginError} role="alert">{loginError}</p>}
           <button className="button button-gold" type="submit" disabled={busy}>{busy ? 'جارٍ التحقق…' : 'دخول'}</button>
+          <button className="button admin-cancel" type="button" onClick={() => { setShowRecoveryRequest(true); setLoginError(''); clearNotice(); }}>نسيت رمز PIN؟</button>
         </form>}
 
         {isConfigured && !loading && token && payload && <>

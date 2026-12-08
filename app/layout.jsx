@@ -88,6 +88,7 @@ export default async function RootLayout({ children }) {
               supabaseUrl: process.env.NEXT_PUBLIC_SUPABASE_URL || '',
               supabaseAnonKey: process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY || '',
               adminEmail: process.env.NEXT_PUBLIC_CMS_ADMIN_EMAIL || '',
+              siteUrl: process.env.NEXT_PUBLIC_SITE_URL || '',
             }),
           }}
         />

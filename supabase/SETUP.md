@@ -10,6 +10,8 @@ The database table, row-level security policies, and public `site-media` bucket 
 
 Create one confirmed user in Supabase **Authentication > Users** with email `ahmedlubbad920@gmail.com` and set its password to your CMS PIN (at least 8 characters). Then disable public sign-ups in **Authentication > Settings**. Do not put the PIN in this repository.
 
+In **Authentication > URL Configuration**, set **Site URL** to `https://caade.vercel.app`. Add `https://caade.vercel.app/admin/` to **Redirect URLs** so password recovery returns to the CMS. For local development, also allow `http://localhost:3000/admin/`.
+
 ## 2. Configure Vercel
 
 Add these environment variables to the Vercel project, then redeploy once:
@@ -19,6 +21,7 @@ Add these environment variables to the Vercel project, then redeploy once:
 | `NEXT_PUBLIC_SUPABASE_URL` | `https://qhlalmufishtydodarzf.supabase.co` |
 | `NEXT_PUBLIC_SUPABASE_ANON_KEY` | Supabase publishable key (`sb_publishable_...`) from the project's API keys page |
 | `NEXT_PUBLIC_CMS_ADMIN_EMAIL` | `ahmedlubbad920@gmail.com` |
+| `NEXT_PUBLIC_SITE_URL` | `https://caade.vercel.app` |
 
 The publishable key is intended for client use. Never put a Supabase service-role or secret key in a `NEXT_PUBLIC_` variable or in the site. Row-level security limits writes to the admin email in the SQL policies.
 
