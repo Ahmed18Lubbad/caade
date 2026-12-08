@@ -1522,6 +1522,11 @@ main,.container,.section-heading,.section-heading>div,.program-grid,.program-tra
   z-index:1;
   top:0;
   inset-inline-start:clamp(14px,3vw,42px);
+  padding:0;
+  border:0;
+  border-radius:0;
+  background:transparent !important;
+  box-shadow:none;
   color:rgba(36,92,56,.085);
   font-family:var(--sans);
   font-size:clamp(110px,17vw,220px);
