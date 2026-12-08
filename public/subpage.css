@@ -1312,8 +1312,8 @@ main .subpage-content { background-color: transparent !important; }
 #board .board-showcase-heading p { font-size: 13px; line-height: 1.65; }
 #boardGrid { gap: clamp(20px, 3vw, 32px) clamp(14px, 2.2vw, 26px); }
 #boardGrid > .board-profile-card { max-width: 220px; }
-#board .board-profile-card > .board-profile-image { width: clamp(104px, 11vw, 142px); padding: 0; border: 0; background: transparent; box-shadow: 0 4px 14px #173d2c2b; }
-#board .board-profile-card:hover > .board-profile-image { box-shadow: 0 8px 20px #173d2c40; }
+#board .board-profile-card > .board-profile-image { width: clamp(104px, 11vw, 142px); padding: 0; border: 0; background: transparent; box-shadow: none; filter: drop-shadow(0 6px 14px rgba(23, 61, 44, 0.2)); }
+#board .board-profile-card:hover > .board-profile-image { box-shadow: none; filter: drop-shadow(0 10px 20px rgba(23, 61, 44, 0.24)); }
 #board .board-profile-card > .board-profile-initials { font-size: clamp(28px, 3vw, 38px); }
 #board .board-profile-caption { padding-top: 10px; }
 #board .board-profile-caption h3 { font-size: clamp(13px, 1vw, 15px); line-height: 1.45; }
