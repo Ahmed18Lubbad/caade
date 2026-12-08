@@ -4184,3 +4184,4 @@ html[dir="ltr"] .hero.has-hero-photos .hero-copy :is(.eyebrow,h1,.hero-descripti
 
 /* Keep the homepage header bar square-cornered on every viewport. */
 html body:not(.subpage-body):not(.detail-body) .site-header .header-inner { border-radius: 0 !important; }
+html body:not(.subpage-body):not(.detail-body) .site-header .header-inner::after { content: none !important; display: none !important; background: none !important; }
