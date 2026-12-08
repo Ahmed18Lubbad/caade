@@ -927,13 +927,17 @@ html body.subpage-body .site-header.subpage-header .language-toggle{
   text-shadow:0 1px 3px rgba(0,0,0,.78)!important;
 }
 
-body.subpage-body .subpage-hero-copy{text-align:center}
+body.subpage-body .subpage-hero-copy,
 body.subpage-body .subpage-hero h1,
-body.subpage-body .subpage-hero #pageIntro,
-body.subpage-body .subpage-section h2{
-  text-align:center;
+body.subpage-body .subpage-hero #pageIntro{
+  text-align:right;
 }
-body.subpage-body .subpage-hero #pageIntro{margin-inline:auto}
+body.subpage-body .subpage-hero h1,
+body.subpage-body .subpage-hero #pageIntro{
+  margin-right:0;
+  margin-left:auto;
+}
+body.subpage-body .subpage-section h2{text-align:center}
 
 /* Keep every news card on the subpage in the same scrolling stack as the featured homepage card. */
 body.subpage-news-page #newsGrid.news-content {
