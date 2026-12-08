@@ -1312,7 +1312,7 @@ main .subpage-content { background-color: transparent !important; }
 #board .board-showcase-heading p { font-size: 13px; line-height: 1.65; }
 #boardGrid { gap: clamp(20px, 3vw, 32px) clamp(14px, 2.2vw, 26px); }
 #boardGrid > .board-profile-card { max-width: 220px; }
-#board .board-profile-card > .board-profile-image { width: clamp(104px, 11vw, 142px); padding: 4px; border-width: 2px; }
+#board .board-profile-card > .board-profile-image { width: clamp(104px, 11vw, 142px); padding: 4px; border-width: 0.5px; }
 #board .board-profile-card > .board-profile-initials { font-size: clamp(28px, 3vw, 38px); }
 #board .board-profile-caption { padding-top: 10px; }
 #board .board-profile-caption h3 { font-size: clamp(13px, 1vw, 15px); line-height: 1.45; }
