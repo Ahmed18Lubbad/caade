@@ -4180,3 +4180,4 @@ html[dir="ltr"] .hero.has-hero-photos .hero-copy :is(.eyebrow,h1,.hero-descripti
 #impact .impact-heading h2,
 #impact .impact-heading > p:last-child { width: 100%; margin-inline: auto; text-align: center; }
 #impact .impact-heading > p:last-child { max-width: min(100%, 560px); }
+.impact-icon img { display: block; width: 100%; height: 100%; object-fit: contain; }
