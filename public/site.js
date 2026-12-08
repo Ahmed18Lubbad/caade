@@ -1033,9 +1033,9 @@ function boardInitialsNode(name) {
 
 let boardCarouselTimer;
 
-function setupBoardCarousel(section, grid, cards, more) {
+function setupBoardCarousel(section, grid, cards) {
   window.clearInterval(boardCarouselTimer);
-  document.querySelector('#boardCarouselControls')?.remove();
+  section.querySelector('#boardCarouselControls')?.remove();
   grid.onkeydown = null;
   grid.onscroll = null;
   if (cards.length < 2) return;
@@ -1052,7 +1052,7 @@ function setupBoardCarousel(section, grid, cards, more) {
   next.type = 'button';
   next.setAttribute('aria-label', currentLanguage === 'en' ? 'Next board member' : 'العضو التالي');
   controls.append(previous, next);
-  section.insertBefore(controls, more || null);
+  grid.insertAdjacentElement('afterend', controls);
 
   let activeIndex = 0;
   let scrollTimer;
@@ -1138,7 +1138,7 @@ function renderBoardProfiles() {
   });
   const more = $('#boardMore');
   if (more) more.href = `/${currentLanguage}/subpage/?page=about#board`;
-  setupBoardCarousel(section, grid, cards, more);
+  setupBoardCarousel(section, grid, cards);
 }
 
 // Renders the footer contact cards from the localized profile data.
