@@ -954,12 +954,10 @@ function renderStories() {
 function renderGallery() {
   const section = $('#gallery');
   const grid = $('#galleryGrid');
-  const more = $('#galleryMore');
   grid.replaceChildren();
   const items = (siteData.gallery || []).filter(item => safeImage(item.image));
   if (!items.length) {
     section.hidden = true;
-    more.hidden = true;
     return;
   }
   section.hidden = false;
@@ -984,7 +982,6 @@ function renderGallery() {
     duplicateLoopCards(track);
     track.style.setProperty('--carousel-duration', `${Math.max(90, galleryItems.length * 18)}s`);
   }
-  more.hidden = false;
 }
 function renderPartners() {
   const grid = $('#partnerGrid');
@@ -1326,14 +1323,12 @@ function addSectionPageLinks() {
     ['news', 'news'],
     ['stories', 'stories'],
     ['projects', 'projects'],
-    ['gallery', 'gallery'],
   ];
   sections.forEach(([sectionId, page]) => {
     const section = $(`#${sectionId}`);
     if (!section || section.hidden) return;
     const existingLink = section.querySelector('.section-page-link')
-      || (sectionId === 'projects' ? $('#projectMore') : null)
-      || (sectionId === 'gallery' ? $('#galleryMore') : null);
+      || (sectionId === 'projects' ? $('#projectMore') : null);
     const label = sectionId === 'news'
       ? (currentLanguage === 'en' ? 'More news' : 'مزيد من الأخبار')
       : (currentLanguage === 'en' ? 'View more' : 'عرض المزيد');
@@ -1393,7 +1388,7 @@ function applyEnglishHomepageLabels() {
   set('.projects-section .eyebrow', 'Our projects'); set('.projects-section h2', 'Featured projects'); set('.projects-section .section-summary', 'Projects and activities added by the Association will appear here.'); set('#projectMore', 'View more');
   set('.support-section .eyebrow', 'Support us'); set('.support-section h2', 'To strengthen agriculture'); const supportTitle = document.querySelector('.support-section h2'); if (supportTitle) supportTitle.innerHTML = 'To strengthen agriculture<br><em>and sustainable development</em>'; set('.support-section .section-summary', 'Your support enables the Association to carry out more agricultural and environmental projects and improve the lives of families and communities.');
   setAll('.stories-heading .eyebrow, .stories-heading h2, .stories-heading > p, .stories-heading a, .story-placeholder p', ['Stories from the field', 'Impact stories', 'Told by the people behind them', 'Add stories and testimonials with the authors’ consent and approved wording.', 'Share a story', 'No stories have been published yet.']);
-  set('.gallery-section .eyebrow', 'Moments from the field'); set('.gallery-section h2', 'Photo gallery'); set('.gallery-section .text-link', 'Explore the gallery ←'); set('#galleryMore', 'View more'); set('.gallery-section .section-footnote', 'Photos documenting the Association’s activities and projects.');
+  set('.gallery-section .eyebrow', 'Moments from the field'); set('.gallery-section h2', 'Photo gallery'); set('.gallery-section .text-link', 'Explore the gallery ←'); set('.gallery-section .section-footnote', 'Photos documenting the Association’s activities and projects.');
   set('#boardTitle', 'Board of Directors'); set('#boardSummary', 'Guiding cooperative action and advancing sustainable agricultural and environmental development.');
   const boardMore = document.querySelector('#boardMore');
   if (boardMore) {

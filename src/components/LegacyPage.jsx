@@ -2,7 +2,7 @@
 import { useEffect, useRef, useState } from 'react';
 
 const scripts = {
-  home: ['/header-scroll.js', '/content.js?v=supabase-cms-20261207', '/site.js?v=board-carousel-domfix-20261208'],
+  home: ['/header-scroll.js', '/content.js?v=supabase-cms-20261207', '/site.js?v=homepage-gallery-no-more-20261208'],
   subpage: ['/header-scroll.js', '/content.js?v=supabase-cms-20261207', '/subpage.js?v=profile-cms-logo-20261207', '/footer.js?v=shared-footer-20261206'],
   detail: ['/header-scroll.js', '/content.js?v=supabase-cms-20261207', '/detail.js?v=admin-footer-link-20261207', '/footer.js?v=shared-footer-20261206'],
 };
