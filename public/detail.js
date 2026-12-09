@@ -115,7 +115,8 @@ function renderDetail(item, profile = {}, data = {}) {
   const title = getText(item, 'title');
   const summary = getText(item, isNews ? 'excerpt' : 'description');
   const logoValue=String(profile.logo||'').trim();
-  const logoSrc=logoValue.startsWith('/media/')||/^https:\/\//i.test(logoValue)?logoValue:'/media/caade-logo.png';
+  const logoFallback=document.querySelector('.site-header')?.classList.contains('is-compact')?'/media/caade-logo-light.png':'/media/caade-logo-dark.png';
+  const logoSrc=logoValue.startsWith('/media/')||/^https:\/\//i.test(logoValue)?logoValue:logoFallback;
   document.querySelectorAll('.brand-mark img').forEach(image=>{image.src=logoSrc;});
   const favicon=document.querySelector('#siteFavicon');if(favicon){favicon.href=logoSrc;if(logoValue)favicon.removeAttribute('type');}
   document.documentElement.lang = language;

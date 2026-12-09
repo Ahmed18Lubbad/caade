@@ -1,298 +1,40 @@
-/* Keep internal pages on the same header layout and light/dark states as the homepage. */
-html body:not(.subpage-body):not(.detail-body) .site-header:not(.is-compact):not(.subpage-header):not(.detail-header) .header-inner,
-html body:not(.subpage-body):not(.detail-body) .site-header.is-compact:not(.subpage-header):not(.detail-header) .header-inner,
-html body.subpage-body .site-header.subpage-header .header-inner,
-html body.subpage-body .site-header.subpage-header:not(.is-compact) .header-inner,
-html body.subpage-body .site-header.subpage-header.is-compact .header-inner,
-html body.detail-body .site-header.detail-header .header-inner,
-html body.detail-body .site-header.detail-header:not(.is-compact) .header-inner,
-html body.detail-body .site-header.detail-header.is-compact .header-inner {
-  position: relative;
-  width: min(1280px, calc(100% - 56px)) !important;
-  max-width: 1280px !important;
-  min-height: 92px !important;
-  margin: 6px auto 0 !important;
-  padding-inline: 0 !important;
-  border: 0 !important;
-  border-radius: 0 !important;
-  background-color: #fff !important;
-  background-image: none !important;
-  box-shadow: none !important;
-  backdrop-filter: none !important;
-  -webkit-backdrop-filter: none !important;
-}
-
-html body:not(.subpage-body):not(.detail-body) .site-header:not(.is-compact):not(.subpage-header):not(.detail-header) .header-inner::after,
-html body:not(.subpage-body):not(.detail-body) .site-header.is-compact:not(.subpage-header):not(.detail-header) .header-inner::after,
-html body.subpage-body .site-header.subpage-header .header-inner::after,
-html body.subpage-body .site-header.subpage-header.is-compact .header-inner::after,
-html body.detail-body .site-header.detail-header .header-inner::after,
-html body.detail-body .site-header.detail-header.is-compact .header-inner::after {
-  display: none !important;
-  content: none !important;
-}
-
-html body:not(.subpage-body):not(.detail-body) .site-header.is-compact:not(.subpage-header):not(.detail-header) .header-inner,
-html body.subpage-body .site-header.subpage-header.is-compact .header-inner,
-html body.detail-body .site-header.detail-header.is-compact .header-inner {
-  min-height: 68px !important;
-  margin-top: 0 !important;
-  background-color: #174b31 !important;
-}
-
-html body.subpage-body .site-header.subpage-header,
-html body.subpage-body .site-header.subpage-header:not(.is-compact),
-html body.detail-body .site-header.detail-header,
-html body.detail-body .site-header.detail-header:not(.is-compact),
-html body.subpage-body .site-header.subpage-header.is-compact,
-html body.detail-body .site-header.detail-header.is-compact,
-html body:not(.subpage-body):not(.detail-body) .site-header,
-html body:not(.subpage-body):not(.detail-body) .site-header.is-compact {
-  background: transparent !important;
-  box-shadow: none !important;
-  backdrop-filter: none !important;
-  -webkit-backdrop-filter: none !important;
-}
-
-html body.subpage-body .site-header.subpage-header .header-utility,
-html body.subpage-body .site-header.subpage-header:not(.is-compact) .header-utility,
-html body.detail-body .site-header.detail-header .header-utility,
-html body.detail-body .site-header.detail-header:not(.is-compact) .header-utility,
-html body:not(.subpage-body):not(.detail-body) .site-header .header-utility {
-  background: #173d2c !important;
-  background-image: none !important;
-  border: 0 !important;
-  box-shadow: none !important;
-  backdrop-filter: none !important;
-  -webkit-backdrop-filter: none !important;
-}
-
-html body.subpage-body .site-header.subpage-header .header-utility-inner,
-html body.detail-body .site-header.detail-header .header-utility-inner,
-html body:not(.subpage-body):not(.detail-body) .site-header .header-utility-inner {
-  min-height: 38px;
-  padding-inline: 4px;
-  border: 0;
-  border-radius: 0;
-  background: transparent;
-  box-shadow: none;
-  backdrop-filter: none;
-  -webkit-backdrop-filter: none;
-}
-
-.site-header.is-compact .header-utility {
-  min-height: 0;
-  height: 0;
-  border: 0 !important;
-  opacity: 0;
-  visibility: hidden;
-}
-
-html body.subpage-body .site-header.subpage-header:not(.is-compact) .brand-name,
-html body.subpage-body .site-header.subpage-header:not(.is-compact) .subpage-nav > a,
-html body.subpage-body .site-header.subpage-header:not(.is-compact) .subpage-nav-dropdown > summary,
-html body.detail-body .site-header.detail-header:not(.is-compact) .brand-name,
-html body.detail-body .site-header.detail-header:not(.is-compact) .nav-link,
-html body.detail-body .site-header.detail-header:not(.is-compact) .nav-dropdown > summary,
-html body:not(.subpage-body):not(.detail-body) .site-header:not(.is-compact) .brand-name,
-html body:not(.subpage-body):not(.detail-body) .site-header:not(.is-compact) .nav-link,
-html body:not(.subpage-body):not(.detail-body) .site-header:not(.is-compact) .nav-dropdown > summary {
-  color: #244532 !important;
-  text-shadow: none !important;
-}
-
-html body.subpage-body .site-header.subpage-header.is-compact .brand-name,
-html body.subpage-body .site-header.subpage-header.is-compact .subpage-nav > a,
-html body.subpage-body .site-header.subpage-header.is-compact .subpage-nav-dropdown > summary,
-html body.detail-body .site-header.detail-header.is-compact .brand-name,
-html body.detail-body .site-header.detail-header.is-compact .nav-link,
-html body.detail-body .site-header.detail-header.is-compact .nav-dropdown > summary,
-html body:not(.subpage-body):not(.detail-body) .site-header.is-compact .brand-name,
-html body:not(.subpage-body):not(.detail-body) .site-header.is-compact .nav-link,
-html body:not(.subpage-body):not(.detail-body) .site-header.is-compact .nav-dropdown > summary {
-  color: #f3f5ef !important;
-  text-shadow: none !important;
-}
-
-html body.subpage-body .site-header.subpage-header .brand-mark.has-logo,
-html body.detail-body .site-header.detail-header .brand-mark.has-logo {
-  flex: 0 0 72px;
-  width: 72px;
-  height: 72px;
-  background: transparent !important;
-  border: 0 !important;
-  box-shadow: none !important;
-}
-
-html body.subpage-body .site-header.subpage-header .brand-mark.has-logo img,
-html body.detail-body .site-header.detail-header .brand-mark.has-logo img {
-  display: block;
-  width: 100%;
-  height: 100%;
-  object-fit: contain;
-}
-
-html body.subpage-body .site-header.subpage-header .subpage-nav,
-html body.detail-body .site-header.detail-header .main-nav {
-  align-items: center;
-  gap: clamp(8px, .8vw, 14px);
-}
-
-html body.subpage-body .site-header.subpage-header .subpage-nav > a,
-html body.subpage-body .site-header.subpage-header .subpage-nav-dropdown > summary,
-html body.detail-body .site-header.detail-header .nav-link {
-  padding: 10px 12px;
-  border-radius: 0;
-  font-size: 12px;
-  font-weight: 500;
-}
-
-@media (min-width: 1600px) {
-  html body.subpage-body .site-header.subpage-header .header-inner,
-  html body.subpage-body .site-header.subpage-header.is-compact .header-inner,
-  html body.detail-body .site-header.detail-header .header-inner,
-  html body.detail-body .site-header.detail-header.is-compact .header-inner,
-  html body:not(.subpage-body):not(.detail-body) .site-header .header-inner {
-    width: min(86vw, 1780px) !important;
-    max-width: 1780px !important;
-    min-height: clamp(104px, 6vw, 124px) !important;
-  }
-
-  html body.subpage-body .site-header.subpage-header.is-compact .header-inner,
-  html body.detail-body .site-header.detail-header.is-compact .header-inner,
-  html body:not(.subpage-body):not(.detail-body) .site-header.is-compact .header-inner {
-    min-height: 68px !important;
-  }
-
-  html body.subpage-body .site-header.subpage-header .brand-mark.has-logo,
-  html body.detail-body .site-header.detail-header .brand-mark.has-logo {
-    flex-basis: clamp(92px, 5.4vw, 116px);
-    width: clamp(92px, 5.4vw, 116px);
-    height: clamp(92px, 5.4vw, 116px);
-  }
-}
-
-@media (max-width: 1200px) {
-  html body.subpage-body .site-header.subpage-header .header-inner,
-  html body.subpage-body .site-header.subpage-header.is-compact .header-inner,
-  html body.detail-body .site-header.detail-header .header-inner,
-  html body.detail-body .site-header.detail-header.is-compact .header-inner,
-  html body:not(.subpage-body):not(.detail-body) .site-header .header-inner {
-    width: calc(100% - 40px) !important;
-    min-height: 78px !important;
-  }
-
-  html body.subpage-body .site-header.subpage-header.is-compact .header-inner,
-  html body.detail-body .site-header.detail-header.is-compact .header-inner,
-  html body:not(.subpage-body):not(.detail-body) .site-header.is-compact .header-inner {
-    min-height: 64px !important;
-  }
-
-  html body.subpage-body .site-header.subpage-header .main-nav,
-  html body.subpage-body .site-header.subpage-header .subpage-nav,
-  html body.detail-body .site-header.detail-header .main-nav {
-    position: absolute;
-    z-index: 120;
-    top: calc(100% + 6px);
-    inset-inline: 12px;
-    display: none;
-    max-width: none;
-    max-height: calc(100dvh - 96px);
-    overflow: auto;
-    align-items: stretch;
-    flex-direction: column;
-    gap: 0;
-    padding: 12px 16px 16px;
-    border: 1px solid rgba(255, 218, 109, .28) !important;
-    border-radius: 14px !important;
-    background: #123b29 !important;
-    box-shadow: 0 18px 42px rgba(7, 30, 20, .35) !important;
-    backdrop-filter: none !important;
-    -webkit-backdrop-filter: none !important;
-  }
-
-  html body.subpage-body .site-header.subpage-header .main-nav.is-open,
-  html body.subpage-body .site-header.subpage-header .subpage-nav.is-open,
-  html body.detail-body .site-header.detail-header .main-nav.is-open {
-    display: flex;
-  }
-
-  html body.subpage-body .site-header.subpage-header .subpage-menu-toggle,
-  html body.detail-body .site-header.detail-header .menu-toggle {
-    display: block;
-  }
-}
-
-@media (max-width: 700px) {
-  html body.subpage-body .site-header.subpage-header .header-inner,
-  html body.subpage-body .site-header.subpage-header.is-compact .header-inner,
-  html body.detail-body .site-header.detail-header .header-inner,
-  html body.detail-body .site-header.detail-header.is-compact .header-inner,
-  html body:not(.subpage-body):not(.detail-body) .site-header .header-inner {
-    width: calc(100% - 32px) !important;
-  }
-
-  html body.subpage-body .site-header.subpage-header .header-inner,
-  html body.detail-body .site-header.detail-header .header-inner,
-  html body:not(.subpage-body):not(.detail-body) .site-header .header-inner {
-    min-height: 72px !important;
-  }
-
-  html body.subpage-body .site-header.subpage-header.is-compact .header-inner,
-  html body.detail-body .site-header.detail-header.is-compact .header-inner,
-  html body:not(.subpage-body):not(.detail-body) .site-header.is-compact .header-inner {
-    min-height: 60px !important;
-  }
-
-  html body.subpage-body .site-header.subpage-header .header-utility,
-  html body.detail-body .site-header.detail-header .header-utility,
-  html body:not(.subpage-body):not(.detail-body) .site-header .header-utility,
-  html body.subpage-body .site-header.subpage-header .header-utility-inner,
-  html body.detail-body .site-header.detail-header .header-utility-inner,
-  html body:not(.subpage-body):not(.detail-body) .site-header .header-utility-inner {
-    min-height: 30px;
-  }
-}
-
-/* Apply the homepage header frame and two visual states to every internal page. */
-html body:is(.subpage-body, .detail-body) .site-header:not(.is-compact) {
+/* One header contract for the homepage, section pages, and detail pages. */
+html body #siteHeader {
   position: fixed !important;
-  top: 0 !important;
-  inset-inline: 0 !important;
+  inset: 0 0 auto !important;
   z-index: 100 !important;
-  background: #fff !important;
-  background-color: #fff !important;
-  background-image: none !important;
+  display: block !important;
+  min-height: 0 !important;
   border: 0 !important;
+  background: #fff !important;
   box-shadow: 0 6px 20px rgba(23, 61, 44, .08) !important;
   backdrop-filter: none !important;
   -webkit-backdrop-filter: none !important;
+  transition: background-color .22s ease, box-shadow .22s ease !important;
 }
 
-html body:is(.subpage-body, .detail-body) .site-header.is-compact {
-  background: #174b31 !important;
-  background-color: #174b31 !important;
-  background-image: none !important;
+html body #siteHeader .header-utility {
+  display: block !important;
+  min-height: 38px !important;
+  height: auto !important;
+  overflow: hidden !important;
   border: 0 !important;
-  box-shadow: none !important;
-  backdrop-filter: none !important;
-  -webkit-backdrop-filter: none !important;
-}
-
-html body:is(.subpage-body, .detail-body) .site-header .header-utility {
-  min-height: 34px !important;
   background: #173d2c !important;
-  background-color: #173d2c !important;
-  background-image: none !important;
-  border: 0 !important;
   box-shadow: none !important;
-  backdrop-filter: none !important;
-  -webkit-backdrop-filter: none !important;
+  opacity: 1 !important;
+  visibility: visible !important;
+  transition: min-height .22s ease, height .22s ease, opacity .18s ease !important;
 }
 
-html body:is(.subpage-body, .detail-body) .site-header .header-utility-inner {
-  min-height: 34px !important;
-  padding-inline: 16px !important;
+html body #siteHeader .header-utility-inner {
+  display: flex !important;
+  align-items: center !important;
+  justify-content: space-between !important;
+  gap: 20px !important;
+  width: min(1280px, calc(100% - 56px)) !important;
+  min-height: 38px !important;
+  margin-inline: auto !important;
+  padding: 0 !important;
   border: 0 !important;
   border-radius: 0 !important;
   background: transparent !important;
@@ -301,72 +43,86 @@ html body:is(.subpage-body, .detail-body) .site-header .header-utility-inner {
   -webkit-backdrop-filter: none !important;
 }
 
-html body:is(.subpage-body, .detail-body) .site-header .header-utility-links a {
-  color: #f3f5ef !important;
+html body #siteHeader .header-utility-links,
+html body #siteHeader .header-utility-actions {
+  display: flex !important;
+  align-items: center !important;
+  gap: 22px !important;
 }
 
-html body:is(.subpage-body, .detail-body) .site-header .header-utility-links a:hover {
+html body #siteHeader .header-utility-links a {
+  margin: 0 !important;
+  color: #f3f5ef !important;
+  font-size: 11px !important;
+  font-weight: 600 !important;
+  text-shadow: none !important;
+}
+
+html body #siteHeader .header-utility-links a:hover {
   color: #ffda6d !important;
 }
 
-html body:is(.subpage-body, .detail-body) .site-header .header-utility .language-toggle {
+html body #siteHeader .header-utility .language-toggle {
   min-height: 28px !important;
-  padding: 3px 9px !important;
+  padding: 4px 14px !important;
   border: 1px solid rgba(255, 255, 255, .35) !important;
-  border-radius: 5px !important;
+  border-radius: 8px !important;
   background: rgba(255, 255, 255, .1) !important;
   color: #fff !important;
   font-size: 10px !important;
+  font-weight: 700 !important;
+  text-shadow: none !important;
 }
 
-html body:is(.subpage-body, .detail-body) .site-header .header-inner {
+html body #siteHeader .header-utility .language-toggle:hover {
+  border-color: #ffda6d !important;
+  background: rgba(255, 218, 109, .18) !important;
+  color: #ffda6d !important;
+}
+
+html body #siteHeader .header-inner {
+  position: relative !important;
+  display: flex !important;
+  align-items: center !important;
+  justify-content: space-between !important;
+  flex-flow: row nowrap !important;
+  gap: 24px !important;
   width: min(1280px, calc(100% - 56px)) !important;
   max-width: 1280px !important;
   min-height: 92px !important;
   margin: 0 auto !important;
-  padding-inline: 0 !important;
+  padding: 0 !important;
   border: 0 !important;
   border-radius: 0 !important;
-  background: transparent !important;
+  background: #fff !important;
   background-image: none !important;
   box-shadow: none !important;
   backdrop-filter: none !important;
   -webkit-backdrop-filter: none !important;
+  transition: min-height .22s ease, background-color .22s ease !important;
 }
 
-html body:is(.subpage-body, .detail-body) .site-header.is-compact .header-inner {
-  min-height: 68px !important;
-  background: #174b31 !important;
-  background-color: #174b31 !important;
-}
-
-html body:is(.subpage-body, .detail-body) .site-header .header-inner::after {
+html body #siteHeader .header-inner::after {
   display: none !important;
   content: none !important;
 }
 
-html body:is(.subpage-body, .detail-body) .site-header .brand-mark.has-logo,
-html body:is(.subpage-body, .detail-body) .site-header.is-compact .brand-mark.has-logo {
-  flex: 0 0 72px !important;
-  width: 72px !important;
-  height: 72px !important;
-  overflow: visible !important;
-  border: 0 !important;
-  border-radius: 0 !important;
-  background: transparent !important;
-  box-shadow: none !important;
+html body #siteHeader .brand {
+  display: flex !important;
+  align-items: center !important;
+  flex: 1 1 auto !important;
+  gap: 12px !important;
+  min-width: 0 !important;
+  max-width: 100% !important;
 }
 
-html body:is(.subpage-body, .detail-body) .site-header.is-compact .brand-mark.has-logo {
-  flex-basis: 56px !important;
-  width: 56px !important;
-  height: 56px !important;
-}
-
-html body:is(.subpage-body, .detail-body) .site-header .brand-mark.has-logo img {
+html body #siteHeader .brand-mark.has-logo,
+html body #siteHeader .brand-mark.has-logo img {
   display: block !important;
-  width: 100% !important;
-  height: 100% !important;
+  flex: 0 0 104px !important;
+  width: 104px !important;
+  height: 104px !important;
+  overflow: visible !important;
   border: 0 !important;
   border-radius: 0 !important;
   background: transparent !important;
@@ -374,128 +130,182 @@ html body:is(.subpage-body, .detail-body) .site-header .brand-mark.has-logo img 
   object-fit: contain !important;
 }
 
-html body:is(.subpage-body, .detail-body) .site-header:not(.is-compact) :is(.brand-name, .nav-link) {
-  color: #1d3d2b !important;
-  text-shadow: none !important;
-}
-
-html body:is(.subpage-body, .detail-body) .site-header .brand-name {
+html body #siteHeader .brand-name {
+  display: block !important;
+  flex: 1 1 auto !important;
   min-width: 0 !important;
   max-width: 100% !important;
+  color: #1d3d2b !important;
   font-size: 13px !important;
   font-weight: 700 !important;
   line-height: 1.45 !important;
+  text-shadow: none !important;
   white-space: nowrap !important;
 }
 
-html body:is(.subpage-body, .detail-body) .site-header.is-compact :is(.brand-name, .nav-link, .language-toggle) {
-  color: #f3f5ef !important;
-  text-shadow: none !important;
+html body #siteHeader .main-nav {
+  position: static !important;
+  display: flex !important;
+  align-items: center !important;
+  flex: 0 0 auto !important;
+  gap: clamp(12px, 1.8vw, 25px) !important;
+  max-width: none !important;
+  max-height: none !important;
+  overflow: visible !important;
+  padding: 0 !important;
+  border: 0 !important;
+  border-radius: 0 !important;
+  background: transparent !important;
+  box-shadow: none !important;
 }
 
-html body:is(.subpage-body, .detail-body) .site-header .nav-link {
+html body #siteHeader .nav-link {
+  display: inline-flex !important;
+  align-items: center !important;
+  width: auto !important;
   padding: 11px 0 !important;
   border: 0 !important;
   border-radius: 0 !important;
   background: transparent !important;
+  color: #1d3d2b !important;
   font-size: 12px !important;
   font-weight: 500 !important;
+  line-height: 1.5 !important;
+  text-align: start !important;
+  text-shadow: none !important;
+  white-space: nowrap !important;
 }
 
-html body:is(.subpage-body, .detail-body) .site-header .nav-link:hover,
-html body:is(.subpage-body, .detail-body) .site-header .nav-link.is-current {
+html body #siteHeader .nav-link:hover,
+html body #siteHeader .nav-link.is-current {
   color: #1c743a !important;
   background: rgba(23, 61, 44, .06) !important;
 }
 
-html body:is(.subpage-body, .detail-body) .site-header.is-compact .nav-link:hover,
-html body:is(.subpage-body, .detail-body) .site-header.is-compact .nav-link.is-current {
-  color: #ffda6d !important;
-  background: transparent !important;
-}
-
-html body:is(.subpage-body, .detail-body) .site-header .nav-cta {
-  border: 1px solid #ffda6d !important;
+html body #siteHeader .nav-cta {
+  display: inline-flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  min-height: 0 !important;
+  margin: 0 !important;
+  padding: 10px 15px !important;
+  border: 0 !important;
   border-radius: 9px !important;
   background: #ffda6d !important;
   color: #173d2c !important;
+  font-size: 11px !important;
+  font-weight: 700 !important;
+  white-space: nowrap !important;
 }
 
-html body:is(.subpage-body, .detail-body) .site-header .language-toggle {
-  border-color: #d7ded4 !important;
+html body #siteHeader .nav-cta:hover {
+  background: #f1cb57 !important;
+}
+
+html body #siteHeader .menu-toggle {
+  display: none !important;
+  flex: 0 0 auto !important;
+  width: 44px !important;
+  height: 44px !important;
+  padding: 10px !important;
+  border: 1px solid #d7ded4 !important;
+  border-radius: 10px !important;
   background: #fff !important;
-  color: #1d3d2b !important;
+  cursor: pointer !important;
 }
 
-html body:is(.subpage-body, .detail-body) .site-header:not(.is-compact) .menu-toggle {
-  border-color: #d7ded4 !important;
-  background: #fff !important;
-}
-
-html body:is(.subpage-body, .detail-body) .site-header:not(.is-compact) .menu-toggle span {
+html body #siteHeader .menu-toggle span {
+  display: block !important;
+  width: 20px !important;
+  height: 2px !important;
+  margin: 4px auto !important;
   background: #1d3d2b !important;
 }
 
-html body:is(.subpage-body, .detail-body) .site-header.is-compact .menu-toggle {
-  border-color: rgba(255, 255, 255, .5) !important;
-  background: rgba(255, 255, 255, .07) !important;
+html body #siteHeader.is-compact {
+  background: #174b31 !important;
+  box-shadow: none !important;
 }
 
-html body:is(.subpage-body, .detail-body) .site-header.is-compact .menu-toggle span {
-  background: #fff !important;
-}
-
-html body:is(.subpage-body, .detail-body) .site-header.is-compact .header-utility {
+html body #siteHeader.is-compact .header-utility {
   min-height: 0 !important;
   height: 0 !important;
   opacity: 0 !important;
   visibility: hidden !important;
 }
 
+html body #siteHeader.is-compact .header-inner {
+  min-height: 68px !important;
+  background: #174b31 !important;
+  background-image: none !important;
+}
+
+html body #siteHeader.is-compact .brand-mark.has-logo,
+html body #siteHeader.is-compact .brand-mark.has-logo img {
+  flex-basis: 62px !important;
+  width: 62px !important;
+  height: 62px !important;
+}
+
+html body #siteHeader.is-compact .brand-name,
+html body #siteHeader.is-compact .nav-link {
+  color: #f3f5ef !important;
+}
+
+html body #siteHeader.is-compact .nav-link:hover,
+html body #siteHeader.is-compact .nav-link.is-current {
+  color: #ffda6d !important;
+  background: transparent !important;
+}
+
+html body #siteHeader.is-compact .menu-toggle {
+  border-color: rgba(255, 255, 255, .5) !important;
+  background: rgba(255, 255, 255, .07) !important;
+}
+
+html body #siteHeader.is-compact .menu-toggle span {
+  background: #fff !important;
+}
+
 @media (max-width: 1200px) {
-  html body:is(.subpage-body, .detail-body) .site-header .header-inner,
-  html body:is(.subpage-body, .detail-body) .site-header.is-compact .header-inner {
+  html body #siteHeader .header-inner {
     width: calc(100% - 40px) !important;
     min-height: 78px !important;
   }
 
-  html body:is(.subpage-body, .detail-body) .site-header.is-compact .header-inner {
+  html body #siteHeader.is-compact .header-inner {
     min-height: 64px !important;
   }
 
-  html body:is(.subpage-body, .detail-body) .site-header .brand-mark.has-logo {
-    flex-basis: 64px !important;
-    width: 64px !important;
-    height: 64px !important;
+  html body #siteHeader .brand-mark.has-logo,
+  html body #siteHeader .brand-mark.has-logo img {
+    flex-basis: 84px !important;
+    width: 84px !important;
+    height: 84px !important;
   }
 
-  html body:is(.subpage-body, .detail-body) .site-header.is-compact .brand-mark.has-logo {
-    flex-basis: 52px !important;
-    width: 52px !important;
-    height: 52px !important;
+  html body #siteHeader.is-compact .brand-mark.has-logo,
+  html body #siteHeader.is-compact .brand-mark.has-logo img {
+    flex-basis: 62px !important;
+    width: 62px !important;
+    height: 62px !important;
   }
 
-  html body:is(.subpage-body, .detail-body) .site-header .menu-toggle {
+  html body #siteHeader .menu-toggle {
     display: block !important;
-    flex: 0 0 auto !important;
   }
 
-  html[lang="en"] body:is(.subpage-body, .detail-body) .site-header .brand-name {
-    width: clamp(200px, 28vw, 320px) !important;
-    max-width: calc(100vw - 180px) !important;
-  }
-
-  html body:is(.subpage-body, .detail-body) .site-header .main-nav {
+  html body #siteHeader .main-nav {
     position: absolute !important;
     z-index: 120 !important;
     top: calc(100% + 8px) !important;
     inset-inline: 0 !important;
     display: none !important;
-    max-height: calc(100dvh - 96px) !important;
-    overflow: auto !important;
     align-items: stretch !important;
     flex-direction: column !important;
     gap: 0 !important;
+    max-height: calc(100dvh - 96px) !important;
+    overflow: auto !important;
     padding: 12px 20px 18px !important;
     border: 1px solid rgba(255, 255, 255, .18) !important;
     border-radius: 16px !important;
@@ -503,11 +313,12 @@ html body:is(.subpage-body, .detail-body) .site-header.is-compact .header-utilit
     box-shadow: 0 18px 42px rgba(7, 30, 20, .35) !important;
   }
 
-  html body:is(.subpage-body, .detail-body) .site-header .main-nav.is-open {
+  html body #siteHeader .main-nav.is-open {
     display: flex !important;
   }
 
-  html body:is(.subpage-body, .detail-body) .site-header .main-nav .nav-link {
+  html body #siteHeader .main-nav .nav-link {
+    display: flex !important;
     width: 100% !important;
     padding: 12px 0 !important;
     border-bottom: 1px solid rgba(255, 255, 255, .14) !important;
@@ -515,61 +326,97 @@ html body:is(.subpage-body, .detail-body) .site-header.is-compact .header-utilit
     text-align: start !important;
   }
 
-  html body:is(.subpage-body, .detail-body) .site-header .main-nav .nav-cta {
-    justify-content: center !important;
+  html body #siteHeader .main-nav .nav-link:hover,
+  html body #siteHeader .main-nav .nav-link.is-current {
+    color: #ffda6d !important;
+    background: transparent !important;
+  }
+
+  html body #siteHeader .main-nav .nav-cta {
+    width: 100% !important;
     margin-top: 10px !important;
   }
 }
 
 @media (max-width: 700px) {
-  html body:is(.subpage-body, .detail-body) .site-header .header-inner,
-  html body:is(.subpage-body, .detail-body) .site-header.is-compact .header-inner {
-    width: 100% !important;
-    margin-inline: 0 !important;
-    padding-inline: 20px !important;
-  }
-
-  html body:is(.subpage-body, .detail-body) .site-header .header-utility,
-  html body:is(.subpage-body, .detail-body) .site-header .header-utility-inner {
-    min-height: 30px !important;
-  }
-
-  html body:is(.subpage-body, .detail-body) .site-header .header-utility-inner {
+  html body #siteHeader .header-inner {
     width: calc(100% - 32px) !important;
-  }
-
-  html body:is(.subpage-body, .detail-body) .site-header .header-inner {
     min-height: 72px !important;
   }
 
-  html body:is(.subpage-body, .detail-body) .site-header.is-compact .header-inner {
+  html body #siteHeader.is-compact .header-inner {
     min-height: 60px !important;
   }
 
-  html[lang="en"] body:is(.subpage-body, .detail-body) .site-header .brand-name {
-    width: clamp(168px, 42vw, 220px) !important;
-    max-width: calc(100vw - 142px) !important;
+  html body #siteHeader .header-utility-inner {
+    width: calc(100% - 32px) !important;
   }
 
-  html body:is(.subpage-body, .detail-body) .site-header .brand-name {
+  html body #siteHeader .header-utility-links,
+  html body #siteHeader .header-utility-actions {
+    gap: 14px !important;
+  }
+
+  html body #siteHeader .header-utility-links a {
     font-size: 10px !important;
-    line-height: 1.35 !important;
   }
 
-  html body:is(.subpage-body, .detail-body) .site-header.is-compact .brand-mark.has-logo {
+  html body #siteHeader .brand {
+    gap: 8px !important;
+  }
+
+  html body #siteHeader .brand-mark.has-logo,
+  html body #siteHeader .brand-mark.has-logo img {
+    flex-basis: 70px !important;
+    width: 70px !important;
+    height: 70px !important;
+  }
+
+  html body #siteHeader.is-compact .brand-mark.has-logo,
+  html body #siteHeader.is-compact .brand-mark.has-logo img {
     flex-basis: 58px !important;
     width: 58px !important;
     height: 58px !important;
   }
 
-  html body:is(.subpage-body, .detail-body) .site-header .main-nav {
-    inset-inline: 12px !important;
+  html body #siteHeader .brand-name {
+    max-width: calc(100vw - 126px) !important;
+    font-size: 10px !important;
+    line-height: 1.35 !important;
+    letter-spacing: -.01em !important;
+  }
+
+  html[lang="en"] body #siteHeader .brand-name {
+    width: clamp(165px, 42vw, 220px) !important;
+    max-width: calc(100vw - 132px) !important;
+    font-size: 9px !important;
+    letter-spacing: -.035em !important;
+  }
+
+  html body #siteHeader .main-nav {
+    inset-inline: 0 !important;
   }
 }
 
 @media (max-width: 360px) {
-  html[lang="en"] body:is(.subpage-body, .detail-body) .site-header .brand-name {
+  html body #siteHeader .brand-mark.has-logo,
+  html body #siteHeader .brand-mark.has-logo img {
+    flex-basis: 62px !important;
+    width: 62px !important;
+    height: 62px !important;
+  }
+
+  html[lang="en"] body #siteHeader .brand-name {
     width: 158px !important;
-    max-width: calc(100vw - 126px) !important;
+    max-width: calc(100vw - 116px) !important;
+    font-size: 8px !important;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html body #siteHeader,
+  html body #siteHeader .header-inner,
+  html body #siteHeader .header-utility {
+    transition: none !important;
   }
 }

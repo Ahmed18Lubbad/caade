@@ -1,12 +1,13 @@
 // Adjust the fixed header background as the visitor scrolls down the page.
 (() => {
-  const header = document.querySelector('.site-header');
-  const headerSurface = header?.querySelector('.header-inner');
-  if (!header || !headerSurface) return;
-
   let framePending = false;
   const updateHeader = () => {
     framePending = false;
+    // LegacyPage replaces the header markup during client-side navigation, so
+    // always look up the active header instead of retaining a detached node.
+    const header = document.querySelector('.site-header');
+    const headerSurface = header?.querySelector('.header-inner');
+    if (!header || !headerSurface) return;
     const isCompact = window.scrollY > 24;
     header.classList.toggle('is-compact', isCompact);
     headerSurface.style.setProperty('background-color', isCompact ? '#174b31' : '#fff', 'important');
