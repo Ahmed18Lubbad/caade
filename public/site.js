@@ -263,6 +263,11 @@ function uniqueItemsByImage(items) {
   });
 }
 
+function projectSequenceNumber(item, fallback = Number.MAX_SAFE_INTEGER) {
+  const suffix = String(item?.id || '').match(/(\d+)$/)?.[1];
+  return suffix ? Number(suffix) : fallback;
+}
+
 function make(tag, className = '', text = '') {
   const node = document.createElement(tag);
   if (className) node.className = className;
@@ -809,7 +814,9 @@ function renderProjects() {
   if (toolbar) toolbar.hidden = false;
   const stack = make('div', 'project-stack');
   const list = make('div', 'project-list');
-  let filtered = siteData.projects.slice().sort((left, right) => dateValue(right.date) - dateValue(left.date));
+  let filtered = siteData.projects.slice().sort((left, right) =>
+    projectSequenceNumber(left) - projectSequenceNumber(right) || dateValue(right.date) - dateValue(left.date)
+  );
   if (toolbar) {
     const categories = new Map();
     const years = new Set();
@@ -833,14 +840,15 @@ function renderProjects() {
   const usedProjectImages = new Set();
   projectItems.forEach((item, index) => {
     const card = make('article', 'project-card project-featured-card');
-    card.dataset.index = String(index + 1);
+    const projectNumber = projectSequenceNumber(item, index + 1);
+    card.dataset.index = String(projectNumber);
     if (index < stackedProjectCount) {
       card.classList.add('is-stacked-project');
       const stackIndex = Math.min(index, stackedProjectCount - 2);
       card.style.setProperty('--stack-top', `${98 + stackIndex * 12}px`);
       card.style.zIndex = String(index + 1);
     }
-    const number = make('span', 'project-card-number', String(index + 1).padStart(2, '0'));
+    const number = make('span', 'project-card-number', String(projectNumber).padStart(2, '0'));
     number.setAttribute('aria-hidden', 'true');
     card.append(number);
     let imageSrc = safeImage(item.image);

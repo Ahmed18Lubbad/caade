@@ -270,15 +270,22 @@ function renderProjects() {
   // Reuse the homepage project grid layout so the stack and card widths stay identical.
   grid.id='projectGrid';
   const stack=node('div','project-stack');
-  const projects=[...(data.projects||[])].sort((a,b)=>String(b.date||'').localeCompare(String(a.date||'')));
+  const projectSequenceNumber = (id, fallback = Number.MAX_SAFE_INTEGER) => {
+    const suffix = String(id || '').match(/(\d+)$/)?.[1];
+    return suffix ? Number(suffix) : fallback;
+  };
+  const projects=[...(data.projects||[])].sort((a,b)=>
+    projectSequenceNumber(a.id)-projectSequenceNumber(b.id)||String(a.date||'').localeCompare(String(b.date||''))
+  );
   projects.forEach((project,index)=>{
     const card=node('article','project-card project-featured-card');
-    card.dataset.index=String(index+1);
+    const projectNumber=projectSequenceNumber(project.id,index+1);
+    card.dataset.index=String(projectNumber);
     // Keep every subpage card in the same sticky stack motion as the homepage cards.
     card.classList.add('is-stacked-project');
     card.style.setProperty('--stack-top',`${98+index*12}px`);
     card.style.zIndex=String(index+1);
-    const number=node('span','project-card-number',String(index+1).padStart(2,'0'));
+    const number=node('span','project-card-number',String(projectNumber).padStart(2,'0'));
     number.setAttribute('aria-hidden','true');
     card.append(number);
 
