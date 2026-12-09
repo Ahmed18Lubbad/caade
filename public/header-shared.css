@@ -1,0 +1,255 @@
+/* Keep internal pages on the same header layout and light/dark states as the homepage. */
+html body:not(.subpage-body):not(.detail-body) .site-header:not(.is-compact):not(.subpage-header):not(.detail-header) .header-inner,
+html body:not(.subpage-body):not(.detail-body) .site-header.is-compact:not(.subpage-header):not(.detail-header) .header-inner,
+html body.subpage-body .site-header.subpage-header .header-inner,
+html body.subpage-body .site-header.subpage-header:not(.is-compact) .header-inner,
+html body.subpage-body .site-header.subpage-header.is-compact .header-inner,
+html body.detail-body .site-header.detail-header .header-inner,
+html body.detail-body .site-header.detail-header:not(.is-compact) .header-inner,
+html body.detail-body .site-header.detail-header.is-compact .header-inner {
+  position: relative;
+  width: min(1280px, calc(100% - 56px)) !important;
+  max-width: 1280px !important;
+  min-height: 92px !important;
+  margin: 6px auto 0 !important;
+  padding-inline: 0 !important;
+  border: 0 !important;
+  border-radius: 0 !important;
+  background-color: #fff !important;
+  background-image: none !important;
+  box-shadow: none !important;
+  backdrop-filter: none !important;
+  -webkit-backdrop-filter: none !important;
+}
+
+html body:not(.subpage-body):not(.detail-body) .site-header:not(.is-compact):not(.subpage-header):not(.detail-header) .header-inner::after,
+html body:not(.subpage-body):not(.detail-body) .site-header.is-compact:not(.subpage-header):not(.detail-header) .header-inner::after,
+html body.subpage-body .site-header.subpage-header .header-inner::after,
+html body.subpage-body .site-header.subpage-header.is-compact .header-inner::after,
+html body.detail-body .site-header.detail-header .header-inner::after,
+html body.detail-body .site-header.detail-header.is-compact .header-inner::after {
+  display: none !important;
+  content: none !important;
+}
+
+html body:not(.subpage-body):not(.detail-body) .site-header.is-compact:not(.subpage-header):not(.detail-header) .header-inner,
+html body.subpage-body .site-header.subpage-header.is-compact .header-inner,
+html body.detail-body .site-header.detail-header.is-compact .header-inner {
+  min-height: 68px !important;
+  margin-top: 0 !important;
+  background-color: #174b31 !important;
+}
+
+html body.subpage-body .site-header.subpage-header,
+html body.subpage-body .site-header.subpage-header:not(.is-compact),
+html body.detail-body .site-header.detail-header,
+html body.detail-body .site-header.detail-header:not(.is-compact),
+html body.subpage-body .site-header.subpage-header.is-compact,
+html body.detail-body .site-header.detail-header.is-compact,
+html body:not(.subpage-body):not(.detail-body) .site-header,
+html body:not(.subpage-body):not(.detail-body) .site-header.is-compact {
+  background: transparent !important;
+  box-shadow: none !important;
+  backdrop-filter: none !important;
+  -webkit-backdrop-filter: none !important;
+}
+
+html body.subpage-body .site-header.subpage-header .header-utility,
+html body.subpage-body .site-header.subpage-header:not(.is-compact) .header-utility,
+html body.detail-body .site-header.detail-header .header-utility,
+html body.detail-body .site-header.detail-header:not(.is-compact) .header-utility,
+html body:not(.subpage-body):not(.detail-body) .site-header .header-utility {
+  background: #173d2c !important;
+  background-image: none !important;
+  border: 0 !important;
+  box-shadow: none !important;
+  backdrop-filter: none !important;
+  -webkit-backdrop-filter: none !important;
+}
+
+html body.subpage-body .site-header.subpage-header .header-utility-inner,
+html body.detail-body .site-header.detail-header .header-utility-inner,
+html body:not(.subpage-body):not(.detail-body) .site-header .header-utility-inner {
+  min-height: 38px;
+  padding-inline: 4px;
+  border: 0;
+  border-radius: 0;
+  background: transparent;
+  box-shadow: none;
+  backdrop-filter: none;
+  -webkit-backdrop-filter: none;
+}
+
+.site-header.is-compact .header-utility {
+  min-height: 0;
+  height: 0;
+  border: 0 !important;
+  opacity: 0;
+  visibility: hidden;
+}
+
+html body.subpage-body .site-header.subpage-header:not(.is-compact) .brand-name,
+html body.subpage-body .site-header.subpage-header:not(.is-compact) .subpage-nav > a,
+html body.subpage-body .site-header.subpage-header:not(.is-compact) .subpage-nav-dropdown > summary,
+html body.detail-body .site-header.detail-header:not(.is-compact) .brand-name,
+html body.detail-body .site-header.detail-header:not(.is-compact) .nav-link,
+html body.detail-body .site-header.detail-header:not(.is-compact) .nav-dropdown > summary,
+html body:not(.subpage-body):not(.detail-body) .site-header:not(.is-compact) .brand-name,
+html body:not(.subpage-body):not(.detail-body) .site-header:not(.is-compact) .nav-link,
+html body:not(.subpage-body):not(.detail-body) .site-header:not(.is-compact) .nav-dropdown > summary {
+  color: #244532 !important;
+  text-shadow: none !important;
+}
+
+html body.subpage-body .site-header.subpage-header.is-compact .brand-name,
+html body.subpage-body .site-header.subpage-header.is-compact .subpage-nav > a,
+html body.subpage-body .site-header.subpage-header.is-compact .subpage-nav-dropdown > summary,
+html body.detail-body .site-header.detail-header.is-compact .brand-name,
+html body.detail-body .site-header.detail-header.is-compact .nav-link,
+html body.detail-body .site-header.detail-header.is-compact .nav-dropdown > summary,
+html body:not(.subpage-body):not(.detail-body) .site-header.is-compact .brand-name,
+html body:not(.subpage-body):not(.detail-body) .site-header.is-compact .nav-link,
+html body:not(.subpage-body):not(.detail-body) .site-header.is-compact .nav-dropdown > summary {
+  color: #f3f5ef !important;
+  text-shadow: none !important;
+}
+
+html body.subpage-body .site-header.subpage-header .brand-mark.has-logo,
+html body.detail-body .site-header.detail-header .brand-mark.has-logo {
+  flex: 0 0 72px;
+  width: 72px;
+  height: 72px;
+  background: transparent !important;
+  border: 0 !important;
+  box-shadow: none !important;
+}
+
+html body.subpage-body .site-header.subpage-header .brand-mark.has-logo img,
+html body.detail-body .site-header.detail-header .brand-mark.has-logo img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+}
+
+html body.subpage-body .site-header.subpage-header .subpage-nav,
+html body.detail-body .site-header.detail-header .main-nav {
+  align-items: center;
+  gap: clamp(8px, .8vw, 14px);
+}
+
+html body.subpage-body .site-header.subpage-header .subpage-nav > a,
+html body.subpage-body .site-header.subpage-header .subpage-nav-dropdown > summary,
+html body.detail-body .site-header.detail-header .nav-link {
+  padding: 10px 12px;
+  border-radius: 0;
+  font-size: 12px;
+  font-weight: 500;
+}
+
+@media (min-width: 1600px) {
+  html body.subpage-body .site-header.subpage-header .header-inner,
+  html body.subpage-body .site-header.subpage-header.is-compact .header-inner,
+  html body.detail-body .site-header.detail-header .header-inner,
+  html body.detail-body .site-header.detail-header.is-compact .header-inner,
+  html body:not(.subpage-body):not(.detail-body) .site-header .header-inner {
+    width: min(86vw, 1780px) !important;
+    max-width: 1780px !important;
+    min-height: clamp(104px, 6vw, 124px) !important;
+  }
+
+  html body.subpage-body .site-header.subpage-header.is-compact .header-inner,
+  html body.detail-body .site-header.detail-header.is-compact .header-inner,
+  html body:not(.subpage-body):not(.detail-body) .site-header.is-compact .header-inner {
+    min-height: 68px !important;
+  }
+
+  html body.subpage-body .site-header.subpage-header .brand-mark.has-logo,
+  html body.detail-body .site-header.detail-header .brand-mark.has-logo {
+    flex-basis: clamp(92px, 5.4vw, 116px);
+    width: clamp(92px, 5.4vw, 116px);
+    height: clamp(92px, 5.4vw, 116px);
+  }
+}
+
+@media (max-width: 1200px) {
+  html body.subpage-body .site-header.subpage-header .header-inner,
+  html body.subpage-body .site-header.subpage-header.is-compact .header-inner,
+  html body.detail-body .site-header.detail-header .header-inner,
+  html body.detail-body .site-header.detail-header.is-compact .header-inner,
+  html body:not(.subpage-body):not(.detail-body) .site-header .header-inner {
+    width: calc(100% - 40px) !important;
+    min-height: 78px !important;
+  }
+
+  html body.subpage-body .site-header.subpage-header.is-compact .header-inner,
+  html body.detail-body .site-header.detail-header.is-compact .header-inner,
+  html body:not(.subpage-body):not(.detail-body) .site-header.is-compact .header-inner {
+    min-height: 64px !important;
+  }
+
+  html body.subpage-body .site-header.subpage-header .main-nav,
+  html body.subpage-body .site-header.subpage-header .subpage-nav,
+  html body.detail-body .site-header.detail-header .main-nav {
+    position: absolute;
+    z-index: 120;
+    top: calc(100% + 6px);
+    inset-inline: 12px;
+    display: none;
+    max-width: none;
+    max-height: calc(100dvh - 96px);
+    overflow: auto;
+    align-items: stretch;
+    flex-direction: column;
+    gap: 0;
+    padding: 12px 16px 16px;
+    border: 1px solid rgba(255, 218, 109, .28) !important;
+    border-radius: 14px !important;
+    background: #123b29 !important;
+    box-shadow: 0 18px 42px rgba(7, 30, 20, .35) !important;
+    backdrop-filter: none !important;
+    -webkit-backdrop-filter: none !important;
+  }
+
+  html body.subpage-body .site-header.subpage-header .main-nav.is-open,
+  html body.subpage-body .site-header.subpage-header .subpage-nav.is-open,
+  html body.detail-body .site-header.detail-header .main-nav.is-open {
+    display: flex;
+  }
+
+  html body.subpage-body .site-header.subpage-header .subpage-menu-toggle,
+  html body.detail-body .site-header.detail-header .menu-toggle {
+    display: block;
+  }
+}
+
+@media (max-width: 700px) {
+  html body.subpage-body .site-header.subpage-header .header-inner,
+  html body.subpage-body .site-header.subpage-header.is-compact .header-inner,
+  html body.detail-body .site-header.detail-header .header-inner,
+  html body.detail-body .site-header.detail-header.is-compact .header-inner,
+  html body:not(.subpage-body):not(.detail-body) .site-header .header-inner {
+    width: calc(100% - 32px) !important;
+  }
+
+  html body.subpage-body .site-header.subpage-header .header-inner,
+  html body.detail-body .site-header.detail-header .header-inner,
+  html body:not(.subpage-body):not(.detail-body) .site-header .header-inner {
+    min-height: 72px !important;
+  }
+
+  html body.subpage-body .site-header.subpage-header.is-compact .header-inner,
+  html body.detail-body .site-header.detail-header.is-compact .header-inner,
+  html body:not(.subpage-body):not(.detail-body) .site-header.is-compact .header-inner {
+    min-height: 60px !important;
+  }
+
+  html body.subpage-body .site-header.subpage-header .header-utility,
+  html body.detail-body .site-header.detail-header .header-utility,
+  html body:not(.subpage-body):not(.detail-body) .site-header .header-utility,
+  html body.subpage-body .site-header.subpage-header .header-utility-inner,
+  html body.detail-body .site-header.detail-header .header-utility-inner,
+  html body:not(.subpage-body):not(.detail-body) .site-header .header-utility-inner {
+    min-height: 30px;
+  }
+}
