@@ -74,7 +74,7 @@ export default async function RootLayout({ children }) {
         <link rel="preconnect" href="https://fonts.gstatic.com" crossOrigin="anonymous" />
         <link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@400;500;600;700&display=swap" rel="stylesheet" />
         <link rel="stylesheet" href="/site.css?v=support-overlay-two-rows-20261208" />
-        <link rel="stylesheet" href="/subpage.css?v=leadership-centered-20261209" />
+        <link rel="stylesheet" href="/subpage.css?v=board-final-row-centered-20261209" />
       </head>
       <body>
         {/* Site content travels with the page; the legacy scripts read it from here. */}

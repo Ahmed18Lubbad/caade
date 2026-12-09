@@ -1479,11 +1479,25 @@ main .subpage-content { background-color: transparent !important; }
 #pageContent > .leadership-section .board-profile-caption p {
   text-align: center;
 }
+#pageContent > .leadership-board-section > .board-profile-grid--final {
+  max-width: 760px;
+  grid-template-columns: repeat(3, minmax(0, 220px));
+  justify-content: center;
+  margin: clamp(20px, 3vw, 32px) auto 0;
+}
 
 @media (max-width: 700px) {
   #pageContent > .leadership-section > .board-profile-grid {
     grid-template-columns: repeat(2, minmax(0, 1fr));
     gap: 28px 14px;
+  }
+  #pageContent > .leadership-board-section > .board-profile-grid--final {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  #pageContent > .leadership-board-section > .board-profile-grid--final > :last-child:nth-child(odd) {
+    grid-column: 1 / -1;
+    justify-self: center;
+    width: min(50%, 220px);
   }
   #pageContent > .leadership-section > .oversight-profile-grid > :last-child:nth-child(odd) {
     grid-column: 1 / -1;
