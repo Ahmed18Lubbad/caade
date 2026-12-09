@@ -195,7 +195,7 @@ function boardInitialsNode(name) {
   return initials;
 }
 function renderBoard() {
-  const s=section(text('مجلس الإدارة','Board of Directors')); s.id='board';
+  const s=section(text('مجلس الإدارة','Board of Directors')); s.id='board'; s.classList.add('leadership-section','leadership-board-section');
   const grid=node('div','board-grid board-profile-grid');s.append(grid);
   (data.board||[]).forEach(member=>{
     const name=get(member,'name'), role=get(member,'role');
@@ -214,7 +214,7 @@ function renderBoard() {
     if(role) caption.append(node('p','',role));
     card.append(caption); grid.append(card);
   });
-  const os=section(text('لجنة الرقابة','Supervisory Committee'));const og=node('div','board-grid board-profile-grid oversight-profile-grid');os.append(og);
+  const os=section(text('لجنة الرقابة','Supervisory Committee'));os.classList.add('leadership-section','oversight-section');const og=node('div','board-grid board-profile-grid oversight-profile-grid');os.append(og);
   (data.oversightCommittee||[]).forEach(member=>{
     const name=get(member,'name'), role=get(member,'role');
     const card=node('article','board-card board-profile-card');

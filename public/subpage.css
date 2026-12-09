@@ -1418,3 +1418,79 @@ main .subpage-content { background-color: transparent !important; }
 #board .board-showcase-heading > div { width: min(100%, 760px); margin-inline: auto; text-align: center; }
 #board .board-showcase-heading h2,
 #board .board-showcase-heading p { width: 100%; margin-inline: auto; text-align: center; }
+
+/* Center both leadership sections and give oversight profiles the board's clean portrait style. */
+#pageContent > .leadership-section {
+  display: flex;
+  width: 100%;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+}
+#pageContent > .leadership-section > h2 {
+  width: min(100%, 760px);
+  margin: 0 auto 18px;
+  text-align: center;
+}
+#pageContent > .leadership-section > h2::after {
+  display: block;
+  width: 42px;
+  height: 2px;
+  margin: 8px auto 0;
+  border-radius: 3px;
+  background: linear-gradient(90deg, #bf9143 0 34%, #668a4f 34% 100%);
+  content: "";
+}
+#pageContent > .leadership-section > .board-profile-grid {
+  width: min(100%, 1040px);
+  margin: 8px auto 0;
+  justify-content: center;
+  justify-items: center;
+}
+#pageContent > .leadership-section > .oversight-profile-grid {
+  max-width: 760px;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+}
+#pageContent > .leadership-section .board-profile-card {
+  max-width: 220px;
+  align-items: center;
+  text-align: center;
+}
+#pageContent > .leadership-section .board-profile-card > .board-profile-image {
+  width: clamp(96px, 10vw, 114px);
+  padding: 0;
+  border: 0;
+  border-radius: 50%;
+  background: transparent;
+  box-shadow: none;
+  filter: drop-shadow(0 6px 14px rgba(23, 61, 44, .2));
+}
+#pageContent > .leadership-section .board-profile-card > .board-profile-initials {
+  background: linear-gradient(145deg, #f7f7ed, #e3eddd);
+  color: #315d39;
+}
+#pageContent > .leadership-section .board-profile-card:hover > .board-profile-image {
+  border: 0;
+  box-shadow: none;
+  filter: drop-shadow(0 10px 20px rgba(23, 61, 44, .24));
+}
+#pageContent > .leadership-section .board-profile-caption,
+#pageContent > .leadership-section .board-profile-caption h3,
+#pageContent > .leadership-section .board-profile-caption p {
+  text-align: center;
+}
+
+@media (max-width: 700px) {
+  #pageContent > .leadership-section > .board-profile-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 28px 14px;
+  }
+  #pageContent > .leadership-section > .oversight-profile-grid > :last-child:nth-child(odd) {
+    grid-column: 1 / -1;
+    justify-self: center;
+    width: min(50%, 220px);
+  }
+  #pageContent > .leadership-section .board-profile-card > .board-profile-image {
+    width: clamp(96px, 26vw, 118px);
+  }
+}
