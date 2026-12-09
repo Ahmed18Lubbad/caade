@@ -300,7 +300,7 @@ function renderProjects() {
     if(sdgBlock){const sdgList=sdgBlock.querySelector('.sdg-list');if(sdgList)copy.append(sdgList);}
     if(get(project,'description')) copy.append(node('p','project-card-description',get(project,'description')));
     const links=node('div','project-card-links');
-    const detail=node('a','detail-link',text('تفاصيل المشروع ←','Project details →'));detail.href=`/projects/${encodeURIComponent(project.id)}`;links.append(detail);
+    const detail=node('a','detail-link',text('تفاصيل المشروع ←','Project details →'));detail.href=`/${language}/detail/?collection=projects&id=${encodeURIComponent(project.id)}`;links.append(detail);
     const external=String(project.url||'').trim();
     if(/^https?:\/\//i.test(external)){const link=node('a','external-link',text('رابط خارجي ↗','External link ↗'));link.href=external;link.target='_blank';link.rel='noopener noreferrer';links.append(link);}
     copy.append(links);card.append(copy);
@@ -572,7 +572,7 @@ function render() {
 function populateSubpageNavMenus(){
   const groups={
     programs:(data.programs||[]).map(item=>({href:`/programs#${encodeURIComponent(item.id||'')}`,label:get(item,'title')})),
-    projects:(data.projects||[]).map(item=>({href:`/projects/${encodeURIComponent(item.id)}`,label:get(item,'title')})),
+    projects:(data.projects||[]).map(item=>({href:`/${language}/detail/?collection=projects&id=${encodeURIComponent(item.id)}`,label:get(item,'title')})),
   };
   Object.entries(groups).forEach(([key,items])=>document.querySelectorAll(`#subpageNav [data-menu-items="${key}"]`).forEach(panel=>{
     panel.querySelectorAll('.generated-menu-link').forEach(link=>link.remove());

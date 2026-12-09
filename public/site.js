@@ -887,7 +887,7 @@ function renderProjects() {
     if (localized(item, 'description')) copy.append(make('p', 'project-card-description', localized(item, 'description')));
     const links = make('div', 'project-card-links');
     const detail = make('a', 'detail-link', currentLanguage === 'en' ? 'Project details →' : 'تفاصيل المشروع ←');
-    detail.href = '/projects/' + encodeURIComponent(item.id);
+    detail.href = `/${currentLanguage}/detail/?collection=projects&id=${encodeURIComponent(item.id)}`;
     links.append(detail);
     const href = safeHref(item.url);
     if (href && /^https?:/i.test(href)) {
