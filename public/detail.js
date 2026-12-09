@@ -165,13 +165,15 @@ function renderDetail(item, profile = {}, data = {}) {
   container.append(element('a', 'detail-back', language === 'en' ? '← Back to website' : '← العودة إلى الموقع'));
   container.lastElementChild.href = `/${language}/#${isNews ? 'news' : 'projects'}`;
   const article = element('article', 'detail-article');
-  const projectImages = isNews ? [] : [item.image, ...(PROJECT_GALLERY_IMAGES[id] || []), ...(item.gallery || '').split(/\r?\n/)]
+  const detailImages = (isNews
+    ? (Array.isArray(item.images) && item.images.length ? item.images : [item.image])
+    : [item.image, ...(PROJECT_GALLERY_IMAGES[id] || []), ...(item.gallery || '').split(/\r?\n/)])
     .map(source => String(source || '').trim())
     .filter((source, index, sources) => (source.startsWith('/media/') || source.startsWith('https://')) && sources.indexOf(source) === index)
     .slice(0, 12);
-  if (projectImages.length > 1) {
+  if (detailImages.length > 1) {
     const gallery = element('div', 'detail-gallery');
-    projectImages.forEach((source, index) => {
+    detailImages.forEach((source, index) => {
       const image = element('img', 'detail-image');
       image.src = source;
       image.alt = index === 0 ? [title, summary.split(/[.!?طںط›]/)[0]].filter(Boolean).join('. ').slice(0, 180) : '';
@@ -182,9 +184,9 @@ function renderDetail(item, profile = {}, data = {}) {
     });
     article.append(gallery);
   }
-  if (projectImages.length <= 1 && (item.image?.startsWith('/media/') || item.image?.startsWith('https://'))) {
+  if (detailImages.length === 1) {
     const image = element('img', 'detail-image');
-    image.src = item.image;
+    image.src = detailImages[0];
     image.alt = [title, summary.split(/[.!?؟؛]/)[0]].filter(Boolean).join('. ').slice(0, 180);
     image.loading = 'eager';
     image.decoding = 'async';

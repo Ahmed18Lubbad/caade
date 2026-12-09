@@ -315,7 +315,11 @@
       "description": "CAADE held working sessions with Al-Baraka Insurance Company to discuss ways to provide agricultural insurance for farmers in the protected agriculture sector, safeguarding producers against losses.",
       "date": "2023-02-10",
       "category": "Agricultural Insurance",
-      "image": "/media/projects/association-activities/activity-07.jpg"
+      "image": "/media/news/al-baraka-insurance-2023-01.jpeg",
+      "images": [
+        "/media/news/al-baraka-insurance-2023-01.jpeg",
+        "/media/news/al-baraka-insurance-2023-02.jpeg"
+      ]
     },
     {
       "id": "activity-cash-for-work-sida-2022",
