@@ -3,8 +3,8 @@ import { useEffect, useRef, useState } from 'react';
 
 const scripts = {
   home: ['/header-scroll.js', '/content.js?v=supabase-cms-20261207', '/site.js?v=project-card-id-order-20261209'],
-  subpage: ['/header-scroll.js', '/content.js?v=supabase-cms-20261207', '/subpage.js?v=project-card-id-order-20261209', '/footer.js?v=shared-footer-20261206'],
-  detail: ['/header-scroll.js', '/content.js?v=supabase-cms-20261207', '/detail.js?v=admin-footer-link-20261207', '/footer.js?v=shared-footer-20261206'],
+  subpage: ['/header-scroll.js', '/content.js?v=supabase-cms-20261207', '/subpage.js?v=homepage-header-match-20261209', '/footer.js?v=shared-footer-20261206'],
+  detail: ['/header-scroll.js', '/content.js?v=supabase-cms-20261207', '/detail.js?v=homepage-header-match-20261209', '/footer.js?v=shared-footer-20261206'],
 };
 
 // Body classes are set by the legacy templates themselves, not by the exported HTML.

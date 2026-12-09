@@ -131,14 +131,14 @@ function renderDetail(item, profile = {}, data = {}) {
     const utility = document.querySelectorAll('.detail-header .header-utility-links a');
     if (utility[0]) { utility[0].textContent = 'News'; utility[0].href = '/en/#news'; }
     if (utility[1]) { utility[1].textContent = 'Contact us'; utility[1].href = '/en/#contact'; }
-    const detailNav = document.querySelector('.detail-header .detail-nav');
+    const detailNav = document.querySelector('.detail-header .main-nav');
     if (detailNav) detailNav.setAttribute('aria-label', 'Main navigation');
     const brandName = document.querySelector('.detail-header [data-detail-name]');
     if (brandName) brandName.textContent = 'Agricultural and Environmental Development Cooperative Association – Gaza';
     const backTop = document.querySelector('.footer-bottom a');
     if (backTop) backTop.textContent = 'Back to top ↑';
   }
-  const menuButton=document.querySelector('#detailMenuToggle'),mainNav=document.querySelector('#detailNav');
+  const menuButton=document.querySelector('.detail-header .menu-toggle'),mainNav=document.querySelector('#mainNav');
   const closeMenu=()=>{menuButton?.setAttribute('aria-expanded','false');menuButton?.setAttribute('aria-label',language==='en'?'Open menu':'فتح القائمة');mainNav?.classList.remove('is-open');document.body.classList.remove('menu-open');};
   menuButton?.setAttribute('aria-label',language==='en'?'Open menu':'فتح القائمة');
   menuButton?.addEventListener('click',()=>{const open=menuButton.getAttribute('aria-expanded')!=='true';menuButton.setAttribute('aria-expanded',String(open));menuButton.setAttribute('aria-label',open?(language==='en'?'Close menu':'إغلاق القائمة'):(language==='en'?'Open menu':'فتح القائمة'));mainNav?.classList.toggle('is-open',open);document.body.classList.toggle('menu-open',open);});

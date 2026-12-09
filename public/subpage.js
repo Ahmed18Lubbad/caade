@@ -520,8 +520,8 @@ function render() {
     if (utility[0]) { utility[0].textContent = 'News'; utility[0].href = '/en/#news'; }
     if (utility[1]) { utility[1].textContent = 'Contact us'; utility[1].href = '/en/#contact'; }
     const brand = document.querySelector('.subpage-header .brand'); if (brand) brand.setAttribute('aria-label', 'Homepage');
-    const nav = document.querySelector('#subpageNav'); if (nav) nav.setAttribute('aria-label', 'Main navigation');
-    const menu = document.querySelector('#subpageMenuToggle'); if (menu) menu.setAttribute('aria-label', 'Open menu');
+    const nav = document.querySelector('#mainNav'); if (nav) nav.setAttribute('aria-label', 'Main navigation');
+    const menu = document.querySelector('.site-header .menu-toggle'); if (menu) menu.setAttribute('aria-label', 'Open menu');
   }
   // Keep the document title in the active interface language.
   document.title=`${page.title[language==='en'?1:0]} – ${language==='en'?(get(p,'nameEn')||data.name):data.name}`;
@@ -581,7 +581,7 @@ function populateSubpageNavMenus(){
     programs:(data.programs||[]).map(item=>({href:`/programs#${encodeURIComponent(item.id||'')}`,label:get(item,'title')})),
     projects:(data.projects||[]).map(item=>({href:`/${language}/detail/?collection=projects&id=${encodeURIComponent(item.id)}`,label:get(item,'title')})),
   };
-  Object.entries(groups).forEach(([key,items])=>document.querySelectorAll(`#subpageNav [data-menu-items="${key}"]`).forEach(panel=>{
+  Object.entries(groups).forEach(([key,items])=>document.querySelectorAll(`#mainNav [data-menu-items="${key}"]`).forEach(panel=>{
     panel.querySelectorAll('.generated-menu-link').forEach(link=>link.remove());
     items.forEach(item=>{const link=node('a','generated-menu-link',item.label);link.href=item.href;panel.append(link);});
   }));
@@ -598,8 +598,8 @@ function initSectionReveal(){
 $('#languageToggle').addEventListener('click',()=>{const target=language==='ar'?'en':'ar';location.href=`/${target}/subpage/${location.search}`;});
 loadSiteContent().then(result=>{data=result;render();document.querySelectorAll('a[href^="/"]').forEach(link=>{const href=link.getAttribute('href');if(href.startsWith('/#'))link.href=`/${language}/${href.slice(1)}`;else if(href==='/'||href==='/index.html')link.href=`/${language}/`;else if(/^\/(about|programs|projects|partners|news|stories|gallery|support|contact)#(.+)$/.test(href)){const [,page,anchor]=href.match(/^\/(about|programs|projects|partners|news|stories|gallery|support|contact)#(.+)$/);link.href=`/${language}/subpage/?page=${page}#${anchor}`;}else if(/^\/(about|programs|projects|partners|news|stories|gallery|support|contact)\/?$/.test(href)){const page=href.replaceAll('/','');link.href=`/${language}/subpage/?page=${page}`;}else if(/^\/(news|projects)\/[A-Za-z0-9_-]+$/.test(href)){const [,collection,id]=href.split('/');link.href=`/${language}/detail/?collection=${collection}&id=${encodeURIComponent(id)}`;}});}).catch(()=>{$('#pageContent').replaceChildren(node('p','empty-page',text('تعذر تحميل محتوى الصفحة. حاول تحديثها.','Page content could not be loaded. Please refresh.')));});
 
-const subpageMenuToggle=document.querySelector('#subpageMenuToggle');
-const subpageNav=document.querySelector('#subpageNav');
+const subpageMenuToggle=document.querySelector('.site-header .menu-toggle');
+const subpageNav=document.querySelector('#mainNav');
 document.querySelectorAll('.subpage-nav-dropdown').forEach(dropdown=>{
   dropdown.addEventListener('pointerenter',event=>{if(event.pointerType==='mouse'&&matchMedia('(hover: hover) and (pointer: fine)').matches)dropdown.open=true;});
   dropdown.addEventListener('pointerleave',()=>{if(!dropdown.contains(document.activeElement))dropdown.open=false;});
