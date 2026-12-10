@@ -73,7 +73,8 @@ export default async function RootLayout({ children }) {
         <link rel="preconnect" href="https://fonts.googleapis.com" />
         <link rel="preconnect" href="https://fonts.gstatic.com" crossOrigin="anonymous" />
         <link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@400;500;600;700&display=swap" rel="stylesheet" />
-        <link rel="stylesheet" href="/site.css?v=arabfund-news-cards-20261210" />
+        <link rel="preload" href="/fonts/Cairo-Variable.ttf" as="font" type="font/ttf" crossOrigin="anonymous" />
+        <link rel="stylesheet" href="/site.css?v=cairo-paragraphs-20261210" />
         <link rel="stylesheet" href="/subpage.css?v=board-final-row-centered-20261209" />
         <link rel="stylesheet" href="/header-shared.css?v=header-parity-20261209-2" />
       </head>

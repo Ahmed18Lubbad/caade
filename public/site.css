@@ -1,3 +1,10 @@
+@font-face {
+  font-family: "Cairo";
+  src: url("/fonts/Cairo-Variable.ttf") format("truetype");
+  font-style: normal;
+  font-weight: 200 1000;
+  font-display: swap;
+}
 [hidden]{display:none!important}
 /* الأنماط العامة للموقع: الهوية البصرية والتخطيط والاستجابة للشاشات. */
 :root{--forest:#245c38;--deep:#173d2c;--leaf:#3b863d;--moss:#5da744;--bright:#92c543;--gold:#ffda6d;--black:#000;--cream:#f6f1e7;--paper:#fffdf8;--ink:#26372d;--muted:#657269;--line:#e1d8c5;--sans:'Tajawal';--shadow:0 18px 48px #173d2c14;--bs-primary:#173d2c;--bs-primary-rgb:23,61,44;--bs-success:#356b40;--bs-success-rgb:53,107,64;--bs-body-font-family:var(--sans);--bs-border-radius:.8rem;--section-block:clamp(64px,7vw,96px);--section-title:clamp(1.9rem,3.4vw,2.75rem);--card-title:1.0625rem;--layout-gap:clamp(14px,2vw,22px)}
@@ -4501,3 +4508,6 @@ html[dir="ltr"] .news-card-link:hover::after { transform: translateX(3px); }
   .support-gallery-copy h3 { font-size: 16px; }
   .support-gallery-copy p { font-size: 11px; line-height: 1.45; }
 }
+
+/* Keep the requested Cairo typeface on paragraph copy throughout the site. */
+p { font-family: "Cairo", var(--sans), sans-serif; }
