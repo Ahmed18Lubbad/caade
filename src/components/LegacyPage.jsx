@@ -2,8 +2,8 @@
 import { useEffect, useRef, useState } from 'react';
 
 const scripts = {
-  home: ['/header-scroll.js?v=header-parity-20261209-2', '/content.js?v=supabase-cms-20261207', '/site.js?v=project-card-id-order-20261209'],
-  subpage: ['/header-scroll.js?v=header-parity-20261209-2', '/content.js?v=supabase-cms-20261207', '/subpage.js?v=header-parity-20261209-2', '/footer.js?v=shared-footer-20261206'],
+  home: ['/header-scroll.js?v=header-parity-20261209-2', '/content.js?v=supabase-cms-20261207', '/site.js?v=arabfund-news-cards-20261210'],
+  subpage: ['/header-scroll.js?v=header-parity-20261209-2', '/content.js?v=supabase-cms-20261207', '/subpage.js?v=arabfund-news-cards-20261210', '/footer.js?v=shared-footer-20261206'],
   detail: ['/header-scroll.js?v=header-parity-20261209-2', '/content.js?v=supabase-cms-20261207', '/detail.js?v=header-parity-20261209-2', '/footer.js?v=shared-footer-20261206'],
 };
 

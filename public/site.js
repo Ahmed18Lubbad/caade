@@ -713,44 +713,59 @@ function duplicateLoopCards(track) {
   });
 }
 
+function formatNewsDateLabel(value) {
+  const date = new Date(`${value}T00:00:00`);
+  return Number.isNaN(date.getTime())
+    ? value
+    : new Intl.DateTimeFormat(currentLanguage === 'en' ? 'en-US' : 'ar', {
+      year: 'numeric', month: 'long', day: 'numeric',
+    }).format(date);
+}
+
 function createEditorialCard(item, index) {
-  const card = make('article', 'editorial-card');
-  const art = make('div', 'editorial-art');
+  const card = make('article', 'news-card');
+  const art = make('div', 'news-card-art');
   const imageSrc = safeImage(item.image);
   if (imageSrc) {
     const image = make('img');
     image.alt = imageAlt(item, 'excerpt') || localized(item, 'title');
-    image.loading = 'lazy';
+    image.loading = index === 0 ? 'eager' : 'lazy';
     image.decoding = 'async';
+    if (index === 0) image.fetchPriority = 'high';
     art.append(image);
     CAADEImageQuality.validate(image, imageSrc, 'card', () => {
-      art.replaceChildren(make('span', '', ['✳', '⌁', '❋'][index % 3]));
+      art.replaceChildren(make('span', 'news-card-placeholder', ''));
     });
-  } else art.append(make('span', '', ['✳', '⌁', '❋'][index % 3]));
-  const copy = make('div', 'editorial-copy');
-  copy.append(make('span', 'content-tag', localized(item, 'category') || (currentLanguage === 'en' ? 'Association news' : 'أخبار الجمعية')));
+  } else art.append(make('span', 'news-card-placeholder', ''));
+
+  const copy = make('div', 'news-card-copy');
+  const meta = make('div', 'news-card-meta');
+  meta.append(make('span', 'news-card-category', localized(item, 'category') || (currentLanguage === 'en' ? 'Association news' : 'أخبار الجمعية')));
   if (item.date) {
-    const date = make('time', 'content-date', item.date);
+    const date = make('time', 'news-card-date', formatNewsDateLabel(item.date));
     date.dateTime = item.date;
-    copy.append(date);
+    meta.append(date);
   }
-  copy.append(make('h3', '', localized(item, 'title')));
-  if (localized(item, 'excerpt')) copy.append(make('p', '', localized(item, 'excerpt')));
-  const detailLink = make('a', 'detail-link', currentLanguage === 'en' ? 'Read full story →' : 'اقرأ الخبر كاملًا ←');
-  detailLink.href = `/news/${encodeURIComponent(item.id)}`;
-  copy.append(detailLink);
+  copy.append(meta, make('h3', 'news-card-title', localized(item, 'title')));
+  const excerpt = localized(item, 'excerpt') || localized(item, 'description');
+  if (excerpt) copy.append(make('p', 'news-card-excerpt', excerpt));
+
+  const actions = make('div', 'news-card-actions');
+  const detailLink = make('a', 'news-card-link', currentLanguage === 'en' ? 'Read more' : 'اقرأ المزيد');
+  detailLink.href = `/${currentLanguage}/detail/?collection=news&id=${encodeURIComponent(item.id)}`;
+  actions.append(detailLink);
   const externalUrl = safeHref(item.url);
   if (externalUrl && /^https?:/i.test(externalUrl)) {
-    const externalLink = make('a', 'external-link', currentLanguage === 'en' ? 'External source ↗' : 'المصدر الخارجي ↗');
+    const externalLink = make('a', 'news-card-external', currentLanguage === 'en' ? 'External source' : 'المصدر الخارجي');
     externalLink.href = externalUrl;
     externalLink.target = '_blank';
     externalLink.rel = 'noopener noreferrer';
-    copy.append(externalLink);
+    actions.append(externalLink);
   }
+  copy.append(actions);
   card.append(art, copy);
   return card;
 }
-
 function populateFilter(select, values, allLabel) {
   const selected = select.value;
   select.replaceChildren(make('option', '', allLabel));
@@ -786,15 +801,10 @@ function renderNews() {
     return;
   }
   section.hidden = false;
-  const newsItems = uniqueItemsByImage(siteData.news);
-  const featured = createEditorialCard(newsItems[0], 0);
-  featured.classList.add('news-featured');
-  const featuredImage = featured.querySelector('.editorial-art img');
-  if (featuredImage) {
-    featuredImage.loading = 'eager';
-    featuredImage.fetchPriority = 'high';
-  }
-  grid.append(featured);
+  grid.classList.add('news-card-grid');
+  uniqueItemsByImage(siteData.news).slice(0, 3).forEach((item, index) => {
+    grid.append(createEditorialCard(item, index));
+  });
 }
 
 function renderProjects() {

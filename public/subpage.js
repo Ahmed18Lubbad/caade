@@ -427,31 +427,45 @@ function enhanceGallery(items, section, grid) {
   section.insertBefore(toolbar, grid); section.insertBefore(stage, grid); section.insertBefore(thumbnails, grid);
 }
 
+function formatNewsDateLabel(value) {
+  const date = new Date(`${value}T00:00:00`);
+  return Number.isNaN(date.getTime())
+    ? value
+    : new Intl.DateTimeFormat(language === 'en' ? 'en-US' : 'ar', {
+      year: 'numeric', month: 'long', day: 'numeric',
+    }).format(date);
+}
+
 function renderCollection(collection, kind) {
   const titles={news:text('آخر الأخبار والأنشطة','Latest news and activities'),stories:text('حكايات من الميدان','Stories from the field'),gallery:text('صور توثق أنشطة الجمعية ومشاريعها','Photos documenting the Association’s work')};
   const s=section(kind==='news'?'':titles[kind]);s.classList.add(`${kind}-section`);
   const rawItems=kind==='gallery'?[...(data[collection]||[]),...FEATURED_GALLERY_IMAGES]:data[collection]||[];
   const items=kind==='gallery'?rawItems.filter((item,index,all)=>item.image&&all.findIndex(candidate=>candidate.image===item.image)===index).sort((a,b)=>galleryYearRank(b)-galleryYearRank(a)||galleryQualityRank(a)-galleryQualityRank(b)):rawItems.filter((item,index,all)=>!item.image||all.findIndex(candidate=>candidate.image===item.image)===index);
   if(kind==='news'){
-    const grid=node('div','news-content subpage-home-news');grid.id='newsGrid';
-    const stack=node('div','news-stack');
+    const grid=node('div','news-card-grid');grid.id='newsGrid';
     items.forEach((item,index)=>{
-      const card=node('article','editorial-card news-featured subpage-news-featured');
-      card.style.setProperty('--news-stack-top',`${98+index*12}px`);card.style.zIndex=String(index+1);
-      const art=node('div','editorial-art');
-      if(item.image){const image=node('img','');image.src=item.image;image.alt=get(item,'title');image.loading=index===0?'eager':'lazy';image.decoding='async';art.append(image);}
-      else art.append(node('span','',index%3===0?'✳':index%3===1?'⌁':'❋'));
-      const copy=node('div','editorial-copy');copy.dir=language==='en'?'ltr':'rtl';
-      copy.append(node('span','content-tag',get(item,'category')||text('أخبار الجمعية','Association news')));
-      if(item.date){const time=node('time','content-date',item.date);time.dateTime=item.date;copy.append(time);}
-      copy.append(node('h3','',get(item,'title')));
-      const excerpt=get(item,'excerpt')||get(item,'description');if(excerpt)copy.append(node('p','',excerpt));
-      const detail=node('a','detail-link',text('اقرأ الخبر كاملًا ←','Read full story →'));detail.href=`/news/${encodeURIComponent(item.id||index+1)}`;copy.append(detail);
+      const card=node('article','news-card');
+      const art=node('div','news-card-art');
+      if(item.image){
+        const image=node('img','');image.src=item.image;image.alt=get(item,'title');image.loading=index===0?'eager':'lazy';image.decoding='async';
+        if(index===0)image.fetchPriority='high';
+        art.append(image);
+      }else art.append(node('span','news-card-placeholder'));
+      const copy=node('div','news-card-copy');copy.dir=language==='en'?'ltr':'rtl';
+      const meta=node('div','news-card-meta');
+      meta.append(node('span','news-card-category',get(item,'category')||text('أخبار الجمعية','Association news')));
+      if(item.date){const time=node('time','news-card-date',formatNewsDateLabel(item.date));time.dateTime=item.date;meta.append(time);}
+      copy.append(meta,node('h3','news-card-title',get(item,'title')));
+      const excerpt=get(item,'excerpt')||get(item,'description');if(excerpt)copy.append(node('p','news-card-excerpt',excerpt));
+      const actions=node('div','news-card-actions');
+      const detail=node('a','news-card-link',text('اقرأ المزيد','Read more'));
+      detail.href=`/${language}/detail/?collection=news&id=${encodeURIComponent(item.id||index+1)}`;actions.append(detail);
       const external=String(item.url||'').trim();
-      if(/^https?:\/\//i.test(external)){const link=node('a','external-link',text('المصدر الخارجي ↗','External source ↗'));link.href=external;link.target='_blank';link.rel='noopener noreferrer';copy.append(link);}
-      card.append(art,copy);stack.append(card);
+      if(/^https?:\/\//i.test(external)){const link=node('a','news-card-external',text('المصدر الخارجي','External source'));link.href=external;link.target='_blank';link.rel='noopener noreferrer';actions.append(link);}
+      copy.append(actions);card.append(art,copy);grid.append(card);
     });
-    grid.append(stack);s.append(grid);return;
+    if(!items.length)grid.append(node('p','empty-page',text('لا يوجد محتوى منشور في هذا القسم حالياً.','There is no published content in this section yet.')));
+    s.append(grid);return;
   }
   const grid=node('div',kind==='gallery'?'subpage-gallery subpage-home-gallery':`subpage-cards subpage-home-${kind}`);s.append(grid);
   (kind==='gallery'?items:items.slice(0,4)).forEach((item,index)=>{
