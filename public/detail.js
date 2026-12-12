@@ -1,8 +1,9 @@
 // تحميل تفاصيل الخبر أو المشروع المحدد وعرض محتواه.
 const container = document.querySelector('#detailContent');
 const params = new URLSearchParams(window.location.search);
-const collection = params.get('collection');
-const id = params.get('id');
+const routeParts = location.pathname.split('/').filter(Boolean);
+const collection = params.get('collection') || (routeParts[1] === 'detail' ? routeParts[2] : '');
+const id = params.get('id') || (routeParts[1] === 'detail' ? routeParts[3] : '');
 const PROJECT_GALLERY_IMAGES = Object.freeze({
   'caade-project-03': [
     '/media/projects/agricultural-freezing-unit/freezing-unit-equipment.jpg',
@@ -124,7 +125,7 @@ function renderDetail(item, profile = {}, data = {}) {
   const languageToggle = document.querySelector('#languageToggle');
   if (languageToggle) {
     languageToggle.textContent = language === 'en' ? 'العربية' : 'English';
-    languageToggle.addEventListener('click', () => { location.href = `/${language === 'en' ? 'ar' : 'en'}/detail/${location.search}`; }, { once: true });
+    languageToggle.addEventListener('click', () => { const target = language === 'en' ? 'ar' : 'en'; location.href = collection && id ? window.caadeDetailHref(target, collection, id) : `/${target}/detail/${location.search}`; }, { once: true });
   }
   const headerLabels={home:language==='en'?'Home':'',about:language==='en'?'About us':'',programs:language==='en'?'Programmes':'',projects:language==='en'?'Projects':'',news:language==='en'?'News':'',gallery:language==='en'?'Photo gallery':'',partners:language==='en'?'Partners':'',support:language==='en'?'Support us':'',contact:language==='en'?'Contact us':''};
   document.querySelectorAll('.detail-header [data-nav]').forEach(link=>{const key=link.dataset.nav;if(language==='en')link.textContent=headerLabels[key]||'';if(['home','about','programs','projects','news','gallery','partners','support','contact'].includes(key))link.href=`/${language}/#${key}`;});
@@ -159,7 +160,7 @@ function renderDetail(item, profile = {}, data = {}) {
     if (footerLabels[index]) link.textContent = footerLabels[index];
     const page = link.getAttribute('href');
     if (page === '/') link.href = `/${language}/`;
-    else if (/^\/(about|programs|projects|partners|news|stories|gallery|support|contact)$/.test(page)) link.href = `/${language}/subpage/?page=${page.slice(1)}`;
+    else if (/^\/(about|programs|projects|partners|news|stories|gallery|support|contact)$/.test(page)) link.href = page === '/stories' ? `/${language}/news/` : `/${language}${page}/`;
   });
   document.title = `${title} – ${language === 'en' ? 'Association' : 'الجمعية التعاونية'}`;
   container.replaceChildren();

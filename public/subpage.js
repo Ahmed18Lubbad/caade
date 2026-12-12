@@ -1,5 +1,6 @@
 // منطق الصفحات التعريفية الفرعية، مع تحميل بيانات الصفحة وعرضها.
-const pageKey = new URLSearchParams(location.search).get('page') || 'about';
+const routeSections = location.pathname.split('/').filter(Boolean);
+const pageKey = new URLSearchParams(location.search).get('page') || (routeSections[1] && routeSections[1] !== 'subpage' ? routeSections[1] : 'about');
 document.body.classList.toggle('subpage-projects-page', pageKey === 'projects');
 document.body.classList.toggle('subpage-programs-page', pageKey === 'programs');
 document.body.classList.toggle('subpage-news-page', pageKey === 'news');
@@ -307,7 +308,7 @@ function renderProjects() {
     if(sdgBlock){const sdgList=sdgBlock.querySelector('.sdg-list');if(sdgList)copy.append(sdgList);}
     if(get(project,'description')) copy.append(node('p','project-card-description',get(project,'description')));
     const links=node('div','project-card-links');
-    const detail=node('a','detail-link',text('تفاصيل المشروع ←','Project details →'));detail.href=`/${language}/detail/?collection=projects&id=${encodeURIComponent(project.id)}`;links.append(detail);
+    const detail=node('a','detail-link',text('تفاصيل المشروع ←','Project details →'));detail.href=window.caadeDetailHref(language,'projects',project.id);links.append(detail);
     const external=String(project.url||'').trim();
     if(/^https?:\/\//i.test(external)){const link=node('a','external-link',text('رابط خارجي ↗','External link ↗'));link.href=external;link.target='_blank';link.rel='noopener noreferrer';links.append(link);}
     copy.append(links);card.append(copy);
@@ -459,7 +460,7 @@ function renderCollection(collection, kind) {
       const excerpt=get(item,'excerpt')||get(item,'description');if(excerpt)copy.append(node('p','news-card-excerpt',excerpt));
       const actions=node('div','news-card-actions');
       const detail=node('a','news-card-link',text('اقرأ المزيد','Read more'));
-      detail.href=`/${language}/detail/?collection=news&id=${encodeURIComponent(item.id||index+1)}`;actions.append(detail);
+      detail.href=window.caadeDetailHref(language,'news',item.id||index+1);actions.append(detail);
       const external=String(item.url||'').trim();
       if(/^https?:\/\//i.test(external)){const link=node('a','news-card-external',text('المصدر الخارجي','External source'));link.href=external;link.target='_blank';link.rel='noopener noreferrer';actions.append(link);}
       copy.append(actions);card.append(art,copy);grid.append(card);
@@ -593,8 +594,8 @@ function render() {
 }
 function populateSubpageNavMenus(){
   const groups={
-    programs:(data.programs||[]).map(item=>({href:`/programs#${encodeURIComponent(item.id||'')}`,label:get(item,'title')})),
-    projects:(data.projects||[]).map(item=>({href:`/${language}/detail/?collection=projects&id=${encodeURIComponent(item.id)}`,label:get(item,'title')})),
+    programs:(data.programs||[]).map(item=>({href:`/${language}/programs/#${encodeURIComponent(item.id||'')}`,label:get(item,'title')})),
+    projects:(data.projects||[]).map(item=>({href:window.caadeDetailHref(language,'projects',item.id),label:get(item,'title')})),
   };
   Object.entries(groups).forEach(([key,items])=>document.querySelectorAll(`#mainNav [data-menu-items="${key}"]`).forEach(panel=>{
     panel.querySelectorAll('.generated-menu-link').forEach(link=>link.remove());
@@ -610,8 +611,8 @@ function initSectionReveal(){
   }),{threshold:.12});
   sections.forEach(section=>{section.classList.add('will-reveal-section');observer.observe(section);});
 }
-$('#languageToggle').addEventListener('click',()=>{const target=language==='ar'?'en':'ar';location.href=`/${target}/subpage/${location.search}`;});
-loadSiteContent().then(result=>{data=result;render();document.querySelectorAll('a[href^="/"]').forEach(link=>{const href=link.getAttribute('href');if(href.startsWith('/#'))link.href=`/${language}/${href.slice(1)}`;else if(href==='/'||href==='/index.html')link.href=`/${language}/`;else if(/^\/(about|programs|projects|partners|news|stories|gallery|support|contact)#(.+)$/.test(href)){const [,page,anchor]=href.match(/^\/(about|programs|projects|partners|news|stories|gallery|support|contact)#(.+)$/);link.href=`/${language}/subpage/?page=${page}#${anchor}`;}else if(/^\/(about|programs|projects|partners|news|stories|gallery|support|contact)\/?$/.test(href)){const page=href.replaceAll('/','');link.href=`/${language}/subpage/?page=${page}`;}else if(/^\/(news|projects)\/[A-Za-z0-9_-]+$/.test(href)){const [,collection,id]=href.split('/');link.href=`/${language}/detail/?collection=${collection}&id=${encodeURIComponent(id)}`;}});}).catch(()=>{$('#pageContent').replaceChildren(node('p','empty-page',text('تعذر تحميل محتوى الصفحة. حاول تحديثها.','Page content could not be loaded. Please refresh.')));});
+$('#languageToggle').addEventListener('click',()=>{const target=language==='ar'?'en':'ar';location.href=`/${target}/${pageKey}/`+location.hash;});
+loadSiteContent().then(result=>{data=result;render();document.querySelectorAll('a[href^="/"]').forEach(link=>{const href=link.getAttribute('href');if(href.startsWith('/#'))link.href=`/${language}/${href.slice(1)}`;else if(href==='/'||href==='/index.html')link.href=`/${language}/`;else if(/^\/(about|programs|projects|partners|news|stories|gallery|support|contact)#(.+)$/.test(href)){const [,page,anchor]=href.match(/^\/(about|programs|projects|partners|news|stories|gallery|support|contact)#(.+)$/);link.href=`/${language}/${page}/#${anchor}`;}else if(/^\/(about|programs|projects|partners|news|stories|gallery|support|contact)\/?$/.test(href)){const page=href.replaceAll('/','');link.href=page==='stories'?`/${language}/news/`:`/${language}/${page}/`;}else if(/^\/(news|projects)\/[A-Za-z0-9_-]+$/.test(href)){const [,collection,id]=href.split('/');link.href=window.caadeDetailHref(language,collection,id);}});}).catch(()=>{$('#pageContent').replaceChildren(node('p','empty-page',text('تعذر تحميل محتوى الصفحة. حاول تحديثها.','Page content could not be loaded. Please refresh.')));});
 
 const subpageMenuToggle=document.querySelector('.site-header .menu-toggle');
 const subpageNav=document.querySelector('#mainNav');

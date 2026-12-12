@@ -462,11 +462,11 @@ function normalizeLocalLinks(root = document) {
     if (href === '/') { link.href = `${prefix}/`; return; }
     if (href.startsWith('/#')) { link.href = `${prefix}/${href.slice(1)}`; return; }
     const detail = href.match(/^\/(news|projects)\/([A-Za-z0-9_-]{1,80})$/);
-    if (detail) { link.href = `${prefix}/detail/?collection=${detail[1]}&id=${encodeURIComponent(detail[2])}`; return; }
+    if (detail) { link.href = window.caadeDetailHref(currentLanguage, detail[1], detail[2]); return; }
     const anchoredPage = href.match(/^\/(about|programs|projects|partners|news|stories|gallery|support|contact)#(.+)$/);
-    if (anchoredPage) { link.href = `${prefix}/subpage/?page=${anchoredPage[1]}#${anchoredPage[2]}`; return; }
+    if (anchoredPage) { link.href = `${prefix}/${anchoredPage[1]}/#${anchoredPage[2]}`; return; }
     const page = href.match(/^\/(about|programs|projects|partners|news|stories|gallery|support|contact)\/?$/);
-    if (page) link.href = `${prefix}/subpage/?page=${page[1]}`;
+    if (page) link.href = page[1] === 'stories' ? `${prefix}/news/` : `${prefix}/${page[1]}/`;
   });
 }
 
@@ -752,7 +752,7 @@ function createEditorialCard(item, index) {
 
   const actions = make('div', 'news-card-actions');
   const detailLink = make('a', 'news-card-link', currentLanguage === 'en' ? 'Read more' : 'اقرأ المزيد');
-  detailLink.href = `/${currentLanguage}/detail/?collection=news&id=${encodeURIComponent(item.id)}`;
+  detailLink.href = window.caadeDetailHref(currentLanguage, 'news', item.id);
   actions.append(detailLink);
   const externalUrl = safeHref(item.url);
   if (externalUrl && /^https?:/i.test(externalUrl)) {
@@ -905,7 +905,7 @@ function renderProjects() {
     if (localized(item, 'description')) copy.append(make('p', 'project-card-description', localized(item, 'description')));
     const links = make('div', 'project-card-links');
     const detail = make('a', 'detail-link', currentLanguage === 'en' ? 'Project details →' : 'تفاصيل المشروع ←');
-    detail.href = `/${currentLanguage}/detail/?collection=projects&id=${encodeURIComponent(item.id)}`;
+    detail.href = window.caadeDetailHref(currentLanguage, 'projects', item.id);
     links.append(detail);
     const href = safeHref(item.url);
     if (href && /^https?:/i.test(href)) {
@@ -1152,7 +1152,7 @@ function renderBoardProfiles() {
     if (image) CAADEImageQuality.validate(image, source, 'board-profile', () => image.replaceWith(boardInitialsNode(name)));
   });
   const more = $('#boardMore');
-  if (more) more.href = `/${currentLanguage}/subpage/?page=about#board`;
+  if (more) more.href = `/${currentLanguage}/about/#board`;
   setupBoardCarousel(section, grid, cards);
 }
 
@@ -1205,7 +1205,7 @@ $('#projectCategory')?.addEventListener('change', () => { renderProjects(); appl
 $('#projectYear')?.addEventListener('change', () => { renderProjects(); applyLanguage($('#projectToolbar')); });
 $('#projectSearch')?.addEventListener('input', renderProjects);
 $('#projectMore').addEventListener('click', () => {
-  window.location.href = `/${currentLanguage}/subpage/?page=projects`;
+  window.location.href = `/${currentLanguage}/projects/`;
 });
 
 let activeHeroImage = 0;
@@ -1358,12 +1358,12 @@ function addSectionPageLinks() {
         existingLink.removeAttribute('aria-label');
         existingLink.replaceChildren(make('span', 'program-seed-label', label));
       }
-      if (existingLink.tagName === 'A') existingLink.href = `/${currentLanguage}/subpage/?page=${page}`;
+      if (existingLink.tagName === 'A') existingLink.href = page === 'stories' ? `/${currentLanguage}/news/` : `/${currentLanguage}/${page}/`;
       if (sectionId === 'programs') $('#programGrid')?.append(existingLink);
       return;
     }
     const link = make('a', sectionId === 'programs' ? 'section-page-link' : 'btn button button-outline section-page-link', label);
-    link.href = `/${currentLanguage}/subpage/?page=${page}`;
+    link.href = page === 'stories' ? `/${currentLanguage}/news/` : `/${currentLanguage}/${page}/`;
     if (sectionId === 'programs') {
       link.replaceChildren(make('span', 'program-seed-label', label));
       $('#programGrid')?.append(link);

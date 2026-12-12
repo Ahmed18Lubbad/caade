@@ -50,7 +50,6 @@ export const metadata = {
   description: siteDescription,
   keywords: siteKeywords,
   applicationName: siteName,
-  alternates: { languages: { ar: '/ar/', en: '/en/' } },
   openGraph: {
     type: 'website',
     locale: 'ar_PS',

@@ -2,20 +2,20 @@
 import { useEffect, useRef, useState } from 'react';
 
 const scripts = {
-  home: ['/header-scroll.js?v=header-parity-20261209-2', '/content.js?v=supabase-cms-20261207', '/site.js?v=arabfund-news-cards-20261210'],
-  subpage: ['/header-scroll.js?v=header-parity-20261209-2', '/content.js?v=supabase-cms-20261207', '/subpage.js?v=arabfund-news-cards-20261210', '/footer.js?v=shared-footer-20261206'],
-  detail: ['/header-scroll.js?v=header-parity-20261209-2', '/content.js?v=supabase-cms-20261207', '/detail.js?v=header-parity-20261209-2', '/footer.js?v=shared-footer-20261206'],
+  home: ['/header-scroll.js?v=header-parity-20261209-2', '/content.js?v=seo-routes-20261210', '/site.js?v=seo-routes-20261210'],
+  subpage: ['/header-scroll.js?v=header-parity-20261209-2', '/content.js?v=seo-routes-20261210', '/subpage.js?v=seo-routes-20261210', '/footer.js?v=shared-footer-20261206'],
+  detail: ['/header-scroll.js?v=header-parity-20261209-2', '/content.js?v=seo-routes-20261210', '/detail.js?v=seo-routes-20261210', '/footer.js?v=shared-footer-20261206'],
 };
 
 // Body classes are set by the legacy templates themselves, not by the exported HTML.
 const bodyClasses = { home: '', subpage: 'subpage-body', detail: 'detail-body' };
 
 // Only these routes are real pages in the static export; anything else keeps normal navigation.
-const isPagePath = (pathname) => pathname === '/' || /^\/(ar|en)(\/(subpage|detail))?\/?$/.test(pathname);
+const isPagePath = (pathname) => pathname === '/' || /^\/(?:ar|en)(?:\/(?:subpage|detail(?:\/(?:news|projects)\/[A-Za-z0-9_-]+)?|about|programs|projects|news|gallery|partners|support|contact))?\/?$/.test(pathname);
 
 const kindForPath = (pathname) => {
-  if (/^\/[a-z]{2}\/subpage\/?$/.test(pathname) || /^\/subpage\/?$/.test(pathname)) return 'subpage';
-  if (/^\/[a-z]{2}\/detail\/?$/.test(pathname) || /^\/detail\/?$/.test(pathname)) return 'detail';
+  if (/^\/(?:ar|en)\/(?:subpage|about|programs|projects|news|gallery|partners|support|contact)\/?$/.test(pathname)) return 'subpage';
+  if (/^\/(?:ar|en)\/detail(?:\/|$)/.test(pathname)) return 'detail';
   return 'home';
 };
 
@@ -174,7 +174,7 @@ export default function LegacyPage({ html, language, kind }) {
       <div ref={hostRef} dangerouslySetInnerHTML={{ __html: html.body }} />
       {showActions && (
         <aside className="site-floating-actions" aria-label={isEnglish ? 'Quick actions' : 'إجراءات سريعة'}>
-          <a className="floating-action floating-action--primary" href={`/${language}/subpage/?page=support`}>{isEnglish ? 'Support us' : 'ادعمنا'}</a>
+          <a className="floating-action floating-action--primary" href={`/${language}/support/`}>{isEnglish ? 'Support us' : 'ادعمنا'}</a>
           <div className="floating-social-actions" role="group" aria-label={isEnglish ? 'Social media' : 'التواصل الاجتماعي'}>
             <a className="floating-social-link floating-social-link--whatsapp" href="https://wa.me/970599807090" target="_blank" rel="noopener noreferrer" aria-label={isEnglish ? 'Contact us via WhatsApp' : 'تواصل معنا عبر واتساب'} title="WhatsApp">
               <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12.04 2a9.96 9.96 0 0 0-8.55 15.07L2.15 22l5.08-1.31A9.96 9.96 0 1 0 12.04 2Zm0 18.2a8.2 8.2 0 0 1-4.18-1.14l-.3-.18-3 .78.8-2.92-.2-.3A8.2 8.2 0 1 1 12.04 20.2Z"/><path d="M17.5 14.5l-1.6-.8a.9.9 0 0 0-1 .2l-.7.8a7.7 7.7 0 0 1-3.3-3.3l.8-.7a.9.9 0 0 0 .2-1l-.8-1.6a.9.9 0 0 0-1.1-.4l-.9.3a1 1 0 0 0-.7.9A9.5 9.5 0 0 0 17 18a1 1 0 0 0 .9-.7l.3-.9a.9.9 0 0 0-.7-1.1Z"/></svg>

@@ -42,8 +42,7 @@ export async function generateMetadata({ params }) {
     title: content.title,
     description: content.description,
     keywords: content.keywords,
-    alternates: { canonical: `/${lang}/`, languages: { ar: '/ar/', en: '/en/' } },
-    openGraph: { title: content.title, description: content.description, url: `/${lang}/`, locale: lang === 'ar' ? 'ar_PS' : 'en_US' },
+    openGraph: { title: content.title, description: content.description, locale: lang === 'ar' ? 'ar_PS' : 'en_US' },
   };
 }
 

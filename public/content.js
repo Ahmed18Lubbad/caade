@@ -1,5 +1,24 @@
 // Reads the site content. The static build embeds it in the page, so this normally
 // needs no network request; the fetch path stays as a fallback for local drafts.
+let prebuiltDetailIds;
+
+window.caadeDetailHref = (language, collection, id) => {
+  if (!prebuiltDetailIds) {
+    try {
+      const payload = JSON.parse(document.getElementById('caade-content-data')?.textContent || '{}');
+      prebuiltDetailIds = new Set(['news', 'projects'].flatMap((kind) =>
+        ['ar', 'en'].flatMap((lang) => (payload[lang]?.[kind] || []).map((item) => `${kind}:${item.id}`))
+      ));
+    } catch {
+      prebuiltDetailIds = new Set();
+    }
+  }
+  if (prebuiltDetailIds.has(`${collection}:${id}`)) {
+    return `/${language}/detail/${collection}/${encodeURIComponent(id)}/`;
+  }
+  return `/${language}/detail/?collection=${encodeURIComponent(collection)}&id=${encodeURIComponent(id)}`;
+};
+
 async function loadSiteContent() {
   if (window.__caadeSiteContentPromise) return window.__caadeSiteContentPromise;
 
