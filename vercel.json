@@ -6,38 +6,34 @@
   "outputDirectory": "out",
   "trailingSlash": true,
   "redirects": [
-    { "source": "/", "destination": "/ar/", "permanent": true, "preserveQueryParams": false },
-    { "source": "/:section(about|programs|projects|news|gallery|partners|support|contact)", "destination": "/ar/:section/", "permanent": true, "preserveQueryParams": false },
-    { "source": "/:section(about|programs|projects|news|gallery|partners|support|contact)/", "destination": "/ar/:section/", "permanent": true, "preserveQueryParams": false },
-    { "source": "/stories", "destination": "/ar/news/", "permanent": true, "preserveQueryParams": false },
-    { "source": "/stories/", "destination": "/ar/news/", "permanent": true, "preserveQueryParams": false },
+    { "source": "/", "destination": "/ar/", "permanent": true },
+    { "source": "/:section(about|programs|projects|news|gallery|partners|support|contact)", "destination": "/ar/:section/", "permanent": true },
+    { "source": "/:section(about|programs|projects|news|gallery|partners|support|contact)/", "destination": "/ar/:section/", "permanent": true },
+    { "source": "/stories", "destination": "/ar/news/", "permanent": true },
+    { "source": "/stories/", "destination": "/ar/news/", "permanent": true },
     {
       "source": "/:lang(ar|en)/subpage",
       "has": [{ "type": "query", "key": "page", "value": "(?<section>about|programs|projects|news|gallery|partners|support|contact)" }],
       "destination": "/:lang/:section/",
-      "permanent": true,
-      "preserveQueryParams": false
+      "permanent": true
     },
     {
       "source": "/:lang(ar|en)/subpage/",
       "has": [{ "type": "query", "key": "page", "value": "(?<section>about|programs|projects|news|gallery|partners|support|contact)" }],
       "destination": "/:lang/:section/",
-      "permanent": true,
-      "preserveQueryParams": false
+      "permanent": true
     },
     {
       "source": "/:lang(ar|en)/subpage",
       "has": [{ "type": "query", "key": "page", "value": "stories" }],
       "destination": "/:lang/news/",
-      "permanent": true,
-      "preserveQueryParams": false
+      "permanent": true
     },
     {
       "source": "/:lang(ar|en)/subpage/",
       "has": [{ "type": "query", "key": "page", "value": "stories" }],
       "destination": "/:lang/news/",
-      "permanent": true,
-      "preserveQueryParams": false
+      "permanent": true
     },
     {
       "source": "/:lang(ar|en)/detail",
@@ -46,8 +42,7 @@
         { "type": "query", "key": "id", "value": "(?<id>activity-made-in-gaza-2026|activity-olive-sector-study-2026|activity-ilo-consultation-2026|activity-un-recovery-dialogue-2025|activity-recovery-public-private-2025|activity-recovery-civil-society-2025|activity-al-ahba-school-2025|activity-cooperative-board-elections-2025|activity-fresh-food-firdaous-2024|activity-rafah-camps-relief-2024|activity-cooperative-strategy-workshop-2024|activity-ilo-training-2023|activity-roots-summer-camp-2023|activity-thyme-value-chain-2023|activity-social-security-law-2023|activity-zeina-cooperation-2023|activity-al-baraka-insurance-2023|activity-cash-for-work-sida-2022)" }
       ],
       "destination": "/:lang/detail/news/:id/",
-      "permanent": true,
-      "preserveQueryParams": false
+      "permanent": true
     },
     {
       "source": "/:lang(ar|en)/detail/",
@@ -56,8 +51,7 @@
         { "type": "query", "key": "id", "value": "(?<id>activity-made-in-gaza-2026|activity-olive-sector-study-2026|activity-ilo-consultation-2026|activity-un-recovery-dialogue-2025|activity-recovery-public-private-2025|activity-recovery-civil-society-2025|activity-al-ahba-school-2025|activity-cooperative-board-elections-2025|activity-fresh-food-firdaous-2024|activity-rafah-camps-relief-2024|activity-cooperative-strategy-workshop-2024|activity-ilo-training-2023|activity-roots-summer-camp-2023|activity-thyme-value-chain-2023|activity-social-security-law-2023|activity-zeina-cooperation-2023|activity-al-baraka-insurance-2023|activity-cash-for-work-sida-2022)" }
       ],
       "destination": "/:lang/detail/news/:id/",
-      "permanent": true,
-      "preserveQueryParams": false
+      "permanent": true
     },
     {
       "source": "/:lang(ar|en)/detail",
@@ -66,8 +60,7 @@
         { "type": "query", "key": "id", "value": "(?<id>caade-project-01|caade-project-02|caade-project-03|caade-project-04|caade-project-05|caade-project-06|caade-project-07|caade-project-08|caade-project-09|caade-project-10|caade-project-11)" }
       ],
       "destination": "/:lang/detail/projects/:id/",
-      "permanent": true,
-      "preserveQueryParams": false
+      "permanent": true
     },
     {
       "source": "/:lang(ar|en)/detail/",
@@ -76,8 +69,7 @@
         { "type": "query", "key": "id", "value": "(?<id>caade-project-01|caade-project-02|caade-project-03|caade-project-04|caade-project-05|caade-project-06|caade-project-07|caade-project-08|caade-project-09|caade-project-10|caade-project-11)" }
       ],
       "destination": "/:lang/detail/projects/:id/",
-      "permanent": true,
-      "preserveQueryParams": false
+      "permanent": true
     }
   ]
 }
