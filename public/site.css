@@ -4516,8 +4516,8 @@ p { font-family: "Cairo", var(--sans), sans-serif; }
 body.site-nature-active {
   background-image: url("/media/site-tree-green.png") !important;
   background-repeat: no-repeat !important;
-  background-size: clamp(280px, 31vw, 440px) auto !important;
-  background-position: left calc(34vh + var(--site-tree-offset, 0px)) !important;
+  background-size: 100vw auto !important;
+  background-position: left calc(8vh + var(--site-tree-offset, 0px)) !important;
   background-attachment: fixed !important;
 }
 
@@ -4613,8 +4613,8 @@ body.site-nature-active #site-nature-effects {
 .site-piled-leaf.is-landed { opacity: .62; transform: translateY(0) rotate(var(--pile-rotation, 0deg)); }
 @media (max-width: 640px) {
   body.site-nature-active {
-    background-size: min(225px, 52vw) auto !important;
-    background-position: left calc(28vh + var(--site-tree-offset, 0px)) !important;
+    background-size: 100vw auto !important;
+    background-position: left calc(8vh + var(--site-tree-offset, 0px)) !important;
   }
   .site-falling-leaf { --leaf-opacity: .22; animation-duration: 22s; }
   .site-falling-leaf:nth-child(n+5) { display: none; }
