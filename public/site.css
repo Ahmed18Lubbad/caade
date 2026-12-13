@@ -4518,7 +4518,7 @@ body.site-nature-active {
   background-repeat: no-repeat !important;
   background-size: auto 100vh !important;
   background-size: auto 100svh !important;
-  background-position: left var(--site-tree-offset, 0px) !important;
+  background-position: center var(--site-tree-offset, 0px) !important;
   background-attachment: fixed !important;
 }
 
