@@ -13,13 +13,13 @@
   };
 
   function addMovingLeaves(layer) {
-    const count = window.matchMedia('(max-width: 640px)').matches ? 4 : 9;
+    const count = window.matchMedia('(max-width: 640px)').matches ? 12 : 24;
     const widths = [10, 13, 16, 12, 18, 11, 15, 13, 17];
     for (let index = 0; index < count; index += 1) {
       const leaf = createElement('span', 'site-falling-leaf');
-      const left = 3 + Math.random() * 26;
+      const left = 2 + Math.random() * 96;
       leaf.style.setProperty('--leaf-left', `${left.toFixed(1)}vw`);
-      leaf.style.setProperty('--leaf-width', `${widths[index]}px`);
+      leaf.style.setProperty('--leaf-width', `${widths[index % widths.length]}px`);
       leaf.style.setProperty('--leaf-color', GREEN[index % GREEN.length]);
       leaf.style.setProperty('--leaf-duration', `${13 + Math.random() * 9}s`);
       leaf.style.setProperty('--leaf-delay', `${-Math.random() * 20}s`);
@@ -35,7 +35,7 @@
     if (pile) return pile;
     pile = createElement('div', 'site-leaf-pile');
     pile.setAttribute('aria-hidden', 'true');
-    const count = window.matchMedia('(max-width: 640px)').matches ? 12 : 18;
+    const count = window.matchMedia('(max-width: 640px)').matches ? 18 : 34;
     for (let index = 0; index < count; index += 1) {
       const leaf = createElement('span', 'site-piled-leaf');
       leaf.dataset.landing = String(.32 + (index / Math.max(1, count - 1)) * .56);
@@ -59,7 +59,7 @@
     if (body.classList.contains('site-nature-active')) {
       const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
       const mobile = window.matchMedia('(max-width: 640px)').matches;
-      const offset = reduceMotion ? 0 : -Math.min(window.scrollY * (mobile ? .07 : .13), mobile ? 70 : 220);
+      const offset = reduceMotion ? 0 : -Math.min(window.scrollY * (mobile ? .025 : .035), mobile ? 16 : 28);
       body.style.setProperty('--site-tree-offset', `${offset.toFixed(1)}px`);
     }
     const pile = document.querySelector('.site-footer .site-leaf-pile');

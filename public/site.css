@@ -4516,8 +4516,9 @@ p { font-family: "Cairo", var(--sans), sans-serif; }
 body.site-nature-active {
   background-image: url("/media/site-tree-green.png") !important;
   background-repeat: no-repeat !important;
-  background-size: 100vw auto !important;
-  background-position: left calc(8vh + var(--site-tree-offset, 0px)) !important;
+  background-size: auto 100vh !important;
+  background-size: auto 100svh !important;
+  background-position: left var(--site-tree-offset, 0px) !important;
   background-attachment: fixed !important;
 }
 
@@ -4591,8 +4592,8 @@ body.site-nature-active #site-nature-effects {
   z-index: 0;
   top: 0;
   left: 0;
-  width: min(480px, 46vw);
-  height: 30px;
+  width: 100%;
+  height: 40px;
   overflow: hidden;
   pointer-events: none;
 }
@@ -4613,13 +4614,13 @@ body.site-nature-active #site-nature-effects {
 .site-piled-leaf.is-landed { opacity: .62; transform: translateY(0) rotate(var(--pile-rotation, 0deg)); }
 @media (max-width: 640px) {
   body.site-nature-active {
-    background-size: 100vw auto !important;
-    background-position: left calc(8vh + var(--site-tree-offset, 0px)) !important;
+    background-size: auto 100vh !important;
+    background-size: auto 100svh !important;
+    background-position: center var(--site-tree-offset, 0px) !important;
   }
   .site-falling-leaf { --leaf-opacity: .22; animation-duration: 22s; }
-  .site-falling-leaf:nth-child(n+5) { display: none; }
-  .site-leaf-pile { width: min(300px, 82vw); height: 24px; }
-  .site-piled-leaf:nth-child(n+11) { display: none; }
+  .site-leaf-pile { height: 32px; }
+  .site-piled-leaf:nth-child(n+19) { display: none; }
   .site-piled-leaf.is-landed { opacity: .48; }
 }
 @media (prefers-reduced-motion: reduce) {
