@@ -1,4 +1,5 @@
 import { readContentPayload, serializeContent } from '../src/lib/content';
+import Script from 'next/script';
 
 const siteName = 'الجمعية التعاونية للتنمية الزراعية والبيئة – غزة';
 const siteDescription = 'الجمعية التعاونية للتنمية الزراعية والبيئة في غزة (CAADE): جمعية فلسطينية تدعم المزارعين والأمن الغذائي وسبل العيش والزراعة المستدامة في شمال غزة.';
@@ -73,7 +74,7 @@ export default async function RootLayout({ children }) {
         <link rel="preconnect" href="https://fonts.gstatic.com" crossOrigin="anonymous" />
         <link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@400;500;600;700&display=swap" rel="stylesheet" />
         <link rel="preload" href="/fonts/Cairo-Variable.ttf" as="font" type="font/ttf" crossOrigin="anonymous" />
-        <link rel="stylesheet" href="/site.css?v=cairo-paragraphs-20261210" />
+        <link rel="stylesheet" href="/site.css?v=site-tree-leaves-20261213" />
         <link rel="stylesheet" href="/subpage.css?v=board-final-row-centered-20261209" />
         <link rel="stylesheet" href="/header-shared.css?v=header-parity-20261209-2" />
       </head>
@@ -94,6 +95,7 @@ export default async function RootLayout({ children }) {
           }}
         />
         {children}
+        <Script src="/site-effects.js?v=site-tree-leaves-20261213" strategy="afterInteractive" />
       </body>
     </html>
   );

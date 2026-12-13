@@ -4511,3 +4511,119 @@ html[dir="ltr"] .news-card-link:hover::after { transform: translateX(3px); }
 
 /* Keep the requested Cairo typeface on paragraph copy throughout the site. */
 p { font-family: "Cairo", var(--sans), sans-serif; }
+
+/* A quiet tree watermark appears after the homepage cover and throughout inner pages. */
+body.site-nature-active {
+  background-image: url("/media/site-tree-green.png") !important;
+  background-repeat: no-repeat !important;
+  background-size: clamp(280px, 31vw, 440px) auto !important;
+  background-position: left calc(34vh + var(--site-tree-offset, 0px)) !important;
+  background-attachment: fixed !important;
+}
+
+/* Remove the long separators between page sections; card and content rules stay intact. */
+main > section,
+.subpage-section {
+  border-block-start: 0 !important;
+}
+main > section + section::before {
+  display: none !important;
+  content: none !important;
+}
+
+/* Let the tree read as a background through the existing light section surfaces. */
+body.site-nature-active main > section:not(.hero):not(.stories-section) {
+  background-color: rgba(248, 243, 233, .70) !important;
+  background-image: none !important;
+}
+body.site-nature-active .stories-section {
+  background-image: linear-gradient(120deg, rgba(23,61,44,.93), rgba(35,76,54,.91)) !important;
+}
+
+#site-nature-effects {
+  position: fixed;
+  z-index: 4;
+  inset: 0;
+  overflow: hidden;
+  pointer-events: none;
+  opacity: 0;
+  visibility: hidden;
+  transition: opacity .45s ease, visibility .45s ease;
+}
+body.site-nature-active #site-nature-effects {
+  opacity: 1;
+  visibility: visible;
+}
+.site-falling-leaf {
+  position: absolute;
+  top: -12vh;
+  left: var(--leaf-left);
+  width: var(--leaf-width, 14px);
+  height: 9px;
+  border-radius: 95% 0 95% 0;
+  background: var(--leaf-color, #71935b);
+  opacity: var(--leaf-opacity, .38);
+  transform-origin: center;
+  animation: site-leaf-fall var(--leaf-duration, 15s) var(--leaf-delay, 0s) linear infinite;
+  will-change: transform, opacity;
+}
+.site-falling-leaf::after {
+  position: absolute;
+  top: 48%;
+  left: 10%;
+  width: 80%;
+  height: 1px;
+  background: rgba(255,255,255,.42);
+  content: "";
+  transform: rotate(-24deg);
+  transform-origin: center;
+}
+@keyframes site-leaf-fall {
+  0% { transform: translate3d(0,-8vh,0) rotate(-30deg); opacity: 0; }
+  12% { opacity: var(--leaf-opacity, .38); }
+  35% { transform: translate3d(var(--leaf-mid-x, 32px),28vh,0) rotate(145deg); }
+  68% { transform: translate3d(var(--leaf-drift, 70px),67vh,0) rotate(310deg); }
+  100% { transform: translate3d(var(--leaf-end-x, 32px),116vh,0) rotate(520deg); opacity: 0; }
+}
+.site-footer { position: relative; }
+.site-leaf-pile {
+  position: absolute;
+  z-index: 0;
+  top: 0;
+  left: 0;
+  width: min(480px, 46vw);
+  height: 30px;
+  overflow: hidden;
+  pointer-events: none;
+}
+.site-footer > .footer-main,
+.site-footer > .footer-bottom-wrap { position: relative; z-index: 1; }
+.site-piled-leaf {
+  position: absolute;
+  bottom: var(--pile-bottom, 0px);
+  left: var(--pile-left, 0%);
+  width: var(--pile-width, 15px);
+  height: 8px;
+  border-radius: 95% 0 95% 0;
+  background: var(--pile-color, #8eaa6a);
+  opacity: 0;
+  transform: translateY(-16px) rotate(var(--pile-rotation, 0deg));
+  transition: opacity .5s ease, transform .7s cubic-bezier(.2,.7,.2,1);
+}
+.site-piled-leaf.is-landed { opacity: .62; transform: translateY(0) rotate(var(--pile-rotation, 0deg)); }
+@media (max-width: 640px) {
+  body.site-nature-active {
+    background-size: min(225px, 52vw) auto !important;
+    background-position: left calc(28vh + var(--site-tree-offset, 0px)) !important;
+  }
+  .site-falling-leaf { --leaf-opacity: .22; animation-duration: 22s; }
+  .site-falling-leaf:nth-child(n+5) { display: none; }
+  .site-leaf-pile { width: min(300px, 82vw); height: 24px; }
+  .site-piled-leaf:nth-child(n+11) { display: none; }
+  .site-piled-leaf.is-landed { opacity: .48; }
+}
+@media (prefers-reduced-motion: reduce) {
+  #site-nature-effects { transition: none; }
+  .site-falling-leaf { display: none; animation: none !important; }
+  .site-piled-leaf { transition: none; }
+}
