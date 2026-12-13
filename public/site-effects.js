@@ -4,8 +4,6 @@
 
   const EFFECTS_ID = 'site-nature-effects';
   const GREEN = ['#688d4f', '#8eaa6a', '#b79b55', '#547c48'];
-  let currentHero = null;
-  let heroObserver = null;
   let scrollFrame = 0;
 
   const createElement = (tag, className) => {
@@ -55,6 +53,9 @@
   function updateScrollEffects() {
     scrollFrame = 0;
     const body = document.body;
+    const hero = document.querySelector('#main > .hero');
+    body.classList.toggle('site-nature-home', Boolean(hero));
+    body.classList.toggle('site-nature-active', !hero || hero.getBoundingClientRect().bottom <= 0);
     if (body.classList.contains('site-nature-active')) {
       const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
       const mobile = window.matchMedia('(max-width: 640px)').matches;
@@ -75,39 +76,11 @@
     scrollFrame = window.requestAnimationFrame(updateScrollEffects);
   }
 
-  function watchHomepageHero(hero) {
-    if (hero === currentHero) {
-      if (!hero) {
-        document.body.classList.remove('site-nature-home');
-        document.body.classList.add('site-nature-active');
-      }
-      return;
-    }
-    heroObserver?.disconnect();
-    currentHero = hero;
-    if (!hero) {
-      document.body.classList.remove('site-nature-home');
-      document.body.classList.add('site-nature-active');
-      return;
-    }
-    document.body.classList.add('site-nature-home');
-    document.body.classList.remove('site-nature-active');
-    if (!('IntersectionObserver' in window)) return;
-    heroObserver = new IntersectionObserver(([entry]) => {
-      if (currentHero !== hero || !hero.isConnected) return;
-      document.body.classList.toggle('site-nature-active', !entry.isIntersecting);
-      scheduleScrollUpdate();
-    }, { threshold: 0 });
-    heroObserver.observe(hero);
-  }
-
   function mountEffects() {
     const header = document.querySelector('#siteHeader');
     const footer = document.querySelector('.site-footer');
     if (!header || !footer) {
       document.body.classList.remove('site-nature-page', 'site-nature-home', 'site-nature-active');
-      heroObserver?.disconnect();
-      currentHero = null;
       document.getElementById(EFFECTS_ID)?.remove();
       return;
     }
@@ -121,32 +94,15 @@
       document.body.append(layer);
     }
     ensurePile(footer);
-    watchHomepageHero(document.querySelector('#main > .hero'));
     scheduleScrollUpdate();
   }
 
   function start() {
     if (location.pathname.startsWith('/admin')) return;
-    const observePublicPage = () => {
-      const host = document.querySelector('.legacy-page-shell') || document.body;
-      mountEffects();
-      const contentObserver = new MutationObserver(mountEffects);
-      contentObserver.observe(host, { childList: true, subtree: true });
-      const bodyClassObserver = new MutationObserver(mountEffects);
-      bodyClassObserver.observe(document.body, { attributes: true, attributeFilter: ['class'] });
-      window.addEventListener('scroll', scheduleScrollUpdate, { passive: true });
-      window.addEventListener('resize', mountEffects, { passive: true });
-    };
-    if (document.querySelector('#siteHeader')) {
-      observePublicPage();
-      return;
-    }
-    const pageObserver = new MutationObserver(() => {
-      if (!document.querySelector('#siteHeader')) return;
-      pageObserver.disconnect();
-      observePublicPage();
-    });
-    pageObserver.observe(document.body, { childList: true, subtree: true });
+    window.addEventListener('scroll', scheduleScrollUpdate, { passive: true });
+    window.addEventListener('resize', scheduleScrollUpdate, { passive: true });
+    window.addEventListener('caade:page-rendered', mountEffects);
+    mountEffects();
   }
 
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', start, { once: true });

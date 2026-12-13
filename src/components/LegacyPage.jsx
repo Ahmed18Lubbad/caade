@@ -121,6 +121,7 @@ export default function LegacyPage({ html, language, kind }) {
       window.scrollTo({ top: 0, behavior: 'auto' });
       for (const src of scripts[targetKind].slice(2)) await runPageScript(src);
       if (disposed) return;
+      window.dispatchEvent(new Event('caade:page-rendered'));
       if (url.hash) document.querySelector(url.hash)?.scrollIntoView({ behavior: 'auto' });
     };
 
