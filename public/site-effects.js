@@ -1,4 +1,7 @@
 (() => {
+  if (window.__caadeNatureEffectsStarted) return;
+  window.__caadeNatureEffectsStarted = true;
+
   const EFFECTS_ID = 'site-nature-effects';
   const GREEN = ['#688d4f', '#8eaa6a', '#b79b55', '#547c48'];
   let currentHero = null;

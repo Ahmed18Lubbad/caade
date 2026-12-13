@@ -1,5 +1,4 @@
 import { readContentPayload, serializeContent } from '../src/lib/content';
-import Script from 'next/script';
 
 const siteName = 'الجمعية التعاونية للتنمية الزراعية والبيئة – غزة';
 const siteDescription = 'الجمعية التعاونية للتنمية الزراعية والبيئة في غزة (CAADE): جمعية فلسطينية تدعم المزارعين والأمن الغذائي وسبل العيش والزراعة المستدامة في شمال غزة.';
@@ -95,7 +94,6 @@ export default async function RootLayout({ children }) {
           }}
         />
         {children}
-        <Script src="/site-effects.js?v=site-tree-leaves-20261213" strategy="afterInteractive" />
       </body>
     </html>
   );
