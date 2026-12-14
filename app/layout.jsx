@@ -1,4 +1,5 @@
 import { readContentPayload, serializeContent } from '../src/lib/content';
+import { SITE_SOCIAL_IMAGE } from '../src/lib/page-seo';
 
 const siteName = 'الجمعية التعاونية للتنمية الزراعية والبيئة – غزة';
 const siteDescription = 'الجمعية التعاونية للتنمية الزراعية والبيئة في غزة (CAADE): جمعية فلسطينية تدعم المزارعين والأمن الغذائي وسبل العيش والزراعة المستدامة في شمال غزة.';
@@ -57,9 +58,9 @@ export const metadata = {
     siteName,
     title: siteName,
     description: siteDescription,
-    images: [{ url: '/media/caade-logo.png', width: 800, height: 800, alt: 'شعار الجمعية' }],
+    images: [{ url: SITE_SOCIAL_IMAGE, width: 1200, height: 630, alt: 'حقول زراعية مستدامة في غزة – CAADE' }],
   },
-  twitter: { card: 'summary_large_image', title: siteName, description: siteDescription, images: ['/media/caade-logo.png'] },
+  twitter: { card: 'summary_large_image', title: siteName, description: siteDescription, images: [SITE_SOCIAL_IMAGE] },
   icons: { icon: [{ url: '/favicon.ico', sizes: 'any' }, { url: '/favicon.png', type: 'image/png' }], apple: '/media/caade-logo.png' },
 };
 
@@ -68,6 +69,7 @@ export default async function RootLayout({ children }) {
   return (
     <html lang="ar" dir="rtl">
       <head>
+        <script dangerouslySetInnerHTML={{ __html: "if (/^\\/en(?:\\/|$)/.test(window.location.pathname)) { document.documentElement.lang = 'en'; document.documentElement.dir = 'ltr'; }" }} />
         <meta name="theme-color" content="#174b31" />
         <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(organizationSchema) }} />
         <link rel="preconnect" href="https://fonts.googleapis.com" />

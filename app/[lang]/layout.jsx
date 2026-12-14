@@ -1,3 +1,5 @@
+import { SITE_SOCIAL_IMAGE } from '../../src/lib/page-seo';
+
 export const dynamicParams = false;
 
 const seo = {
@@ -42,7 +44,15 @@ export async function generateMetadata({ params }) {
     title: content.title,
     description: content.description,
     keywords: content.keywords,
-    openGraph: { title: content.title, description: content.description, locale: lang === 'ar' ? 'ar_PS' : 'en_US' },
+    openGraph: {
+      type: 'website',
+      siteName: content.title,
+      title: content.title,
+      description: content.description,
+      locale: lang === 'ar' ? 'ar_PS' : 'en_US',
+      images: [{ url: SITE_SOCIAL_IMAGE, width: 1200, height: 630, alt: lang === 'ar' ? 'حقول زراعية مستدامة في غزة – CAADE' : 'Sustainable agriculture in Gaza – CAADE' }],
+    },
+    twitter: { card: 'summary_large_image', title: content.title, description: content.description, images: [SITE_SOCIAL_IMAGE] },
   };
 }
 

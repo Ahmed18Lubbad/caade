@@ -1189,9 +1189,6 @@ function renderContact() {
 $('#projectCategory')?.addEventListener('change', () => { renderProjects(); applyLanguage($('#projectToolbar')); });
 $('#projectYear')?.addEventListener('change', () => { renderProjects(); applyLanguage($('#projectToolbar')); });
 $('#projectSearch')?.addEventListener('input', renderProjects);
-$('#projectMore').addEventListener('click', () => {
-  window.location.href = `/${currentLanguage}/projects/`;
-});
 
 let activeHeroImage = 0;
 let heroImageTimer;

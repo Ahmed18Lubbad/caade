@@ -1,7 +1,7 @@
 import { notFound } from 'next/navigation';
 import LegacyPage from '../../../../../src/components/LegacyPage';
 import { readContentPayload } from '../../../../../src/lib/content';
-import { localizedDetailMetadata } from '../../../../../src/lib/page-seo';
+import { localizedDetailMetadata, SITE_SOCIAL_IMAGE } from '../../../../../src/lib/page-seo';
 import { readTemplate } from '../../../../../src/lib/templates';
 
 const LANGUAGES = ['ar', 'en'];
@@ -33,7 +33,15 @@ export async function generateMetadata({ params }) {
         en: `/en/detail/${collection}/${id}/`,
       },
     },
-    openGraph: { ...text, type: 'article', url, images: item.image ? [item.image] : undefined, locale: lang === 'ar' ? 'ar_PS' : 'en_US' },
+    openGraph: {
+      ...text,
+      type: 'article',
+      siteName: lang === 'ar' ? 'الجمعية التعاونية للتنمية الزراعية والبيئة – غزة' : 'CAADE Gaza',
+      url,
+      images: [{ url: item.image || SITE_SOCIAL_IMAGE, alt: text.title }],
+      locale: lang === 'ar' ? 'ar_PS' : 'en_US',
+    },
+    twitter: { card: 'summary_large_image', title: text.title, description: text.description, images: [item.image || SITE_SOCIAL_IMAGE] },
   };
 }
 

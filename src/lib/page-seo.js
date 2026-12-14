@@ -1,4 +1,5 @@
 export const SITE_URL = process.env.NEXT_PUBLIC_SITE_URL || 'https://caade.vercel.app';
+export const SITE_SOCIAL_IMAGE = '/media/og/caade-social.jpg';
 
 export const PUBLIC_SECTIONS = ['about', 'programs', 'projects', 'news', 'gallery', 'partners', 'support', 'contact'];
 

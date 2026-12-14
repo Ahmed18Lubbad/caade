@@ -37,20 +37,6 @@ const FEATURED_GALLERY_IMAGES = [
   {image:'/media/projects/association-activities/activity-36.jpg',title:'من أنشطة التصنيع الزراعي',titleEn:'Agricultural processing activities'},
   {image:'/media/projects/association-activities/activity-37.jpg',title:'معدات ومخرجات المشروع الزراعي',titleEn:'Agricultural project equipment and outputs'},
 ];
-// Lead with the largest, clearest field photographs in the decorative gallery layout.
-const GALLERY_QUALITY_PRIORITY = new Map([
-  '/media/field-2026/photo-001.jpg',
-  '/media/field-2026/photo-005.jpg',
-  '/media/field-2026/photo-004.jpg',
-  '/media/field-2026/photo-002.jpg',
-  '/media/field-2026/photo-003.jpg',
-  '/media/field-2026/photo-016.jpg',
-  '/media/field-2026/photo-090.jpeg',
-  '/media/field-2026/photo-013.jpg',
-  '/media/field-2026/photo-014.jpg',
-  '/media/field-2026/photo-015.jpg',
-  '/media/field-2026/photo-008.jpg',
-].map((image, index) => [image, index]));
 const $ = (selector, root=document) => root.querySelector(selector);
 function node(tag, className, value) { const el=document.createElement(tag); if(className) el.className=className; if(value!=null) el.textContent=value; return el; }
 function text(ar,en) { return language==='en' ? en : ar; }
@@ -382,7 +368,6 @@ function galleryCategory(item) {
   if (/environment|soil|water|بيئ|تربة|مياه/.test(source)) return 'environment';
   return 'projects';
 }
-function galleryQualityRank(item) { return GALLERY_QUALITY_PRIORITY.get(item.image) ?? GALLERY_QUALITY_PRIORITY.size; }
 function galleryYear(item) {
   return String(item.year || item.date || item.image?.match(/\/gallery\/(\d{4})\//)?.[1] || item.id?.match(/20\d{2}/)?.[0] || '');
 }
@@ -454,7 +439,7 @@ function renderCollection(collection, kind) {
   const titles={news:text('آخر الأخبار والأنشطة','Latest news and activities'),stories:text('حكايات من الميدان','Stories from the field'),gallery:text('صور توثق أنشطة الجمعية ومشاريعها','Photos documenting the Association’s work')};
   const s=section(kind==='news'?'':titles[kind]);s.classList.add(`${kind}-section`);
   const rawItems=kind==='gallery'?[...(data[collection]||[]),...FEATURED_GALLERY_IMAGES]:data[collection]||[];
-  const items=kind==='gallery'?rawItems.filter((item,index,all)=>item.image&&all.findIndex(candidate=>candidate.image===item.image)===index).sort((a,b)=>galleryYearRank(b)-galleryYearRank(a)||galleryQualityRank(a)-galleryQualityRank(b)):rawItems.filter((item,index,all)=>!item.image||all.findIndex(candidate=>candidate.image===item.image)===index);
+  const items=kind==='gallery'?rawItems.filter((item,index,all)=>item.image&&all.findIndex(candidate=>candidate.image===item.image)===index).sort((a,b)=>galleryYearRank(b)-galleryYearRank(a)):rawItems.filter((item,index,all)=>!item.image||all.findIndex(candidate=>candidate.image===item.image)===index);
   if(kind==='news'){
     const grid=node('div','news-card-grid');grid.id='newsGrid';
     items.forEach((item,index)=>{

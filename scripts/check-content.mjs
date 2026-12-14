@@ -20,20 +20,27 @@ for (const collection of ['programs', 'news', 'stories', 'gallery', 'projects', 
 }
 
 const mediaReferences = new Set();
-function collect(value) {
-  if (typeof value === 'string') {
-    for (const match of value.matchAll(/\/media\/[A-Za-z0-9_./-]+/g)) mediaReferences.add(match[0]);
-  } else if (Array.isArray(value)) value.forEach(collect);
-  else if (value && typeof value === 'object') Object.values(value).forEach(collect);
+const sourceRoots = ['app', 'src', 'public', 'scripts'];
+const sourceExtensions = new Set(['.css', '.html', '.js', '.jsx', '.json', '.mjs']);
+const mediaPathPattern = /\/media\/[A-Za-z0-9_./-]+\.(?:avif|gif|jpe?g|png|svg|webp|woff2?)(?=$|[?#"'\s),])/gi;
+function scan(directory) {
+  for (const entry of fs.readdirSync(path.join(root, directory), { withFileTypes: true })) {
+    const relative = path.join(directory, entry.name);
+    if (entry.isDirectory()) {
+      if (entry.name !== 'media') scan(relative);
+      continue;
+    }
+    if (!entry.isFile() || !sourceExtensions.has(path.extname(entry.name).toLowerCase())) continue;
+    const source = fs.readFileSync(path.join(root, relative), 'utf8');
+    for (const match of source.matchAll(mediaPathPattern)) mediaReferences.add(match[0]);
+  }
 }
-collect(ar); collect(en);
-for (const file of ['src/templates/ar/index.html', 'src/templates/ar/subpage.html', 'src/templates/ar/detail.html', 'src/templates/en/index.html', 'src/templates/en/subpage.html', 'src/templates/en/detail.html']) {
-  const source = fs.readFileSync(path.join(root, file), 'utf8');
-  for (const match of source.matchAll(/(?:src|href)=["'](\/media\/[^"'#?]+)/g)) mediaReferences.add(match[1]);
-}
+for (const directory of sourceRoots) if (fs.existsSync(path.join(root, directory))) scan(directory);
 for (const reference of mediaReferences) if (!fs.existsSync(path.join(root, 'public', reference.slice(1)))) errors.push(`Missing media asset: ${reference}`);
 
-const largeAssets = [...mediaReferences].filter((reference) => fs.statSync(path.join(root, 'public', reference.slice(1))).size > 2.5 * 1024 * 1024);
+const largeAssets = [...mediaReferences]
+  .filter((reference) => fs.existsSync(path.join(root, 'public', reference.slice(1))))
+  .filter((reference) => fs.statSync(path.join(root, 'public', reference.slice(1))).size > 2.5 * 1024 * 1024);
 if (largeAssets.length) console.warn(`Warning: ${largeAssets.length} media asset(s) exceed 2.5 MB: ${largeAssets.join(', ')}`);
 
 if (errors.length) {

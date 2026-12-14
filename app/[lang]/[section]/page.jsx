@@ -1,7 +1,7 @@
 import LegacyPage from '../../../src/components/LegacyPage';
 import { readContentPayload } from '../../../src/lib/content';
 import { readTemplate } from '../../../src/lib/templates';
-import { PUBLIC_SECTIONS, SECTION_METADATA } from '../../../src/lib/page-seo';
+import { PUBLIC_SECTIONS, SECTION_METADATA, SITE_SOCIAL_IMAGE } from '../../../src/lib/page-seo';
 
 export const dynamicParams = false;
 
@@ -17,7 +17,16 @@ export async function generateMetadata({ params }) {
     title: content[0],
     description: content[1],
     alternates: { canonical: url, languages: { ar: `/ar/${section}/`, en: `/en/${section}/` } },
-    openGraph: { title: content[0], description: content[1], url, locale: lang === 'ar' ? 'ar_PS' : 'en_US' },
+    openGraph: {
+      type: 'website',
+      siteName: lang === 'ar' ? 'الجمعية التعاونية للتنمية الزراعية والبيئة – غزة' : 'CAADE Gaza',
+      title: content[0],
+      description: content[1],
+      url,
+      locale: lang === 'ar' ? 'ar_PS' : 'en_US',
+      images: [{ url: SITE_SOCIAL_IMAGE, width: 1200, height: 630, alt: lang === 'ar' ? 'حقول زراعية مستدامة في غزة – CAADE' : 'Sustainable agriculture in Gaza – CAADE' }],
+    },
+    twitter: { card: 'summary_large_image', title: content[0], description: content[1], images: [SITE_SOCIAL_IMAGE] },
   };
 }
 
