@@ -647,7 +647,7 @@ body.subpage-body .site-header.subpage-header.is-over-light .language-toggle{bor
 }
 .subpage-hero::after{
   inset:auto 0 0;
-  height:clamp(56px,8vw,104px);
+  height:clamp(32px,5vw,64px);
   background:linear-gradient(180deg,rgba(247,245,239,0),var(--palette-60));
 }
 .subpage-hero>.container{position:relative;z-index:1}
