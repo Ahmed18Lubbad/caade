@@ -646,7 +646,9 @@ body.subpage-body .site-header.subpage-header.is-over-light .language-toggle{bor
   mask-image:linear-gradient(90deg,#000 0%,#000 48%,transparent 100%);
 }
 .subpage-hero::after{
-  display:none;
+  inset:auto 0 0;
+  height:clamp(56px,8vw,104px);
+  background:linear-gradient(180deg,rgba(247,245,239,0),var(--palette-60));
 }
 .subpage-hero>.container{position:relative;z-index:1}
 @media(min-width:1201px){
