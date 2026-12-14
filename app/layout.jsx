@@ -77,7 +77,7 @@ export default async function RootLayout({ children }) {
         <link rel="stylesheet" href="/site.css?v=site-tree-centered-20261213" />
         <link rel="stylesheet" href="/subpage.css?v=board-final-row-centered-20261209" />
         <link rel="stylesheet" href="/header-shared.css?v=header-parity-20261209-2" />
-        <link rel="stylesheet" href="/palette.css?v=colors-6010-impact-transparent-20261214" />
+        <link rel="stylesheet" href="/palette.css?v=colors-6010-subpage-hero-20261214" />
       </head>
       <body>
         {/* Site content travels with the page; the legacy scripts read it from here. */}
