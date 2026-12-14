@@ -44,7 +44,10 @@
   </header>
   <main id="subpageMain" class="subpage-main">
     <section class="subpage-hero"><div class="container"><div class="subpage-hero-copy"><h1 id="pageTitle"></h1><p id="pageIntro"></p></div></div></section>
-    <div id="pageContent" class="container subpage-content" aria-live="polite"><p class="empty-content">جارٍ تحميل المحتوى…</p></div>
+    <div id="pageContent" class="container subpage-content" aria-live="polite" aria-busy="true">
+      <p class="subpage-loading-status" role="status">جارٍ تحميل محتوى الصفحة…</p>
+      <div class="subpage-loading-skeleton" aria-hidden="true"><div class="subpage-skeleton-card"><span class="subpage-skeleton-image"></span><span class="subpage-skeleton-line"></span><span class="subpage-skeleton-line short"></span></div><div class="subpage-skeleton-card"><span class="subpage-skeleton-image"></span><span class="subpage-skeleton-line"></span><span class="subpage-skeleton-line short"></span></div><div class="subpage-skeleton-card"><span class="subpage-skeleton-image"></span><span class="subpage-skeleton-line"></span><span class="subpage-skeleton-line short"></span></div></div>
+    </div>
   </main>
   <footer class="site-footer">
   <div class="container footer-main">

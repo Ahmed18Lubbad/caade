@@ -111,23 +111,23 @@
           <p>Key highlights of the Association's journey, projects, and community service.</p>
         </div>
         <div class="impact-grid">
-          <article class="impact-card">
+          <article class="impact-card" aria-labelledby="statYears impactYearsLabel">
             <span class="impact-icon" aria-hidden="true"><img src="/media/impact-icons/years.png" alt="" loading="lazy" decoding="async"></span>
-            <span class="impact-number" id="statYears">—</span>
-            <span class="impact-label">Years of work</span>
+            <span class="impact-number" id="statYears">{{STAT_YEARS}}</span>
+            <span class="impact-label" id="impactYearsLabel">Years of work</span>
           </article>
-          <article class="impact-card">
+          <article class="impact-card" aria-labelledby="statProjects impactProjectsLabel">
             <span class="impact-icon" aria-hidden="true"><img src="/media/impact-icons/projects.png" alt="" loading="lazy" decoding="async"></span>
-            <span class="impact-number" id="statProjects">—</span>
-            <span class="impact-label">Implemented projects (100% completion)</span>
+            <span class="impact-number" id="statProjects">{{STAT_PROJECTS}}</span>
+            <span class="impact-label" id="impactProjectsLabel">Implemented projects</span>
           </article>
-          <article class="impact-card">
+          <article class="impact-card" aria-labelledby="statBeneficiaries impactBeneficiariesLabel">
             <span class="impact-icon" aria-hidden="true"><img src="/media/impact-icons/beneficiaries.png" alt="" loading="lazy" decoding="async"></span>
-            <span class="impact-number" id="statBeneficiaries">—</span>
-            <span class="impact-label">Direct project beneficiaries</span>
+            <span class="impact-number" id="statBeneficiaries">{{STAT_BENEFICIARIES}}</span>
+            <span class="impact-label" id="impactBeneficiariesLabel">Direct project beneficiaries</span>
           </article>
         </div>
-        <p class="impact-note" id="impactNote">Covers 11 development and relief projects implemented with a 100% completion rate (2022–2026) in partnership with international and local partners, with total funding of approximately $564K and 10,471 direct beneficiaries.</p>
+        <p class="impact-note" id="impactNote">{{IMPACT_NOTE}}</p>
       </div>
     </section>
 
@@ -141,7 +141,7 @@
     <section class="news-section section-pad" id="news">
       <div class="container">
         <div class="section-heading"><div><h2>News &amp; Initiatives</h2></div><p class="section-summary">Field updates on the latest activities, projects, and community initiatives carried out by the Association.</p></div>
-        <div class="news-heading-actions"><a class="news-all-link" href="/en/news/">All news and activities <span aria-hidden="true">→</span></a></div><div class="news-content" id="newsGrid"></div>
+        <div class="news-heading-actions"><a class="news-all-link" href="/en/news/">All news and activities <span aria-hidden="true">→</span></a></div><div class="news-content" id="newsGrid" aria-busy="true"><p class="subpage-loading-status" role="status">Loading news…</p><div class="subpage-loading-skeleton" aria-hidden="true"><div class="subpage-skeleton-card"><span class="subpage-skeleton-image"></span><span class="subpage-skeleton-line"></span><span class="subpage-skeleton-line short"></span></div><div class="subpage-skeleton-card"><span class="subpage-skeleton-image"></span><span class="subpage-skeleton-line"></span><span class="subpage-skeleton-line short"></span></div><div class="subpage-skeleton-card"><span class="subpage-skeleton-image"></span><span class="subpage-skeleton-line"></span><span class="subpage-skeleton-line short"></span></div></div></div>
       </div>
     </section>
 
@@ -149,7 +149,7 @@
 
     <section class="stories-section section-pad" id="stories" hidden><div class="container stories-layout"><div class="stories-heading"><p class="eyebrow">From the Field</p><h2>Impact Stories<br><em>Told by the People</em></h2><p>Stories and testimonials from farmers and beneficiary communities.</p><a class="btn button button-light" href="/en/contact/">Share a story <span aria-hidden="true">↗</span></a></div><div class="story-placeholder" id="storyList"><span class="quote-mark" aria-hidden="true">“</span><p>No stories published currently.</p></div></div></section>
 
-    <section class="gallery-section section-pad" id="gallery"><div class="container"><div class="section-heading"><div><h2>Photo Gallery</h2></div><a class="text-link" href="/en/gallery/">Explore the gallery <span aria-hidden="true">→</span></a></div><div class="gallery-grid" id="galleryGrid"></div><p class="section-footnote">Photographs documenting the Association’s field activities and projects.</p></div></section>
+    <section class="gallery-section section-pad" id="gallery"><div class="container"><div class="section-heading"><div><h2>Photo Gallery</h2></div><a class="text-link" href="/en/gallery/">Explore the gallery <span aria-hidden="true">→</span></a></div><div class="gallery-grid" id="galleryGrid" aria-busy="true"><p class="subpage-loading-status" role="status">Loading photo gallery…</p><div class="subpage-loading-skeleton" aria-hidden="true"><div class="subpage-skeleton-card"><span class="subpage-skeleton-image"></span><span class="subpage-skeleton-line"></span><span class="subpage-skeleton-line short"></span></div><div class="subpage-skeleton-card"><span class="subpage-skeleton-image"></span><span class="subpage-skeleton-line"></span><span class="subpage-skeleton-line short"></span></div><div class="subpage-skeleton-card"><span class="subpage-skeleton-image"></span><span class="subpage-skeleton-line"></span><span class="subpage-skeleton-line short"></span></div></div></div><p class="section-footnote">Photographs documenting the Association’s field activities and projects.</p></div></section>
 
     <section class="board-showcase-section section-pad" id="board" aria-labelledby="boardTitle"><div class="container board-showcase-inner"><div class="board-showcase-heading"><div><h2 id="boardTitle">Board of Directors</h2><p id="boardSummary">Guiding cooperative action and advancing sustainable agricultural and environmental development.</p></div></div><div class="board-profile-grid" id="boardGrid" aria-label="Board of Directors"></div></div></section>
 

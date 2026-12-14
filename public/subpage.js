@@ -55,6 +55,19 @@ const $ = (selector, root=document) => root.querySelector(selector);
 function node(tag, className, value) { const el=document.createElement(tag); if(className) el.className=className; if(value!=null) el.textContent=value; return el; }
 function text(ar,en) { return language==='en' ? en : ar; }
 function get(item,key) { return language==='en' ? item?.[`${key}En`] || item?.[key] || '' : item?.[key] || item?.[`${key}En`] || ''; }
+function uniquePrograms(items) {
+  const seenIds = new Set();
+  const seenTitles = new Set();
+  return (Array.isArray(items) ? items : []).filter(item => {
+    if (!item || typeof item !== 'object') return false;
+    const id = String(item.id || '').trim().toLowerCase();
+    const titles = [item.title, item.titleEn].map(value => String(value || '').trim().toLocaleLowerCase()).filter(Boolean);
+    if ((id && seenIds.has(id)) || titles.some(title => seenTitles.has(title))) return false;
+    if (id) seenIds.add(id);
+    titles.forEach(title => seenTitles.add(title));
+    return true;
+  });
+}
 let galleryDialog;
 let galleryItems = [];
 let galleryIndex = 0;
@@ -244,7 +257,7 @@ function renderPrograms() {
   const grid=node('div','program-grid');
   grid.id='programGrid';
   const track=node('div','program-track');
-  (data.programs||[]).forEach((program,i)=>{
+  uniquePrograms(data.programs).forEach((program,i)=>{
     // Reuse the homepage card component exactly so typography, spacing, and SDG badges stay in sync.
     const card=node('article','program-card');
     if(program.id) card.id=program.id;
@@ -489,7 +502,6 @@ function renderCollection(collection, kind) {
   });
   if(!items.length)grid.append(node('p','empty-page',text('لا يوجد محتوى منشور في هذا القسم حاليًا.','There is no published content in this section yet.')));
   if(kind==='gallery') enhanceGallery(items, s, grid);
-  if(!items.length) grid.append(node('p','empty-page',text('لا يوجد محتوى منشور في هذا القسم حاليًا.','There is no published content in this section yet.')));
 }
 function renderSupport(){
   const s=section(text('طرق دعم الجمعية','Ways to support the Association'));s.classList.add('support-section');const grid=node('div','subpage-cards support-grid');s.append(grid);
@@ -553,8 +565,9 @@ function render() {
   const labels={home:text('الرئيسية','Home'),about:text('من نحن','About us'),programs:text('البرامج','Programmes'),projects:text('المشاريع','Projects'),partners:text('الشركاء','Partners'),news:text('الأخبار','News'),stories:text('قصص الأثر','Impact stories'),gallery:text('معرض الصور','Photo gallery'),support:text('ادعمنا','Support us'),contact:text('تواصل معنا','Contact us')};
   document.querySelectorAll('[data-nav]').forEach(el=>{const k=el.dataset.nav;el.textContent=labels[k];if(k===pageKey)el.setAttribute('aria-current','page');});
   $('#languageToggle').textContent=language==='en'?'العربية':'English';$('#languageToggle').setAttribute('aria-label',language==='en'?'Switch to Arabic':'Switch to English');
-  $('#pageContent').classList.toggle('english-layout', language === 'en');
-  $('#pageContent').replaceChildren();page.render();
+  const pageContent=$('#pageContent');
+  pageContent.classList.toggle('english-layout', language === 'en');
+  pageContent.replaceChildren();page.render();pageContent.setAttribute('aria-busy','false');
   const sectionsToCheck = ['programs', 'news', 'stories', 'gallery', 'projects', 'partners'];
   sectionsToCheck.forEach(key => {
     const items = (data[key] || []).filter(item => {
@@ -612,7 +625,7 @@ function initSectionReveal(){
   sections.forEach(section=>{section.classList.add('will-reveal-section');observer.observe(section);});
 }
 $('#languageToggle').addEventListener('click',()=>{const target=language==='ar'?'en':'ar';location.href=`/${target}/${pageKey}/`+location.hash;});
-loadSiteContent().then(result=>{data=result;render();document.querySelectorAll('a[href^="/"]').forEach(link=>{const href=link.getAttribute('href');if(href.startsWith('/#'))link.href=`/${language}/${href.slice(1)}`;else if(href==='/'||href==='/index.html')link.href=`/${language}/`;else if(/^\/(about|programs|projects|partners|news|stories|gallery|support|contact)#(.+)$/.test(href)){const [,page,anchor]=href.match(/^\/(about|programs|projects|partners|news|stories|gallery|support|contact)#(.+)$/);link.href=`/${language}/${page}/#${anchor}`;}else if(/^\/(about|programs|projects|partners|news|stories|gallery|support|contact)\/?$/.test(href)){const page=href.replaceAll('/','');link.href=page==='stories'?`/${language}/news/`:`/${language}/${page}/`;}else if(/^\/(news|projects)\/[A-Za-z0-9_-]+$/.test(href)){const [,collection,id]=href.split('/');link.href=window.caadeDetailHref(language,collection,id);}});}).catch(()=>{$('#pageContent').replaceChildren(node('p','empty-page',text('تعذر تحميل محتوى الصفحة. حاول تحديثها.','Page content could not be loaded. Please refresh.')));});
+loadSiteContent().then(result=>{data=result;render();document.querySelectorAll('a[href^="/"]').forEach(link=>{const href=link.getAttribute('href');if(href.startsWith('/#'))link.href=`/${language}/${href.slice(1)}`;else if(href==='/'||href==='/index.html')link.href=`/${language}/`;else if(/^\/(about|programs|projects|partners|news|stories|gallery|support|contact)#(.+)$/.test(href)){const [,page,anchor]=href.match(/^\/(about|programs|projects|partners|news|stories|gallery|support|contact)#(.+)$/);link.href=`/${language}/${page}/#${anchor}`;}else if(/^\/(about|programs|projects|partners|news|stories|gallery|support|contact)\/?$/.test(href)){const page=href.replaceAll('/','');link.href=page==='stories'?`/${language}/news/`:`/${language}/${page}/`;}else if(/^\/(news|projects)\/[A-Za-z0-9_-]+$/.test(href)){const [,collection,id]=href.split('/');link.href=window.caadeDetailHref(language,collection,id);}});}).catch(()=>{const pageContent=$('#pageContent');pageContent.setAttribute('aria-busy','false');const error=node('p','empty-page',text('تعذر تحميل محتوى الصفحة. حاول تحديثها.','Page content could not be loaded. Please refresh.'));error.setAttribute('role','alert');pageContent.replaceChildren(error);});
 
 const subpageMenuToggle=document.querySelector('.site-header .menu-toggle');
 const subpageNav=document.querySelector('#mainNav');

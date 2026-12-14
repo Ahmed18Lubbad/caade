@@ -223,10 +223,11 @@ const originalTextNodes = new WeakMap();
 const originalAttributes = new WeakMap();
 const EMPTY_DATA = {
   name: DEFAULT_NAME,
-  profile: { logo: '', nameEn: '', about: '', aboutEn: '', vision: '', visionEn: '', mission: '', missionEn: '', values: '', valuesEn: '', statYears: '', statProjects: '', statBeneficiaries: '', phone: '', email: '', address: '', addressEn: '', mapUrl: '', officeHours: '', officeHoursEn: '', facebook: '', instagram: '', whatsapp: '' },
+  profile: { logo: '', nameEn: '', about: '', aboutEn: '', vision: '', visionEn: '', mission: '', missionEn: '', values: '', valuesEn: '', statYears: '', statProjects: '', statBeneficiaries: '', impactNote: '', impactNoteEn: '', phone: '', email: '', address: '', addressEn: '', mapUrl: '', officeHours: '', officeHoursEn: '', facebook: '', instagram: '', whatsapp: '' },
   programs: [], news: [], stories: [], gallery: [], projects: [], partners: [], board: [], heroImages: [],
 };
 let siteData = structuredClone(EMPTY_DATA);
+let siteContentLoadFailed = false;
 let currentLanguage = location.pathname === '/en' || location.pathname.startsWith('/en/') ? 'en' : 'ar';
 
 const CONTENT_PAGE_SIZE = 4;
@@ -278,6 +279,28 @@ function make(tag, className = '', text = '') {
 function localized(item, field) {
   if (currentLanguage === 'en') return item?.[`${field}En`] || item?.[field] || '';
   return item?.[field] || item?.[`${field}En`] || '';
+}
+
+function uniquePrograms(items) {
+  const seenIds = new Set();
+  const seenTitles = new Set();
+  return (Array.isArray(items) ? items : []).filter(item => {
+    if (!item || typeof item !== 'object') return false;
+    const id = String(item.id || '').trim().toLowerCase();
+    const titles = [item.title, item.titleEn].map(value => String(value || '').trim().toLocaleLowerCase()).filter(Boolean);
+    if ((id && seenIds.has(id)) || titles.some(title => seenTitles.has(title))) return false;
+    if (id) seenIds.add(id);
+    titles.forEach(title => seenTitles.add(title));
+    return true;
+  });
+}
+
+function impactNoteText() {
+  const note = localized(siteData.profile, 'impactNote') || $('#impactNote')?.textContent || '';
+  return note
+    .replace(/\{projects\}/g, String(siteData.profile.statProjects || ''))
+    .replace(/\{beneficiaries\}/g, String(siteData.profile.statBeneficiaries || ''))
+    .replace(/\{years\}/g, String(siteData.profile.statYears || ''));
 }
 
 function getSdgs(item = {}) {
@@ -531,56 +554,6 @@ function renderAboutText() {
 }
 
 
-function initImpactCounter() {
-  const section = document.querySelector('.impact-band');
-  if (!section) return;
-
-  const animateNumber = (elementId, targetVal) => {
-    const el = document.getElementById(elementId);
-    if (!el || !targetVal) return;
-    const rawNumber = parseInt(String(targetVal).replace(/[^0-9]/g, ''), 10);
-    if (isNaN(rawNumber)) {
-      el.textContent = targetVal;
-      return;
-    }
-    const hasPlus = String(targetVal).includes('+');
-    const hasComma = String(targetVal).includes(',');
-    const duration = 1600;
-    const startTime = performance.now();
-
-    function update(now) {
-      const elapsed = now - startTime;
-      const progress = Math.min(elapsed / duration, 1);
-      const ease = 1 - Math.pow(1 - progress, 3);
-      const current = Math.floor(ease * rawNumber);
-      let formatted = hasComma ? current.toLocaleString('en-US') : String(current);
-      if (hasPlus) formatted += '+';
-      el.textContent = formatted;
-      if (progress < 1) {
-        requestAnimationFrame(update);
-      } else {
-        el.textContent = targetVal;
-      }
-    }
-    requestAnimationFrame(update);
-  };
-
-  let hasAnimated = false;
-  const observer = new IntersectionObserver((entries) => {
-    entries.forEach(entry => {
-      if (entry.isIntersecting && !hasAnimated) {
-        hasAnimated = true;
-        animateNumber('statYears', siteData.profile.statYears);
-        animateNumber('statProjects', siteData.profile.statProjects);
-        animateNumber('statBeneficiaries', siteData.profile.statBeneficiaries);
-        observer.disconnect();
-      }
-    });
-  }, { threshold: 0.25 });
-
-  observer.observe(section);
-}
-
 function attachCarouselNav(sectionSelector, gridSelector, trackSelector) {
   const section = document.querySelector(sectionSelector);
   if (!section || section.hidden) return;
@@ -682,7 +655,7 @@ function renderPrograms() {
   }
   section.hidden = false;
   const track = make('div', 'program-track');
-  const programItems = siteData.programs.slice(0, 4);
+  const programItems = uniquePrograms(siteData.programs).slice(0, 4);
   programItems.forEach(item => {
     const card = make('article', 'program-card');
     if (item.id) card.id = item.id;
@@ -701,7 +674,6 @@ function renderPrograms() {
     track.append(card);
   });
   grid.append(track);
-  duplicateLoopCards(track);
 }
 
 function duplicateLoopCards(track) {
@@ -796,8 +768,14 @@ function renderNews() {
   const section = $('#news');
   const grid = $('#newsGrid');
   grid.replaceChildren();
+  grid.setAttribute('aria-busy', 'false');
   if (!siteData.news.length) {
-    section.hidden = true;
+    section.hidden = false;
+    const message = make('p', 'empty-content', siteContentLoadFailed
+      ? (currentLanguage === 'en' ? 'News could not be loaded. Please try again later.' : 'تعذر تحميل الأخبار. يرجى المحاولة مرة أخرى لاحقًا.')
+      : (currentLanguage === 'en' ? 'No news has been published yet.' : 'لا توجد أخبار منشورة حاليًا.'));
+    if (siteContentLoadFailed) message.setAttribute('role', 'alert');
+    grid.append(message);
     return;
   }
   section.hidden = false;
@@ -975,7 +953,13 @@ function renderGallery() {
   grid.replaceChildren();
   const items = (siteData.gallery || []).filter(item => safeImage(item.image));
   if (!items.length) {
-    section.hidden = true;
+    grid.setAttribute('aria-busy', 'false');
+    section.hidden = false;
+    const message = make('p', 'empty-content', siteContentLoadFailed
+      ? (currentLanguage === 'en' ? 'The photo gallery could not be loaded. Please try again later.' : 'تعذر تحميل معرض الصور. يرجى المحاولة مرة أخرى لاحقًا.')
+      : (currentLanguage === 'en' ? 'No gallery photos are available yet.' : 'لا توجد صور منشورة في المعرض حاليًا.'));
+    if (siteContentLoadFailed) message.setAttribute('role', 'alert');
+    grid.append(message);
     return;
   }
   section.hidden = false;
@@ -1000,6 +984,7 @@ function renderGallery() {
     duplicateLoopCards(track);
     track.style.setProperty('--carousel-duration', `${Math.max(90, galleryItems.length * 18)}s`);
   }
+  grid.setAttribute('aria-busy', 'false');
 }
 function renderPartners() {
   const grid = $('#partnerGrid');
@@ -1399,7 +1384,7 @@ function applyEnglishHomepageLabels() {
   set('.impact-heading .eyebrow', 'Our impact in numbers');
   set('.impact-heading h2', 'A journey of development');
   const impactTitle = document.querySelector('.impact-heading h2'); if (impactTitle) impactTitle.innerHTML = 'A journey of development <em>creating lasting impact</em>';
-  set('.impact-heading > p:last-child', 'Key highlights of the Association’s journey, projects, and community service.'); set('#impactNote', 'Covers 11 development and relief projects implemented with a 100% completion rate (2022–2026) in partnership with international and local partners, with total funding of approximately $564K and 10,471 direct beneficiaries.');
+  set('.impact-heading > p:last-child', 'Key highlights of the Association’s journey, projects, and community service.'); set('#impactNote', impactNoteText());
   setAll('.impact-label', ['Years of work', 'Implemented projects', 'Direct beneficiaries']);
   set('.program-section .eyebrow', 'Areas of work'); set('.program-section h2', 'Strategic programmes'); set('.program-section .section-summary', 'This section presents the Association’s approved programmes and areas of work.');
   set('.news-section .eyebrow', 'Latest updates'); set('.news-section h2', 'News and events');
@@ -1458,9 +1443,10 @@ function renderSite() {
   fillText('visionCopy', localized(siteData.profile, 'vision'), currentLanguage === 'en' ? 'Add the vision in data/en.json.' : 'أضف الرؤية في data/ar.json.');
   fillText('missionCopy', localized(siteData.profile, 'mission'), currentLanguage === 'en' ? 'Add the mission in data/en.json.' : 'أضف الرسالة في data/ar.json.');
   fillText('valuesCopy', localized(siteData.profile, 'values'), currentLanguage === 'en' ? 'Add the values in data/en.json.' : 'أضف القيم في data/ar.json.');
-  fillText('statYears', siteData.profile.statYears, '—');
-  fillText('statProjects', siteData.profile.statProjects, '—');
-  fillText('statBeneficiaries', siteData.profile.statBeneficiaries, '—');
+  fillText('statYears', siteData.profile.statYears, $('#statYears')?.textContent || '—');
+  fillText('statProjects', siteData.profile.statProjects, $('#statProjects')?.textContent || '—');
+  fillText('statBeneficiaries', siteData.profile.statBeneficiaries, $('#statBeneficiaries')?.textContent || '—');
+  fillText('impactNote', impactNoteText(), '');
   renderHeroImages();
   renderPrograms(); renderNews(); renderStories(); renderGallery(); renderProjects(); renderBoardProfiles(); renderPartners(); renderContact();
   addSectionPageLinks();
@@ -1475,7 +1461,7 @@ function renderSite() {
   ];
   sectionsToCheck.forEach(({ id, count }) => {
     const section = $(`#${id}`);
-    const hasData = count > 0;
+    const hasData = count > 0 || id === 'news' || id === 'gallery';
     if (section) {
       section.hidden = !hasData;
       if (!hasData) {
@@ -1512,7 +1498,6 @@ function renderSite() {
   normalizeLocalLinks();
   applyLanguage();
   applyEnglishHomepageLabels();
-  initImpactCounter();
   initScrollReveal();
 }
 
@@ -1557,6 +1542,7 @@ async function loadSiteData() {
     siteData = normalizeData(await loadSiteContent());
   } catch (error) {
     console.error('Unable to load site content:', error);
+    siteContentLoadFailed = true;
     siteData = normalizeData();
   }
   renderSite();
