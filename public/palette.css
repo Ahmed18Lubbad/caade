@@ -42,7 +42,11 @@ html body:not(.site-nature-active) main > section:not(.hero):not(.stories-sectio
   background-color: var(--palette-60) !important;
 }
 
-html body.site-nature-active main > section:not(.hero):not(.stories-section):not(.contact-banner) {
+html body main > section:not(.hero):not(.stories-section):not(.contact-banner):not(.impact-band) {
+  transition: background-color .28s ease;
+}
+
+html body.site-nature-active main > section:not(.hero):not(.stories-section):not(.contact-banner):not(.impact-band) {
   background-color: rgba(var(--palette-60-rgb), .78) !important;
   background-image: none !important;
 }

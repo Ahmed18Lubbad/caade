@@ -4533,7 +4533,7 @@ main > section + section::before {
 }
 
 /* Let the tree read as a background through the existing light section surfaces. */
-body.site-nature-active main > section:not(.hero):not(.stories-section) {
+body.site-nature-active main > section:not(.hero):not(.stories-section):not(.impact-band) {
   background-color: rgba(248, 243, 233, .70) !important;
   background-image: none !important;
 }
