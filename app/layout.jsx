@@ -68,6 +68,7 @@ export default async function RootLayout({ children }) {
   return (
     <html lang="ar" dir="rtl">
       <head>
+        <meta name="theme-color" content="#174b31" />
         <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(organizationSchema) }} />
         <link rel="preconnect" href="https://fonts.googleapis.com" />
         <link rel="preconnect" href="https://fonts.gstatic.com" crossOrigin="anonymous" />
@@ -76,6 +77,7 @@ export default async function RootLayout({ children }) {
         <link rel="stylesheet" href="/site.css?v=site-tree-centered-20261213" />
         <link rel="stylesheet" href="/subpage.css?v=board-final-row-centered-20261209" />
         <link rel="stylesheet" href="/header-shared.css?v=header-parity-20261209-2" />
+        <link rel="stylesheet" href="/palette.css?v=colors-6010-20261214" />
       </head>
       <body>
         {/* Site content travels with the page; the legacy scripts read it from here. */}

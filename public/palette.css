@@ -1,0 +1,252 @@
+/* CAADE 60/30/10 color system: neutral canvas, association greens, wheat-gold accents. */
+:root {
+  --palette-60: #f7f5ef;
+  --palette-60-rgb: 247, 245, 239;
+  --palette-60-surface: #fffefa;
+  --palette-60-tint: #edf0e8;
+  --palette-30: #245a39;
+  --palette-30-deep: #174b31;
+  --palette-30-soft: #39734b;
+  --palette-10: #d8b85e;
+  --palette-10-strong: #795b18;
+  --palette-line: #d9ddcf;
+  --palette-heading: #1c402b;
+  --palette-text: #35463a;
+  --palette-muted: #5e6d62;
+  --palette-on-green: #f7f6f0;
+
+  --forest: var(--palette-30);
+  --deep: var(--palette-30-deep);
+  --leaf: var(--palette-30-soft);
+  --moss: #718a55;
+  --bright: #a6b975;
+  --gold: var(--palette-10);
+  --cream: var(--palette-60);
+  --paper: var(--palette-60-surface);
+  --ink: var(--palette-text);
+  --muted: var(--palette-muted);
+  --line: var(--palette-line);
+
+  --bs-primary: var(--palette-30-deep);
+  --bs-primary-rgb: 23, 75, 49;
+  --bs-success: var(--palette-30-soft);
+  --bs-success-rgb: 57, 115, 75;
+}
+
+/* The page tree remains visible through the light sections. */
+html body {
+  color: var(--palette-text);
+}
+
+html body:not(.site-nature-active) main > section:not(.hero):not(.stories-section):not(.contact-banner) {
+  background-color: var(--palette-60) !important;
+}
+
+html body.site-nature-active main > section:not(.hero):not(.stories-section):not(.contact-banner) {
+  background-color: rgba(var(--palette-60-rgb), .78) !important;
+  background-image: none !important;
+}
+
+html body.site-nature-active .stories-section {
+  background-image: linear-gradient(120deg, rgba(23, 75, 49, .94), rgba(36, 90, 57, .91)) !important;
+}
+
+.program-section,
+.projects-section,
+.gallery-section,
+.partners-section,
+.support-section {
+  background-color: var(--palette-60-tint) !important;
+}
+
+.intro-section,
+.news-section,
+.contact-section,
+.impact-band,
+.board-showcase-section {
+  background-color: var(--palette-60) !important;
+}
+
+/* Consistent reading colors on light backgrounds. */
+html body :is(h1, h2, h3, h4, h5, h6),
+html body .detail-article h1,
+html body .gallery-stage-title,
+html body .subpage-section h2,
+html body .admin-login-form h1,
+html body .admin-header h1 {
+  color: var(--palette-heading) !important;
+}
+
+html body :is(p, li, dd, dt, label, figcaption),
+html body :is(.subpage-copy, .detail-summary, .detail-copy, .section-summary,
+  .news-card-excerpt, .program-card p, .project-card p, .subpage-card p,
+  .subpage-project p, .board-card p, .gallery-stage-description,
+  .identity-row p, .about-story-block p, .contact-entry p) {
+  color: var(--palette-text) !important;
+}
+
+html body :is(time, small, .program-number, .news-card-date, .subpage-attribution,
+  .gallery-stage-date, .footer-copyright, .brand-name small, .feature-kicker) {
+  color: var(--palette-muted) !important;
+}
+
+html body :is(.detail-back, .detail-link, .external-link, .text-link,
+  .news-all-link, .subpage-project .detail-link, .subpage-home-project-card .detail-link) {
+  color: var(--palette-30) !important;
+}
+
+/* Shared cards, form controls, and quiet surfaces use the light 60% palette. */
+html body :is(.program-card, .news-card, .project-card, .detail-article,
+  .subpage-fact, .subpage-card, .subpage-project, .board-card,
+  .editorial-card, .project-placeholder-grid article, .support-card,
+  .identity-panel, .contact-entry, .contact-action, .location-card,
+  .social-link, .gallery-tile, .gallery-stage, .subpage-gallery-item,
+  .admin-login-form, .admin-item, .admin-dialog) {
+  border-color: var(--palette-line);
+  background-color: var(--palette-60-surface);
+}
+
+html body :is(.program-card, .news-card, .project-card, .detail-article,
+  .subpage-fact, .subpage-card, .subpage-project, .board-card,
+  .editorial-card, .gallery-stage, .subpage-gallery-item) {
+  box-shadow: 0 12px 30px rgba(23, 75, 49, .08);
+}
+
+html body :is(.program-card h3, .news-card-title, .project-card h3,
+  .feature-story-card h3, .detail-article h1, .subpage-card h2,
+  .subpage-project h2, .board-card h3, .gallery-stage-title) {
+  color: var(--palette-heading) !important;
+}
+
+html body :is(.news-card-category, .subpage-pill, .subpage-values li,
+  .gallery-filter, .gallery-thumbnail) {
+  border-color: var(--palette-line);
+  background-color: var(--palette-60-tint);
+  color: var(--palette-30-deep);
+}
+
+html body :is(.gallery-filter:hover, .gallery-filter.is-active) {
+  border-color: var(--palette-30) !important;
+  background-color: var(--palette-30) !important;
+  color: var(--palette-on-green) !important;
+}
+
+/* Dark green areas keep high-contrast light copy and gold highlights. */
+html body :is(.hero, .stories-section, .contact-banner, .subpage-hero,
+  .site-footer, .shared-page-footer, .subpage-footer, .subpage-home-stories .subpage-story)
+  :is(h1, h2, h3, h4, h5, h6, p, li, a, small, time, span, strong) {
+  color: var(--palette-on-green) !important;
+}
+
+html body :is(.section-heading h2 em, .section-lead h2 em, .contact-layout h2 em) {
+  color: var(--palette-10-strong) !important;
+}
+
+html body :is(.hero h1 em, .stories-heading h2 em, .subpage-hero h1 em,
+  .hero .eyebrow, .stories-section .eyebrow, .contact-banner .eyebrow,
+  .subpage-hero .eyebrow, .site-footer a, .shared-page-footer a,
+  .subpage-footer a, .subpage-attribution, .subpage-home-stories .subpage-attribution) {
+  color: var(--palette-10) !important;
+}
+
+html body :is(.contact-banner .contact-layout h2 em, .stories-section .section-heading h2 em) {
+  color: var(--palette-10) !important;
+}
+
+html body :is(.hero-description, .stories-section p, .contact-banner p,
+  .subpage-hero #pageIntro, .subpage-hero .subpage-back,
+  .site-footer p, .shared-page-footer p, .subpage-footer p,
+  .subpage-home-stories .subpage-story p) {
+  color: #e6ede6 !important;
+}
+
+/* Gold is reserved for calls to action and small, intentional highlights. */
+html body :is(.button-gold, #siteHeader .nav-cta) {
+  border-color: var(--palette-10) !important;
+  background-color: var(--palette-10) !important;
+  color: var(--palette-30-deep) !important;
+}
+
+html body :is(.button-gold:hover, #siteHeader .nav-cta:hover) {
+  border-color: #c9a447 !important;
+  background-color: #c9a447 !important;
+  color: var(--palette-30-deep) !important;
+}
+
+html body :is(.button-outline, .language-toggle, .admin-cancel) {
+  border-color: var(--palette-30-soft);
+  color: var(--palette-30-deep);
+}
+
+html body :is(.button-outline:hover, .language-toggle:hover, .admin-cancel:hover) {
+  border-color: var(--palette-30) !important;
+  background-color: var(--palette-30) !important;
+  color: var(--palette-on-green) !important;
+}
+
+html body :is(input, select, textarea) {
+  border-color: var(--palette-line);
+  background-color: var(--palette-60-surface);
+  color: var(--palette-text);
+}
+
+html body :is(input, select, textarea)::placeholder {
+  color: var(--palette-muted);
+  opacity: 1;
+}
+
+html body :is(input, select, textarea):focus-visible {
+  border-color: var(--palette-30-soft);
+  outline-color: rgba(57, 115, 75, .32);
+}
+
+/* Shared header and footer colors stay aligned with the same brand palette. */
+html body #siteHeader .header-utility {
+  background-color: var(--palette-30-deep) !important;
+}
+
+html body #siteHeader .header-utility-links a:hover,
+html body #siteHeader .main-nav .nav-link:hover,
+html body #siteHeader .main-nav .nav-link.is-current {
+  color: var(--palette-10) !important;
+}
+
+html body #siteHeader .header-utility .language-toggle:hover {
+  border-color: var(--palette-10) !important;
+  color: var(--palette-10) !important;
+}
+
+html body :is(.site-footer, .shared-page-footer, .subpage-footer) {
+  background-color: var(--palette-30-deep) !important;
+  color: var(--palette-on-green);
+}
+
+html body :is(.site-footer a, .shared-page-footer a, .subpage-footer a):hover {
+  color: var(--palette-10) !important;
+}
+
+/* Keep the admin screen on the same neutral, green, and gold system. */
+html body:has(.admin-login-form) .admin-login-form,
+html body:has(.admin-header) .admin-form,
+html body:has(.admin-header) .admin-item {
+  border-color: var(--palette-line);
+  background-color: var(--palette-60-surface);
+  color: var(--palette-text);
+}
+
+html body:has(.admin-login-form) .admin-login-form h1,
+html body:has(.admin-header) .admin-header h1,
+html body:has(.admin-header) .admin-form h2 {
+  color: var(--palette-heading) !important;
+}
+
+html body:has(.admin-login-form) .admin-login-form p,
+html body:has(.admin-header) .admin-form label,
+html body:has(.admin-header) .admin-item-info,
+html body:has(.admin-header) .admin-item-info small {
+  color: var(--palette-text) !important;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+}
