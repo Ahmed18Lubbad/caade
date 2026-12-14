@@ -305,14 +305,14 @@ html body .impact-band .impact-label {
   text-shadow: none !important;
 }
 
-/* The impact metrics section uses a light canvas while its circles stay green. */
+/* Keep the impact section transparent while its metric circles stay green. */
 html body #impact.impact-band {
-  background: var(--palette-60) !important;
+  background: transparent !important;
   color: var(--palette-text) !important;
 }
 
 html body #impact.impact-band::before {
-  opacity: .08;
+  display: none !important;
 }
 
 html body #impact .impact-heading .eyebrow {
