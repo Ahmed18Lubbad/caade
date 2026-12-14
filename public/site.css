@@ -4565,7 +4565,7 @@ body.site-nature-active #site-nature-effects {
   background: var(--leaf-color, #71935b);
   opacity: var(--leaf-opacity, .38);
   transform-origin: center;
-  animation: site-leaf-fall var(--leaf-duration, 15s) var(--leaf-delay, 0s) linear infinite;
+  animation: site-leaf-fall var(--leaf-duration, 15s) var(--leaf-delay, 0s) linear 1 forwards;
   will-change: transform, opacity;
 }
 .site-falling-leaf::after {
@@ -4589,7 +4589,7 @@ body.site-nature-active #site-nature-effects {
 .site-footer { position: relative; }
 .site-leaf-pile {
   position: absolute;
-  z-index: 0;
+  z-index: 2;
   top: 0;
   left: 0;
   width: 100%;
@@ -4611,7 +4611,7 @@ body.site-nature-active #site-nature-effects {
   transform: translateY(-16px) rotate(var(--pile-rotation, 0deg));
   transition: opacity .5s ease, transform .7s cubic-bezier(.2,.7,.2,1);
 }
-.site-piled-leaf.is-landed { opacity: .62; transform: translateY(0) rotate(var(--pile-rotation, 0deg)); }
+.site-piled-leaf.is-landed { opacity: .82; transform: translateY(0) rotate(var(--pile-rotation, 0deg)); }
 @media (max-width: 640px) {
   body.site-nature-active {
     background-size: auto 100vh !important;
@@ -4620,8 +4620,7 @@ body.site-nature-active #site-nature-effects {
   }
   .site-falling-leaf { --leaf-opacity: .22; animation-duration: 22s; }
   .site-leaf-pile { height: 32px; }
-  .site-piled-leaf:nth-child(n+19) { display: none; }
-  .site-piled-leaf.is-landed { opacity: .48; }
+  .site-piled-leaf.is-landed { opacity: .72; }
 }
 @media (prefers-reduced-motion: reduce) {
   #site-nature-effects { transition: none; }
