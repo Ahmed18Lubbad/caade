@@ -263,12 +263,12 @@ html body:has(.admin-header) .admin-item-info small {
 
 /* Give the homepage impact circles a quiet surface and clear icon contrast. */
 html body .impact-band .impact-card {
-  border: 1px solid #d9ddcf !important;
-  background: var(--palette-60-surface) !important;
-  color: var(--palette-heading) !important;
-  box-shadow: 0 0 0 5px rgba(23, 75, 49, .1),
-    inset 0 0 0 4px var(--palette-60-tint),
-    0 12px 30px rgba(23, 75, 49, .16) !important;
+  border: 1px solid rgba(232, 196, 109, .72) !important;
+  background: var(--palette-30-deep) !important;
+  color: var(--palette-on-green) !important;
+  box-shadow: 0 0 0 5px rgba(232, 196, 109, .1),
+    inset 0 0 0 3px rgba(255, 255, 255, .08),
+    0 12px 30px rgba(0, 0, 0, .24) !important;
   backdrop-filter: none !important;
   -webkit-backdrop-filter: none !important;
 }
@@ -278,26 +278,26 @@ html body .impact-band .impact-card::before {
 }
 
 html body .impact-band .impact-card:hover {
-  border-color: var(--palette-30-soft) !important;
-  box-shadow: 0 0 0 6px rgba(23, 75, 49, .14),
-    inset 0 0 0 4px var(--palette-60-tint),
-    0 16px 34px rgba(23, 75, 49, .2) !important;
+  border-color: var(--palette-10) !important;
+  box-shadow: 0 0 0 6px rgba(232, 196, 109, .15),
+    inset 0 0 0 3px rgba(255, 255, 255, .1),
+    0 16px 34px rgba(0, 0, 0, .28) !important;
 }
 
 html body .impact-band .impact-icon {
-  border: 1px solid rgba(216, 184, 94, .42) !important;
-  border-radius: 50% !important;
-  background: var(--palette-30-deep) !important;
+  border: 0 !important;
+  border-radius: 0 !important;
+  background: transparent !important;
   color: var(--palette-10) !important;
 }
 
 html body .impact-band .impact-number {
-  color: var(--palette-30-deep) !important;
+  color: var(--palette-on-green) !important;
   text-shadow: none !important;
 }
 
 html body .impact-band .impact-label {
-  color: var(--palette-text) !important;
+  color: #e6ede6 !important;
   text-shadow: none !important;
 }
 
