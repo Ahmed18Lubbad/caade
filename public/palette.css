@@ -225,6 +225,20 @@ html body :is(.site-footer a, .shared-page-footer a, .subpage-footer a):hover {
   color: var(--palette-10) !important;
 }
 
+/* The homepage's founding story card is green, so keep its copy light and readable. */
+html body #about.feature-story .feature-story-card:nth-child(2) {
+  border-color: var(--palette-30-deep) !important;
+  background-color: var(--palette-30-deep) !important;
+}
+
+html body #about.feature-story .feature-story-card:nth-child(2) h3 {
+  color: var(--palette-10) !important;
+}
+
+html body #about.feature-story .feature-story-card:nth-child(2) p {
+  color: var(--palette-on-green) !important;
+}
+
 /* Keep the admin screen on the same neutral, green, and gold system. */
 html body:has(.admin-login-form) .admin-login-form,
 html body:has(.admin-header) .admin-form,
