@@ -24,9 +24,8 @@
   function landLeaf(fallingLeaf, pile) {
     const landedLeaf = createElement('span', 'site-piled-leaf');
     const left = parseFloat(fallingLeaf.dataset.landLeft) || 50;
-    const isMobile = window.matchMedia('(max-width: 640px)').matches;
     landedLeaf.style.setProperty('--pile-left', `${left.toFixed(1)}%`);
-    landedLeaf.style.setProperty('--pile-bottom', `${isMobile ? 12 + Math.random() * 7 : Math.random() * 14}px`);
+    landedLeaf.style.setProperty('--pile-top', `${(Math.random() * 94).toFixed(1)}%`);
     landedLeaf.style.setProperty('--pile-width', fallingLeaf.dataset.leafWidth || '14px');
     landedLeaf.style.setProperty('--pile-rotation', `${Math.round(Math.random() * 150 - 65)}deg`);
     landedLeaf.style.setProperty('--pile-color', fallingLeaf.dataset.leafColor || GREEN[0]);

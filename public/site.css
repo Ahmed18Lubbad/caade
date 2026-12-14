@@ -4589,11 +4589,10 @@ body.site-nature-active #site-nature-effects {
 .site-footer { position: relative; }
 .site-leaf-pile {
   position: absolute;
-  z-index: 2;
-  top: 0;
-  left: 0;
+  z-index: 0;
+  inset: 0;
   width: 100%;
-  height: 40px;
+  height: 100%;
   overflow: hidden;
   pointer-events: none;
 }
@@ -4601,7 +4600,8 @@ body.site-nature-active #site-nature-effects {
 .site-footer > .footer-bottom-wrap { position: relative; z-index: 1; }
 .site-piled-leaf {
   position: absolute;
-  bottom: var(--pile-bottom, 0px);
+  top: var(--pile-top, 50%);
+  bottom: auto;
   left: var(--pile-left, 0%);
   width: var(--pile-width, 15px);
   height: 8px;
@@ -4619,7 +4619,6 @@ body.site-nature-active #site-nature-effects {
     background-position: center var(--site-tree-offset, 0px) !important;
   }
   .site-falling-leaf { --leaf-opacity: .22; animation-duration: 22s; }
-  .site-leaf-pile { height: 32px; }
   .site-piled-leaf.is-landed { opacity: .72; }
 }
 @media (prefers-reduced-motion: reduce) {

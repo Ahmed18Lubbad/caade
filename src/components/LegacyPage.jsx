@@ -2,9 +2,9 @@
 import { useEffect, useRef, useState } from 'react';
 
 const scripts = {
-  home: ['/header-scroll.js?v=header-parity-20261209-2', '/content.js?v=seo-routes-20261210', '/site.js?v=seo-routes-20261210', '/site-effects.js?v=site-tree-sticky-leaves-20261214'],
-  subpage: ['/header-scroll.js?v=header-parity-20261209-2', '/content.js?v=seo-routes-20261210', '/subpage.js?v=seo-routes-20261210', '/footer.js?v=shared-footer-20261206', '/site-effects.js?v=site-tree-sticky-leaves-20261214'],
-  detail: ['/header-scroll.js?v=header-parity-20261209-2', '/content.js?v=seo-routes-20261210', '/detail.js?v=seo-routes-20261210', '/footer.js?v=shared-footer-20261206', '/site-effects.js?v=site-tree-sticky-leaves-20261214'],
+  home: ['/header-scroll.js?v=header-parity-20261209-2', '/content.js?v=seo-routes-20261210', '/site.js?v=seo-routes-20261210', '/site-effects.js?v=site-tree-footer-height-20261214'],
+  subpage: ['/header-scroll.js?v=header-parity-20261209-2', '/content.js?v=seo-routes-20261210', '/subpage.js?v=seo-routes-20261210', '/footer.js?v=shared-footer-20261206', '/site-effects.js?v=site-tree-footer-height-20261214'],
+  detail: ['/header-scroll.js?v=header-parity-20261209-2', '/content.js?v=seo-routes-20261210', '/detail.js?v=seo-routes-20261210', '/footer.js?v=shared-footer-20261206', '/site-effects.js?v=site-tree-footer-height-20261214'],
 };
 
 // Body classes are set by the legacy templates themselves, not by the exported HTML.
