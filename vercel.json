@@ -18,7 +18,6 @@
     }
   ],
   "redirects": [
-    { "source": "/", "destination": "/ar/", "permanent": true },
     { "source": "/:section(about|programs|projects|news|gallery|partners|support|contact)", "destination": "/ar/:section/", "permanent": true },
     { "source": "/:section(about|programs|projects|news|gallery|partners|support|contact)/", "destination": "/ar/:section/", "permanent": true },
     { "source": "/stories", "destination": "/ar/news/", "permanent": true },

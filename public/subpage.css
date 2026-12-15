@@ -514,7 +514,7 @@ body.subpage-projects-page .subpage-hero{
   isolation:isolate;
   background:
     linear-gradient(90deg,rgba(8,22,15,.66),rgba(8,22,15,.48) 58%,rgba(8,22,15,.3)),
-    url('/media/projects/subpage-hero-market.jpg') center 48%/cover no-repeat;
+    url('/media/projects/subpage-hero-market.webp') center 48%/cover no-repeat;
 }
 body.subpage-projects-page .subpage-hero .container,body.subpage-projects-page .subpage-hero-copy{position:relative;z-index:1}
 
@@ -625,7 +625,7 @@ body.subpage-programs-page .subpage-hero{
   isolation:isolate;
   background:
     linear-gradient(90deg,rgba(8,22,15,.62),rgba(8,22,15,.46) 58%,rgba(8,22,15,.28)),
-    url('/media/projects/subpage-hero-programs.jpg') center 10%/cover no-repeat;
+    url('/media/projects/subpage-hero-programs.webp') center 10%/cover no-repeat;
 }
 body.subpage-programs-page .subpage-hero .container,body.subpage-programs-page .subpage-hero-copy{position:relative;z-index:1}
 body.subpage-programs-page .subpage-hero .eyebrow,body.subpage-programs-page .subpage-hero h1,body.subpage-programs-page .subpage-hero #pageIntro,body.subpage-programs-page .subpage-back{text-shadow:0 2px 12px rgba(0,0,0,.48)}

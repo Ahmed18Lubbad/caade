@@ -1,6 +1,6 @@
 // منطق الواجهة العامة: عرض المحتوى، التنقل، الترجمة والتفاعل مع خادم الموقع.
-const CAADE_LOGO_DARK = '/media/caade-logo-dark.png';
-const CAADE_LOGO_LIGHT = '/media/caade-logo-light.png';
+const CAADE_LOGO_DARK = '/media/caade-logo-dark.webp';
+const CAADE_LOGO_LIGHT = '/media/caade-logo-light.webp';
 
 const CAADEImageQuality = Object.freeze({
   validate(image, source, _context, onInvalid = () => {}) {
@@ -46,23 +46,23 @@ const PROJECT_GALLERY_IMAGES = Object.freeze({
     '/media/projects/agricultural-freezing-unit/freezing-unit-equipment.jpg',
     '/media/projects/agricultural-freezing-unit/cold-storage-chamber.jpg',
     '/media/projects/agricultural-freezing-unit/packaged-produce.jpg',
-    '/media/projects/agricultural-freezing-unit/fresh-produce-display.jpg',
+    '/media/projects/agricultural-freezing-unit/fresh-produce-display.webp',
   ],
   'caade-project-04': [
     '/media/projects/association-activities/activity-07.jpg',
-    '/media/projects/association-activities/activity-08.jpg',
-    '/media/projects/association-activities/activity-09.jpg',
+    '/media/projects/association-activities/activity-08.webp',
+    '/media/projects/association-activities/activity-09.webp',
   ],
   'caade-project-06': [
-    '/media/projects/association-activities/activity-17.jpg',
-    '/media/projects/association-activities/activity-18.jpg',
+    '/media/projects/association-activities/activity-17.webp',
+    '/media/projects/association-activities/activity-18.webp',
     '/media/projects/association-activities/activity-19.jpg',
   ],
   'caade-project-07': [
-    '/media/projects/table-thyme-production/drying-racks.jpg',
+    '/media/projects/table-thyme-production/drying-racks.webp',
     '/media/projects/table-thyme-production/thyme-sieving.jpg',
     '/media/projects/table-thyme-production/thyme-processing.jpg',
-    '/media/projects/table-thyme-production/processing-facility.jpeg',
+    '/media/projects/table-thyme-production/processing-facility.webp',
   ],
   'caade-project-08': [
     { code: 'SDG 1', name: 'القضاء على الفقر', nameEn: 'No Poverty' },
@@ -170,13 +170,13 @@ const DEFAULT_SDGS_BY_ID = Object.freeze({
   ],
 });
 const PROJECT_PHOTO_GALLERY = Object.freeze([
-  { image: '/media/projects/arab-fund-relief/relief-distribution-main.jpg', title: 'توزيع المساعدات للأسر في غزة', titleEn: 'Aid distribution to families in Gaza' },
-  { image: '/media/projects/arab-fund-relief/relief-distribution-wide.jpg', title: 'مشاهد من مشروع الإغاثة في غزة', titleEn: 'Scenes from the Gaza relief project' },
-  { image: '/media/projects/arab-fund-relief/relief-food-packs.jpg', title: 'طرود غذائية للأسر المتضررة', titleEn: 'Food parcels for affected families' },
-  { image: '/media/projects/arab-fund-relief/relief-family-meal.jpg', title: 'دعم غذائي للأسر النازحة', titleEn: 'Food support for displaced families' },
-  { image: '/media/projects/association-activities/activity-35.jpg', title: 'تجهيزات وحدة التجفيف وإنتاج الزعتر', titleEn: 'Drying unit and zaatar production' },
-  { image: '/media/projects/association-activities/activity-36.jpg', title: 'من أنشطة التصنيع الزراعي', titleEn: 'Agricultural processing activities' },
-  { image: '/media/projects/association-activities/activity-37.jpg', title: 'معدات ومخرجات المشروع الزراعي', titleEn: 'Agricultural project equipment and outputs' },
+  { image: '/media/projects/arab-fund-relief/relief-distribution-main.webp', title: 'توزيع المساعدات للأسر في غزة', titleEn: 'Aid distribution to families in Gaza' },
+  { image: '/media/projects/arab-fund-relief/relief-distribution-wide.webp', title: 'مشاهد من مشروع الإغاثة في غزة', titleEn: 'Scenes from the Gaza relief project' },
+  { image: '/media/projects/arab-fund-relief/relief-food-packs.webp', title: 'طرود غذائية للأسر المتضررة', titleEn: 'Food parcels for affected families' },
+  { image: '/media/projects/arab-fund-relief/relief-family-meal.webp', title: 'دعم غذائي للأسر النازحة', titleEn: 'Food support for displaced families' },
+  { image: '/media/projects/association-activities/activity-35.webp', title: 'تجهيزات وحدة التجفيف وإنتاج الزعتر', titleEn: 'Drying unit and zaatar production' },
+  { image: '/media/projects/association-activities/activity-36.webp', title: 'من أنشطة التصنيع الزراعي', titleEn: 'Agricultural processing activities' },
+  { image: '/media/projects/association-activities/activity-37.webp', title: 'معدات ومخرجات المشروع الزراعي', titleEn: 'Agricultural project equipment and outputs' },
 ]);
 const DEFAULT_NAME = document.documentElement.dataset.siteName || 'الجمعية التعاونية للتنمية الزراعية والبيئة – غزة';
 const EN_TRANSLATIONS = {
@@ -1191,13 +1191,19 @@ $('#projectYear')?.addEventListener('change', () => { renderProjects(); applyLan
 $('#projectSearch')?.addEventListener('input', renderProjects);
 
 let activeHeroImage = 0;
-let heroImageTimer;
+const heroRunId = (window.__caadeHeroRunId || 0) + 1;
+window.__caadeHeroRunId = heroRunId;
+
+function stopHeroImageRotation() {
+  window.clearInterval(window.__caadeHeroImageTimer);
+  window.__caadeHeroImageTimer = null;
+}
 
 function getHeroImages() {
   return (siteData.heroImages || []).map(item => ({ item, src: safeImage(item.image) })).filter(entry => entry.src);
 }
 
-function showHeroImage(index) {
+function showHeroImage(index, updateCopy = true) {
   const photos = $$('.hero-photo', $('#heroImageTrack'));
   if (!photos.length) return;
   activeHeroImage = (index + photos.length) % photos.length;
@@ -1207,25 +1213,34 @@ function showHeroImage(index) {
     photo.setAttribute('aria-hidden', String(!active));
   });
   const activeItem = photos[activeHeroImage].heroItem;
-  if (activeItem) {
+  if (activeItem && updateCopy) {
     const title = $('#heroTitle');
     const description = $('#heroDescription');
-    if (title) title.textContent = localized(activeItem, 'headline') || localized(activeItem, 'title');
-    if (description) description.textContent = localized(activeItem, 'description');
-    const hero = $('.hero');
-    hero?.classList.remove('is-changing');
-    void hero?.offsetWidth;
-    hero?.classList.add('is-changing');
+    const nextTitle = localized(activeItem, 'headline') || localized(activeItem, 'title');
+    const nextDescription = localized(activeItem, 'description');
+    const contentChanged = Boolean(
+      (title && title.textContent !== nextTitle) || (description && description.textContent !== nextDescription)
+    );
+    if (title) title.textContent = nextTitle;
+    if (description) description.textContent = nextDescription;
+    if (contentChanged) {
+      const hero = $('.hero');
+      hero?.classList.remove('is-changing');
+      void hero?.offsetWidth;
+      hero?.classList.add('is-changing');
+    }
   }
 }
 
 function restartHeroImageRotation() {
-  window.clearInterval(heroImageTimer);
+  stopHeroImageRotation();
   if ($$('.hero-photo', $('#heroImageTrack')).length > 1 && !window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
-    heroImageTimer = window.setInterval(() => {
+    window.__caadeHeroImageTimer = window.setInterval(() => {
       // Stop the rotation when client-side navigation has replaced this page.
-      if (!document.querySelector('#heroImageTrack')) { window.clearInterval(heroImageTimer); return; }
-      showHeroImage(activeHeroImage + 1);
+      if (heroRunId !== window.__caadeHeroRunId || !heroImageTrack?.isConnected) { stopHeroImageRotation(); return; }
+      // Keep the initial headline stable for LCP and rotate imagery separately.
+      // Keyboard and pointer navigation still update the corresponding copy.
+      showHeroImage(activeHeroImage + 1, false);
     }, 5000);
   }
 }
@@ -1252,7 +1267,7 @@ heroImageTrack?.addEventListener('pointerdown', event => {
   if (event.pointerType === 'mouse') event.preventDefault();
   heroImageTrack.classList.add('is-dragging');
   heroImageTrack.setPointerCapture(event.pointerId);
-  window.clearInterval(heroImageTimer);
+  stopHeroImageRotation();
 });
 
 function finishHeroPointer(event, commit) {
@@ -1273,12 +1288,15 @@ function renderHeroImages() {
   const track = $('#heroImageTrack');
   if (!track) return;
   const images = getHeroImages();
-  track.replaceChildren();
+  const serverPhoto = $('.hero-photo', track);
+  const serverImage = $('img', serverPhoto);
+  const keepFirstPhoto = Boolean(images.length && serverPhoto && serverImage?.getAttribute('src') === images[0].src);
+  if (!keepFirstPhoto) track.replaceChildren();
   $('.hero').classList.toggle('has-hero-photos', images.length > 0);
   if (!images.length) {
     track.tabIndex = -1;
     $('#heroLandscape').setAttribute('aria-label', currentLanguage === 'en' ? 'Illustration of agricultural fields and plants' : 'رسم توضيحي لحقول زراعية ونباتات');
-    window.clearInterval(heroImageTimer);
+    stopHeroImageRotation();
     return;
   }
   track.tabIndex = images.length > 1 ? 0 : -1;
@@ -1286,16 +1304,17 @@ function renderHeroImages() {
   track.setAttribute('aria-roledescription', currentLanguage === 'en' ? 'carousel' : 'عرض صور');
   track.setAttribute('aria-label', currentLanguage === 'en' ? 'Agricultural photo carousel; use the arrow keys to change images' : 'عرض صور زراعية؛ استخدم مفاتيح الأسهم لتغيير الصور');
   images.forEach(({ item, src }, index) => {
-    const photo = make('div', 'hero-photo');
+    const photo = index === 0 && keepFirstPhoto ? serverPhoto : make('div', 'hero-photo');
     photo.heroItem = item;
-    const image = make('img');
+    let image = $('img', photo);
+    if (!image) image = make('img');
     image.alt = localized(item, 'title') || (currentLanguage === 'en' ? 'Agricultural project' : 'مشهد زراعي');
     image.draggable = false;
     image.loading = index === 0 ? 'eager' : 'lazy';
     image.decoding = 'async';
     if (index > 0) image.fetchPriority = 'low';
     if (index === 0) image.fetchPriority = 'high';
-    photo.append(image);
+    if (!image.parentElement) photo.append(image);
     track.append(photo);
     CAADEImageQuality.validate(image, src, 'hero', () => {
       photo.remove();
@@ -1304,7 +1323,7 @@ function renderHeroImages() {
       if (!remaining) {
         $('.hero').classList.remove('has-hero-photos');
         $('#heroLandscape').setAttribute('aria-label', currentLanguage === 'en' ? 'Illustration of agricultural fields and plants' : 'رسم توضيحي لحقول زراعية ونباتات');
-        window.clearInterval(heroImageTimer);
+        stopHeroImageRotation();
       } else {
         showHeroImage(Math.min(activeHeroImage, remaining - 1));
         restartHeroImageRotation();
@@ -1419,7 +1438,10 @@ function applyEnglishHomepageLabels() {
 
 function renderSite() {
   updateOrganizationName();
-  fillText('heroTitle', currentLanguage === 'en' ? siteData.profile.nameEn || siteData.nameEn || siteData.name : siteData.name, siteData.name);
+  const initialHero = siteData.heroImages[0];
+  const initialHeroHeadline = initialHero && (localized(initialHero, 'headline') || localized(initialHero, 'title'));
+  const initialHeroDescription = initialHero && localized(initialHero, 'description');
+  fillText('heroTitle', initialHeroHeadline || (currentLanguage === 'en' ? siteData.profile.nameEn || siteData.nameEn || siteData.name : siteData.name), siteData.name);
   const heroTitle = $('#heroTitle');
   if (heroTitle && currentLanguage === 'ar') {
     const title = heroTitle.textContent.trim();
@@ -1435,7 +1457,7 @@ function renderSite() {
       heroTitle.replaceChildren(firstPart, document.createTextNode(' '), accentPart);
     }
   }
-  fillText('heroDescription', localized(siteData.profile, 'heroIntro'), '');
+  fillText('heroDescription', initialHeroDescription || localized(siteData.profile, 'heroIntro'), '');
   renderAboutText();
   fillText('visionCopy', localized(siteData.profile, 'vision'), currentLanguage === 'en' ? 'Add the vision in data/en.json.' : 'أضف الرؤية في data/ar.json.');
   fillText('missionCopy', localized(siteData.profile, 'mission'), currentLanguage === 'en' ? 'Add the mission in data/en.json.' : 'أضف الرسالة في data/ar.json.');
@@ -1499,9 +1521,9 @@ function renderSite() {
 }
 
 const heroSection = $('.hero');
-heroSection?.addEventListener('mouseenter', () => window.clearInterval(heroImageTimer));
+heroSection?.addEventListener('mouseenter', stopHeroImageRotation);
 heroSection?.addEventListener('mouseleave', restartHeroImageRotation);
-heroSection?.addEventListener('focusin', () => window.clearInterval(heroImageTimer));
+heroSection?.addEventListener('focusin', stopHeroImageRotation);
 heroSection?.addEventListener('focusout', event => {
   if (!heroSection.contains(event.relatedTarget)) restartHeroImageRotation();
 });

@@ -177,6 +177,14 @@ html body :is(.button-gold:hover, #siteHeader .nav-cta:hover) {
   color: var(--palette-30-deep) !important;
 }
 
+/* Keep the floating support action readable on its gold background. */
+html body .site-floating-actions .floating-action--primary,
+html body .site-floating-actions .floating-action--primary:hover {
+  border-color: var(--palette-30-deep) !important;
+  background-color: var(--palette-10) !important;
+  color: var(--palette-30-deep) !important;
+}
+
 html body :is(.button-outline, .language-toggle, .admin-cancel) {
   border-color: var(--palette-30-soft);
   color: var(--palette-30-deep);

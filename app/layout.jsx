@@ -21,7 +21,7 @@ const organizationSchema = {
   name: siteName,
   alternateName: ['CAADE', 'الجمعية التعاونية للتنمية الزراعية والبيئة في غزة'],
   url: 'https://caade.vercel.app/',
-  logo: 'https://caade.vercel.app/media/caade-logo.png',
+  logo: 'https://caade.vercel.app/media/caade-logo.webp',
   description: siteDescription,
   email: 'caade.coop@gmail.com',
   telephone: '+970599807090',
@@ -72,17 +72,14 @@ export default async function RootLayout({ children }) {
         <script dangerouslySetInnerHTML={{ __html: "if (/^\\/en(?:\\/|$)/.test(window.location.pathname)) { document.documentElement.lang = 'en'; document.documentElement.dir = 'ltr'; }" }} />
         <meta name="theme-color" content="#174b31" />
         <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(organizationSchema) }} />
-        <link rel="preconnect" href="https://fonts.googleapis.com" />
-        <link rel="preconnect" href="https://fonts.gstatic.com" crossOrigin="anonymous" />
-        <link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@400;500;600;700&display=swap" rel="stylesheet" />
         <link rel="preload" href="/fonts/Cairo-Variable.ttf" as="font" type="font/ttf" crossOrigin="anonymous" />
-        <link rel="stylesheet" href="/site.css?v=site-tree-footer-height-20261214" />
-        <link rel="stylesheet" href="/subpage.css?v=subpage-loading-skeleton-20261214" />
+        <link rel="stylesheet" href="/site.css?v=stable-hero-layout-20261215" />
         <link rel="stylesheet" href="/header-shared.css?v=header-parity-20261209-2" />
-        <link rel="stylesheet" href="/palette.css?v=colors-6010-subpage-hero-20261214" />
+        <link rel="stylesheet" href="/palette.css?v=accessible-support-contrast-20261215" />
       </head>
       <body>
-        {/* Site content travels with the page; the legacy scripts read it from here. */}
+        {children}
+        {/* Keep the public data after visible page markup so the browser can discover images sooner. */}
         <script id="caade-content-data" type="application/json" dangerouslySetInnerHTML={{ __html: serializeContent(content) }} />
         {/* These are public Supabase client settings; writes are protected by database policies. */}
         <script
@@ -97,7 +94,6 @@ export default async function RootLayout({ children }) {
             }),
           }}
         />
-        {children}
       </body>
     </html>
   );

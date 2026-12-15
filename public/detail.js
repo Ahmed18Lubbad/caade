@@ -9,23 +9,23 @@ const PROJECT_GALLERY_IMAGES = Object.freeze({
     '/media/projects/agricultural-freezing-unit/freezing-unit-equipment.jpg',
     '/media/projects/agricultural-freezing-unit/cold-storage-chamber.jpg',
     '/media/projects/agricultural-freezing-unit/packaged-produce.jpg',
-    '/media/projects/agricultural-freezing-unit/fresh-produce-display.jpg',
+    '/media/projects/agricultural-freezing-unit/fresh-produce-display.webp',
   ],
-  'caade-project-04': ['/media/projects/association-activities/activity-07.jpg', '/media/projects/association-activities/activity-08.jpg', '/media/projects/association-activities/activity-09.jpg'],
-  'caade-project-02': ['/media/projects/qurbani-2022/qurbani-2022-02.jpg', '/media/projects/qurbani-2022/qurbani-2022-03.jpg', '/media/projects/qurbani-2022/qurbani-2022-04.jpg'],
-  'caade-project-06': ['/media/projects/qurbani-2023/qurbani-2023-02.jpg', '/media/projects/qurbani-2023/qurbani-2023-03.jpg', '/media/projects/qurbani-2023/qurbani-2023-04.jpg'],
+  'caade-project-04': ['/media/projects/association-activities/activity-07.jpg', '/media/projects/association-activities/activity-08.webp', '/media/projects/association-activities/activity-09.webp'],
+  'caade-project-02': ['/media/projects/qurbani-2022/qurbani-2022-02.webp', '/media/projects/qurbani-2022/qurbani-2022-03.webp', '/media/projects/qurbani-2022/qurbani-2022-04.webp'],
+  'caade-project-06': ['/media/projects/qurbani-2023/qurbani-2023-02.webp', '/media/projects/qurbani-2023/qurbani-2023-03.webp', '/media/projects/qurbani-2023/qurbani-2023-04.webp'],
   'caade-project-07': [
-    '/media/projects/table-thyme-production/drying-racks.jpg',
+    '/media/projects/table-thyme-production/drying-racks.webp',
     '/media/projects/table-thyme-production/thyme-sieving.jpg',
     '/media/projects/table-thyme-production/thyme-processing.jpg',
-    '/media/projects/table-thyme-production/processing-facility.jpeg',
+    '/media/projects/table-thyme-production/processing-facility.webp',
   ],
-  'caade-project-09': ['/media/projects/fresh-food-assistance/fresh-food-02.jpg', '/media/projects/fresh-food-assistance/fresh-food-03.jpg', '/media/projects/fresh-food-assistance/fresh-food-04.jpg'],
-  'caade-project-10': ['/media/projects/al-ahba-cooperative-school/al-ahba-school-02.jpg', '/media/projects/al-ahba-cooperative-school/al-ahba-school-03.jpg', '/media/projects/al-ahba-cooperative-school/al-ahba-school-04.jpg'],
+  'caade-project-09': ['/media/projects/fresh-food-assistance/fresh-food-02.webp', '/media/projects/fresh-food-assistance/fresh-food-03.webp', '/media/projects/fresh-food-assistance/fresh-food-04.jpg'],
+  'caade-project-10': ['/media/projects/al-ahba-cooperative-school/al-ahba-school-02.webp', '/media/projects/al-ahba-cooperative-school/al-ahba-school-03.webp', '/media/projects/al-ahba-cooperative-school/al-ahba-school-04.webp'],
   'caade-project-11': [
-    '/media/projects/arab-fund-relief/relief-distribution-wide.jpg',
-    '/media/projects/arab-fund-relief/relief-food-packs.jpg',
-    '/media/projects/arab-fund-relief/relief-family-meal.jpg',
+    '/media/projects/arab-fund-relief/relief-distribution-wide.webp',
+    '/media/projects/arab-fund-relief/relief-food-packs.webp',
+    '/media/projects/arab-fund-relief/relief-family-meal.webp',
   ],
 });
 const language = location.pathname.startsWith('/en/') ? 'en' : 'ar';
@@ -116,7 +116,7 @@ function renderDetail(item, profile = {}, data = {}) {
   const title = getText(item, 'title');
   const summary = getText(item, isNews ? 'excerpt' : 'description');
   const logoValue=String(profile.logo||'').trim();
-  const logoFallback=document.querySelector('.site-header')?.classList.contains('is-compact')?'/media/caade-logo-light.png':'/media/caade-logo-dark.png';
+  const logoFallback=document.querySelector('.site-header')?.classList.contains('is-compact')?'/media/caade-logo-light.webp':'/media/caade-logo-dark.webp';
   const logoSrc=logoValue.startsWith('/media/')||/^https:\/\//i.test(logoValue)?logoValue:logoFallback;
   document.querySelectorAll('.brand-mark img').forEach(image=>{image.src=logoSrc;});
   const favicon=document.querySelector('#siteFavicon');if(favicon){favicon.href=logoSrc;if(logoValue)favicon.removeAttribute('type');}

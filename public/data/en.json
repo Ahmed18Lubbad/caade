@@ -1,7 +1,7 @@
 {
   "name": "Cooperative Association for Agricultural Development and Environment – Gaza (CAADE)",
   "profile": {
-    "logo": "/media/caade-logo.png",
+    "logo": "/media/caade-logo.webp",
     "name": "Cooperative Association for Agricultural Development and Environment – Gaza (CAADE)",
     "vision": "A pioneering cooperative association that strengthens the resilience and empowerment of its members and the local community, and serves as an innovative cooperative model for sustainable agricultural development.",
     "origin": "The Cooperative Association for Agricultural Development and Environment – Gaza (CAADE) was established in 2021 by a group of professionals with experience in agricultural development, cooperative work, environmental management, and development and humanitarian projects. CAADE is an independent Palestinian cooperative association officially registered with the Palestinian Ministry of Labour – Cooperative Work Sector under registration number 1696, with legal personality and financial and administrative autonomy in accordance with Palestinian cooperative legislation.",
@@ -172,7 +172,7 @@
       "description": "In October 2026, the Cooperative Association for Agricultural Development and Environment – Gaza participated in the “Made in Gaza (Stories of Hope)” Exhibition, showcasing local agricultural products and highlighting community resilience.",
       "date": "2026-10-15",
       "category": "Exhibitions & Events",
-      "image": "/media/projects/association-activities/activity-36.jpg"
+      "image": "/media/projects/association-activities/activity-36.webp"
     },
     {
       "id": "activity-olive-sector-study-2026",
@@ -181,7 +181,7 @@
       "description": "In September 2026, CAADE, in cooperation with the Land Research Center and the Palestinian Ministry of Agriculture, organized a comprehensive field study and assessment of the olive and olive oil sector across the Gaza Strip.",
       "date": "2026-09-20",
       "category": "Studies & Research",
-      "image": "/media/projects/association-activities/activity-17.jpg"
+      "image": "/media/projects/association-activities/activity-17.webp"
     },
     {
       "id": "activity-ilo-consultation-2026",
@@ -190,7 +190,7 @@
       "description": "In May 2026, the Association held a consultative meeting with the International Labour Organization (ILO) and agricultural cooperatives on potential interventions and prospects for strengthening the agricultural sector and employment.",
       "date": "2026-05-18",
       "category": "Consultative Meetings",
-      "image": "/media/projects/association-activities/activity-18.jpg"
+      "image": "/media/projects/association-activities/activity-18.webp"
     },
     {
       "id": "activity-un-recovery-dialogue-2025",
@@ -217,7 +217,7 @@
       "description": "In November 2025, CAADE joined civil society organizations in consultative sessions on Gaza's recovery and reconstruction, convened by the Ministry of Planning and the United Nations.",
       "date": "2025-11-15",
       "category": "Civil Society",
-      "image": "/media/projects/association-activities/activity-17.jpg"
+      "image": "/media/projects/association-activities/activity-17.webp"
     },
     {
       "id": "activity-al-ahba-school-2025",
@@ -226,7 +226,7 @@
       "description": "As part of CAADE's community initiatives, an educational learning centre (Al-Ahba Cooperative School) was established to provide education for 470 displaced children in Al-Mawasi, Khan Younis – Bir 20, in partnership with Women’s Affairs Center and Oxfam.",
       "date": "2025-10-01",
       "category": "Community Initiatives",
-      "image": "/media/projects/food-assistance/food-01.jpg"
+      "image": "/media/projects/food-assistance/food-01.webp"
     },
     {
       "id": "activity-cooperative-board-elections-2025",
@@ -235,7 +235,7 @@
       "description": "On 20 August 2025, CAADE held its General Assembly meeting under the patronage of the Cooperative Work Authority, successfully electing the 7-member Management Committee and 3-member Supervisory Committee for 2025–2028.",
       "date": "2025-08-20",
       "category": "Governance & Elections",
-      "image": "/media/news/cooperative-board-elections-2025-assembly.jpg"
+      "image": "/media/news/cooperative-board-elections-2025-assembly.webp"
     },
     {
       "id": "activity-fresh-food-firdaous-2024",
@@ -244,7 +244,7 @@
       "description": "CAADE implemented the 'Providing Fresh Food Supplies to Displaced Families in the Southern Gaza Strip (2024)' project, generously funded by Firdaous Charity France, in partnership with Taawon (Welfare Association).",
       "date": "2024-04-10",
       "category": "Relief Response",
-      "image": "/media/projects/fresh-food-assistance/fresh-food-01.jpg"
+      "image": "/media/projects/fresh-food-assistance/fresh-food-01.webp"
     },
     {
       "id": "activity-rafah-camps-relief-2024",
@@ -253,7 +253,7 @@
       "description": "In 2024, the Association provided urgent humanitarian assistance to displacement camps in Rafah in cooperation and coordination with international humanitarian organizations.",
       "date": "2024-02-15",
       "category": "Relief Response",
-      "image": "/media/projects/food-assistance/food-02.jpg"
+      "image": "/media/projects/food-assistance/food-02.webp"
     },
     {
       "id": "activity-cooperative-strategy-workshop-2024",
@@ -271,7 +271,7 @@
       "description": "CAADE staff participated in the specialized training programme on the “Management of Agricultural Cooperative Associations” organized in collaboration with the International Labour Organization (ILO).",
       "date": "2023-09-12",
       "category": "Training & Capacity Building",
-      "image": "/media/projects/association-activities/activity-18.jpg"
+      "image": "/media/projects/association-activities/activity-18.webp"
     },
     {
       "id": "activity-roots-summer-camp-2023",
@@ -280,7 +280,7 @@
       "description": "CAADE organized the Roots Summer Pioneers Camp under the patronage of the Palestinian Higher Council for Youth and Sports under the motto “Stars, Not Numbers” (2023), supporting psychological and social well-being.",
       "date": "2023-07-25",
       "category": "Youth & Community",
-      "image": "/media/news/roots-summer-camp-2023.jpeg"
+      "image": "/media/news/roots-summer-camp-2023.webp"
     },
     {
       "id": "activity-thyme-value-chain-2023",
@@ -289,7 +289,7 @@
       "description": "Implementing table thyme cultivation and drying activities through a value chain approach, equipping farmers with sorting, packaging, and marketing capacities to enhance agricultural livelihoods.",
       "date": "2023-06-15",
       "category": "Value Chains",
-      "image": "/media/news/thyme-value-chain-2023.jpeg"
+      "image": "/media/news/thyme-value-chain-2023.webp"
     },
     {
       "id": "activity-social-security-law-2023",
@@ -316,9 +316,9 @@
       "description": "CAADE held working sessions with Al-Baraka Insurance Company to discuss ways to provide agricultural insurance for farmers in the protected agriculture sector, safeguarding producers against losses.",
       "date": "2023-02-10",
       "category": "Agricultural Insurance",
-      "image": "/media/news/al-baraka-insurance-2023-01.jpeg",
+      "image": "/media/news/al-baraka-insurance-2023-01.webp",
       "images": [
-        "/media/news/al-baraka-insurance-2023-01.jpeg",
+        "/media/news/al-baraka-insurance-2023-01.webp",
         "/media/news/al-baraka-insurance-2023-02.jpeg"
       ]
     },
@@ -363,7 +363,7 @@
       "title": "Qurbani 2022 Meat Distribution Project",
       "description": "700 households in North Gaza; Funding Partner: ANERA; Project Budget: $21,000; Implementation: 2022.",
       "date": "2022-06-01",
-      "image": "/media/projects/qurbani-2022/qurbani-2022-01.jpg",
+      "image": "/media/projects/qurbani-2022/qurbani-2022-01.webp",
       "gallery": "",
       "url": "",
       "sdgs": [
@@ -488,7 +488,7 @@
       "title": "Agricultural Drying Unit and Table Thyme Production Project",
       "description": "30 farmers; Funding Partner: ANERA; Project Budget: $27,520; Implementation: 2023.",
       "date": "2023-05-01",
-      "image": "/media/projects/table-thyme-production/drying-racks.jpg",
+      "image": "/media/projects/table-thyme-production/drying-racks.webp",
       "gallery": "",
       "url": "",
       "sdgs": [
@@ -520,7 +520,7 @@
       "title": "Emergency Support Project for Small-Scale Farmers and Food Security Support for Vulnerable Households in North Gaza (Cultivation of 20 Dunums of Za’atar)",
       "description": "10 small-scale farmers cultivating 20 dunums of table thyme; Implemented by Union of Agricultural Work Committees (UAWC), supported by Taawon – Welfare Association; Project Budget: $16,000; Implementation: 2023.",
       "date": "2023-08-01",
-      "image": "/media/projects/north-gaza-thyme/thyme-field.jpg",
+      "image": "/media/projects/north-gaza-thyme/thyme-field.webp",
       "gallery": "",
       "url": "",
       "sdgs": [
@@ -552,7 +552,7 @@
       "title": "Provision of Fresh Food Assistance to Displaced Households in Southern Gaza Strip",
       "description": "1,180 displaced households across southern Gaza; Funding Partner: Taawon – Welfare Association; Project Budget: $55,550; Implementation: 2024.",
       "date": "2024-02-20",
-      "image": "/media/projects/fresh-food-assistance/fresh-food-01.jpg",
+      "image": "/media/projects/fresh-food-assistance/fresh-food-01.webp",
       "gallery": "",
       "url": "",
       "sdgs": [
@@ -584,7 +584,7 @@
       "title": "Al-Ahba Cooperative School Project for the Education of Displaced Children in Al-Mawasi, Khan Younis",
       "description": "470 displaced children; Women’s Affairs Center & Oxfam; Project Budget: $30,000; Implementation: 2025.",
       "date": "2025-10-01",
-      "image": "/media/projects/al-ahba-cooperative-school/al-ahba-school-01.jpg",
+      "image": "/media/projects/al-ahba-cooperative-school/al-ahba-school-01.webp",
       "gallery": "",
       "url": "",
       "sdgs": [
@@ -611,8 +611,8 @@
       "title": "Relief Project for Displaced and Conflict-Affected Households in Gaza",
       "description": "6,622 displaced and conflict-affected households in Gaza and North Gaza; Arab Fund for Economic and Social Development – Kuwait, Grant No. (22/EE-03); Project Budget: $289,693; Implementation: 2026.",
       "date": "2026-01-01",
-      "image": "/media/projects/arab-fund-relief/relief-distribution-main.jpg",
-      "gallery": "/media/projects/arab-fund-relief/relief-distribution-wide.jpg\n/media/projects/arab-fund-relief/relief-food-packs.jpg\n/media/projects/arab-fund-relief/relief-family-meal.jpg",
+      "image": "/media/projects/arab-fund-relief/relief-distribution-main.webp",
+      "gallery": "/media/projects/arab-fund-relief/relief-distribution-wide.webp\n/media/projects/arab-fund-relief/relief-food-packs.webp\n/media/projects/arab-fund-relief/relief-family-meal.webp",
       "url": "",
       "sdgs": [
         {
@@ -744,21 +744,21 @@
       "title": "Association general assembly meeting",
       "headline": "Participatory governance creates impact",
       "description": "Member participation helps build a strong association and sustainable development.",
-      "image": "/media/hero/cooperative-meeting.jpg"
+      "image": "/media/hero/cooperative-meeting.webp"
     },
     {
       "id": "home-farmers-greenhouse",
       "title": "Farmers working in a greenhouse",
       "headline": "Supporting farmers in the field",
       "description": "We work with farmers to improve agricultural production and strengthen livelihoods.",
-      "image": "/media/hero/farmers-greenhouse.jpg"
+      "image": "/media/hero/farmers-greenhouse.webp"
     },
     {
       "id": "home-sustainable-crops",
       "title": "Crops growing in a sustainable field",
       "headline": "Sustainable farming for a greener future",
       "description": "We develop agricultural solutions that conserve resources and strengthen food security in Gaza.",
-      "image": "/media/hero/sustainable-crops.jpg"
+      "image": "/media/hero/sustainable-crops.webp"
     }
   ],
   "institutionFacts": [
