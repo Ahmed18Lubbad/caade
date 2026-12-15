@@ -524,7 +524,8 @@ function render() {
   const logoValue=String(p.logo||'').trim();
       const logoFallback=document.querySelector('.site-header')?.classList.contains('is-compact')?'/media/caade-logo-light.webp':'/media/caade-logo-dark.webp';
   const logoSrc=logoValue.startsWith('/media/')||/^https:\/\//i.test(logoValue)?logoValue:logoFallback;
-  document.querySelectorAll('.brand-mark img').forEach(image=>{image.src=logoSrc;});
+  const brandLogoSrc=window.caadeBrandLogoSrc?window.caadeBrandLogoSrc(logoValue):'/media/caade-logo-light.webp';
+  document.querySelectorAll('.brand-mark img').forEach(image=>{image.src=brandLogoSrc;});
   const favicon=$('#siteFavicon');if(favicon){favicon.href=logoSrc;if(logoValue)favicon.removeAttribute('type');}
   document.documentElement.lang=language;document.documentElement.dir=language==='en'?'ltr':'rtl';
   if (language === 'en') {

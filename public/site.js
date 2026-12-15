@@ -505,8 +505,9 @@ function updateOrganizationName() {
     if (logoSrc) favicon.removeAttribute('type');
     else favicon.type = 'image/png';
   }
+  const brandLogoSrc = window.caadeBrandLogoSrc ? window.caadeBrandLogoSrc(profileLogo) : CAADE_LOGO_LIGHT;
   document.querySelectorAll('.brand-mark').forEach(mark => {
-    const src = profileLogo || (mark.closest('.site-footer') ? CAADE_LOGO_LIGHT : logoSrc);
+    const src = brandLogoSrc;
     const current = $('img', mark);
     if (src) {
       mark.classList.add('has-logo');

@@ -74,6 +74,7 @@ export default async function RootLayout({ children }) {
         <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(organizationSchema) }} />
         <link rel="preload" href="/fonts/Cairo-Variable.ttf" as="font" type="font/ttf" crossOrigin="anonymous" />
         <link rel="stylesheet" href="/site.css?v=stable-hero-layout-20261215" />
+        <link rel="stylesheet" href="/board.css?v=board-home-20261215" />
         <link rel="stylesheet" href="/header-shared.css?v=header-parity-20261209-2" />
         <link rel="stylesheet" href="/palette.css?v=accessible-support-contrast-20261215" />
       </head>
