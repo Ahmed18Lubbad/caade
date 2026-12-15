@@ -12,7 +12,9 @@
     header.classList.toggle('is-compact', isCompact);
     headerSurface.style.setProperty('background-color', isCompact ? '#174b31' : '#fff', 'important');
     headerSurface.style.setProperty('background-image', 'none', 'important');
-    // The brand mark keeps its light emblem in both header states.
+    header.querySelectorAll('.brand-mark img').forEach(image => {
+      image.src = isCompact ? '/media/caade-logo-light.webp' : '/media/caade-logo-dark.webp';
+    });
     // Keep the scroll state fixed; it must not become darker as the page continues scrolling.
     header.style.setProperty('--header-opacity', '0.25');
     header.style.setProperty('--header-light-opacity', '0.25');

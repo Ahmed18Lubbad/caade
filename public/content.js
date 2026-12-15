@@ -2,20 +2,6 @@
 // needs no network request; the fetch path stays as a fallback for local drafts.
 let prebuiltDetailIds;
 
-// The brand mark uses the bundled light emblem. Older CMS logo uploads and the
-// default colored emblem are replaced by it; a newly uploaded CMS logo still wins.
-window.caadeBrandLogoSrc = (profileLogo) => {
-  const value = String(profileLogo || '').trim();
-  const replacedLogos = new Set([
-    '/media/caade-logo.webp',
-    '/media/caade-logo.png',
-    '/media/caade-logo-dark.webp',
-    '/media/caade-logo-dark.png',
-    'https://qhlalmufishtydodarzf.supabase.co/storage/v1/object/public/site-media/2026/3030b7e4-6b11-4cc2-ab8c-306b35642d36.png',
-  ]);
-  return !value || replacedLogos.has(value) ? '/media/caade-logo-light.webp' : value;
-};
-
 window.caadeDetailHref = (language, collection, id) => {
   if (!prebuiltDetailIds) {
     try {

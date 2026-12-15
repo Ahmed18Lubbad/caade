@@ -122,19 +122,12 @@ html body #siteHeader .brand-mark.has-logo img {
   flex: 0 0 104px !important;
   width: 104px !important;
   height: 104px !important;
-  overflow: hidden !important;
+  overflow: visible !important;
   border: 0 !important;
-  border-radius: 50% !important;
+  border-radius: 0 !important;
   background: transparent !important;
   box-shadow: none !important;
   object-fit: contain !important;
-}
-
-/* Circular dark badge keeps the white emblem legible on the light header. */
-html body #siteHeader .brand-mark.has-logo {
-  background: #0b291b !important;
-  border: 1px solid rgba(255, 255, 255, .32) !important;
-  box-shadow: 0 6px 18px rgba(0, 0, 0, .18), inset 0 1px 0 rgba(255, 255, 255, .12) !important;
 }
 
 html body #siteHeader .brand-name {

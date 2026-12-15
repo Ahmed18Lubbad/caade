@@ -2637,6 +2637,11 @@ main>section:not(.hero):not(.stories-section){background-color:rgba(248,243,233,
   background:linear-gradient(145deg,rgba(255,255,255,.12),rgba(255,255,255,.04));
   color:#ffdf84;
 }
+/* Footer brand mark keeps the light emblem inside a circular badge. */
+.footer-brand .brand-mark.has-logo {
+  overflow:hidden;
+  border-radius:50%;
+}
 .footer-brand strong {
   color:#fff;
   font-size:14px;
