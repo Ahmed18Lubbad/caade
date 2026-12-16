@@ -461,13 +461,13 @@ function ProjectCard({ item, language, index, staticIds, stacked }) {
   );
 }
 
-function BoardCard({ member, language }) {
+function BoardCard({ member, language, subpage = false }) {
   const name = getText(member, 'name', language);
   const role = getText(member, 'role', language);
   const image = safeImage(member.image);
   const initials = String(name || '').trim().split(/\s+/).filter(Boolean)[0]?.slice(0, 2) || '';
   return (
-    <article className='board-profile-card board-card' key={member.id}>
+    <article className={'board-profile-card' + (subpage ? ' board-card' : '')} key={member.id}>
       {image
         ? <img className='board-profile-image' src={image} alt='' loading='lazy' decoding='async' />
         : <div className='board-profile-image board-profile-initials' aria-hidden='true'>{language === 'en' ? initials.toUpperCase() : initials}</div>}
@@ -842,13 +842,13 @@ function AboutSubpage({ data, language }) {
     </section>
     {!!(data.board || []).length && <section className='subpage-section leadership-section leadership-board-section' id='board'>
       <h2>{textFor(language, 'board')}</h2><div className='board-grid board-profile-grid'>
-        {data.board.map(member => <BoardCard member={member} language={language} key={member.id} />)}
+        {data.board.map(member => <BoardCard member={member} language={language} subpage key={member.id} />)}
       </div>
     </section>}
     {!!(data.oversightCommittee || []).length && <section className='subpage-section leadership-section oversight-section'>
       <h2>{language === 'en' ? 'Supervisory Committee' : 'لجنة الرقابة'}</h2>
       <div className='board-grid board-profile-grid oversight-profile-grid'>
-        {data.oversightCommittee.map(member => <BoardCard member={member} language={language} key={member.id} />)}
+        {data.oversightCommittee.map(member => <BoardCard member={member} language={language} subpage key={member.id} />)}
       </div>
     </section>}
   </>;
