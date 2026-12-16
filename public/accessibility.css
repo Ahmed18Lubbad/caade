@@ -44,10 +44,10 @@ html[lang="ar"] body main p:not(.eyebrow) {
   }
 }
 
-/* Show the homepage hero photo at its natural aspect ratio below the fixed header. */
+/* Keep the full-width homepage photos uniform and fully visible. */
 .hero.has-hero-photos {
   --hero-header-height: 126px;
-  overflow: hidden;
+  overflow: visible;
   padding-top: var(--hero-header-height);
   background: var(--deep) !important;
 }
@@ -58,7 +58,7 @@ html[lang="ar"] body main p:not(.eyebrow) {
   z-index: 1;
   width: 100%;
   height: auto;
-  overflow: hidden;
+  overflow: visible;
   opacity: 1;
   pointer-events: auto;
 }
@@ -66,34 +66,34 @@ html[lang="ar"] body main p:not(.eyebrow) {
 .hero.has-hero-photos .hero-image-track {
   position: relative !important;
   inset: auto !important;
-  display: grid;
+  display: block;
   width: 100%;
-  height: auto;
+  aspect-ratio: 16 / 9;
   overflow: hidden;
 }
 
 .hero.has-hero-photos .hero-photo {
   position: absolute;
   inset: 0;
+  display: grid;
+  place-items: center;
   height: 100%;
+  background: #f0f4ec;
   transform: none !important;
   animation: none !important;
   transition: opacity .7s ease !important;
 }
 
 .hero.has-hero-photos .hero-photo.is-active {
-  position: relative;
-  inset: auto;
-  grid-area: 1 / 1;
-  height: auto;
   transform: none !important;
   animation: none !important;
+  opacity: 1;
 }
 
 .hero.has-hero-photos .hero-photo img {
   display: block;
   width: 100% !important;
-  height: auto !important;
+  height: 100% !important;
   max-height: none !important;
   object-fit: contain !important;
   object-position: center !important;
@@ -105,49 +105,117 @@ html[lang="ar"] body main p:not(.eyebrow) {
 }
 
 .hero.has-hero-photos .hero-layout {
-  position: relative !important;
-  inset: auto !important;
+  position: absolute !important;
+  inset-inline: 0 !important;
+  top: var(--hero-header-height) !important;
+  bottom: 0 !important;
   z-index: 2;
   display: flex;
-  width: min(1180px, calc(100% - 48px));
+  width: min(1360px, calc(100% - 48px));
   min-height: 0 !important;
-  margin: 0 auto;
-  padding: clamp(34px, 5vw, 64px) 0 clamp(48px, 7vw, 88px) !important;
+  margin-inline: auto;
+  padding: clamp(20px, 4vw, 52px) !important;
   align-items: center;
   justify-content: center !important;
 }
 
 .hero.has-hero-photos .hero-copy {
-  width: min(100%, 900px) !important;
-  max-width: 900px !important;
+  position: relative;
+  width: min(100%, 720px) !important;
+  max-width: 720px !important;
+  min-width: 0;
   margin-inline: auto !important;
-  padding: 0 !important;
-  border: 0 !important;
-  border-radius: 0 !important;
-  background: transparent !important;
+  padding: clamp(30px, 4vw, 48px) clamp(26px, 3.8vw, 44px) !important;
+  border: 1px solid rgba(255, 255, 255, .22) !important;
+  border-radius: 28px !important;
+  background: rgba(0, 0, 0, .25) !important;
+  backdrop-filter: none !important;
+  -webkit-backdrop-filter: none !important;
   box-shadow: none !important;
   text-align: center !important;
 }
 
 .hero.has-hero-photos .hero-copy h1 {
+  max-width: 740px;
+  margin: 0 auto 18px;
+  color: #fff;
+  font-size: clamp(30px, 4.2vw, 50px);
+  font-weight: 800;
+  line-height: 1.24;
   text-align: center;
+  text-shadow: 0 3px 20px rgba(3, 14, 9, .75);
 }
 
 .hero.has-hero-photos .hero-description {
-  max-width: 760px;
-  color: #e4eee3;
+  max-width: 620px;
+  margin: 0 auto;
+  color: #e6f0e4;
+  font-size: clamp(14px, 1.25vw, 16.5px);
+  line-height: 1.9;
   text-align: center;
+  text-shadow: 0 1px 4px rgba(0, 0, 0, .5);
+}
+
+/* Use matching frames and contain the complete source image in each homepage card. */
+#news .news-card-art,
+#support .support-gallery-item {
+  aspect-ratio: 16 / 9 !important;
+}
+
+#news .news-card-art img,
+#support .support-gallery-item img,
+#projects .project-featured-card .project-card-art img,
+#galleryGrid .gallery-tile img {
+  object-fit: contain !important;
+  object-position: center !important;
+  transform: none !important;
+  transition: none !important;
+}
+
+#projects .project-featured-card .project-card-art {
+  width: 100% !important;
+  min-height: 0 !important;
+  height: auto !important;
+  aspect-ratio: 16 / 9 !important;
+  align-self: center;
+}
+
+#projects .project-featured-card .project-card-art::after {
+  display: none !important;
+}
+
+#galleryGrid .gallery-tile img {
+  width: 100% !important;
+  height: auto !important;
+  aspect-ratio: 16 / 9 !important;
+  max-height: none !important;
 }
 
 @media (max-width: 1200px) {
   .hero.has-hero-photos { --hero-header-height: 112px; }
 }
 
+@media (max-width: 1200px) {
+  .hero.has-hero-photos .hero-copy { padding: 24px 20px !important; }
+}
+
 @media (max-width: 700px) {
   .hero.has-hero-photos { --hero-header-height: 102px; }
   .hero.has-hero-photos .hero-layout {
     width: calc(100% - 32px);
-    padding-block: 30px 52px !important;
+    padding: 8px !important;
+  }
+  .hero.has-hero-photos .hero-copy {
+    padding: 14px 12px !important;
+    border-radius: 18px !important;
+  }
+  .hero.has-hero-photos .hero-copy h1 {
+    margin-bottom: 8px;
+    font-size: clamp(18px, 6.2vw, 25px);
+    line-height: 1.25;
+  }
+  .hero.has-hero-photos .hero-description {
+    line-height: 1.55;
   }
 }
 

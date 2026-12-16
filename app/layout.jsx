@@ -76,7 +76,7 @@ export default function RootLayout({ children }) {
         <link rel="stylesheet" href="/header-shared.css?v=mobile-caade-brand-20261216" />
         <link rel="stylesheet" href="/palette.css?v=accessible-support-contrast-20261215" />
         <link rel="stylesheet" href="/subpage.css?v=transparent-gallery-20261216" />
-        <link rel="stylesheet" href="/accessibility.css?v=hero-full-width-20261216" />
+        <link rel="stylesheet" href="/accessibility.css?v=hero-overlay-uniform-photos-20261216" />
       </head>
       <body>
         {children}
