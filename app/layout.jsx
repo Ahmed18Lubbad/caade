@@ -75,7 +75,7 @@ export default function RootLayout({ children }) {
         <link rel="stylesheet" href="/board.css?v=board-home-20261215" />
         <link rel="stylesheet" href="/header-shared.css?v=header-parity-20261209-2" />
         <link rel="stylesheet" href="/palette.css?v=accessible-support-contrast-20261215" />
-        <link rel="stylesheet" href="/subpage.css?v=footer-leaf-20261215" />
+        <link rel="stylesheet" href="/subpage.css?v=transparent-programs-20261216" />
       </head>
       <body>
         {children}

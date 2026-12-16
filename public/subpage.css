@@ -519,6 +519,7 @@ body.subpage-projects-page .subpage-hero{
 body.subpage-projects-page .subpage-hero .container,body.subpage-projects-page .subpage-hero-copy{position:relative;z-index:1}
 
 /* The programme subpage reuses the homepage program grid without entrance or hover motion. */
+.subpage-program-section#programs{background:transparent}
 body.subpage-body #programs .program-track,
 body.subpage-body #programs .program-track::before,
 body.subpage-body #programs .program-track::after,
