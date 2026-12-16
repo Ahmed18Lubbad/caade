@@ -1236,3 +1236,8 @@ main .subpage-content { background-color: transparent !important; }
   background-color: transparent !important;
   background-image: none !important;
 }
+
+/* Remove the shared light section fill from the dedicated gallery page. */
+#pageContent > .gallery-section {
+  background: transparent !important;
+}
