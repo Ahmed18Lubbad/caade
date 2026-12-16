@@ -183,6 +183,21 @@ function getText(item, key, language) {
   return getLocalizedValue(item, key, language);
 }
 
+function uniquePrograms(items) {
+  const seenIds = new Set();
+  const seenTitles = new Set();
+  return (Array.isArray(items) ? items : []).filter(item => {
+    if (!item || typeof item !== 'object') return false;
+    const id = String(item.id || '').trim().toLowerCase();
+    const titles = [item.title, item.titleEn]
+      .map(value => String(value || '').trim().toLocaleLowerCase()).filter(Boolean);
+    if ((id && seenIds.has(id)) || titles.some(title => seenTitles.has(title))) return false;
+    if (id) seenIds.add(id);
+    titles.forEach(title => seenTitles.add(title));
+    return true;
+  });
+}
+
 function paragraphs(value, className) {
   return String(value || '').split(/\r?\n+/).map(part => part.trim()).filter(Boolean)
     .map((part, index) => <p className={className || undefined} key={index}>{part}</p>);
@@ -466,7 +481,7 @@ function HomePage({ language, data, staticIds, onOpenImage }) {
   const t = key => textFor(language, key);
   const profile = data.profile || {};
   const heroImages = (data.heroImages || []).filter(item => safeImage(item.image));
-  const programs = (data.programs || []).slice(0, 4);
+  const programs = uniquePrograms(data.programs).slice(0, 4);
   const news = (data.news || []).filter(item => item && item.id).slice(0, 3);
   const projects = [...(data.projects || [])].sort((a, b) => {
     const left = Number(String(a.id || '').match(/(\d+)$/)?.[1]) || 999;
@@ -524,20 +539,26 @@ function HomePage({ language, data, staticIds, onOpenImage }) {
 
         <ImpactBand language={language} profile={profile} />
 
-        <section className='program-section section-pad' id='programs'>
+        {programs.length > 0 && <section className='program-section section-pad' id='programs'>
           <div className='container'>
-            <div className='section-heading'>
-              <div><p className='eyebrow'>{language === 'en' ? 'Areas of work' : 'مجالات العمل'}</p><h2>{t('strategic')}</h2></div>
-              <p className='section-summary'>{language === 'en' ? 'Five connected programmes support agricultural and environmental development.' : 'خمسة برامج مترابطة لدعم التنمية الزراعية والبيئية والصمود المجتمعي.'}</p>
-            </div>
+            <div className='section-heading'><div>
+              <h2>{language === 'en' ? 'Strategic Programmes (2026–2030)' : 'برامج استراتيجية (2026–2030)'}</h2>
+            </div><p className='section-summary'>
+              {language === 'en'
+                ? 'Cooperative Work; Agricultural Development; Environment and Sustainability; Community Development; Livelihoods and Economic Empowerment.'
+                : 'العمل التعاوني؛ التنمية الزراعية؛ البيئة والاستدامة؛ التنمية المجتمعية؛ سبل العيش والتمكين الاقتصادي.'}
+            </p></div>
             <div className='program-grid' id='programGrid'>
               <div className='program-track'>
-                {programs.map(program => <ProgramCard item={program} language={language} key={program.id} />)}
+                {programs.map(program => <ProgramCard item={program} language={language}
+                  showContactLink key={program.id} />)}
               </div>
+              <Link className='section-page-link' href={'/' + language + '/programs/'}>
+                <span className='program-seed-label'>{t('more')}</span>
+              </Link>
             </div>
-            <Link className='section-page-link' href={'/' + language + '/programs/'}>{t('more')}</Link>
           </div>
-        </section>
+        </section>}
 
         <section className='news-section section-pad' id='news'>
           <div className='container'>
@@ -663,11 +684,12 @@ function ImpactBand({ language, profile }) {
   </section>;
 }
 
-function ProgramCard({ item, language }) {
+function ProgramCard({ item, language, showContactLink = false }) {
   return <article className='program-card' id={item.id}>
     <div className='program-content'><h3>{getText(item, 'title', language)}</h3>
       <p>{getText(item, 'description', language)}</p><SdgList item={item} language={language} />
-      <Link href={'/' + language + '/contact/'} aria-label={(language === 'en' ? 'Ask about ' : 'استفسر عن ') + getText(item, 'title', language)}>↗</Link>
+      {showContactLink && <a href='#contact'
+        aria-label={(language === 'en' ? 'Ask about ' : 'استفسر عن ') + getText(item, 'title', language)}>↗</a>}
     </div><span className='program-tree-leaf' aria-hidden='true' />
   </article>;
 }
@@ -809,10 +831,11 @@ function AboutSubpage({ data, language }) {
 }
 
 function ProgramsSubpage({ items, language }) {
+  const programs = uniquePrograms(items);
   return <section className='subpage-section program-section subpage-program-section' id='programs'>
     <h2>{textFor(language, 'strategicProgrammes')}</h2>
     <div className='program-grid' id='programGrid'><div className='program-track'>
-      {items.map(item => <ProgramCard item={item} language={language} key={item.id} />)}
+      {programs.map(item => <ProgramCard item={item} language={language} key={item.id} />)}
     </div></div>
   </section>;
 }
@@ -1321,12 +1344,16 @@ export default function PublicSite({
     const selectors = '.feature-story, .impact-band, .program-section, .news-section, .projects-section, .stories-section, .gallery-section, .partners-section, .support-section, .footer-contact-compact';
     const elements = document.querySelectorAll(selectors);
     if (!('IntersectionObserver' in window) || window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
-      elements.forEach(element => element.classList.add('is-revealed'));
+      elements.forEach(element => {
+        element.classList.add('is-revealed');
+        if (element.matches('.program-section')) element.classList.add('is-visible');
+      });
       return undefined;
     }
     const observer = new IntersectionObserver(entries => entries.forEach(entry => {
       if (entry.isIntersecting) {
         entry.target.classList.add('reveal-on-scroll', 'is-revealed');
+        if (entry.target.matches('.program-section')) entry.target.classList.add('is-visible');
         observer.unobserve(entry.target);
       }
     }), { threshold: 0.1 });
