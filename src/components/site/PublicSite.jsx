@@ -1,6 +1,6 @@
 'use client';
 
-import Link from 'next/link';
+import NextLink from 'next/link';
 import { useEffect, useMemo, useRef, useState } from 'react';
 import {
   combineSitePayload,
@@ -132,6 +132,10 @@ const PROJECT_GALLERY_IMAGES = {
     '/media/projects/arab-fund-relief/relief-family-meal.webp',
   ],
 };
+
+function Link(props) {
+  return <NextLink {...props} prefetch={false} />;
+}
 
 const SUPPORT_CARDS = [
   {
