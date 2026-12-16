@@ -297,13 +297,14 @@ function SiteHeader({ language, data, pageKind, section, collection, detailId, m
         </div>
       </div>
       <div className='header-inner'>
-        <Link className='brand' href={home + '#home'} aria-label={language === 'en' ? 'Homepage' : 'الصفحة الرئيسية'}>
+        <Link className='brand' href={home + '#home'} aria-label={language === 'en' ? `CAADE homepage: ${organizationName}` : `الصفحة الرئيسية: ${organizationName}`}>
           <span className='brand-mark has-logo' aria-hidden='true'>
             <img src='/media/caade-logo-dark.webp' alt='' />
           </span>
           <span className='brand-name' data-organization-name>
             {organizationName}
           </span>
+          <span className='brand-mobile-name' aria-hidden='true'>CAADE</span>
         </Link>
         <button className='menu-toggle' type='button' aria-expanded={menuOpen}
           aria-controls='mainNav' aria-label={menuOpen ? (language === 'en' ? 'Close menu' : 'إغلاق القائمة') : (language === 'en' ? 'Open menu' : 'فتح القائمة')}
@@ -531,6 +532,7 @@ function HomePage({ language, data, staticIds, onOpenImage }) {
   }).slice(0, 4);
   const gallery = (data.gallery || []).filter(item => safeImage(item.image)).slice(0, 8);
   const about = getText(profile, 'about', language);
+  const heroHeadline = heroImages.length ? getHomepageHeroHeadline(heroImages[0], language) : '';
   const storyCards = [
     [t('aboutUs'), about],
     [t('origin'), getText(profile, 'origin', language)],
@@ -546,7 +548,7 @@ function HomePage({ language, data, staticIds, onOpenImage }) {
           <div className='container hero-layout'>
             <div className='hero-copy glass'>
               <p className='eyebrow'>{getText(profile, 'name', language) || data.name}</p>
-              <h1 id='heroTitle'>{getText(heroImages[0], 'headline', language) || getText(heroImages[0], 'title', language) || getText(profile, 'name', language) || data.name}</h1>
+              <h1 id='heroTitle'>{heroHeadline || getText(heroImages[0], 'title', language) || getText(profile, 'name', language) || data.name}</h1>
               <p className='hero-description' id='heroDescription'>
                 {getText(heroImages[0], 'description', language) || getText(profile, 'heroIntro', language)}
               </p>
@@ -662,6 +664,17 @@ function HomePage({ language, data, staticIds, onOpenImage }) {
       </main>
     </>
   );
+}
+
+function getHomepageHeroHeadline(item, language) {
+  const headline = String(getText(item, 'headline', language) || '').trim();
+  const existingGeneric = language === 'en'
+    ? 'Participatory governance creates impact'
+    : 'حوكمة تشاركية تصنع أثرًا';
+  if (headline && headline !== existingGeneric) return headline;
+  return language === 'en'
+    ? 'We support Gaza’s farmers to restore food security and livelihoods'
+    : 'ندعم مزارعي غزة لاستعادة الأمن الغذائي وسبل العيش';
 }
 
 function HeroImages({ images, language }) {
@@ -1071,18 +1084,37 @@ function FloatingActions({ language, data }) {
   const phone = String(profile.phone || '').replace(/\D/g, '');
   const whatsapp = safeHref(profile.whatsapp) || (phone ? 'https://wa.me/' + phone : '');
   const facebook = safeHref(profile.facebook);
+  const closeMenu = event => {
+    const disclosure = event.currentTarget.closest('details');
+    if (disclosure) disclosure.open = false;
+  };
   return <aside className='site-floating-actions' aria-label={language === 'en' ? 'Quick actions' : 'إجراءات سريعة'}>
-    <Link id='floatingSupportAction' className='floating-action floating-action--primary' href={'/' + language + '/support/'}>
-      {textFor(language, 'support')}
-    </Link>
-    <div className='floating-social-actions' role='group' aria-label={language === 'en' ? 'Social media' : 'التواصل الاجتماعي'}>
-      {whatsapp && <a className='floating-social-link floating-social-link--whatsapp' href={whatsapp}
-        target='_blank' rel='noopener noreferrer' aria-label={language === 'en' ? 'Contact us via WhatsApp' : 'تواصل معنا عبر واتساب'} title='WhatsApp'>W</a>}
-      {facebook && <a className='floating-social-link floating-social-link--facebook' href={facebook}
-        target='_blank' rel='noopener noreferrer' aria-label={language === 'en' ? 'Follow us on Facebook' : 'تابعونا على فيسبوك'} title='Facebook'>f</a>}
-    </div>
-    <button className='floating-action floating-action--top' type='button'
-      aria-label={textFor(language, 'backToTop')} onClick={() => window.scrollTo({ top: 0, behavior: 'smooth' })}>↑</button>
+    <details className='floating-actions-panel'>
+      <summary className='floating-actions-toggle'
+        aria-label={language === 'en' ? 'Quick actions' : 'الإجراءات السريعة'}
+        title={language === 'en' ? 'Quick actions' : 'الإجراءات السريعة'}>
+        <span className='floating-actions-open-icon' aria-hidden='true'>+</span>
+        <span className='floating-actions-close-icon' aria-hidden='true'>×</span>
+      </summary>
+      <div className='floating-actions-menu' role='group' aria-label={language === 'en' ? 'Quick actions' : 'إجراءات سريعة'}>
+        <Link id='floatingSupportAction' className='floating-action floating-action--primary'
+          href={'/' + language + '/support/'} onClick={closeMenu}>{textFor(language, 'support')}</Link>
+        {whatsapp && <a className='floating-menu-social-link floating-menu-social-link--whatsapp' href={whatsapp}
+          target='_blank' rel='noopener noreferrer' onClick={closeMenu}>
+          <span className='floating-menu-social-icon' aria-hidden='true'>W</span>
+          <span>{language === 'en' ? 'WhatsApp' : 'واتساب'}</span>
+        </a>}
+        {facebook && <a className='floating-menu-social-link floating-menu-social-link--facebook' href={facebook}
+          target='_blank' rel='noopener noreferrer' onClick={closeMenu}>
+          <span className='floating-menu-social-icon' aria-hidden='true'>f</span>
+          <span>{language === 'en' ? 'Facebook' : 'فيسبوك'}</span>
+        </a>}
+        <button className='floating-action floating-action--top' type='button'
+          onClick={event => { closeMenu(event); window.scrollTo({ top: 0, behavior: 'smooth' }); }}>
+          <span aria-hidden='true'>↑</span><span>{textFor(language, 'backToTop')}</span>
+        </button>
+      </div>
+    </details>
   </aside>;
 }
 

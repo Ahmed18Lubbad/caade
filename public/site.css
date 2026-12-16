@@ -4637,3 +4637,93 @@ body.site-nature-active #site-nature-effects {
   .site-falling-leaf { display: none; animation: none !important; }
   .site-piled-leaf { transition: none; }
 }
+
+/* Keep quick actions tucked away until the visitor asks for them. */
+.site-floating-actions {
+  position: fixed;
+  z-index: 220;
+  inset-inline-start: auto;
+  inset-inline-end: 16px;
+  bottom: max(16px, calc(env(safe-area-inset-bottom) + 12px));
+  display: block;
+  width: max-content;
+  animation: caade-float-enter .8s cubic-bezier(.16, 1, .3, 1) .8s both;
+}
+.floating-actions-panel { position: relative; }
+.floating-actions-toggle {
+  display: grid;
+  place-items: center;
+  width: 52px;
+  height: 52px;
+  border: 1px solid rgba(255,255,255,.55);
+  border-radius: 50%;
+  background: #174b31;
+  color: #fff;
+  box-shadow: 0 8px 24px rgba(7,30,20,.32);
+  cursor: pointer;
+  list-style: none;
+  font-size: 30px;
+  line-height: 1;
+}
+.floating-actions-toggle::-webkit-details-marker { display: none; }
+.floating-actions-toggle:focus-visible,
+.floating-actions-menu :focus-visible { outline: 3px solid #ffdf84; outline-offset: 3px; }
+.floating-actions-panel:not([open]) > .floating-actions-menu { display: none; }
+.floating-actions-panel[open] > .floating-actions-menu { display: grid; }
+.floating-actions-close-icon { display: none; }
+.floating-actions-panel[open] .floating-actions-open-icon { display: none; }
+.floating-actions-panel[open] .floating-actions-close-icon { display: block; }
+.floating-actions-menu {
+  position: absolute;
+  inset-inline-end: 0;
+  bottom: calc(100% + 10px);
+  display: grid;
+  gap: 8px;
+  width: min(224px, calc(100vw - 32px));
+  max-height: min(60dvh, 360px);
+  overflow: auto;
+  padding: 10px;
+  border: 1px solid rgba(255,255,255,.22);
+  border-radius: 18px;
+  background: rgba(23,61,44,.97);
+  box-shadow: 0 14px 34px rgba(7,30,20,.34);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+}
+.floating-actions-menu .floating-action,
+.floating-menu-social-link {
+  display: flex;
+  align-items: center;
+  justify-content: flex-start;
+  gap: 10px;
+  width: 100%;
+  min-height: 44px;
+  padding: 0 13px;
+  border: 1px solid rgba(255,255,255,.14);
+  border-radius: 12px;
+  color: #fff;
+  text-decoration: none;
+  font-size: 13px;
+  font-weight: 700;
+  cursor: pointer;
+}
+.floating-actions-menu .floating-action--primary { background: #c48a27; color: #fff; }
+.floating-actions-menu .floating-action--top { background: rgba(255,255,255,.08); }
+.floating-menu-social-link--whatsapp { background: #168f4e; }
+.floating-menu-social-link--facebook { background: #1763bd; }
+.floating-menu-social-icon { display: grid; place-items: center; width: 24px; height: 24px; border-radius: 50%; background: rgba(255,255,255,.16); }
+.floating-actions-menu .floating-action:hover,
+.floating-menu-social-link:hover { filter: brightness(1.12); }
+@media(max-width:560px) {
+  .site-floating-actions { inset-inline-start: auto; inset-inline-end: 12px; bottom: max(12px, calc(env(safe-area-inset-bottom) + 8px)); }
+  .floating-actions-toggle { width: 48px; height: 48px; }
+  .floating-actions-menu .floating-action:not(.floating-action--top) { display: flex !important; }
+}
+@media(prefers-reduced-motion:reduce) {
+  .site-floating-actions { animation: none; }
+}
+
+/* Give the longer mission statement room to wrap on small screens. */
+@media(max-width:520px) {
+  .hero.has-hero-photos .hero-copy h1 { font-size: clamp(21px,6.2vw,29px); line-height: 1.38; text-wrap: balance; }
+}

@@ -420,3 +420,35 @@ html body #siteHeader.is-compact .menu-toggle span {
     transition: none !important;
   }
 }
+
+/* Use the compact association name beside the logo on narrow headers. */
+html body #siteHeader .brand-mobile-name { display: none !important; }
+@media (max-width: 700px) {
+  html body #siteHeader .brand-name { display: none !important; }
+  html body #siteHeader .brand-mobile-name {
+    display: inline-block !important;
+    flex: 0 0 auto !important;
+    color: #1d3d2b !important;
+    font-size: 16px !important;
+    font-weight: 800 !important;
+    letter-spacing: .04em !important;
+    line-height: 1 !important;
+    white-space: nowrap !important;
+  }
+  html body #siteHeader.is-compact .brand-mobile-name,
+  html body.subpage-body #siteHeader.is-compact .brand-mobile-name {
+    color: #f3f5ef !important;
+  }
+  html body #siteHeader .brand-mark.has-logo,
+  html body #siteHeader .brand-mark.has-logo img {
+    flex-basis: 60px !important;
+    width: 60px !important;
+    height: 60px !important;
+  }
+  html body #siteHeader.is-compact .brand-mark.has-logo,
+  html body #siteHeader.is-compact .brand-mark.has-logo img {
+    flex-basis: 50px !important;
+    width: 50px !important;
+    height: 50px !important;
+  }
+}
