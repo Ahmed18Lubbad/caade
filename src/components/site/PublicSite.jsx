@@ -430,23 +430,18 @@ function NewsCard({ item, language, index, staticIds }) {
 
 function ProjectCard({ item, language, index, staticIds, stacked }) {
   const number = Number(String(item.id || '').match(/(\d+)$/)?.[1]) || index + 1;
-  const image = safeImage(item.image);
-  const gallery = (PROJECT_GALLERY_IMAGES[item.id] || [])
-    .concat(String(item.gallery || '').split(/\r?\n/))
-    .map(safeImage).filter((value, imageIndex, list) => value && list.indexOf(value) === imageIndex)
-    .filter(value => value !== image).slice(0, 4);
+  const image = safeImage(item.image)
+    || (PROJECT_GALLERY_IMAGES[item.id] || []).concat(String(item.gallery || '').split(/\r?\n/))
+      .map(safeImage).find(Boolean);
   return (
     <article className={'project-card project-featured-card' + (stacked ? ' is-stacked-project' : '')}
       data-index={String(number)} key={item.id || index}
       style={stacked ? { '--stack-top': (98 + Math.min(index, 3) * 12) + 'px', zIndex: index + 1 } : undefined}>
       <span className='project-card-number' aria-hidden='true'>{String(number).padStart(2, '0')}</span>
-      <div className={'project-card-art' + (image || gallery.length ? '' : ' project-card-art--placeholder')
-        + (gallery.length ? ' project-card-art--gallery' : '')}>
+      <div className={'project-card-art' + (image ? '' : ' project-card-art--placeholder')}>
         {image
           ? <img src={image} alt={getText(item, 'title', language)} loading='lazy' decoding='async' />
           : <span className='project-card-placeholder-icon' aria-hidden='true'>✳</span>}
-        {gallery.map((source, galleryIndex) => <img key={source} src={source} alt=''
-          loading='lazy' decoding='async' aria-hidden='true' data-gallery-index={galleryIndex} />)}
       </div>
       <div className='project-card-copy' dir={language === 'en' ? 'ltr' : 'rtl'}>
         <span className='project-card-category'>{getText(item, 'category', language) || textFor(language, 'project')}</span>
