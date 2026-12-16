@@ -1229,3 +1229,10 @@ main .subpage-content { background-color: transparent !important; }
     width: clamp(96px, 26vw, 118px);
   }
 }
+
+/* Keep the programme page section transparent after the shared palette rules. */
+#programs.subpage-program-section {
+  background: transparent !important;
+  background-color: transparent !important;
+  background-image: none !important;
+}
