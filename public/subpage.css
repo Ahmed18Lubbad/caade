@@ -533,6 +533,7 @@ body.subpage-body #programs .program-card:hover{transform:none!important}
     height:calc(var(--tree-card-height) + var(--tree-card-height) + var(--tree-card-height) + var(--tree-card-height) + var(--tree-card-height) + var(--tree-row-gap) + var(--tree-row-gap) + var(--tree-row-gap) + var(--tree-row-gap) + var(--tree-root-height));
   }
   body.subpage-body #programs .program-track>.program-card:nth-child(5){
+    --tree-fill:#fff;
     --tree-top:calc(var(--tree-card-height) + var(--tree-row-gap) + var(--tree-card-height) + var(--tree-row-gap) + var(--tree-card-height) + var(--tree-row-gap) + var(--tree-card-height) + var(--tree-row-gap) + 4px);
     --tree-enter-x:-28px;
     left:calc(50% + 50px);
