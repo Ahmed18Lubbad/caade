@@ -44,3 +44,110 @@ html[lang="ar"] body main p:not(.eyebrow) {
   }
 }
 
+/* Show the homepage hero photo at its natural aspect ratio below the fixed header. */
+.hero.has-hero-photos {
+  --hero-header-height: 126px;
+  overflow: hidden;
+  padding-top: var(--hero-header-height);
+  background: var(--deep) !important;
+}
+
+.hero.has-hero-photos .hero-pattern {
+  position: relative !important;
+  inset: auto !important;
+  z-index: 1;
+  width: 100%;
+  height: auto;
+  overflow: hidden;
+  opacity: 1;
+  pointer-events: auto;
+}
+
+.hero.has-hero-photos .hero-image-track {
+  position: relative !important;
+  inset: auto !important;
+  display: grid;
+  width: 100%;
+  height: auto;
+  overflow: hidden;
+}
+
+.hero.has-hero-photos .hero-photo {
+  position: absolute;
+  inset: 0;
+  height: 100%;
+  transform: none !important;
+  animation: none !important;
+  transition: opacity .7s ease !important;
+}
+
+.hero.has-hero-photos .hero-photo.is-active {
+  position: relative;
+  inset: auto;
+  grid-area: 1 / 1;
+  height: auto;
+  transform: none !important;
+  animation: none !important;
+}
+
+.hero.has-hero-photos .hero-photo img {
+  display: block;
+  width: 100% !important;
+  height: auto !important;
+  max-height: none !important;
+  object-fit: contain !important;
+  object-position: center !important;
+  transform: none !important;
+}
+
+.hero.has-hero-photos .hero-photo::after {
+  display: none !important;
+}
+
+.hero.has-hero-photos .hero-layout {
+  position: relative !important;
+  inset: auto !important;
+  z-index: 2;
+  display: flex;
+  width: min(1180px, calc(100% - 48px));
+  min-height: 0 !important;
+  margin: 0 auto;
+  padding: clamp(34px, 5vw, 64px) 0 clamp(48px, 7vw, 88px) !important;
+  align-items: center;
+  justify-content: center !important;
+}
+
+.hero.has-hero-photos .hero-copy {
+  width: min(100%, 900px) !important;
+  max-width: 900px !important;
+  margin-inline: auto !important;
+  padding: 0 !important;
+  border: 0 !important;
+  border-radius: 0 !important;
+  background: transparent !important;
+  box-shadow: none !important;
+  text-align: center !important;
+}
+
+.hero.has-hero-photos .hero-copy h1 {
+  text-align: center;
+}
+
+.hero.has-hero-photos .hero-description {
+  max-width: 760px;
+  color: #e4eee3;
+  text-align: center;
+}
+
+@media (max-width: 1200px) {
+  .hero.has-hero-photos { --hero-header-height: 112px; }
+}
+
+@media (max-width: 700px) {
+  .hero.has-hero-photos { --hero-header-height: 102px; }
+  .hero.has-hero-photos .hero-layout {
+    width: calc(100% - 32px);
+    padding-block: 30px 52px !important;
+  }
+}
+
