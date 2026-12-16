@@ -203,6 +203,29 @@ function paragraphs(value, className) {
     .map((part, index) => <p className={className || undefined} key={index}>{part}</p>);
 }
 
+function showSdgHoverPreview(icon) {
+  let preview = document.getElementById('sdg-hover-preview');
+  if (!preview) {
+    preview = document.createElement('div');
+    preview.id = 'sdg-hover-preview';
+    preview.className = 'sdg-hover-preview';
+    preview.setAttribute('aria-hidden', 'true');
+    preview.innerHTML = '<img alt="">';
+    document.body.append(preview);
+  }
+  const image = preview.querySelector('img');
+  const bounds = icon.getBoundingClientRect();
+  preview.style.left = (bounds.left + bounds.width / 2) + 'px';
+  preview.style.top = (bounds.top + bounds.height / 2) + 'px';
+  image.src = icon.currentSrc || icon.src;
+  image.alt = icon.alt || '';
+  preview.classList.add('is-visible');
+}
+
+function hideSdgHoverPreview() {
+  document.getElementById('sdg-hover-preview')?.classList.remove('is-visible');
+}
+
 function languagePath(language, pageKind, section, collection, detailId, mode) {
   if (pageKind === 'section') return '/' + language + '/' + section + '/';
   if (pageKind === 'detail' && collection && detailId) {
@@ -366,7 +389,10 @@ function SdgList({ item, language }) {
           : '';
         return <li className='sdg-badge' key={code || index} title={label} aria-label={label}>
           {src && <img className='sdg-badge-icon' src={src} alt={label} loading='lazy' decoding='async'
-            onError={event => { event.currentTarget.style.display = 'none'; }} />}
+            data-preview-bound='true'
+            onPointerEnter={event => showSdgHoverPreview(event.currentTarget)}
+            onPointerLeave={hideSdgHoverPreview}
+            onError={event => { event.currentTarget.style.display = 'none'; hideSdgHoverPreview(); }} />}
         </li>;
       })}
     </ul>
