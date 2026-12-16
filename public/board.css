@@ -291,4 +291,17 @@
 #board .board-showcase-heading > div { width: min(100%, 760px); margin-inline: auto; text-align: center; }
 #board .board-showcase-heading h2,
 #board .board-showcase-heading p { width: 100%; margin-inline: auto; text-align: center; }
+#boardGrid > .board-profile-card {
+  padding: 0 !important;
+  border: 0 !important;
+  border-radius: 0 !important;
+  background: transparent !important;
+  background-image: none !important;
+  box-shadow: none !important;
+}
+#boardGrid > .board-profile-card:hover {
+  transform: none !important;
+  border-color: transparent !important;
+  box-shadow: none !important;
+}
 
