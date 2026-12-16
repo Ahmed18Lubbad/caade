@@ -924,7 +924,7 @@ h1,h2,h3,h4,h5,h6{font-weight:700}
 .hero-landscape.has-photos{background:#244a35}
 .hero-landscape.has-photos::before,.hero-landscape.has-photos::after{opacity:0}
 .hero-image-track{position:absolute;z-index:1;inset:0;overflow:hidden;border-radius:inherit}
-.hero-photo{position:absolute;inset:0;overflow:hidden;opacity:0;transform:scale(1.025);transition:opacity .9s ease,transform 6.5s ease}
+.hero-photo{position:absolute;inset:0;overflow:hidden;background:#496748;opacity:0;transform:scale(1.025);transition:opacity .9s ease,transform 6.5s ease}
 .hero-photo.is-active{opacity:1;transform:scale(1)}
 .hero-photo::after{content:"";position:absolute;inset:45% 0 0;background:none;pointer-events:none}
 .hero-photo img{display:block;width:100%;height:100%;object-fit:contain;object-position:center}

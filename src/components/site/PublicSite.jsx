@@ -10,8 +10,28 @@ import {
   safeHref,
   safeImage,
 } from '../../lib/site-content';
+import responsiveImages from '../../lib/responsive-images.json';
 
 const SECTIONS = ['about', 'programs', 'projects', 'news', 'gallery', 'partners', 'support', 'contact'];
+
+function responsiveImageHash(value) {
+  let hash = 14695981039346656037n;
+  for (let index = 0; index < value.length; index += 1) {
+    hash ^= BigInt(value.charCodeAt(index));
+    hash = BigInt.asUintN(64, hash * 1099511628211n);
+  }
+  return hash.toString(36);
+}
+
+function responsiveImageProps(image, sizes) {
+  const variants = responsiveImages[image];
+  if (!variants?.length) return {};
+  const hash = responsiveImageHash(image);
+  return {
+    srcSet: variants.map(width => `/media/responsive/${hash}-${width}.webp ${width}w`).join(', '),
+    sizes,
+  };
+}
 
 const TEXT = {
   ar: {
@@ -407,7 +427,7 @@ function NewsCard({ item, language, index, staticIds }) {
     <article className='news-card' key={item.id || index}>
       <div className='news-card-art'>
         {image
-          ? <img src={image} alt={title} loading={index === 0 ? 'eager' : 'lazy'} decoding='async'
+          ? <img src={image} {...responsiveImageProps(image, '(max-width: 700px) 100vw, (max-width: 1100px) 50vw, 33vw')} alt={title} loading={index === 0 ? 'eager' : 'lazy'} decoding='async'
               fetchPriority={index === 0 ? 'high' : 'auto'} />
           : <span className='news-card-placeholder' />}
       </div>
@@ -440,7 +460,7 @@ function ProjectCard({ item, language, index, staticIds, stacked }) {
       <span className='project-card-number' aria-hidden='true'>{String(number).padStart(2, '0')}</span>
       <div className={'project-card-art' + (image ? '' : ' project-card-art--placeholder')}>
         {image
-          ? <img src={image} alt={getText(item, 'title', language)} loading='lazy' decoding='async' />
+          ? <img src={image} {...responsiveImageProps(image, '(max-width: 700px) 85vw, (max-width: 1100px) 50vw, 33vw')} alt={getText(item, 'title', language)} loading='lazy' decoding='async' />
           : <span className='project-card-placeholder-icon' aria-hidden='true'>✳</span>}
       </div>
       <div className='project-card-copy' dir={language === 'en' ? 'ltr' : 'rtl'}>
@@ -469,7 +489,7 @@ function BoardCard({ member, language, subpage = false }) {
   return (
     <article className={'board-profile-card' + (subpage ? ' board-card' : '')} key={member.id}>
       {image
-        ? <img className='board-profile-image' src={image} alt='' loading='lazy' decoding='async' />
+        ? <img className='board-profile-image' src={image} {...responsiveImageProps(image, '160px')} alt='' loading='lazy' decoding='async' />
         : <div className='board-profile-image board-profile-initials' aria-hidden='true'>{language === 'en' ? initials.toUpperCase() : initials}</div>}
       <div className='board-profile-caption'>
         {name && <h3>{name}</h3>}
@@ -484,7 +504,7 @@ function SupportCards({ language }) {
     <div className='support-gallery' role='group' aria-label={language === 'en' ? 'Support options' : 'صور لدعم الزراعة والتنمية المستدامة'}>
       {SUPPORT_CARDS.map((item, index) => (
         <article className={'support-gallery-item support-gallery-item--' + ['financial', 'partnership', 'technical'][index]} key={item.image}>
-          <img src={item.image} alt='' loading='lazy' decoding='async' />
+          <img src={item.image} {...responsiveImageProps(item.image, '(max-width: 700px) 100vw, 33vw')} alt='' loading='lazy' decoding='async' />
           <div className='support-gallery-copy'>
             <div className='support-gallery-copy-top'>
               <h3>{language === 'en' ? item.enTitle : item.arTitle}</h3>
@@ -672,7 +692,7 @@ function HeroImages({ images, language }) {
         }}>
         {images.map((item, index) => (
           <div className={'hero-photo' + (index === active ? ' is-active' : '')} aria-hidden={index !== active} key={item.id || item.image}>
-            <img src={safeImage(item.image)} alt={getText(item, 'title', language)}
+            <img src={safeImage(item.image)} {...responsiveImageProps(safeImage(item.image), '100vw')} alt={getText(item, 'title', language)}
               loading={index === 0 ? 'eager' : 'lazy'} decoding='async' fetchPriority={index === 0 ? 'high' : 'auto'} />
           </div>
         ))}
@@ -722,7 +742,7 @@ function PartnerLogo({ partner, language }) {
   const logo = safeImage(partner.logo);
   const name = getText(partner, 'name', language);
   const href = safeHref(partner.url);
-  const content = logo ? <img src={logo} alt={name} loading='lazy' decoding='async' /> : <span>{name}</span>;
+  const content = logo ? <img src={logo} {...responsiveImageProps(logo, '(max-width: 700px) 45vw, 180px')} alt={name} loading='lazy' decoding='async' /> : <span>{name}</span>;
   return href && /^https?:\/\//i.test(href)
     ? <a className={'partner-logo partner-' + partner.id} href={href} target='_blank' rel='noopener noreferrer' key={partner.id}>{content}</a>
     : <div className={'partner-logo partner-' + partner.id} key={partner.id}>{content}</div>;
@@ -760,7 +780,7 @@ function GallerySection({ language, items, onOpenImage, home = false }) {
               {visible.map(item => <figure className={home ? 'gallery-tile' : 'subpage-gallery-item gallery-tile'} key={item.id}>
                 <button className='subpage-gallery-open' type='button' onClick={() => onOpenImage(visible, item.id)}
                   aria-label={textFor(language, 'enlarge') + ': ' + getText(item, 'title', language)}>
-                  <img src={safeImage(item.image)} alt={getText(item, 'title', language)} loading='lazy' decoding='async' />
+                  <img src={safeImage(item.image)} {...responsiveImageProps(safeImage(item.image), home ? '(max-width: 700px) 50vw, (max-width: 1100px) 33vw, 25vw' : '(max-width: 430px) 33vw, (max-width: 700px) 25vw, (max-width: 1100px) 16vw, 12.5vw')} alt={getText(item, 'title', language)} loading='lazy' decoding='async' />
                 </button>
                 {getText(item, 'title', language) && <figcaption>{getText(item, 'title', language)}</figcaption>}
               </figure>)}
@@ -910,7 +930,7 @@ function PartnersSubpage({ items, language }) {
     <p className='partners-lead'>{textFor(language, 'organizationsNote')}</p>
     <div className='subpage-cards'>
       {items.map(partner => <article className={'subpage-card partner-logo partner-subpage-card partner-subpage-' + partner.id} key={partner.id}>
-        {safeImage(partner.logo) && <img className='partner-subpage-logo' src={safeImage(partner.logo)}
+        {safeImage(partner.logo) && <img className='partner-subpage-logo' src={safeImage(partner.logo)} {...responsiveImageProps(safeImage(partner.logo), '(max-width: 700px) 45vw, 25vw')}
           alt={getText(partner, 'name', language)} loading='lazy' decoding='async' />}
         <h2>{getText(partner, 'name', language)}</h2>
         {getText(partner, 'role', language) && <p>{getText(partner, 'role', language)}</p>}
@@ -968,7 +988,7 @@ function GallerySubpage({ items, language, onOpenImage }) {
       {filtered.map(item => <figure className='subpage-gallery-item gallery-tile' key={item.id}>
         <button className='subpage-gallery-open' type='button' onClick={() => onOpenImage(filtered, item.id)}
           aria-label={textFor(language, 'enlarge') + ': ' + getText(item, 'title', language)}>
-          <img src={safeImage(item.image)} alt={getText(item, 'title', language)} loading='lazy' decoding='async' />
+          <img src={safeImage(item.image)} {...responsiveImageProps(safeImage(item.image), '(max-width: 430px) 33vw, (max-width: 700px) 25vw, (max-width: 1100px) 16vw, 12.5vw')} alt={getText(item, 'title', language)} loading='lazy' decoding='async' />
         </button>
         <figcaption>{getText(item, 'title', language)}{(item.year || year) ? ' · ' + (item.year || year) : ''}</figcaption>
       </figure>)}
@@ -1029,9 +1049,9 @@ function DetailPage({ language, item, collection, staticIds, onOpenImage }) {
       {images.length > 1
         ? <div className='detail-gallery'>{images.map((image, index) => <button className='detail-gallery-item' type='button'
             onClick={() => onOpenImage(images.map((source, imageIndex) => ({ id: String(imageIndex), image: source, title })), String(index))}
-            key={image}><img className='detail-image' src={image} alt={index === 0 ? title : ''}
+            key={image}><img className='detail-image' src={image} {...responsiveImageProps(image, '(max-width: 700px) 100vw, 70vw')} alt={index === 0 ? title : ''}
               loading={index < 2 ? 'eager' : 'lazy'} decoding='async' fetchPriority={index === 0 ? 'high' : 'auto'} /></button>)}</div>
-        : images.length === 1 && <img className='detail-image' src={images[0]} alt={title} fetchPriority='high' />}
+        : images.length === 1 && <img className='detail-image' src={images[0]} {...responsiveImageProps(images[0], '(max-width: 700px) 100vw, 70vw')} alt={title} fetchPriority='high' />}
       {getText(item, 'category', language) && <span className='content-tag'>{getText(item, 'category', language)}</span>}
       <h1>{title}</h1>
       {item.date && <time className='content-date' dateTime={item.date}>{formatDate(item.date, language)}</time>}

@@ -11,6 +11,7 @@
     "build": "next build",
     "lint": "node scripts/lint.mjs",
     "check": "node scripts/check-content.mjs && npm run lint",
+    "optimize:images": "node scripts/optimize-images.mjs",
     "format": "prettier --write \"app/**/*.{js,jsx}\" \"src/**/*.{js,jsx}\" \"scripts/**/*.mjs\""
   },
   "dependencies": {
@@ -18,5 +19,8 @@
     "onnxruntime-web": "^1.31.1",
     "react": "19.2.0",
     "react-dom": "19.2.0"
+  },
+  "optionalDependencies": {
+    "sharp": "^0.35.5"
   }
 }
