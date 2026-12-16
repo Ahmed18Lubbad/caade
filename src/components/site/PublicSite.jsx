@@ -856,7 +856,7 @@ function AboutSubpage({ data, language }) {
 
 function ProgramsSubpage({ items, language }) {
   const programs = uniquePrograms(items);
-  return <section className='subpage-section program-section subpage-program-section' id='programs'>
+  return <section className='subpage-section subpage-program-section' id='programs'>
     <h2>{textFor(language, 'strategicProgrammes')}</h2>
     <div className='program-grid' id='programGrid'><div className='program-track'>
       {programs.map(item => <ProgramCard item={item} language={language} key={item.id} />)}
