@@ -71,11 +71,12 @@ export default function RootLayout({ children }) {
         <meta name="theme-color" content="#174b31" />
         <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(organizationSchema) }} />
         <link rel="preload" href="/fonts/Cairo-Variable.ttf" as="font" type="font/ttf" crossOrigin="anonymous" />
-        <link rel="stylesheet" href="/site.css?v=mobile-actions-headline-20261216" />
+        <link rel="stylesheet" href="/site.css?v=accessibility-arabic-20261216" />
         <link rel="stylesheet" href="/board.css?v=board-home-transparent-20261216" />
         <link rel="stylesheet" href="/header-shared.css?v=mobile-caade-brand-20261216" />
         <link rel="stylesheet" href="/palette.css?v=accessible-support-contrast-20261215" />
         <link rel="stylesheet" href="/subpage.css?v=transparent-gallery-20261216" />
+        <link rel="stylesheet" href="/accessibility.css?v=arabic-readable-controls-20261216" />
       </head>
       <body>
         {children}
@@ -83,4 +84,5 @@ export default function RootLayout({ children }) {
     </html>
   );
 }
+
 

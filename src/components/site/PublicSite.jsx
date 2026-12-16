@@ -490,7 +490,8 @@ function BoardCard({ member, language, subpage = false }) {
   return (
     <article className={'board-profile-card' + (subpage ? ' board-card' : '')} key={member.id}>
       {image
-        ? <img className='board-profile-image' src={image} {...responsiveImageProps(image, '160px')} alt='' loading='lazy' decoding='async' />
+        ? <img className='board-profile-image' src={image} {...responsiveImageProps(image, '160px')}
+            alt={language === 'en' ? `${name || 'Board member'}, board member photograph` : `صورة ${name || 'عضو مجلس الإدارة'}`} loading='lazy' decoding='async' />
         : <div className='board-profile-image board-profile-initials' aria-hidden='true'>{language === 'en' ? initials.toUpperCase() : initials}</div>}
       <div className='board-profile-caption'>
         {name && <h3>{name}</h3>}
@@ -505,7 +506,8 @@ function SupportCards({ language }) {
     <div className='support-gallery' role='group' aria-label={language === 'en' ? 'Support options' : 'صور لدعم الزراعة والتنمية المستدامة'}>
       {SUPPORT_CARDS.map((item, index) => (
         <article className={'support-gallery-item support-gallery-item--' + ['financial', 'partnership', 'technical'][index]} key={item.image}>
-          <img src={item.image} {...responsiveImageProps(item.image, '(max-width: 700px) 100vw, 33vw')} alt='' loading='lazy' decoding='async' />
+          <img src={item.image} {...responsiveImageProps(item.image, '(max-width: 700px) 100vw, 33vw')}
+            alt={language === 'en' ? item.enTitle : item.arTitle} loading='lazy' decoding='async' />
           <div className='support-gallery-copy'>
             <div className='support-gallery-copy-top'>
               <h3>{language === 'en' ? item.enTitle : item.arTitle}</h3>
@@ -1062,7 +1064,7 @@ function DetailPage({ language, item, collection, staticIds, onOpenImage }) {
       {images.length > 1
         ? <div className='detail-gallery'>{images.map((image, index) => <button className='detail-gallery-item' type='button'
             onClick={() => onOpenImage(images.map((source, imageIndex) => ({ id: String(imageIndex), image: source, title })), String(index))}
-            key={image}><img className='detail-image' src={image} {...responsiveImageProps(image, '(max-width: 700px) 100vw, 70vw')} alt={index === 0 ? title : ''}
+            key={image}><img className='detail-image' src={image} {...responsiveImageProps(image, '(max-width: 700px) 100vw, 70vw')} alt={title}
               loading={index < 2 ? 'eager' : 'lazy'} decoding='async' fetchPriority={index === 0 ? 'high' : 'auto'} /></button>)}</div>
         : images.length === 1 && <img className='detail-image' src={images[0]} {...responsiveImageProps(images[0], '(max-width: 700px) 100vw, 70vw')} alt={title} fetchPriority='high' />}
       {getText(item, 'category', language) && <span className='content-tag'>{getText(item, 'category', language)}</span>}
@@ -1480,3 +1482,4 @@ export default function PublicSite({
     </div>
   );
 }
+

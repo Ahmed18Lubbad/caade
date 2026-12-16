@@ -1,0 +1,46 @@
+/* Keep Arabic reading text and mobile controls comfortably legible and usable. */
+html[lang="ar"] body main p:not(.eyebrow) {
+  font-size: 16px !important;
+  line-height: 1.85;
+}
+
+@media (max-width: 700px) {
+  html[lang="ar"] body :is(a, button, summary) {
+    min-height: 44px !important;
+  }
+
+  html[lang="ar"] body :is(
+    .header-utility-links a,
+    .language-toggle,
+    .nav-link,
+    .nav-cta,
+    .menu-toggle,
+    .program-card > a,
+    .section-page-link,
+    .news-all-link,
+    .news-card-link,
+    .external-link,
+    .detail-link,
+    .text-link,
+    .button,
+    .footer-sitemap nav a,
+    .footer-links a,
+    .footer-contact a,
+    .gallery-filter,
+    .subpage-nav a,
+    .subpage-nav-dropdown > summary,
+    .gallery-lightbox-close,
+    .gallery-lightbox-previous,
+    .gallery-lightbox-next
+  ) {
+    box-sizing: border-box;
+    min-height: 44px !important;
+  }
+
+  html[lang="ar"] body .program-card > a {
+    display: grid;
+    width: 44px;
+    place-items: center;
+  }
+}
+
