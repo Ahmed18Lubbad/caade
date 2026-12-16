@@ -96,7 +96,7 @@ html[lang="ar"] body main p:not(.eyebrow) {
   height: 100% !important;
   max-height: none !important;
   object-fit: contain !important;
-  object-position: center !important;
+  object-position: center top !important;
   transform: none !important;
 }
 
