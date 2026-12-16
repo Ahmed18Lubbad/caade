@@ -21,6 +21,6 @@ export default function LegacyPage({ html, language, kind }) {
         <button className="floating-action floating-action--top" type="button" aria-label={isEnglish ? 'Back to top' : 'العودة إلى الأعلى'}>↑</button>
       </aside>
     </div>
-    <script src="/page-shell.js?v=media-webp-20261215-1" defer />
+    <script src="/page-shell.js?v=footer-leaf-20261215" defer />
   </>;
 }

@@ -6,9 +6,9 @@
   if (!shell || !host) return;
 
   const scripts = {
-    home: ['/header-scroll.js?v=logo-webp-20261215', '/content.js?v=seo-routes-20261210', '/site.js?v=media-webp-20261215', '/site-effects.js?v=site-tree-footer-height-20261214'],
-    subpage: ['/header-scroll.js?v=logo-webp-20261215', '/content.js?v=seo-routes-20261210', '/subpage.js?v=media-webp-20261215', '/footer.js?v=shared-footer-20261206', '/site-effects.js?v=site-tree-footer-height-20261214'],
-    detail: ['/header-scroll.js?v=logo-webp-20261215', '/content.js?v=seo-routes-20261210', '/detail.js?v=media-webp-20261215', '/footer.js?v=shared-footer-20261206', '/site-effects.js?v=site-tree-footer-height-20261214'],
+    home: ['/header-scroll.js?v=logo-webp-20261215', '/content.js?v=seo-routes-20261210', '/site.js?v=footer-leaf-20261215', '/site-effects.js?v=footer-leaf-20261215'],
+    subpage: ['/header-scroll.js?v=logo-webp-20261215', '/content.js?v=seo-routes-20261210', '/subpage.js?v=footer-leaf-20261215', '/footer.js?v=shared-footer-20261206', '/site-effects.js?v=footer-leaf-20261215'],
+    detail: ['/header-scroll.js?v=logo-webp-20261215', '/content.js?v=seo-routes-20261210', '/detail.js?v=footer-leaf-20261215', '/footer.js?v=shared-footer-20261206', '/site-effects.js?v=footer-leaf-20261215'],
   };
   const bodyClasses = { home: '', subpage: 'subpage-body', detail: 'detail-body' };
   const scriptTextCache = new Map();
@@ -69,7 +69,7 @@
     return new Promise((resolve, reject) => {
       const link = document.createElement('link');
       link.rel = 'stylesheet';
-      link.href = '/subpage.css?v=subpage-loading-skeleton-20261214';
+      link.href = '/subpage.css?v=footer-leaf-20261215';
       link.onload = resolve;
       link.onerror = () => reject(new Error('Unable to load subpage styles'));
       document.head.append(link);

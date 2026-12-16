@@ -8,7 +8,7 @@
   },
   "scripts": {
     "dev": "next dev",
-    "build": "next build && node scripts/strip-static-router-runtime.mjs",
+    "build": "next build",
     "lint": "node scripts/lint.mjs",
     "check": "node scripts/check-content.mjs && npm run lint",
     "format": "prettier --write \"app/**/*.{js,jsx}\" \"src/**/*.{js,jsx}\" \"scripts/**/*.mjs\""

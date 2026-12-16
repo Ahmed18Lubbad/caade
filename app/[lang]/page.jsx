@@ -1,5 +1,5 @@
-import LegacyPage from '../../src/components/LegacyPage';
-import { readTemplate } from '../../src/lib/templates';
+import PublicSite from '../../src/components/site/PublicSite';
+import { readContentPayload } from '../../src/lib/content';
 import { SITE_SOCIAL_IMAGE } from '../../src/lib/page-seo';
 
 const homeMetadata = {
@@ -34,6 +34,10 @@ export async function generateMetadata({ params }) {
 
 export default async function HomePage({ params }) {
   const { lang } = await params;
-  const html = await readTemplate(lang, 'home');
-  return <LegacyPage html={html} language={lang} kind="home" />;
+  const initialPayload = await readContentPayload();
+  const cmsConfig = {
+    supabaseUrl: process.env.NEXT_PUBLIC_SUPABASE_URL || '',
+    supabaseAnonKey: process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY || '',
+  };
+  return <PublicSite language={lang} pageKind='home' initialPayload={initialPayload} cmsConfig={cmsConfig} />;
 }

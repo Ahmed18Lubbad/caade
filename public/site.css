@@ -893,9 +893,8 @@ html[lang="en"] .brand-name{display:block;width:300px;max-width:300px;overflow:v
 @media(max-width:360px){.brand-mark.has-logo{flex-basis:62px;width:62px;height:62px}}
 
 
-/* The English header name is split into two measured, non-wrapping lines by site.js. */
+/* Keep the English organization name readable without the legacy header script. */
 html[lang="en"] .brand-name{display:block;overflow:visible;-webkit-line-clamp:unset;line-clamp:unset;line-height:1.3;letter-spacing:-.035em;width:320px;max-width:320px}
-html[lang="en"] .brand-name .brand-name-line{display:block;white-space:nowrap}
 @media(max-width:1050px){html[lang="en"] .brand-name{width:280px;max-width:280px}}
 @media(max-width:800px){html[lang="en"] .brand-name{width:clamp(180px,38vw,300px);max-width:calc(100vw - 160px)}}
 @media(max-width:520px){html[lang="en"] .brand-name{width:clamp(168px,42vw,220px);max-width:calc(100vw - 142px)}}

@@ -95,15 +95,6 @@ const sections = [
   ] },
 ];
 
-function readInlineJson(id, fallback) {
-  try {
-    const element = document.getElementById(id);
-    return element?.textContent ? JSON.parse(element.textContent) : fallback;
-  } catch {
-    return fallback;
-  }
-}
-
 function normalizeBaseUrl(url) {
   return String(url || '').trim().replace(/\/+$/, '');
 }
@@ -141,9 +132,9 @@ function getTablePayload(row) {
   return payload && typeof payload === 'object' && payload.ar && payload.en && Array.isArray(payload.fieldGallery) ? payload : null;
 }
 
-export default function AdminPanel() {
-  const [config, setConfig] = useState(null);
-  const [payload, setPayload] = useState(null);
+export default function AdminPanel({ initialPayload, initialConfig }) {
+  const [config, setConfig] = useState(initialConfig || null);
+  const [payload, setPayload] = useState(initialPayload || null);
   const [activeSection, setActiveSection] = useState('news');
   const [editingId, setEditingId] = useState(null);
   const [profileRevision, setProfileRevision] = useState(0);
@@ -177,8 +168,8 @@ export default function AdminPanel() {
       window.history.replaceState(null, '', `${window.location.pathname}${window.location.search}`);
     }
 
-    const cmsConfig = readInlineJson('caade-cms-config', {});
-    const fallback = readInlineJson('caade-content-data', null);
+    const cmsConfig = initialConfig || {};
+    const fallback = initialPayload || null;
     setConfig(cmsConfig);
     setPayload(fallback);
 
@@ -206,7 +197,7 @@ export default function AdminPanel() {
     }).catch(error => {
       setNotice({ type: 'error', text: error.message || 'تعذر قراءة المحتوى المحفوظ.' });
     }).finally(() => setLoading(false));
-  }, []);
+  }, [initialConfig, initialPayload]);
 
   const active = useMemo(() => sections.find(section => section.key === activeSection) || sections[1], [activeSection]);
   const records = useMemo(() => payload ? currentRows(payload, active) : [], [payload, active]);

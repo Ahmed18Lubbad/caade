@@ -1,5 +1,5 @@
-import LegacyPage from '../src/components/LegacyPage';
-import { readTemplate } from '../src/lib/templates';
+import PublicSite from '../src/components/site/PublicSite';
+import { readContentPayload } from '../src/lib/content';
 
 export const metadata = {
   title: 'الجمعية التعاونية للتنمية الزراعية والبيئة – غزة (CAADE)',
@@ -8,6 +8,10 @@ export const metadata = {
 };
 
 export default async function RootPage() {
-  const html = await readTemplate('ar', 'home');
-  return <LegacyPage html={html} language="ar" kind="home" />;
+  const initialPayload = await readContentPayload();
+  const cmsConfig = {
+    supabaseUrl: process.env.NEXT_PUBLIC_SUPABASE_URL || '',
+    supabaseAnonKey: process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY || '',
+  };
+  return <PublicSite language='ar' pageKind='home' initialPayload={initialPayload} cmsConfig={cmsConfig} />;
 }

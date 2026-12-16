@@ -21,11 +21,63 @@
     return pile;
   }
 
+  const FOOTER_AVOID_SELECTOR = 'a, button, .contact-entry, .footer-copyright, .location-card';
+
+  // Rects of the footer controls that leaves must never overlap.
+  function blockedFooterRects(footer, origin) {
+    const originLeft = origin ? origin.left : 0;
+    const originTop = origin ? origin.top : 0;
+    const rects = [];
+    footer.querySelectorAll(FOOTER_AVOID_SELECTOR).forEach(element => {
+      if (element.hidden) return;
+      const rect = element.getBoundingClientRect();
+      if (rect.width === 0 || rect.height === 0) return;
+      rects.push({
+        left: rect.left - originLeft,
+        top: rect.top - originTop,
+        right: rect.right - originLeft,
+        bottom: rect.bottom - originTop,
+      });
+    });
+    return rects;
+  }
+
+  function findLandingSpot(footer, width) {
+    const footerRect = footer.getBoundingClientRect();
+    if (!footerRect.width || !footerRect.height) return null;
+    const pad = 6;
+    const blocked = blockedFooterRects(footer, footerRect).map(rect => ({
+      left: rect.left - pad,
+      top: rect.top - pad,
+      right: rect.right + pad,
+      bottom: rect.bottom + pad,
+    }));
+    // Account for the leaf rotation when checking collisions.
+    const size = Math.max(width, 14) + 8;
+    if (footerRect.width <= size || footerRect.height <= size) return null;
+    for (let attempt = 0; attempt < 60; attempt += 1) {
+      const left = Math.random() * (footerRect.width - size);
+      const top = Math.random() * (footerRect.height - size);
+      const candidate = { left, top, right: left + size, bottom: top + size };
+      const overlaps = blocked.some(rect =>
+        candidate.left < rect.right && rect.left < candidate.right
+        && candidate.top < rect.bottom && rect.top < candidate.bottom
+      );
+      if (!overlaps) {
+        return { left: (left / footerRect.width) * 100, top: (top / footerRect.height) * 100 };
+      }
+    }
+    return null;
+  }
+
   function landLeaf(fallingLeaf, pile) {
+    const footer = pile.closest('.site-footer');
+    const width = parseFloat(fallingLeaf.dataset.leafWidth) || 14;
+    const spot = footer ? findLandingSpot(footer, width) : null;
+    if (!spot) return;
     const landedLeaf = createElement('span', 'site-piled-leaf');
-    const left = parseFloat(fallingLeaf.dataset.landLeft) || 50;
-    landedLeaf.style.setProperty('--pile-left', `${left.toFixed(1)}%`);
-    landedLeaf.style.setProperty('--pile-top', `${(Math.random() * 94).toFixed(1)}%`);
+    landedLeaf.style.setProperty('--pile-left', `${spot.left.toFixed(1)}%`);
+    landedLeaf.style.setProperty('--pile-top', `${spot.top.toFixed(1)}%`);
     landedLeaf.style.setProperty('--pile-width', fallingLeaf.dataset.leafWidth || '14px');
     landedLeaf.style.setProperty('--pile-rotation', `${Math.round(Math.random() * 150 - 65)}deg`);
     landedLeaf.style.setProperty('--pile-color', fallingLeaf.dataset.leafColor || GREEN[0]);
@@ -66,12 +118,55 @@
     layer.append(leaf);
   }
 
+  // Hide the falling leaves behind footer controls so they appear only around them.
+  function updateFooterLeafMask() {
+    const layer = document.getElementById(EFFECTS_ID);
+    const footer = document.querySelector('.site-footer');
+    if (!layer || !footer) return;
+    const clearMask = () => {
+      ['mask-image', '-webkit-mask-image', 'mask-size', '-webkit-mask-size', 'mask-repeat', '-webkit-mask-repeat']
+        .forEach(property => layer.style.removeProperty(property));
+    };
+    const footerRect = footer.getBoundingClientRect();
+    if (footerRect.bottom <= 0 || footerRect.top >= window.innerHeight) {
+      clearMask();
+      return;
+    }
+    const pad = 6;
+    const width = window.innerWidth;
+    const height = window.innerHeight;
+    const holes = blockedFooterRects(footer, null)
+      .map(rect => ({
+        left: Math.max(0, rect.left - pad),
+        top: Math.max(0, rect.top - pad),
+        right: Math.min(width, rect.right + pad),
+        bottom: Math.min(height, rect.bottom + pad),
+      }))
+      .filter(rect => rect.right > rect.left && rect.bottom > rect.top)
+      .map(rect => `M${rect.left.toFixed(1)} ${rect.top.toFixed(1)}H${rect.right.toFixed(1)}V${rect.bottom.toFixed(1)}H${rect.left.toFixed(1)}Z`)
+      .join('');
+    if (!holes) {
+      clearMask();
+      return;
+    }
+    // One even-odd path cuts the controls out of the leaf layer's alpha mask.
+    const svg = `<svg xmlns="http://www.w3.org/2000/svg" width="${width}" height="${height}"><path fill="white" fill-rule="evenodd" d="M0 0H${width}V${height}H0Z ${holes}"/></svg>`;
+    const mask = `url("data:image/svg+xml,${encodeURIComponent(svg)}")`;
+    layer.style.setProperty('mask-image', mask);
+    layer.style.setProperty('-webkit-mask-image', mask);
+    layer.style.setProperty('mask-size', '100% 100%');
+    layer.style.setProperty('-webkit-mask-size', '100% 100%');
+    layer.style.setProperty('mask-repeat', 'no-repeat');
+    layer.style.setProperty('-webkit-mask-repeat', 'no-repeat');
+  }
+
   function updateScrollEffects() {
     scrollFrame = 0;
     const body = document.body;
     const hero = document.querySelector('#main > .hero');
     body.classList.toggle('site-nature-home', Boolean(hero));
     body.classList.toggle('site-nature-active', !hero || hero.getBoundingClientRect().bottom <= 0);
+    updateFooterLeafMask();
     if (body.classList.contains('site-nature-active')) {
       const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
       const mobile = window.matchMedia('(max-width: 640px)').matches;

@@ -1,4 +1,3 @@
-import { readContentPayload, serializeContent } from '../src/lib/content';
 import { SITE_SOCIAL_IMAGE } from '../src/lib/page-seo';
 
 const siteName = 'الجمعية التعاونية للتنمية الزراعية والبيئة – غزة';
@@ -64,8 +63,7 @@ export const metadata = {
   icons: { icon: [{ url: '/favicon.ico', sizes: 'any' }, { url: '/favicon.png', type: 'image/png' }], apple: '/media/caade-logo.png' },
 };
 
-export default async function RootLayout({ children }) {
-  const content = await readContentPayload();
+export default function RootLayout({ children }) {
   return (
     <html lang="ar" dir="rtl">
       <head>
@@ -73,28 +71,13 @@ export default async function RootLayout({ children }) {
         <meta name="theme-color" content="#174b31" />
         <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(organizationSchema) }} />
         <link rel="preload" href="/fonts/Cairo-Variable.ttf" as="font" type="font/ttf" crossOrigin="anonymous" />
-        <link rel="stylesheet" href="/site.css?v=stable-hero-layout-20261215" />
+        <link rel="stylesheet" href="/site.css?v=footer-leaf-20261215" />
         <link rel="stylesheet" href="/board.css?v=board-home-20261215" />
         <link rel="stylesheet" href="/header-shared.css?v=header-parity-20261209-2" />
         <link rel="stylesheet" href="/palette.css?v=accessible-support-contrast-20261215" />
       </head>
       <body>
         {children}
-        {/* Keep the public data after visible page markup so the browser can discover images sooner. */}
-        <script id="caade-content-data" type="application/json" dangerouslySetInnerHTML={{ __html: serializeContent(content) }} />
-        {/* These are public Supabase client settings; writes are protected by database policies. */}
-        <script
-          id="caade-cms-config"
-          type="application/json"
-          dangerouslySetInnerHTML={{
-            __html: serializeContent({
-              supabaseUrl: process.env.NEXT_PUBLIC_SUPABASE_URL || '',
-              supabaseAnonKey: process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY || '',
-              adminEmail: process.env.NEXT_PUBLIC_CMS_ADMIN_EMAIL || '',
-              siteUrl: process.env.NEXT_PUBLIC_SITE_URL || '',
-            }),
-          }}
-        />
       </body>
     </html>
   );

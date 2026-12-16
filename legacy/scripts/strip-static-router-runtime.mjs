@@ -39,7 +39,7 @@ for (const page of pages) {
   if (isHomePage) {
     html = html.replace(/<link\b(?=[^>]*\bhref\s*=\s*(["'])\/subpage\.css(?:\?[^"']*)?\1)[^>]*\/?\s*>/gi, '');
   } else if (!/href="\/subpage\.css(?:\?|"|')/i.test(html)) {
-    html = html.replace(/<\/head>/i, '<link rel="stylesheet" href="/subpage.css?v=subpage-loading-skeleton-20261214"></head>');
+    html = html.replace(/<\/head>/i, '<link rel="stylesheet" href="/subpage.css?v=footer-leaf-20261215"></head>');
   }
   const fontSubset = /^(?:en)\//.test(page.relative) ? 'latin' : 'arabic';
   const imagePreloads = [
