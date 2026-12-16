@@ -1321,16 +1321,12 @@ export default function PublicSite({
     const selectors = '.feature-story, .impact-band, .program-section, .news-section, .projects-section, .stories-section, .gallery-section, .partners-section, .support-section, .footer-contact-compact';
     const elements = document.querySelectorAll(selectors);
     if (!('IntersectionObserver' in window) || window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
-      elements.forEach(element => {
-        element.classList.add('is-revealed');
-        if (element.matches('.program-section')) element.classList.add('is-visible');
-      });
+      elements.forEach(element => element.classList.add('is-revealed'));
       return undefined;
     }
     const observer = new IntersectionObserver(entries => entries.forEach(entry => {
       if (entry.isIntersecting) {
         entry.target.classList.add('reveal-on-scroll', 'is-revealed');
-        if (entry.target.matches('.program-section')) entry.target.classList.add('is-visible');
         observer.unobserve(entry.target);
       }
     }), { threshold: 0.1 });
