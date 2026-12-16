@@ -550,16 +550,19 @@ function HomePage({ language, data, staticIds, onOpenImage }) {
         </section>
 
         <section className='feature-story section-pad' id='about' aria-label={t('aboutUs')}>
-          <div className='container feature-story-grid'>
-            {storyCards.map(([heading, copy], index) => (
-              <article className='feature-story-card' data-index={String(index + 1).padStart(2, '0')} key={heading}>
-                <span className='feature-story-index' aria-hidden='true'>{String(index + 1).padStart(2, '0')}</span>
-                <div className='feature-story-copy'>
-                  <h2>{heading}</h2>
-                  {paragraphs(copy)}
-                </div>
-              </article>
-            ))}
+          <div className='container'>
+            <div className='feature-story-grid'>
+              {storyCards.map(([heading, copy], index) => (
+                <article className='feature-story-card' data-index={String(index + 1).padStart(2, '0')} key={heading}>
+                  <span className='feature-story-index' aria-hidden='true'>{String(index + 1).padStart(2, '0')}</span>
+                  <div className='feature-story-copy'>
+                    <h2>{heading}</h2>
+                    {paragraphs(copy)}
+                  </div>
+                </article>
+              ))}
+            </div>
+            <Link className='button button-outline about-more-link' id='aboutMore' href={'/' + language + '/about/'}>{t('more')}</Link>
           </div>
         </section>
 
