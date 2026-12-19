@@ -1,720 +1,620 @@
 {
-  "/media/board/abdul-qader.webp": [
+  "/media/site/board__abdul-qader.webp": [
     400,
     800,
     1200
   ],
-  "/media/board/issa.webp": [
+  "/media/site/board__issa.webp": [
     400,
     800,
     1200
   ],
-  "/media/board/jehad.webp": [
+  "/media/site/board__jehad.webp": [
     400,
     800,
     1200
   ],
-  "/media/board/kamla.webp": [
+  "/media/site/board__kamla.webp": [
     400,
     800,
     1200
   ],
-  "/media/board/mohammad-al-shafie.webp": [
+  "/media/site/board__mohammad-al-shafie.webp": [
     400,
     800,
     1200
   ],
-  "/media/caade-logo-dark.webp": [
+  "/media/site/caade-logo-dark.webp": [
     400,
     512
   ],
-  "/media/caade-logo-light.webp": [
+  "/media/site/caade-logo-light.webp": [
     400,
     512
   ],
-  "/media/caade-logo.webp": [
+  "/media/site/caade-logo.png": [
     400,
-    512
+    800
   ],
-  "/media/gallery/2021/001.webp": [
-    400,
-    800,
-    1600
-  ],
-  "/media/gallery/2022/002.webp": [
+  "/media/site/gallery__2021__001.webp": [
     400,
     800,
     1600
   ],
-  "/media/gallery/2022/003.webp": [
+  "/media/site/gallery__2022__002.webp": [
     400,
     800,
     1600
   ],
-  "/media/gallery/2022/004.webp": [
+  "/media/site/gallery__2022__004.webp": [
     400,
     800,
     1600
   ],
-  "/media/gallery/2022/005.webp": [
+  "/media/site/gallery__2022__005.webp": [
     400,
     800,
     1600
   ],
-  "/media/gallery/2022/006.webp": [
+  "/media/site/gallery__2022__007.webp": [
     400,
     800,
     1600
   ],
-  "/media/gallery/2022/007.webp": [
+  "/media/site/gallery__2022__008.webp": [
     400,
     800,
     1600
   ],
-  "/media/gallery/2022/008.webp": [
+  "/media/site/gallery__2022__009.webp": [
     400,
     800,
     1600
   ],
-  "/media/gallery/2022/009.webp": [
+  "/media/site/gallery__2022__010.webp": [
     400,
     800,
     1600
   ],
-  "/media/gallery/2022/010.webp": [
+  "/media/site/gallery__2022__011.webp": [
     400,
     800,
     1600
   ],
-  "/media/gallery/2022/011.webp": [
+  "/media/site/gallery__2022__012.webp": [
     400,
     800,
     1600
   ],
-  "/media/gallery/2022/012.webp": [
+  "/media/site/gallery__2022__013.webp": [
     400,
     800,
     1600
   ],
-  "/media/gallery/2022/013.webp": [
+  "/media/site/gallery__2022__014.webp": [
     400,
     800,
     1600
   ],
-  "/media/gallery/2022/014.webp": [
+  "/media/site/gallery__2022__015.jpg": [
     400,
     800,
     1600
   ],
-  "/media/gallery/2022/015.jpg": [
+  "/media/site/gallery__2023__016.webp": [
     400,
     800,
     1600
   ],
-  "/media/gallery/2023/016.webp": [
+  "/media/site/gallery__2023__017.webp": [
     400,
     800,
     1600
   ],
-  "/media/gallery/2023/017.webp": [
+  "/media/site/gallery__2023__018.webp": [
     400,
     800,
     1600
   ],
-  "/media/gallery/2023/018.webp": [
+  "/media/site/gallery__2023__019.webp": [
     400,
     800,
     1600
   ],
-  "/media/gallery/2023/019.webp": [
+  "/media/site/gallery__2023__020.webp": [
     400,
     800,
     1600
   ],
-  "/media/gallery/2023/020.webp": [
+  "/media/site/gallery__2023__021.webp": [
     400,
     800,
     1600
   ],
-  "/media/gallery/2023/021.webp": [
+  "/media/site/gallery__2023__022.webp": [
     400,
     800,
     1600
   ],
-  "/media/gallery/2023/022.webp": [
+  "/media/site/gallery__2023__023.webp": [
     400,
     800,
     1600
   ],
-  "/media/gallery/2023/023.webp": [
+  "/media/site/gallery__2023__024.webp": [
     400,
     800,
     1600
   ],
-  "/media/gallery/2023/024.webp": [
+  "/media/site/gallery__2023__025.webp": [
     400,
     800,
     1600
   ],
-  "/media/gallery/2023/025.webp": [
+  "/media/site/gallery__2023__026.webp": [
     400,
     800,
     1600
   ],
-  "/media/gallery/2023/026.webp": [
+  "/media/site/gallery__2023__027.jpg": [
     400,
     800,
     1600
   ],
-  "/media/gallery/2023/027.jpg": [
+  "/media/site/gallery__2023__028.webp": [
     400,
     800,
     1600
   ],
-  "/media/gallery/2023/028.webp": [
+  "/media/site/gallery__2023__029.webp": [
     400,
     800,
     1600
   ],
-  "/media/gallery/2023/029.webp": [
+  "/media/site/gallery__2023__030.webp": [
     400,
     800,
     1600
   ],
-  "/media/gallery/2023/030.webp": [
+  "/media/site/gallery__2023__031.jpg": [
     400,
     800,
     1600
   ],
-  "/media/gallery/2023/031.jpg": [
+  "/media/site/gallery__2024__032.webp": [
     400,
     800,
     1600
   ],
-  "/media/gallery/2024/032.webp": [
+  "/media/site/gallery__2025__033.webp": [
     400,
     800,
     1600
   ],
-  "/media/gallery/2025/033.webp": [
+  "/media/site/gallery__2025__034.webp": [
     400,
     800,
     1600
   ],
-  "/media/gallery/2025/034.webp": [
+  "/media/site/gallery__2025__035.webp": [
     400,
     800,
     1600
   ],
-  "/media/gallery/2025/035.webp": [
+  "/media/site/gallery__2025__036.webp": [
     400,
     800,
     1600
   ],
-  "/media/gallery/2025/036.webp": [
+  "/media/site/gallery__2025__037.jpg": [
     400,
     800,
     1600
   ],
-  "/media/gallery/2025/037.jpg": [
+  "/media/site/gallery__2025__038.webp": [
     400,
     800,
     1600
   ],
-  "/media/gallery/2025/038.webp": [
+  "/media/site/gallery__2025__039.webp": [
     400,
     800,
     1600
   ],
-  "/media/gallery/2025/039.webp": [
-    400,
-    800,
-    1600
-  ],
-  "/media/gallery/2025/040.webp": [
+  "/media/site/gallery__2025__040.webp": [
     400,
     800,
     1366
   ],
-  "/media/gallery/2025/041.webp": [
+  "/media/site/gallery__2025__041.webp": [
     400,
     800,
     1600
   ],
-  "/media/gallery/2025/042.webp": [
+  "/media/site/gallery__2025__042.webp": [
     400,
     800,
     1600
   ],
-  "/media/gallery/2025/043.webp": [
+  "/media/site/gallery__2025__043.webp": [
     400,
     800,
     1600
   ],
-  "/media/gallery/2025/044.webp": [
+  "/media/site/gallery__2025__044.webp": [
     400,
     800,
     1600
   ],
-  "/media/gallery/2025/045.webp": [
+  "/media/site/gallery__2025__045.webp": [
     400,
     800,
     1600
   ],
-  "/media/gallery/2025/046.webp": [
+  "/media/site/gallery__2025__046.webp": [
     400,
     800,
     1600
   ],
-  "/media/gallery/2025/047.webp": [
+  "/media/site/gallery__2025__047.webp": [
     400,
     800,
     1600
   ],
-  "/media/gallery/2025/048.webp": [
+  "/media/site/gallery__2025__048.webp": [
     400,
     800,
     1600
   ],
-  "/media/gallery/2025/049.webp": [
+  "/media/site/gallery__2025__049.webp": [
     400,
     800,
     1600
   ],
-  "/media/gallery/2025/050.webp": [
+  "/media/site/gallery__2025__050.webp": [
     400,
     800,
     1600
   ],
-  "/media/gallery/2025/051.jpg": [
+  "/media/site/gallery__2025__051.jpg": [
     400,
     800,
     1280
   ],
-  "/media/gallery/2025/052.jpg": [
+  "/media/site/gallery__2025__052.jpg": [
     400,
     800,
     1280
   ],
-  "/media/gallery/2026/053.jpeg": [
+  "/media/site/gallery__2026__053.jpeg": [
     400,
     433
   ],
-  "/media/gallery/2026/054.webp": [
+  "/media/site/gallery__2026__054.webp": [
     400,
     800,
     1600
   ],
-  "/media/gallery/2026/055.webp": [
+  "/media/site/gallery__2026__055.webp": [
     400,
     800,
     1086
   ],
-  "/media/gallery/2026/056.webp": [
+  "/media/site/gallery__2026__056.webp": [
     400,
     800,
     1600
   ],
-  "/media/gallery/2026/057.webp": [
+  "/media/site/gallery__2026__057.webp": [
     400,
     800,
     1059
   ],
-  "/media/gallery/2026/058.webp": [
+  "/media/site/gallery__2026__058.webp": [
     400,
     800,
     1448
   ],
-  "/media/gallery/2026/059.webp": [
+  "/media/site/gallery__2026__059.webp": [
     400,
     800,
     1088
   ],
-  "/media/gallery/2026/060.webp": [
+  "/media/site/gallery__2026__060.webp": [
     400,
     800,
     1600
   ],
-  "/media/gallery/2026/061.webp": [
+  "/media/site/gallery__2026__061.webp": [
     400,
     800,
     1600
   ],
-  "/media/gallery/2026/062.webp": [
+  "/media/site/gallery__2026__062.webp": [
     400,
     800,
     1600
   ],
-  "/media/gallery/2026/063.webp": [
+  "/media/site/gallery__2026__063.webp": [
     400,
     800,
     1600
   ],
-  "/media/gallery/2026/064.webp": [
+  "/media/site/gallery__2026__064.webp": [
     400,
     800,
     1600
   ],
-  "/media/gallery/2026/065.webp": [
+  "/media/site/gallery__2026__065.webp": [
     400,
     800,
     1450
   ],
-  "/media/gallery/2026/066.webp": [
+  "/media/site/gallery__2026__066.webp": [
     400,
     800,
     1600
   ],
-  "/media/gallery/2026/067.webp": [
+  "/media/site/gallery__2026__067.webp": [
     400,
     800,
     1600
   ],
-  "/media/gallery/2026/068.webp": [
+  "/media/site/gallery__2026__068.webp": [
     400,
     800,
     1600
   ],
-  "/media/gallery/2026/069.webp": [
+  "/media/site/gallery__2026__069.webp": [
     400,
     800,
     1448
   ],
-  "/media/gallery/2026/070.webp": [
+  "/media/site/gallery__2026__070.webp": [
     400,
     800,
     1448
   ],
-  "/media/gallery/2026/071.webp": [
+  "/media/site/gallery__2026__071.webp": [
     400,
     800,
     1448
   ],
-  "/media/gallery/2026/072.webp": [
+  "/media/site/gallery__2026__072.webp": [
     400,
     800,
     1600
   ],
-  "/media/gallery/2026/073.webp": [
+  "/media/site/gallery__2026__073.webp": [
     400,
     800,
     1299
   ],
-  "/media/gallery/2026/074.webp": [
+  "/media/site/gallery__2026__074.webp": [
     400,
     800,
     1086
   ],
-  "/media/hero/cooperative-meeting.webp": [
+  "/media/site/hero__cooperative-meeting.webp": [
     400,
     800,
     1600
   ],
-  "/media/hero/farmers-greenhouse.webp": [
+  "/media/site/hero__farmers-greenhouse.webp": [
     400,
     800,
     1365
   ],
-  "/media/hero/sustainable-crops.webp": [
+  "/media/site/hero__sustainable-crops.webp": [
     400,
     800,
     1600
   ],
-  "/media/news/al-baraka-insurance-2023-01.webp": [
+  "/media/site/news__al-baraka-insurance-2023-01.webp": [
     400,
     800,
     1600
   ],
-  "/media/news/al-baraka-insurance-2023-02.jpeg": [
+  "/media/site/news__al-baraka-insurance-2023-02.jpeg": [
     400,
     800,
     1600
   ],
-  "/media/news/cooperative-board-elections-2025-assembly.webp": [
+  "/media/site/news__association-activities-activity-06.jpg": [
     400,
     800,
     1600
   ],
-  "/media/news/gaza-recovery-public-private-consultations-2025.jpeg": [
-    400,
-    800,
-    1152
-  ],
-  "/media/news/roots-summer-camp-2023.webp": [
+  "/media/site/news__association-activities-activity-18.webp": [
     400,
     800,
     1600
   ],
-  "/media/news/social-security-zeina-meeting-2023.jpeg": [
-    400,
-    800,
-    1495
-  ],
-  "/media/news/thyme-value-chain-2023.webp": [
-    400,
-    800,
-    1600
-  ],
-  "/media/partners/aecid.png": [
-    400,
-    696
-  ],
-  "/media/partners/anera.jpg": [
-    400,
-    501
-  ],
-  "/media/partners/arab-fund.png": [
-    400,
-    500
-  ],
-  "/media/partners/european-union.png": [
-    400,
-    720
-  ],
-  "/media/partners/future-development-commission.png": [
-    400,
-    600
-  ],
-  "/media/partners/gaza-culture-development-group.jpg": [
-    400,
-    730
-  ],
-  "/media/partners/islamic-relief.png": [
-    400,
-    508
-  ],
-  "/media/partners/oxfam.png": [
-    400,
-    800,
-    1600
-  ],
-  "/media/partners/rural-womens-development-society.png": [
-    400,
-    720
-  ],
-  "/media/partners/sida.png": [
-    400,
-    800,
-    1296
-  ],
-  "/media/partners/taawon.png": [
-    400,
-    595
-  ],
-  "/media/partners/womens-affairs-center.png": [
-    400,
-    800,
-    1595
-  ],
-  "/media/projects/agricultural-freezing-unit/cold-storage-chamber.jpg": [
-    400,
-    800,
-    1024
-  ],
-  "/media/projects/agricultural-freezing-unit/freezing-unit-equipment.jpg": [
-    400,
-    800,
-    1024
-  ],
-  "/media/projects/agricultural-freezing-unit/fresh-produce-display.webp": [
-    400,
-    800,
-    1024
-  ],
-  "/media/projects/agricultural-freezing-unit/packaged-produce.jpg": [
-    400,
-    768
-  ],
-  "/media/projects/al-ahba-cooperative-school/al-ahba-school-01.webp": [
-    400,
-    800,
-    1448
-  ],
-  "/media/projects/al-ahba-cooperative-school/al-ahba-school-02.webp": [
-    400,
-    800,
-    1600
-  ],
-  "/media/projects/al-ahba-cooperative-school/al-ahba-school-03.webp": [
-    400,
-    800,
-    1366
-  ],
-  "/media/projects/al-ahba-cooperative-school/al-ahba-school-04.webp": [
-    400,
-    800,
-    1600
-  ],
-  "/media/projects/arab-fund-relief/relief-distribution-main.webp": [
-    400,
-    800,
-    1600
-  ],
-  "/media/projects/arab-fund-relief/relief-distribution-wide.webp": [
-    400,
-    800,
-    1600
-  ],
-  "/media/projects/arab-fund-relief/relief-family-meal.webp": [
-    400,
-    800,
-    1600
-  ],
-  "/media/projects/arab-fund-relief/relief-food-packs.webp": [
-    400,
-    800,
-    1600
-  ],
-  "/media/projects/association-activities/activity-06.jpg": [
-    400,
-    800,
-    1600
-  ],
-  "/media/projects/association-activities/activity-07.jpg": [
-    400,
-    800,
-    1600
-  ],
-  "/media/projects/association-activities/activity-08.webp": [
-    400,
-    800,
-    1600
-  ],
-  "/media/projects/association-activities/activity-09.webp": [
-    400,
-    800,
-    1600
-  ],
-  "/media/projects/association-activities/activity-17.webp": [
-    400,
-    800,
-    1600
-  ],
-  "/media/projects/association-activities/activity-18.webp": [
-    400,
-    800,
-    1600
-  ],
-  "/media/projects/association-activities/activity-19.jpg": [
+  "/media/site/news__association-activities-activity-19.jpg": [
     400,
     800,
     1156
   ],
-  "/media/projects/association-activities/activity-36.webp": [
+  "/media/site/news__food-assistance-food-01.webp": [
     400,
     800,
     1600
   ],
-  "/media/projects/food-assistance/food-01.webp": [
+  "/media/site/news__gaza-recovery-public-private-consultations-2025.jpeg": [
+    400,
+    800,
+    1152
+  ],
+  "/media/site/news__roots-summer-camp-2023.webp": [
     400,
     800,
     1600
   ],
-  "/media/projects/food-assistance/food-02.webp": [
+  "/media/site/news__social-security-zeina-meeting-2023.jpeg": [
+    400,
+    800,
+    1495
+  ],
+  "/media/site/partners__aecid.png": [
+    400,
+    696
+  ],
+  "/media/site/partners__anera.jpg": [
+    400,
+    501
+  ],
+  "/media/site/partners__arab-fund.png": [
+    400,
+    500
+  ],
+  "/media/site/partners__european-union.png": [
+    400,
+    720
+  ],
+  "/media/site/partners__future-development-commission.png": [
+    400,
+    600
+  ],
+  "/media/site/partners__gaza-culture-development-group.jpg": [
+    400,
+    730
+  ],
+  "/media/site/partners__islamic-relief.png": [
+    400,
+    508
+  ],
+  "/media/site/partners__oxfam.png": [
+    400,
+    800,
+    1600
+  ],
+  "/media/site/partners__rural-womens-development-society.png": [
+    400,
+    720
+  ],
+  "/media/site/partners__sida.png": [
+    400,
+    800,
+    1296
+  ],
+  "/media/site/partners__taawon.png": [
+    400,
+    595
+  ],
+  "/media/site/partners__womens-affairs-center.png": [
+    400,
+    800,
+    1595
+  ],
+  "/media/site/projects__agricultural-freezing-unit__food-processing-equipment.jpg": [
+    400,
+    800,
+    1600
+  ],
+  "/media/site/projects__agricultural-freezing-unit__fresh-produce-display.webp": [
+    400,
+    800,
+    1024
+  ],
+  "/media/site/projects__agricultural-freezing-unit__packaged-produce.jpg": [
+    400,
+    768
+  ],
+  "/media/site/projects__agricultural-freezing-unit__produce-display.jpg": [
+    400,
+    800,
+    1600
+  ],
+  "/media/site/projects__al-ahba-cooperative-school__al-ahba-school-02.webp": [
+    400,
+    800,
+    1600
+  ],
+  "/media/site/projects__al-ahba-cooperative-school__al-ahba-school-04.webp": [
+    400,
+    800,
+    1600
+  ],
+  "/media/site/projects__arab-fund-relief__relief-distribution-main.webp": [
+    400,
+    800,
+    1600
+  ],
+  "/media/site/projects__arab-fund-relief__relief-family-meal.webp": [
+    400,
+    800,
+    1600
+  ],
+  "/media/site/projects__association-activities__activity-07.jpg": [
+    400,
+    800,
+    1600
+  ],
+  "/media/site/projects__association-activities__activity-08.webp": [
+    400,
+    800,
+    1600
+  ],
+  "/media/site/projects__food-assistance__food-02.webp": [
     400,
     800,
     1346
   ],
-  "/media/projects/fresh-food-assistance/fresh-food-01.webp": [
-    400,
-    800,
-    1059
-  ],
-  "/media/projects/fresh-food-assistance/fresh-food-02.webp": [
-    400,
-    800,
-    1196
-  ],
-  "/media/projects/fresh-food-assistance/fresh-food-03.webp": [
-    400,
-    800,
-    1086
-  ],
-  "/media/projects/fresh-food-assistance/fresh-food-04.jpg": [
-    400,
-    800,
-    1280
-  ],
-  "/media/projects/north-gaza-thyme/thyme-field.webp": [
+  "/media/site/projects__north-gaza-thyme__thyme-field.webp": [
     400,
     800,
     1600
   ],
-  "/media/projects/qurbani-2022/qurbani-2022-01.webp": [
+  "/media/site/projects__qurbani-2022__qurbani-2022-01.webp": [
     400,
     800,
     1600
   ],
-  "/media/projects/qurbani-2022/qurbani-2022-02.webp": [
+  "/media/site/projects__qurbani-2022__qurbani-2022-03.webp": [
     400,
     800,
     1600
   ],
-  "/media/projects/qurbani-2022/qurbani-2022-03.webp": [
+  "/media/site/projects__qurbani-2023__qurbani-2023-01.jpg": [
     400,
     800,
     1600
   ],
-  "/media/projects/qurbani-2022/qurbani-2022-04.webp": [
+  "/media/site/projects__qurbani-2023__qurbani-2023-02.webp": [
     400,
     800,
     1600
   ],
-  "/media/projects/qurbani-2023/qurbani-2023-01.jpg": [
+  "/media/site/projects__qurbani-2023__qurbani-2023-04.webp": [
     400,
     800,
     1600
   ],
-  "/media/projects/qurbani-2023/qurbani-2023-02.webp": [
+  "/media/site/projects__ramadan-vouchers-2023__ramadan-vouchers.jpg": [
     400,
     800,
     1600
   ],
-  "/media/projects/qurbani-2023/qurbani-2023-03.webp": [
+  "/media/site/projects__table-thyme-production__drying-racks.webp": [
     400,
     800,
     1600
   ],
-  "/media/projects/qurbani-2023/qurbani-2023-04.webp": [
-    400,
-    800,
-    1600
-  ],
-  "/media/projects/ramadan-vouchers-2023/ramadan-vouchers.jpg": [
-    400,
-    800,
-    1600
-  ],
-  "/media/projects/table-thyme-production/drying-racks.webp": [
-    400,
-    800,
-    1600
-  ],
-  "/media/projects/table-thyme-production/processing-facility.webp": [
-    400,
-    800,
-    1600
-  ],
-  "/media/projects/table-thyme-production/thyme-processing.jpg": [
+  "/media/site/projects__table-thyme-production__thyme-processing.jpg": [
     400,
     768
   ],
-  "/media/projects/table-thyme-production/thyme-sieving.jpg": [
+  "/media/site/support-green-investment.webp": [
     400,
     800,
     1600
   ],
-  "/media/support-green-investment.webp": [
+  "/media/site/support-sustainability-partnership.webp": [
     400,
     800,
     1600
   ],
-  "/media/support-sustainability-partnership.webp": [
-    400,
-    800,
-    1600
-  ],
-  "/media/support-technical-assistance.webp": [
+  "/media/site/support-technical-assistance.webp": [
     400,
     800,
     1600

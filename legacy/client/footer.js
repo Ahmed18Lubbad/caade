@@ -28,7 +28,7 @@
     const icon = make('span', 'contact-icon');
     icon.setAttribute('aria-hidden', 'true');
     const image = make('img', 'contact-icon-symbol');
-    image.src = `/media/contact-icons/${key === 'address' ? 'location' : key}.png`;
+    image.src = `/media/site/contact-icons__${key === 'address' ? 'location' : key}.png`;
     image.alt = '';
     icon.append(image);
     entry.append(icon, make('span', '', title), make('strong', '', value));

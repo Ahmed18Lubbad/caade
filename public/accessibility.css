@@ -156,7 +156,7 @@ html[lang="ar"] body main p:not(.eyebrow) {
   text-shadow: 0 1px 4px rgba(0, 0, 0, .5);
 }
 
-/* Use matching frames and contain the complete source image in each homepage card. */
+/* Keep news images in one frame ratio and fill it without letterboxing. */
 #news .news-card-art,
 #support .support-gallery-item {
   aspect-ratio: 16 / 9 !important;
@@ -164,7 +164,6 @@ html[lang="ar"] body main p:not(.eyebrow) {
 
 #news .news-card-art img,
 #support .support-gallery-item img,
-#projects .project-featured-card .project-card-art img,
 #galleryGrid .gallery-tile img {
   object-fit: contain !important;
   object-position: center !important;
@@ -172,16 +171,33 @@ html[lang="ar"] body main p:not(.eyebrow) {
   transition: none !important;
 }
 
+#news .news-card-art img {
+  object-fit: cover !important;
+  object-position: center !important;
+}
+
 #projects .project-featured-card .project-card-art {
   width: 100% !important;
-  min-height: 0 !important;
+  min-height: 100% !important;
   height: auto !important;
-  aspect-ratio: 16 / 9 !important;
-  align-self: center;
+  aspect-ratio: auto !important;
+  align-self: stretch !important;
+}
+
+#projects .project-featured-card .project-card-art img {
+  object-fit: cover !important;
+  object-position: center !important;
 }
 
 #projects .project-featured-card .project-card-art::after {
   display: none !important;
+}
+
+@media (max-width: 700px) {
+  #projects .project-featured-card .project-card-art {
+    min-height: 0 !important;
+    aspect-ratio: 16 / 10 !important;
+  }
 }
 
 #galleryGrid .gallery-tile img {
@@ -218,4 +234,3 @@ html[lang="ar"] body main p:not(.eyebrow) {
     line-height: 1.55;
   }
 }
-

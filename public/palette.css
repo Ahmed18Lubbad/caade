@@ -237,7 +237,7 @@ html body :is(.site-footer a, .shared-page-footer a, .subpage-footer a):hover {
   color: var(--palette-10) !important;
 }
 
-/* The homepage's founding story card is green, so keep its copy light and readable. */
+/* Keep the homepage's founding story card green with readable light copy. */
 html body #about.feature-story .feature-story-card:nth-child(2) {
   border-color: var(--palette-30-deep) !important;
   background-color: var(--palette-30-deep) !important;

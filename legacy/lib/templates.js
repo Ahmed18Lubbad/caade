@@ -25,9 +25,9 @@ export async function readTemplate(language, kind) {
   if (!body) throw new Error(`The ${filename} template has no body`);
   const className = body[1].match(/\bclass="([^"]*)"/i)?.[1] || '';
   let markup = body[2].replace(/<script\b[^>]*>[\s\S]*?<\/script\s*>/gi, '')
-    .replaceAll('/media/caade-logo-dark.png', '/media/caade-logo.webp')
-    .replaceAll('/media/caade-logo.png', '/media/caade-logo-light.webp')
-    .replaceAll('<img src="/media/caade-logo.webp" alt="">', '<img src="/media/caade-logo.webp" alt="" fetchpriority="high" decoding="async">');
+    .replaceAll('/media/site/caade-logo-dark.webp', '/media/site/caade-logo.png')
+    .replaceAll('/media/site/caade-logo.png', '/media/site/caade-logo-light.webp')
+    .replaceAll('<img src="/media/site/caade-logo.png" alt="">', '<img src="/media/site/caade-logo.png" alt="" fetchpriority="high" decoding="async">');
   if (kind === 'home') {
     const payload = await readContentPayload();
     const profile = payload[language]?.profile || {};

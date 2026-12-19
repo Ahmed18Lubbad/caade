@@ -28,7 +28,7 @@ function responsiveImageProps(image, sizes) {
   if (!variants?.length) return {};
   const hash = responsiveImageHash(image);
   return {
-    srcSet: variants.map(width => `/media/responsive/${hash}-${width}.webp ${width}w`).join(', '),
+    srcSet: variants.map(width => `/media/site/responsive__${hash}-${width}.webp ${width}w`).join(', '),
     sizes,
   };
 }
@@ -59,7 +59,7 @@ const TEXT = {
     latestNews: 'آخر الأخبار والأنشطة', stories: 'قصص الأثر',
     galleryIntro: 'صور من المشاريع والأنشطة الميدانية للجمعية.',
     aboutIntro: 'تعرف على الجمعية ورسالتها وقيمها وهيئاتها المنتخبة.',
-    aboutUs: 'معلومات الجمعية', origin: 'النشأة والتأسيس', mission: 'رسالتنا',
+    aboutUs: 'معلومات الجمعية', origin: 'النشأة والتأسيس', mission: 'رسالتنا', readLess: 'اقرأ أقل',
     values: 'قيمنا', vision: 'رؤيتنا', noContent: 'لا يوجد محتوى منشور في هذا القسم حالياً.',
     noMatch: 'لا توجد نتائج مطابقة للفلاتر.', organizationsNote: 'الجهات الممولة والمنفذة والشريكة الواردة في سجل مشاريع الجمعية.',
     associationNews: 'أخبار الجمعية', project: 'مشروع', map: 'افتح الموقع على الخريطة',
@@ -94,7 +94,7 @@ const TEXT = {
     interventions: 'Projects and interventions', latestNews: 'Latest news and activities',
     stories: 'Impact stories', galleryIntro: 'Photos from the Association’s projects and field activities.',
     aboutIntro: 'Learn about the Association, its mission, values, and elected bodies.',
-    aboutUs: 'Association profile', origin: 'Establishment and origins', mission: 'Our mission',
+    aboutUs: 'Association profile', origin: 'Establishment and origins', mission: 'Our mission', readLess: 'Read less',
     values: 'Our values', vision: 'Our vision', noContent: 'There is no published content in this section yet.',
     noMatch: 'No projects match the selected filters.',
     organizationsNote: 'Funders, implementers, and partners named in the Association’s project portfolio.',
@@ -110,46 +110,46 @@ const TEXT = {
 
 const PROJECT_GALLERY_IMAGES = {
   'caade-project-02': [
-    '/media/projects/qurbani-2022/qurbani-2022-02.webp',
-    '/media/projects/qurbani-2022/qurbani-2022-03.webp',
-    '/media/projects/qurbani-2022/qurbani-2022-04.webp',
+    '/media/site/gallery__2026__060.webp',
+    '/media/site/projects__qurbani-2022__qurbani-2022-03.webp',
+    '/media/site/gallery__2026__061.webp',
   ],
   'caade-project-03': [
-    '/media/projects/agricultural-freezing-unit/freezing-unit-equipment.jpg',
-    '/media/projects/agricultural-freezing-unit/cold-storage-chamber.jpg',
-    '/media/projects/agricultural-freezing-unit/packaged-produce.jpg',
-    '/media/projects/agricultural-freezing-unit/fresh-produce-display.webp',
+    '/media/site/projects__agricultural-freezing-unit__food-processing-equipment.jpg',
+    '/media/site/gallery__2022__004.webp',
+    '/media/site/projects__agricultural-freezing-unit__packaged-produce.jpg',
+    '/media/site/projects__agricultural-freezing-unit__fresh-produce-display.webp',
   ],
   'caade-project-04': [
-    '/media/projects/association-activities/activity-07.jpg',
-    '/media/projects/association-activities/activity-08.webp',
-    '/media/projects/association-activities/activity-09.webp',
+    '/media/site/projects__association-activities__activity-07.jpg',
+    '/media/site/projects__association-activities__activity-08.webp',
+    '/media/site/gallery__2023__018.webp',
   ],
   'caade-project-06': [
-    '/media/projects/qurbani-2023/qurbani-2023-02.webp',
-    '/media/projects/qurbani-2023/qurbani-2023-03.webp',
-    '/media/projects/qurbani-2023/qurbani-2023-04.webp',
+    '/media/site/projects__qurbani-2023__qurbani-2023-02.webp',
+    '/media/site/gallery__2026__062.webp',
+    '/media/site/projects__qurbani-2023__qurbani-2023-04.webp',
   ],
   'caade-project-07': [
-    '/media/projects/table-thyme-production/drying-racks.webp',
-    '/media/projects/table-thyme-production/thyme-sieving.jpg',
-    '/media/projects/table-thyme-production/thyme-processing.jpg',
-    '/media/projects/table-thyme-production/processing-facility.webp',
+    '/media/site/projects__table-thyme-production__drying-racks.webp',
+    '/media/site/gallery__2023__022.webp',
+    '/media/site/projects__table-thyme-production__thyme-processing.jpg',
+    '/media/site/gallery__2026__063.webp',
   ],
   'caade-project-09': [
-    '/media/projects/fresh-food-assistance/fresh-food-02.webp',
-    '/media/projects/fresh-food-assistance/fresh-food-03.webp',
-    '/media/projects/fresh-food-assistance/fresh-food-04.jpg',
+    '/media/site/projects__food-assistance__food-02.webp',
+    '/media/site/gallery__2026__055.webp',
+    '/media/site/gallery__2025__052.jpg',
   ],
   'caade-project-10': [
-    '/media/projects/al-ahba-cooperative-school/al-ahba-school-02.webp',
-    '/media/projects/al-ahba-cooperative-school/al-ahba-school-03.webp',
-    '/media/projects/al-ahba-cooperative-school/al-ahba-school-04.webp',
+    '/media/site/projects__al-ahba-cooperative-school__al-ahba-school-02.webp',
+    '/media/site/gallery__2025__040.webp',
+    '/media/site/projects__al-ahba-cooperative-school__al-ahba-school-04.webp',
   ],
   'caade-project-11': [
-    '/media/projects/arab-fund-relief/relief-distribution-wide.webp',
-    '/media/projects/arab-fund-relief/relief-food-packs.webp',
-    '/media/projects/arab-fund-relief/relief-family-meal.webp',
+    '/media/site/gallery__2026__056.webp',
+    '/media/site/gallery__2026__054.webp',
+    '/media/site/projects__arab-fund-relief__relief-family-meal.webp',
   ],
 };
 
@@ -159,7 +159,7 @@ function Link(props) {
 
 const SUPPORT_CARDS = [
   {
-    image: '/media/support-green-investment.webp',
+    image: '/media/site/support-green-investment.webp',
     arTitle: 'الدعم المالي',
     enTitle: 'Financial support',
     arAction: 'اطلب تفاصيل التبرع',
@@ -168,7 +168,7 @@ const SUPPORT_CARDS = [
     enDescription: 'Supporting farmers and food security in Gaza.',
   },
   {
-    image: '/media/support-sustainability-partnership.webp',
+    image: '/media/site/support-sustainability-partnership.webp',
     arTitle: 'الشراكة الاستراتيجية',
     enTitle: 'Strategic partnership',
     arAction: 'تواصل مع الإدارة',
@@ -177,7 +177,7 @@ const SUPPORT_CARDS = [
     enDescription: 'Partnerships supporting agriculture and sustainable development.',
   },
   {
-    image: '/media/support-technical-assistance.webp',
+    image: '/media/site/support-technical-assistance.webp',
     arTitle: 'الدعم العيني والفني',
     enTitle: 'Material and technical support',
     arAction: 'أرسل طلبك اليوم',
@@ -221,6 +221,13 @@ function uniquePrograms(items) {
 function paragraphs(value, className) {
   return String(value || '').split(/\r?\n+/).map(part => part.trim()).filter(Boolean)
     .map((part, index) => <p className={className || undefined} key={index}>{part}</p>);
+}
+
+function previewText(value, maxLength) {
+  const text = String(value || '').replace(/\s+/g, ' ').trim();
+  if (text.length <= maxLength) return text;
+  const boundary = text.lastIndexOf(' ', maxLength);
+  return text.slice(0, boundary > 0 ? boundary : maxLength).trimEnd() + '…';
 }
 
 function showSdgHoverPreview(icon) {
@@ -276,7 +283,7 @@ function SiteHeader({ language, data, pageKind, section, collection, detailId, m
     ['programs', t('programs'), home + '#programs'],
     ['news', t('news'), home + '#news'],
     ['projects', t('projects'), home + '#projects'],
-    ['gallery', t('gallery'), home + '#gallery'],
+    ['gallery', t('gallery'), home + 'gallery/'],
     ['partners', t('partners'), home + '#partners'],
     ['support', t('support'), home + '#support'],
   ];
@@ -299,7 +306,7 @@ function SiteHeader({ language, data, pageKind, section, collection, detailId, m
       <div className='header-inner'>
         <Link className='brand' href={home + '#home'} aria-label={language === 'en' ? `CAADE homepage: ${organizationName}` : `الصفحة الرئيسية: ${organizationName}`}>
           <span className='brand-mark has-logo' aria-hidden='true'>
-            <img src='/media/caade-logo-dark.webp' alt='' />
+            <img src='/media/site/caade-logo-dark.webp' alt='' />
           </span>
           <span className='brand-name' data-organization-name>
             {organizationName}
@@ -349,7 +356,7 @@ function SiteFooter({ language, data }) {
         <div className='footer-identity'>
           <Link className='footer-brand' href='/admin/' aria-label={language === 'en' ? 'Open content management' : 'فتح إدارة المحتوى'}>
             <span className='brand-mark has-logo' aria-hidden='true'>
-              <img src='/media/caade-logo-light.webp' alt='' />
+              <img src='/media/site/caade-logo-light.webp' alt='' />
             </span>
           </Link>
           <p>{language === 'en'
@@ -370,11 +377,11 @@ function SiteFooter({ language, data }) {
               {entries.map(entry => (
                 entry.href
                   ? <a className='contact-entry' href={entry.href} key={entry.key}>
-                      <span className='contact-icon' aria-hidden='true'><img className='contact-icon-symbol' src={'/media/contact-icons/' + entry.icon + '.png'} alt='' /></span>
+                      <span className='contact-icon' aria-hidden='true'><img className='contact-icon-symbol' src={'/media/site/contact-icons__' + entry.icon + '.png'} alt='' /></span>
                       <span>{entry.label}</span><strong>{entry.value}</strong>
                     </a>
                   : <p className='contact-entry contact-entry--address' key={entry.key}>
-                      <span className='contact-icon' aria-hidden='true'><img className='contact-icon-symbol' src={'/media/contact-icons/' + entry.icon + '.png'} alt='' /></span>
+                      <span className='contact-icon' aria-hidden='true'><img className='contact-icon-symbol' src={'/media/site/contact-icons__' + entry.icon + '.png'} alt='' /></span>
                       <span>{entry.label}</span><strong>{entry.value}</strong>
                     </p>
               ))}
@@ -428,8 +435,7 @@ function NewsCard({ item, language, index, staticIds }) {
     <article className='news-card' key={item.id || index}>
       <div className='news-card-art'>
         {image
-          ? <img src={image} {...responsiveImageProps(image, '(max-width: 700px) 100vw, (max-width: 1100px) 50vw, 33vw')} alt={title} loading={index === 0 ? 'eager' : 'lazy'} decoding='async'
-              fetchPriority={index === 0 ? 'high' : 'auto'} />
+          ? <img src={image} {...responsiveImageProps(image, '(max-width: 700px) 100vw, (max-width: 1100px) 50vw, 33vw')} alt={title} loading='lazy' decoding='async' />
           : <span className='news-card-placeholder' />}
       </div>
       <div className='news-card-copy' dir={language === 'en' ? 'ltr' : 'rtl'}>
@@ -523,6 +529,7 @@ function SupportCards({ language }) {
 
 function HomePage({ language, data, staticIds, onOpenImage }) {
   const t = key => textFor(language, key);
+  const [expandedStoryCards, setExpandedStoryCards] = useState({});
   const profile = data.profile || {};
   const heroImages = (data.heroImages || []).filter(item => safeImage(item.image));
   const programs = uniquePrograms(data.programs).slice(0, 4);
@@ -532,11 +539,10 @@ function HomePage({ language, data, staticIds, onOpenImage }) {
     const right = Number(String(b.id || '').match(/(\d+)$/)?.[1]) || 999;
     return left - right;
   }).slice(0, 4);
-  const gallery = (data.gallery || []).filter(item => safeImage(item.image)).slice(0, 8);
   const about = getText(profile, 'about', language);
   const heroHeadline = heroImages.length ? getHomepageHeroHeadline(heroImages[0], language) : '';
   const storyCards = [
-    [t('aboutUs'), about],
+    [t('about'), about],
     [t('origin'), getText(profile, 'origin', language)],
     [t('mission'), getText(profile, 'mission', language)],
     [t('values'), getText(profile, 'values', language)],
@@ -568,7 +574,7 @@ function HomePage({ language, data, staticIds, onOpenImage }) {
           </div>
         </section>
 
-        <section className='feature-story section-pad' id='about' aria-label={t('aboutUs')}>
+        <section className='feature-story section-pad' id='about' aria-label={t('about')}>
           <div className='container'>
             <div className='feature-story-grid'>
               {storyCards.map(([heading, copy], index) => (
@@ -576,7 +582,21 @@ function HomePage({ language, data, staticIds, onOpenImage }) {
                   <span className='feature-story-index' aria-hidden='true'>{String(index + 1).padStart(2, '0')}</span>
                   <div className='feature-story-copy'>
                     <h2>{heading}</h2>
-                    {paragraphs(copy)}
+                    {index < 2 ? (() => {
+                      const expanded = Boolean(expandedStoryCards[index]);
+                      const copyId = `about-copy-${language}-${index}`;
+                      return <>
+                        {!expanded && <p className='feature-story-preview'>{previewText(copy, language === 'en' ? 210 : 190)}</p>}
+                        <div className='feature-story-full-copy' id={copyId} hidden={!expanded} data-expanded={expanded}>{paragraphs(copy)}</div>
+                        <div className='feature-story-details'>
+                          <button className='feature-story-toggle' type='button' aria-expanded={expanded} aria-controls={copyId}
+                            onClick={() => setExpandedStoryCards(current => ({ ...current, [index]: !current[index] }))}>
+                            <span>{expanded ? t('readLess') : t('readMore')}</span>
+                            <span className='feature-story-details-icon' aria-hidden='true'>⌄</span>
+                          </button>
+                        </div>
+                      </>;
+                    })() : paragraphs(copy)}
                   </div>
                 </article>
               ))}
@@ -640,8 +660,6 @@ function HomePage({ language, data, staticIds, onOpenImage }) {
         </section>
 
         {!!(data.stories || []).length && <StoriesSection language={language} stories={data.stories} />}
-
-        <GallerySection language={language} items={gallery} onOpenImage={onOpenImage} home />
 
         {!!(data.board || []).length && <section className='board-showcase-section section-pad' id='board' aria-labelledby='boardTitle'>
           <div className='container board-showcase-inner'>
@@ -724,9 +742,9 @@ function ImpactBand({ language, profile }) {
     .replace(/\{beneficiaries\}/g, String(profile.statBeneficiaries || ''))
     .replace(/\{years\}/g, String(profile.statYears || ''));
   const metrics = [
-    ['years', profile.statYears, '/media/impact-icons/years.png'],
-    ['implemented', profile.statProjects, '/media/impact-icons/projects.png'],
-    ['beneficiaries', profile.statBeneficiaries, '/media/impact-icons/beneficiaries.png'],
+    ['years', profile.statYears, '/media/site/impact-icons__years.png'],
+    ['implemented', profile.statProjects, '/media/site/impact-icons__projects.png'],
+    ['beneficiaries', profile.statBeneficiaries, '/media/site/impact-icons__beneficiaries.png'],
   ];
   return <section className='impact-band' id='impact' aria-labelledby='impactTitle'>
     <div className='container impact-inner'>
@@ -776,32 +794,6 @@ function StoriesSection({ language, stories }) {
           <p>{getText(item, 'quote', language) || getText(item, 'description', language) || getText(item, 'title', language)}</p>
           {getText(item, 'attribution', language) && <span className='story-credit'>{getText(item, 'attribution', language)}</span>}
         </article>)}</div>
-    </div>
-  </section>;
-}
-
-function GallerySection({ language, items, onOpenImage, home = false }) {
-  const visible = home ? items.slice(0, 8) : items;
-  return <section className='gallery-section section-pad' id={home ? 'gallery' : undefined}>
-    <div className='container'>
-      <div className='section-heading'><div><p className='eyebrow'>{language === 'en' ? 'Moments from the field' : 'لحظات من الميدان'}</p>
-        <h2>{textFor(language, 'photoGallery')}</h2></div>
-        {home && <Link className='text-link' href={'/' + language + '/gallery/'}>{textFor(language, 'more')} {language === 'en' ? '→' : '←'}</Link>}
-      </div>
-      {!visible.length
-        ? <p className='empty-content'>{textFor(language, 'noGallery')}</p>
-        : <div className={'gallery-grid' + (home ? '' : ' subpage-gallery subpage-home-gallery')} id={home ? 'galleryGrid' : undefined}>
-            <div className='gallery-track'>
-              {visible.map(item => <figure className={home ? 'gallery-tile' : 'subpage-gallery-item gallery-tile'} key={item.id}>
-                <button className='subpage-gallery-open' type='button' onClick={() => onOpenImage(visible, item.id)}
-                  aria-label={textFor(language, 'enlarge') + ': ' + getText(item, 'title', language)}>
-                  <img src={safeImage(item.image)} {...responsiveImageProps(safeImage(item.image), home ? '(max-width: 700px) 50vw, (max-width: 1100px) 33vw, 25vw' : '(max-width: 430px) 33vw, (max-width: 700px) 25vw, (max-width: 1100px) 16vw, 12.5vw')} alt={getText(item, 'title', language)} loading='lazy' decoding='async' />
-                </button>
-                {getText(item, 'title', language) && <figcaption>{getText(item, 'title', language)}</figcaption>}
-              </figure>)}
-            </div>
-          </div>}
-      {home && <p className='section-footnote'>{language === 'en' ? 'Photographs documenting the Association’s field activities and projects.' : 'صور توثق أنشطة الجمعية ومشاريعها.'}</p>}
     </div>
   </section>;
 }
@@ -900,43 +892,14 @@ function ProgramsSubpage({ items, language }) {
 }
 
 function ProjectsSubpage({ items, language, staticIds }) {
-  const [category, setCategory] = useState('');
-  const [year, setYear] = useState('');
-  const [query, setQuery] = useState('');
-  const categories = [...new Set(items.map(item => item.category).filter(Boolean))];
-  const years = [...new Set(items.map(item => String(item.date || '').slice(0, 4)).filter(Boolean))].sort().reverse();
-  const filtered = items.filter(item =>
-    (!category || item.category === category)
-    && (!year || String(item.date || '').startsWith(year))
-    && (!query || [getText(item, 'title', language), getText(item, 'description', language), getText(item, 'category', language)]
-      .join(' ').toLowerCase().includes(query.toLowerCase()))
-  );
   return <section className='subpage-section projects-section' id='projects'>
     <h2>{textFor(language, 'interventions')}</h2>
-    <div className='project-toolbar' id='projectToolbar'>
-      <label><span className='visually-hidden'>{textFor(language, 'allTypes')}</span>
-        <select id='projectCategory' value={category} onChange={event => setCategory(event.target.value)}>
-          <option value=''>{textFor(language, 'allTypes')}</option>
-          {categories.map(value => <option value={value} key={value}>{value}</option>)}
-        </select>
-      </label>
-      <label><span className='visually-hidden'>{textFor(language, 'allYears')}</span>
-        <select id='projectYear' value={year} onChange={event => setYear(event.target.value)}>
-          <option value=''>{textFor(language, 'allYears')}</option>
-          {years.map(value => <option value={value} key={value}>{value}</option>)}
-        </select>
-      </label>
-      <label><span className='visually-hidden'>{textFor(language, 'searchProjects')}</span>
-        <input id='projectSearch' type='search' placeholder={textFor(language, 'searchProjects')}
-          value={query} onChange={event => setQuery(event.target.value)} />
-      </label>
-    </div>
-    {filtered.length
+    {items.length
       ? <div className='project-placeholder-grid subpage-home-project-grid' id='projectGrid'>
-          <div className='project-stack'>{filtered.map((item, index) => <ProjectCard item={item}
+          <div className='project-stack'>{items.map((item, index) => <ProjectCard item={item}
             language={language} index={index} staticIds={staticIds} stacked key={item.id} />)}</div>
         </div>
-      : <p className='empty-content'>{items.length ? textFor(language, 'noMatch') : textFor(language, 'noProjects')}</p>}
+      : <p className='empty-content'>{textFor(language, 'noProjects')}</p>}
   </section>;
 }
 
@@ -955,20 +918,11 @@ function PartnersSubpage({ items, language }) {
 }
 
 function NewsSubpage({ items, language, staticIds }) {
-  const [query, setQuery] = useState('');
-  const filtered = items.filter(item => !query || [
-    getText(item, 'title', language), getText(item, 'excerpt', language),
-    getText(item, 'description', language), getText(item, 'category', language),
-  ].join(' ').toLowerCase().includes(query.toLowerCase()));
   return <section className='subpage-section news-section' id='news'>
     <h2>{textFor(language, 'latestNews')}</h2>
-    <label className='content-search'><span className='visually-hidden'>{textFor(language, 'searchNews')}</span>
-      <input type='search' placeholder={textFor(language, 'searchNews')} value={query}
-        onChange={event => setQuery(event.target.value)} />
-    </label>
     <div className='news-card-grid' id='newsGrid'>
-      {filtered.length
-        ? filtered.map((item, index) => <NewsCard item={item} language={language} index={index} staticIds={staticIds} key={item.id} />)
+      {items.length
+        ? items.map((item, index) => <NewsCard item={item} language={language} index={index} staticIds={staticIds} key={item.id} />)
         : <p className='empty-content'>{textFor(language, 'noContent')}</p>}
     </div>
   </section>;
@@ -1031,7 +985,7 @@ function ContactSubpage({ data, language }) {
     <p>{textFor(language, 'contactIntro')}</p>
     <div className='subpage-cards contact-cards'>
       {entries.map(([icon, label, value, href]) => {
-        const content = <><span className='contact-icon' aria-hidden='true'><img className='contact-icon-symbol' src={'/media/contact-icons/' + icon + '.png'} alt='' /></span><span>{label}</span><strong>{value}</strong></>;
+        const content = <><span className='contact-icon' aria-hidden='true'><img className='contact-icon-symbol' src={'/media/site/contact-icons__' + icon + '.png'} alt='' /></span><span>{label}</span><strong>{value}</strong></>;
         return href ? <a className='contact-entry subpage-card' href={href} key={icon}>{content}</a>
           : <p className='contact-entry contact-entry--address subpage-card' key={icon}>{content}</p>;
       })}
@@ -1062,11 +1016,11 @@ function DetailPage({ language, item, collection, staticIds, onOpenImage }) {
     </Link>
     <article className='detail-article'>
       {images.length > 1
-        ? <div className='detail-gallery'>{images.map((image, index) => <button className='detail-gallery-item' type='button'
+        ? <div className={'detail-gallery' + (isNews ? '' : ' detail-gallery--project')}>{images.map((image, index) => <button className='detail-gallery-item' type='button'
             onClick={() => onOpenImage(images.map((source, imageIndex) => ({ id: String(imageIndex), image: source, title })), String(index))}
             key={image}><img className='detail-image' src={image} {...responsiveImageProps(image, '(max-width: 700px) 100vw, 70vw')} alt={title}
               loading={index < 2 ? 'eager' : 'lazy'} decoding='async' fetchPriority={index === 0 ? 'high' : 'auto'} /></button>)}</div>
-        : images.length === 1 && <img className='detail-image' src={images[0]} {...responsiveImageProps(images[0], '(max-width: 700px) 100vw, 70vw')} alt={title} fetchPriority='high' />}
+        : images.length === 1 && <img className={'detail-image' + (isNews ? '' : ' detail-project-image')} src={images[0]} {...responsiveImageProps(images[0], '(max-width: 700px) 100vw, 70vw')} alt={title} fetchPriority='high' />}
       {getText(item, 'category', language) && <span className='content-tag'>{getText(item, 'category', language)}</span>}
       <h1>{title}</h1>
       {item.date && <time className='content-date' dateTime={item.date}>{formatDate(item.date, language)}</time>}
@@ -1100,19 +1054,38 @@ function FloatingActions({ language, data }) {
       </summary>
       <div className='floating-actions-menu' role='group' aria-label={language === 'en' ? 'Quick actions' : 'إجراءات سريعة'}>
         <Link id='floatingSupportAction' className='floating-action floating-action--primary'
-          href={'/' + language + '/support/'} onClick={closeMenu}>{textFor(language, 'support')}</Link>
+          href={'/' + language + '/support/'} onClick={closeMenu}
+          aria-label={textFor(language, 'support')} title={textFor(language, 'support')}>
+          <svg className='floating-actions-icon floating-actions-icon--support' viewBox='0 0 24 24' aria-hidden='true' focusable='false'>
+            <path d='M12 10.2c-1.1-1.3-2.2-2.4-3.8-2.4-1.8 0-3.1 1.3-3.1 3 0 2.4 3.1 4.9 6.9 7.7 3.8-2.8 6.9-5.3 6.9-7.7 0-1.7-1.3-3-3.1-3-1.6 0-2.7 1.1-3.8 2.4Z' />
+            <path d='M2.8 17.1h2.4l2.1-1.2c.4-.2.8-.3 1.2-.3h2.4a1.25 1.25 0 0 1 0 2.5H9.1l1.2.8h2.5l3.4-2c.7-.4 1.5-.2 1.9.4.4.6.2 1.4-.4 1.8l-4 2.3c-.4.2-.8.3-1.2.3H9.4c-.4 0-.8-.1-1.2-.3l-3.4-1.8H2.8' />
+          </svg>
+        </Link>
         {whatsapp && <a className='floating-menu-social-link floating-menu-social-link--whatsapp' href={whatsapp}
-          target='_blank' rel='noopener noreferrer' onClick={closeMenu}>
+          target='_blank' rel='noopener noreferrer' onClick={closeMenu}
+          title='WhatsApp'
+          aria-label={language === 'en' ? 'WhatsApp' : 'واتساب'}>
+          <svg className='floating-actions-icon floating-actions-icon--whatsapp' viewBox='0 0 24 24' aria-hidden='true' focusable='false'>
+            <path d='M12.04 2C6.58 2 2.14 6.44 2.14 11.9c0 1.75.46 3.39 1.27 4.81L2 22l5.43-1.42a9.86 9.86 0 0 0 4.61 1.14c5.46 0 9.9-4.44 9.9-9.9S17.5 2 12.04 2m0 18.02c-1.45 0-2.87-.39-4.1-1.12l-.29-.17-3.22.84.86-3.14-.19-.32a8.09 8.09 0 0 1-1.24-4.31c0-4.48 3.65-8.13 8.13-8.13 2.17 0 4.21.85 5.75 2.38a8.08 8.08 0 0 1 2.38 5.75c0 4.48-3.65 8.13-8.13 8.13m4.47-6.08c-.24-.12-1.42-.7-1.64-.78-.22-.08-.38-.12-.54.12-.16.24-.62.78-.76.94-.14.16-.28.18-.52.06-.24-.12-1.02-.38-1.95-1.2-.72-.64-1.21-1.43-1.35-1.67-.14-.24-.01-.37.11-.49.11-.11.24-.28.36-.42.12-.14.16-.24.24-.4.08-.16.04-.3-.02-.42-.06-.12-.54-1.3-.74-1.78-.2-.47-.39-.4-.54-.41-.14-.01-.3-.01-.46-.01s-.42.06-.64.3c-.22.24-.84.82-.84 2s.86 2.32.98 2.48c.12.16 1.69 2.58 4.1 3.62.57.25 1.02.4 1.37.51.58.18 1.11.16 1.53.1.47-.07 1.42-.58 1.62-1.14.2-.56.2-1.04.14-1.14-.06-.1-.22-.16-.46-.28Z' />
+          </svg>
           <span className='floating-menu-social-icon' aria-hidden='true'>W</span>
           <span>{language === 'en' ? 'WhatsApp' : 'واتساب'}</span>
         </a>}
         {facebook && <a className='floating-menu-social-link floating-menu-social-link--facebook' href={facebook}
-          target='_blank' rel='noopener noreferrer' onClick={closeMenu}>
+          target='_blank' rel='noopener noreferrer' onClick={closeMenu}
+          aria-label={language === 'en' ? 'Facebook' : 'فيسبوك'}>
+          <svg className='floating-actions-icon floating-actions-icon--facebook' viewBox='0 0 24 24' aria-hidden='true' focusable='false'>
+            <path d='M12 2a10 10 0 0 0-1.6 19.9v-7h-2.3V12h2.3V9.9c0-2.3 1.4-3.6 3.5-3.6 1 0 2 .2 2 .2v2.3h-1.2c-1.1 0-1.5.7-1.5 1.5V12h2.6l-.4 2.9h-2.2v7A10 10 0 0 0 12 2Z' />
+          </svg>
           <span className='floating-menu-social-icon' aria-hidden='true'>f</span>
           <span>{language === 'en' ? 'Facebook' : 'فيسبوك'}</span>
         </a>}
         <button className='floating-action floating-action--top' type='button'
+          aria-label={textFor(language, 'backToTop')}
           onClick={event => { closeMenu(event); window.scrollTo({ top: 0, behavior: 'smooth' }); }}>
+          <svg className='floating-actions-icon floating-actions-icon--top' viewBox='0 0 24 24' aria-hidden='true' focusable='false'>
+            <path d='M12 19V5m-6 6 6-6 6 6' />
+          </svg>
           <span aria-hidden='true'>↑</span><span>{textFor(language, 'backToTop')}</span>
         </button>
       </div>
@@ -1398,7 +1371,7 @@ export default function PublicSite({
       surface.style.setProperty('background-color', compact ? '#174b31' : '#fff', 'important');
       surface.style.setProperty('background-image', 'none', 'important');
       header.querySelectorAll('.brand-mark img').forEach(image => {
-        image.src = compact ? '/media/caade-logo-light.webp' : '/media/caade-logo-dark.webp';
+        image.src = compact ? '/media/site/caade-logo-light.webp' : '/media/site/caade-logo-dark.webp';
       });
       header.style.setProperty('--header-opacity', '0.25');
       header.style.setProperty('--header-light-opacity', '0.25');
@@ -1482,4 +1455,3 @@ export default function PublicSite({
     </div>
   );
 }
-

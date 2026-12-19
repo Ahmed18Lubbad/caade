@@ -44,7 +44,7 @@ for (const page of pages) {
   const fontSubset = /^(?:en)\//.test(page.relative) ? 'latin' : 'arabic';
   const imagePreloads = [
     `<link rel="preload" as="font" href="/fonts/tajawal/tajawal-700-${fontSubset}.woff2" type="font/woff2" crossorigin>`,
-    '<link rel="preload" as="image" href="/media/caade-logo.webp" fetchpriority="high">',
+    '<link rel="preload" as="image" href="/media/site/caade-logo.png" fetchpriority="high">',
   ];
   if (isHomePage) {
     const heroImage = html.match(/<div class="hero-photo is-active"[^>]*>\s*<img\b[^>]*\bsrc="(\/media\/[^"]+)"/i)?.[1];

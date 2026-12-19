@@ -20,7 +20,7 @@ const organizationSchema = {
   name: siteName,
   alternateName: ['CAADE', 'الجمعية التعاونية للتنمية الزراعية والبيئة في غزة'],
   url: 'https://caade.vercel.app/',
-  logo: 'https://caade.vercel.app/media/caade-logo.webp',
+  logo: 'https://caade.vercel.app/media/site/caade-logo.png',
   description: siteDescription,
   email: 'caade.coop@gmail.com',
   telephone: '+970599807090',
@@ -60,7 +60,7 @@ export const metadata = {
     images: [{ url: SITE_SOCIAL_IMAGE, width: 1200, height: 630, alt: 'حقول زراعية مستدامة في غزة – CAADE' }],
   },
   twitter: { card: 'summary_large_image', title: siteName, description: siteDescription, images: [SITE_SOCIAL_IMAGE] },
-  icons: { icon: [{ url: '/favicon.ico', sizes: 'any' }, { url: '/favicon.png', type: 'image/png' }], apple: '/media/caade-logo.png' },
+  icons: { icon: [{ url: '/media/site/caade-logo.png', sizes: 'any' }, { url: '/media/site/caade-logo.png', type: 'image/png' }], apple: '/media/site/caade-logo.png' },
 };
 
 export default function RootLayout({ children }) {
@@ -71,12 +71,12 @@ export default function RootLayout({ children }) {
         <meta name="theme-color" content="#174b31" />
         <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(organizationSchema) }} />
         <link rel="preload" href="/fonts/Cairo-Variable.ttf" as="font" type="font/ttf" crossOrigin="anonymous" />
-        <link rel="stylesheet" href="/site.css?v=accessibility-arabic-20261216" />
+        <link rel="stylesheet" href="/site.css?v=floating-actions-icons-v3-20261217" />
         <link rel="stylesheet" href="/board.css?v=board-home-transparent-20261216" />
         <link rel="stylesheet" href="/header-shared.css?v=mobile-caade-brand-20261216" />
-        <link rel="stylesheet" href="/palette.css?v=accessible-support-contrast-20261215" />
-        <link rel="stylesheet" href="/subpage.css?v=transparent-gallery-20261216" />
-        <link rel="stylesheet" href="/accessibility.css?v=hero-overlay-top-align-20261216" />
+        <link rel="stylesheet" href="/palette.css?v=home-about-read-more-fix-20261217" />
+        <link rel="stylesheet" href="/subpage.css?v=taawon-compact-footer-height-20261217" />
+        <link rel="stylesheet" href="/accessibility.css?v=project-images-cover-20261217" />
       </head>
       <body>
         {children}
@@ -84,5 +84,4 @@ export default function RootLayout({ children }) {
     </html>
   );
 }
-
 

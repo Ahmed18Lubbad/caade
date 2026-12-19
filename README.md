@@ -46,7 +46,7 @@
 
 ## تعديل المحتوى دون لوحة الإدارة
 
-عدّل public/data/ar.json وpublic/data/en.json مع إبقاء id متطابقًا للعناصر المترجمة. احفظ الصور في public/media/ وضع مساراتها التي تبدأ بـ/media/ في بيانات المحتوى. تُحفظ صور المعرض في public/data/field-gallery.json.
+عدّل public/data/ar.json وpublic/data/en.json مع إبقاء id متطابقًا للعناصر المترجمة. احفظ الصور في public/media/site/ وضع مساراتها التي تبدأ بـ/media/ في بيانات المحتوى. تُحفظ صور المعرض في public/data/field-gallery.json.
 
 تتضمن الأدوات:
 

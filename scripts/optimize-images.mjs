@@ -6,7 +6,7 @@ import sharp from 'sharp';
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const publicRoot = path.join(root, 'public');
 const manifestPath = path.join(root, 'src', 'lib', 'responsive-images.json');
-const outputRoot = path.join(publicRoot, 'media', 'responsive');
+const outputRoot = path.join(publicRoot, 'media', 'site');
 const targetWidths = [400, 800, 1600];
 const imagePathPattern = /\/media\/[\w./-]+\.(?:avif|jpe?g|png|webp)/gi;
 const dryRun = process.argv.includes('--dry-run');
@@ -68,9 +68,9 @@ for (const url of [...urls].sort()) {
   for (const targetWidth of targetWidths) {
     const outputWidth = Math.min(targetWidth, metadata.width);
     if (outputWidth <= lastOutputWidth) continue;
-    const fileName = `${hash}-${outputWidth}.webp`;
+    const fileName = `responsive__${hash}-${outputWidth}.webp`;
     const targetPath = path.join(outputRoot, fileName);
-    const targetUrl = `/media/responsive/${fileName}`;
+    const targetUrl = `/media/site/${fileName}`;
     if (!dryRun) {
       await sharp(sourcePath)
         .resize({ width: outputWidth, withoutEnlargement: true })

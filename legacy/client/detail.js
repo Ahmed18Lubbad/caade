@@ -6,26 +6,26 @@ const collection = params.get('collection') || (routeParts[1] === 'detail' ? rou
 const id = params.get('id') || (routeParts[1] === 'detail' ? routeParts[3] : '');
 const PROJECT_GALLERY_IMAGES = Object.freeze({
   'caade-project-03': [
-    '/media/projects/agricultural-freezing-unit/freezing-unit-equipment.jpg',
-    '/media/projects/agricultural-freezing-unit/cold-storage-chamber.jpg',
-    '/media/projects/agricultural-freezing-unit/packaged-produce.jpg',
-    '/media/projects/agricultural-freezing-unit/fresh-produce-display.webp',
+    '/media/site/projects__agricultural-freezing-unit__food-processing-equipment.jpg',
+    '/media/site/gallery__2022__004.webp',
+    '/media/site/projects__agricultural-freezing-unit__packaged-produce.jpg',
+    '/media/site/projects__agricultural-freezing-unit__fresh-produce-display.webp',
   ],
-  'caade-project-04': ['/media/projects/association-activities/activity-07.jpg', '/media/projects/association-activities/activity-08.webp', '/media/projects/association-activities/activity-09.webp'],
-  'caade-project-02': ['/media/projects/qurbani-2022/qurbani-2022-02.webp', '/media/projects/qurbani-2022/qurbani-2022-03.webp', '/media/projects/qurbani-2022/qurbani-2022-04.webp'],
-  'caade-project-06': ['/media/projects/qurbani-2023/qurbani-2023-02.webp', '/media/projects/qurbani-2023/qurbani-2023-03.webp', '/media/projects/qurbani-2023/qurbani-2023-04.webp'],
+  'caade-project-04': ['/media/site/projects__association-activities__activity-07.jpg', '/media/site/projects__association-activities__activity-08.webp', '/media/site/gallery__2023__018.webp'],
+  'caade-project-02': ['/media/site/gallery__2026__060.webp', '/media/site/projects__qurbani-2022__qurbani-2022-03.webp', '/media/site/gallery__2026__061.webp'],
+  'caade-project-06': ['/media/site/projects__qurbani-2023__qurbani-2023-02.webp', '/media/site/gallery__2026__062.webp', '/media/site/projects__qurbani-2023__qurbani-2023-04.webp'],
   'caade-project-07': [
-    '/media/projects/table-thyme-production/drying-racks.webp',
-    '/media/projects/table-thyme-production/thyme-sieving.jpg',
-    '/media/projects/table-thyme-production/thyme-processing.jpg',
-    '/media/projects/table-thyme-production/processing-facility.webp',
+    '/media/site/projects__table-thyme-production__drying-racks.webp',
+    '/media/site/gallery__2023__022.webp',
+    '/media/site/projects__table-thyme-production__thyme-processing.jpg',
+    '/media/site/gallery__2026__063.webp',
   ],
-  'caade-project-09': ['/media/projects/fresh-food-assistance/fresh-food-02.webp', '/media/projects/fresh-food-assistance/fresh-food-03.webp', '/media/projects/fresh-food-assistance/fresh-food-04.jpg'],
-  'caade-project-10': ['/media/projects/al-ahba-cooperative-school/al-ahba-school-02.webp', '/media/projects/al-ahba-cooperative-school/al-ahba-school-03.webp', '/media/projects/al-ahba-cooperative-school/al-ahba-school-04.webp'],
+  'caade-project-09': ['/media/site/projects__food-assistance__food-02.webp', '/media/site/gallery__2026__055.webp', '/media/site/gallery__2025__052.jpg'],
+  'caade-project-10': ['/media/site/projects__al-ahba-cooperative-school__al-ahba-school-02.webp', '/media/site/gallery__2025__040.webp', '/media/site/projects__al-ahba-cooperative-school__al-ahba-school-04.webp'],
   'caade-project-11': [
-    '/media/projects/arab-fund-relief/relief-distribution-wide.webp',
-    '/media/projects/arab-fund-relief/relief-food-packs.webp',
-    '/media/projects/arab-fund-relief/relief-family-meal.webp',
+    '/media/site/gallery__2026__056.webp',
+    '/media/site/gallery__2026__054.webp',
+    '/media/site/projects__arab-fund-relief__relief-family-meal.webp',
   ],
 });
 const language = location.pathname.startsWith('/en/') ? 'en' : 'ar';
@@ -116,9 +116,9 @@ function renderDetail(item, profile = {}, data = {}) {
   const title = getText(item, 'title');
   const summary = getText(item, isNews ? 'excerpt' : 'description');
   const logoValue=String(profile.logo||'').trim();
-  const logoFallback=document.querySelector('.site-header')?.classList.contains('is-compact')?'/media/caade-logo-light.webp':'/media/caade-logo-dark.webp';
+  const logoFallback=document.querySelector('.site-header')?.classList.contains('is-compact')?'/media/site/caade-logo-light.webp':'/media/site/caade-logo-dark.webp';
   const logoSrc=logoValue.startsWith('/media/')||/^https:\/\//i.test(logoValue)?logoValue:logoFallback;
-  document.querySelectorAll('.brand-mark img').forEach(image=>{image.src=image.closest('.footer-brand')?'/media/caade-logo-light.webp':logoSrc;});
+  document.querySelectorAll('.brand-mark img').forEach(image=>{image.src=image.closest('.footer-brand')?'/media/site/caade-logo-light.webp':logoSrc;});
   const favicon=document.querySelector('#siteFavicon');if(favicon){favicon.href=logoSrc;if(logoValue)favicon.removeAttribute('type');}
   document.documentElement.lang = language;
   document.documentElement.dir = language === 'en' ? 'ltr' : 'rtl';

@@ -10,32 +10,32 @@ let language = location.pathname.startsWith('/en/') ? 'en' : 'ar';
 let data;
 const PROJECT_GALLERY_IMAGES = Object.freeze({
   'caade-project-03': [
-    '/media/projects/agricultural-freezing-unit/freezing-unit-equipment.jpg',
-    '/media/projects/agricultural-freezing-unit/cold-storage-chamber.jpg',
-    '/media/projects/agricultural-freezing-unit/packaged-produce.jpg',
-    '/media/projects/agricultural-freezing-unit/fresh-produce-display.webp',
+    '/media/site/projects__agricultural-freezing-unit__food-processing-equipment.jpg',
+    '/media/site/gallery__2022__004.webp',
+    '/media/site/projects__agricultural-freezing-unit__packaged-produce.jpg',
+    '/media/site/projects__agricultural-freezing-unit__fresh-produce-display.webp',
   ],
-  'caade-project-04': ['/media/projects/association-activities/activity-06.jpg', '/media/projects/association-activities/activity-07.jpg', '/media/projects/association-activities/activity-08.webp', '/media/projects/association-activities/activity-09.webp'],
-  'caade-project-06': ['/media/projects/association-activities/activity-16.webp', '/media/projects/association-activities/activity-17.webp', '/media/projects/association-activities/activity-18.webp', '/media/projects/association-activities/activity-19.jpg'],
+  'caade-project-04': ['/media/site/news__association-activities-activity-06.jpg', '/media/site/projects__association-activities__activity-07.jpg', '/media/site/projects__association-activities__activity-08.webp', '/media/site/gallery__2023__018.webp'],
+  'caade-project-06': ['/media/site/gallery__2023__019.webp', '/media/site/gallery__2025__034.webp', '/media/site/news__association-activities-activity-18.webp', '/media/site/news__association-activities-activity-19.jpg'],
   'caade-project-07': [
-    '/media/projects/table-thyme-production/drying-racks.webp',
-    '/media/projects/table-thyme-production/thyme-sieving.jpg',
-    '/media/projects/table-thyme-production/thyme-processing.jpg',
-    '/media/projects/table-thyme-production/processing-facility.webp',
+    '/media/site/projects__table-thyme-production__drying-racks.webp',
+    '/media/site/gallery__2023__022.webp',
+    '/media/site/projects__table-thyme-production__thyme-processing.jpg',
+    '/media/site/gallery__2026__063.webp',
   ],
-  'caade-project-08': ['/media/projects/association-activities/activity-35.webp', '/media/projects/association-activities/activity-36.webp', '/media/projects/association-activities/activity-37.webp'],
-  'caade-project-09': ['/media/projects/food-assistance/food-01.webp', '/media/projects/food-assistance/food-02.webp', '/media/projects/food-assistance/food-03.webp'],
-  'caade-project-10': ['/media/projects/food-assistance/food-04.webp', '/media/projects/food-assistance/food-05.jpg', '/media/projects/food-assistance/food-06.jpg', '/media/projects/food-assistance/food-07.jpg'],
-  'caade-project-11': ['/media/projects/arab-fund-relief/relief-distribution-main.webp', '/media/projects/arab-fund-relief/relief-distribution-wide.webp', '/media/projects/arab-fund-relief/relief-food-packs.webp', '/media/projects/arab-fund-relief/relief-family-meal.webp'],
+  'caade-project-08': ['/media/site/projects__association-activities__activity-35.webp', '/media/site/gallery__2025__036.webp', '/media/site/projects__association-activities__activity-37.webp'],
+  'caade-project-09': ['/media/site/news__food-assistance-food-01.webp', '/media/site/projects__food-assistance__food-02.webp', '/media/site/projects__food-assistance__food-03.webp'],
+  'caade-project-10': ['/media/site/projects__food-assistance__food-04.webp', '/media/site/projects__food-assistance__food-05.jpg', '/media/site/projects__food-assistance__food-06.jpg', '/media/site/projects__food-assistance__food-07.jpg'],
+  'caade-project-11': ['/media/site/projects__arab-fund-relief__relief-distribution-main.webp', '/media/site/gallery__2026__056.webp', '/media/site/gallery__2026__054.webp', '/media/site/projects__arab-fund-relief__relief-family-meal.webp'],
 });
 const FEATURED_GALLERY_IMAGES = [
-  {image:'/media/projects/arab-fund-relief/relief-distribution-main.webp',title:'توزيع مساعدات للأسر في غزة',titleEn:'Aid distribution to families in Gaza'},
-  {image:'/media/projects/arab-fund-relief/relief-distribution-wide.webp',title:'مشاهد من مشروع الإغاثة',titleEn:'Scenes from the relief project'},
-  {image:'/media/projects/arab-fund-relief/relief-food-packs.webp',title:'طرود غذائية للأسر المتضررة',titleEn:'Food parcels for affected families'},
-  {image:'/media/projects/arab-fund-relief/relief-family-meal.webp',title:'دعم غذائي للأسر النازحة',titleEn:'Food support for displaced families'},
-  {image:'/media/projects/association-activities/activity-35.webp',title:'وحدة التجفيف وإنتاج الزعتر',titleEn:'Drying unit and zaatar production'},
-  {image:'/media/projects/association-activities/activity-36.webp',title:'من أنشطة التصنيع الزراعي',titleEn:'Agricultural processing activities'},
-  {image:'/media/projects/association-activities/activity-37.webp',title:'معدات ومخرجات المشروع الزراعي',titleEn:'Agricultural project equipment and outputs'},
+  {image:'/media/site/projects__arab-fund-relief__relief-distribution-main.webp',title:'توزيع مساعدات للأسر في غزة',titleEn:'Aid distribution to families in Gaza'},
+  {image:'/media/site/gallery__2026__056.webp',title:'مشاهد من مشروع الإغاثة',titleEn:'Scenes from the relief project'},
+  {image:'/media/site/gallery__2026__054.webp',title:'طرود غذائية للأسر المتضررة',titleEn:'Food parcels for affected families'},
+  {image:'/media/site/projects__arab-fund-relief__relief-family-meal.webp',title:'دعم غذائي للأسر النازحة',titleEn:'Food support for displaced families'},
+  {image:'/media/site/projects__association-activities__activity-35.webp',title:'وحدة التجفيف وإنتاج الزعتر',titleEn:'Drying unit and zaatar production'},
+  {image:'/media/site/gallery__2025__036.webp',title:'من أنشطة التصنيع الزراعي',titleEn:'Agricultural processing activities'},
+  {image:'/media/site/projects__association-activities__activity-37.webp',title:'معدات ومخرجات المشروع الزراعي',titleEn:'Agricultural project equipment and outputs'},
 ];
 const $ = (selector, root=document) => root.querySelector(selector);
 function node(tag, className, value) { const el=document.createElement(tag); if(className) el.className=className; if(value!=null) el.textContent=value; return el; }
@@ -294,7 +294,7 @@ function renderProjects() {
     if(imageSource){
       const image=node('img','');image.src=imageSource;image.alt=get(project,'title');image.loading='lazy';image.decoding='async';artwork.append(image);
     }else{
-      const logo=node('img','project-card-logo');logo.src=String(data.profile?.logo||'/media/caade-logo.webp');logo.alt='';logo.loading='lazy';logo.decoding='async';artwork.append(logo);
+      const logo=node('img','project-card-logo');logo.src=String(data.profile?.logo||'/media/site/caade-logo.png');logo.alt='';logo.loading='lazy';logo.decoding='async';artwork.append(logo);
     }
     card.append(artwork);
 
@@ -327,20 +327,20 @@ function renderPartners() {
   const grid=node('div','subpage-cards');s.append(grid);
   const officialPartners=data.partners||[];
   const partnerLogos=[
-    '/media/partners/anera.jpg',
-    '/media/partners/future-development-commission.png',
-    '/media/partners/sida.png',
-    '/media/partners/gaza-culture-development-group.jpg',
-    '/media/partners/islamic-relief.png',
-    '/media/partners/giz-official.svg',
-    '/media/partners/oxfam.png',
-    '/media/partners/esdc.jpg',
-    '/media/partners/aecid.png',
-    '/media/partners/european-union.png',
-    '/media/partners/rural-womens-development-society.png',
-    '/media/partners/taawon.png?v=taawon-official-20261207',
-    '/media/partners/womens-affairs-center.png',
-    '/media/partners/arab-fund.png'
+    '/media/site/partners__anera.jpg',
+    '/media/site/partners__future-development-commission.png',
+    '/media/site/partners__sida.png',
+    '/media/site/partners__gaza-culture-development-group.jpg',
+    '/media/site/partners__islamic-relief.png',
+    '/media/site/partners__giz-official.svg',
+    '/media/site/partners__oxfam.png',
+    '/media/site/partners__esdc.jpg',
+    '/media/site/partners__aecid.png',
+    '/media/site/partners__european-union.png',
+    '/media/site/partners__rural-womens-development-society.png',
+    '/media/site/partners__taawon.png?v=taawon-official-20261207',
+    '/media/site/partners__womens-affairs-center.png',
+    '/media/site/partners__arab-fund.png'
   ];
   const partners=organizations.map(([name,role],index)=>{
     const arabicLogoIndexes={0:'anera',6:'giz',7:'oxfam',12:'taawon'};
@@ -522,9 +522,9 @@ const pages={
 function render() {
   const page=pages[pageKey]||pages.about, p=data.profile||{};
   const logoValue=String(p.logo||'').trim();
-      const logoFallback=document.querySelector('.site-header')?.classList.contains('is-compact')?'/media/caade-logo-light.webp':'/media/caade-logo-dark.webp';
+      const logoFallback=document.querySelector('.site-header')?.classList.contains('is-compact')?'/media/site/caade-logo-light.webp':'/media/site/caade-logo-dark.webp';
   const logoSrc=logoValue.startsWith('/media/')||/^https:\/\//i.test(logoValue)?logoValue:logoFallback;
-  document.querySelectorAll('.brand-mark img').forEach(image=>{image.src=image.closest('.footer-brand')?'/media/caade-logo-light.webp':logoSrc;});
+  document.querySelectorAll('.brand-mark img').forEach(image=>{image.src=image.closest('.footer-brand')?'/media/site/caade-logo-light.webp':logoSrc;});
   const favicon=$('#siteFavicon');if(favicon){favicon.href=logoSrc;if(logoValue)favicon.removeAttribute('type');}
   document.documentElement.lang=language;document.documentElement.dir=language==='en'?'ltr':'rtl';
   if (language === 'en') {

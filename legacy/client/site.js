@@ -1,6 +1,6 @@
 // منطق الواجهة العامة: عرض المحتوى، التنقل، الترجمة والتفاعل مع خادم الموقع.
-const CAADE_LOGO_DARK = '/media/caade-logo-dark.webp';
-const CAADE_LOGO_LIGHT = '/media/caade-logo-light.webp';
+const CAADE_LOGO_DARK = '/media/site/caade-logo-dark.webp';
+const CAADE_LOGO_LIGHT = '/media/site/caade-logo-light.webp';
 
 const CAADEImageQuality = Object.freeze({
   validate(image, source, _context, onInvalid = () => {}) {
@@ -43,26 +43,26 @@ let projectCardObserver = null;
 // Project-specific image fallbacks supplement gallery paths stored in JSON.
 const PROJECT_GALLERY_IMAGES = Object.freeze({
   'caade-project-03': [
-    '/media/projects/agricultural-freezing-unit/freezing-unit-equipment.jpg',
-    '/media/projects/agricultural-freezing-unit/cold-storage-chamber.jpg',
-    '/media/projects/agricultural-freezing-unit/packaged-produce.jpg',
-    '/media/projects/agricultural-freezing-unit/fresh-produce-display.webp',
+    '/media/site/projects__agricultural-freezing-unit__food-processing-equipment.jpg',
+    '/media/site/gallery__2022__004.webp',
+    '/media/site/projects__agricultural-freezing-unit__packaged-produce.jpg',
+    '/media/site/projects__agricultural-freezing-unit__fresh-produce-display.webp',
   ],
   'caade-project-04': [
-    '/media/projects/association-activities/activity-07.jpg',
-    '/media/projects/association-activities/activity-08.webp',
-    '/media/projects/association-activities/activity-09.webp',
+    '/media/site/projects__association-activities__activity-07.jpg',
+    '/media/site/projects__association-activities__activity-08.webp',
+    '/media/site/gallery__2023__018.webp',
   ],
   'caade-project-06': [
-    '/media/projects/association-activities/activity-17.webp',
-    '/media/projects/association-activities/activity-18.webp',
-    '/media/projects/association-activities/activity-19.jpg',
+    '/media/site/gallery__2025__034.webp',
+    '/media/site/news__association-activities-activity-18.webp',
+    '/media/site/news__association-activities-activity-19.jpg',
   ],
   'caade-project-07': [
-    '/media/projects/table-thyme-production/drying-racks.webp',
-    '/media/projects/table-thyme-production/thyme-sieving.jpg',
-    '/media/projects/table-thyme-production/thyme-processing.jpg',
-    '/media/projects/table-thyme-production/processing-facility.webp',
+    '/media/site/projects__table-thyme-production__drying-racks.webp',
+    '/media/site/gallery__2023__022.webp',
+    '/media/site/projects__table-thyme-production__thyme-processing.jpg',
+    '/media/site/gallery__2026__063.webp',
   ],
   'caade-project-08': [
     { code: 'SDG 1', name: 'القضاء على الفقر', nameEn: 'No Poverty' },
@@ -170,13 +170,13 @@ const DEFAULT_SDGS_BY_ID = Object.freeze({
   ],
 });
 const PROJECT_PHOTO_GALLERY = Object.freeze([
-  { image: '/media/projects/arab-fund-relief/relief-distribution-main.webp', title: 'توزيع المساعدات للأسر في غزة', titleEn: 'Aid distribution to families in Gaza' },
-  { image: '/media/projects/arab-fund-relief/relief-distribution-wide.webp', title: 'مشاهد من مشروع الإغاثة في غزة', titleEn: 'Scenes from the Gaza relief project' },
-  { image: '/media/projects/arab-fund-relief/relief-food-packs.webp', title: 'طرود غذائية للأسر المتضررة', titleEn: 'Food parcels for affected families' },
-  { image: '/media/projects/arab-fund-relief/relief-family-meal.webp', title: 'دعم غذائي للأسر النازحة', titleEn: 'Food support for displaced families' },
-  { image: '/media/projects/association-activities/activity-35.webp', title: 'تجهيزات وحدة التجفيف وإنتاج الزعتر', titleEn: 'Drying unit and zaatar production' },
-  { image: '/media/projects/association-activities/activity-36.webp', title: 'من أنشطة التصنيع الزراعي', titleEn: 'Agricultural processing activities' },
-  { image: '/media/projects/association-activities/activity-37.webp', title: 'معدات ومخرجات المشروع الزراعي', titleEn: 'Agricultural project equipment and outputs' },
+  { image: '/media/site/projects__arab-fund-relief__relief-distribution-main.webp', title: 'توزيع المساعدات للأسر في غزة', titleEn: 'Aid distribution to families in Gaza' },
+  { image: '/media/site/gallery__2026__056.webp', title: 'مشاهد من مشروع الإغاثة في غزة', titleEn: 'Scenes from the Gaza relief project' },
+  { image: '/media/site/gallery__2026__054.webp', title: 'طرود غذائية للأسر المتضررة', titleEn: 'Food parcels for affected families' },
+  { image: '/media/site/projects__arab-fund-relief__relief-family-meal.webp', title: 'دعم غذائي للأسر النازحة', titleEn: 'Food support for displaced families' },
+  { image: '/media/site/projects__association-activities__activity-35.webp', title: 'تجهيزات وحدة التجفيف وإنتاج الزعتر', titleEn: 'Drying unit and zaatar production' },
+  { image: '/media/site/gallery__2025__036.webp', title: 'من أنشطة التصنيع الزراعي', titleEn: 'Agricultural processing activities' },
+  { image: '/media/site/projects__association-activities__activity-37.webp', title: 'معدات ومخرجات المشروع الزراعي', titleEn: 'Agricultural project equipment and outputs' },
 ]);
 const DEFAULT_NAME = document.documentElement.dataset.siteName || 'الجمعية التعاونية للتنمية الزراعية والبيئة – غزة';
 const EN_TRANSLATIONS = {
@@ -501,7 +501,7 @@ function updateOrganizationName() {
     ? CAADE_LOGO_LIGHT
     : CAADE_LOGO_DARK);
   if (favicon) {
-    favicon.href = logoSrc || '/favicon.png';
+    favicon.href = logoSrc || '/media/site/caade-logo.png';
     if (logoSrc) favicon.removeAttribute('type');
     else favicon.type = 'image/png';
   }
@@ -1175,7 +1175,7 @@ function renderContact() {
     const iconNode = make('span', 'contact-icon');
     iconNode.setAttribute('aria-hidden', 'true');
     const iconImage = make('img', 'contact-icon-symbol');
-    iconImage.src = `/media/contact-icons/${icon}.png`;
+    iconImage.src = `/media/site/contact-icons__${icon}.png`;
     iconImage.alt = '';
     iconImage.loading = 'lazy';
     iconImage.decoding = 'async';

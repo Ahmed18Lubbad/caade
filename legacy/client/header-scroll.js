@@ -13,7 +13,7 @@
     headerSurface.style.setProperty('background-color', isCompact ? '#174b31' : '#fff', 'important');
     headerSurface.style.setProperty('background-image', 'none', 'important');
     header.querySelectorAll('.brand-mark img').forEach(image => {
-      image.src = isCompact ? '/media/caade-logo-light.webp' : '/media/caade-logo-dark.webp';
+      image.src = isCompact ? '/media/site/caade-logo-light.webp' : '/media/site/caade-logo-dark.webp';
     });
     // Keep the scroll state fixed; it must not become darker as the page continues scrolling.
     header.style.setProperty('--header-opacity', '0.25');

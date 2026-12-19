@@ -1,7 +1,7 @@
 {
   "name": "الجمعية التعاونية للتنمية الزراعية والبيئة – غزة",
   "profile": {
-    "logo": "/media/caade-logo.webp",
+    "logo": "/media/site/caade-logo.png",
     "name": "الجمعية التعاونية للتنمية الزراعية والبيئة – غزة (CAADE)",
     "vision": "جمعية تعاونية ريادية تُعزز صمود وتمكين الأعضاء والمجتمع المحلي، وتشكّل نموذجاً تعاونياً مبتكراً في التنمية الزراعية المستدامة.",
     "origin": "تأسست الجمعية التعاونية للتنمية الزراعية والبيئة – غزة (CAADE) عام 2021، بمبادرة من مجموعة من ذوي الخبرة في مجالات التنمية الزراعية والعمل التعاوني والإدارة البيئية وإدارة المشاريع التنموية والإنسانية، انطلاقاً من إيمانهم بالدور المحوري للعمل التعاوني في تعزيز صمود المجتمعات المحلية، وتحسين سبل العيش، والمساهمة في تحقيق التنمية المستدامة. والجمعية مؤسسة تعاونية فلسطينية مستقلة، مسجلة رسمياً لدى وزارة العمل الفلسطينية – قطاع العمل التعاوني، تحت رقم التسجيل (1696)، وتتمتع بالشخصية الاعتبارية والاستقلال المالي والإداري.",
@@ -172,7 +172,7 @@
       "description": "شاركت الجمعية التعاونية للتنمية الزراعية والبيئة – غزة في معرض «صُنُع في غزة (حكايات أمل)» الذي نظمه مركز الديمقراطية وحقوق العاملين في أكتوبر 2026، لعرض المنتجات الزراعية والغذائية المحلية وإبراز قصص الصمود والإنتاج التعاوني في قطاع غزة.",
       "date": "2026-10-15",
       "category": "معارض وفعاليات",
-      "image": "/media/projects/association-activities/activity-36.webp"
+      "image": "/media/site/gallery__2025__036.webp"
     },
     {
       "id": "activity-olive-sector-study-2026",
@@ -181,7 +181,7 @@
       "description": "نظمت الجمعية في سبتمبر 2026 بالتعاون مع مركز أبحاث الأراضي ووزارة الزراعة دراسة ميدانية شاملة لتقييم واقع قطاع الزيتون وزيت الزيتون في قطاع غزة، وتحديد احتياجات المزارعين وتطوير سلاسل القيمة المرتبطة به.",
       "date": "2026-09-20",
       "category": "دراسات وبحوث",
-      "image": "/media/projects/association-activities/activity-17.webp"
+      "image": "/media/site/gallery__2025__034.webp"
     },
     {
       "id": "activity-ilo-consultation-2026",
@@ -190,7 +190,7 @@
       "description": "عقدت الجمعية في مايو 2026 لقاءً تشاورياً مع منظمة العمل الدولية (ILO) وممثلي التعاونيات الزراعية في قطاع غزة لمناقشة آفاق تعزيز القطاع الزراعي وتوفير فرص التشغيل والتعافي الاقتصادي.",
       "date": "2026-05-18",
       "category": "لقاءات تشاورية",
-      "image": "/media/projects/association-activities/activity-18.webp"
+      "image": "/media/site/news__association-activities-activity-18.webp"
     },
     {
       "id": "activity-un-recovery-dialogue-2025",
@@ -199,7 +199,7 @@
       "description": "شاركت الجمعية في نوفمبر 2025 في اللقاء الختامي لأسبوع النقاشات والحوارات حول تعافي غزة وإعادة الإعمار، بدعوة كريمة من وزارة التخطيط والأمم المتحدة، لعرض الأولويات التعاونية والزراعية والبيئية.",
       "date": "2025-11-28",
       "category": "مؤتمرات وتخطيط",
-      "image": "/media/projects/association-activities/activity-19.jpg"
+      "image": "/media/site/news__association-activities-activity-19.jpg"
     },
     {
       "id": "activity-recovery-public-private-2025",
@@ -208,7 +208,7 @@
       "description": "شاركت الجمعية في نوفمبر 2025 في جلسات الحوار التخطيطية حول تعافي غزة وإعادة الإعمار بمشاركة مؤسسات القطاعين العام والخاص، بدعوة من وزارة التخطيط والأمم المتحدة.",
       "date": "2025-11-20",
       "category": "ورش عمل وتخطيط",
-      "image": "/media/news/gaza-recovery-public-private-consultations-2025.jpeg"
+      "image": "/media/site/news__gaza-recovery-public-private-consultations-2025.jpeg"
     },
     {
       "id": "activity-recovery-civil-society-2025",
@@ -217,7 +217,7 @@
       "description": "شاركت الجمعية إلى جانب منظمات المجتمع المدني في نوفمبر 2025 في جلسات النقاش التشاورية حول أولويات الاستجابة والتعافي الزراعي وإعادة الإعمار بدعوة من وزارة التخطيط والأمم المتحدة.",
       "date": "2025-11-15",
       "category": "المجتمع المدني",
-      "image": "/media/projects/association-activities/activity-17.webp"
+      "image": "/media/site/gallery__2025__034.webp"
     },
     {
       "id": "activity-al-ahba-school-2025",
@@ -226,7 +226,7 @@
       "description": "أنشأت الجمعية نقطة تعليمية باسم «مدرسة الأحبة التعاونية» لتوفير التعليم الأساسي لـ 470 طفلاً نازحاً وتمكينهم من إتمام العام الدراسي في مواصي خانيونس – بئر 20، بالشراكة مع مركز شؤون المرأة ومؤسسة أوكسفام.",
       "date": "2025-10-01",
       "category": "مبادرات مجتمعية",
-      "image": "/media/projects/food-assistance/food-01.webp"
+      "image": "/media/site/news__food-assistance-food-01.webp"
     },
     {
       "id": "activity-cooperative-board-elections-2025",
@@ -235,7 +235,7 @@
       "description": "عقدت الجمعية اجتماع الهيئة العمومية في 20 آب 2025 تحت رعاية هيئة العمل التعاوني، وجرى انتخاب لجنة إدارة جديدة مكونة من 7 أعضاء ولجنة رقابة من 3 أعضاء لدورة تمتد حتى 20 آب 2028.",
       "date": "2025-08-20",
       "category": "حوكمة وانتخابات",
-      "image": "/media/news/cooperative-board-elections-2025-assembly.webp"
+      "image": "/media/site/gallery__2022__002.webp"
     },
     {
       "id": "activity-fresh-food-firdaous-2024",
@@ -244,7 +244,7 @@
       "description": "نفذت الجمعية مشروع توفير احتياجات غذائية طازجة للأسر النازحة في جنوب قطاع غزة خلال عام 2024، بتمويل كريم من مؤسسة الفردوس – فرنسا (Firdaous Charity France) وبالشراكة مع مؤسسة التعاون.",
       "date": "2024-04-10",
       "category": "استجابة إغاثية",
-      "image": "/media/projects/fresh-food-assistance/fresh-food-01.webp"
+      "image": "/media/site/gallery__2026__057.webp"
     },
     {
       "id": "activity-rafah-camps-relief-2024",
@@ -253,7 +253,7 @@
       "description": "قدمت الجمعية في عام 2024 مساعدات إنسانية وإغاثية عاجلة للأسر المقيمة في مخيمات النزوح بمدينة رفح، بالتعاون والتنسيق مع المنظمات الإنسانية الدولية.",
       "date": "2024-02-15",
       "category": "استجابة إغاثية",
-      "image": "/media/projects/food-assistance/food-02.webp"
+      "image": "/media/site/projects__food-assistance__food-02.webp"
     },
     {
       "id": "activity-cooperative-strategy-workshop-2024",
@@ -262,7 +262,7 @@
       "description": "شاركت الجمعية في ورشة العمل الوطنية حول «الأولويات الوطنية لتنمية وتطوير القطاع التعاوني في إطار استراتيجية هيئة العمل التعاوني (2024–2029)»، للمساهمة في رسم السياسات الداعمة للتعاونيات الزراعية.",
       "date": "2024-01-20",
       "category": "استراتيجية وتطوير",
-      "image": "/media/projects/association-activities/activity-19.jpg"
+      "image": "/media/site/news__association-activities-activity-19.jpg"
     },
     {
       "id": "activity-ilo-training-2023",
@@ -271,7 +271,7 @@
       "description": "شاركت كوادر الجمعية في البرنامج التدريبي المتقدم حول «إدارة الجمعيات التعاونية الزراعية» المنفذ بالتعاون مع منظمة العمل الدولية (ILO)، لتعزيز الحوكمة والإدارة المالية والتشغيلية.",
       "date": "2023-09-12",
       "category": "تدريب وبناء قدرات",
-      "image": "/media/projects/association-activities/activity-18.webp"
+      "image": "/media/site/news__association-activities-activity-18.webp"
     },
     {
       "id": "activity-roots-summer-camp-2023",
@@ -280,7 +280,7 @@
       "description": "نظمت الجمعية المخيم الصيفي للطلائع (جذور) تحت رعاية المجلس الأعلى للشباب والرياضة في فلسطين بشعار «أقمار مش أرقام» عام 2023، لتعزيز الدعم النفسي والاجتماعي وبناء قدرات اليافعين.",
       "date": "2023-07-25",
       "category": "أنشطة مجتمعية وشبابية",
-      "image": "/media/news/roots-summer-camp-2023.webp"
+      "image": "/media/site/news__roots-summer-camp-2023.webp"
     },
     {
       "id": "activity-thyme-value-chain-2023",
@@ -289,7 +289,7 @@
       "description": "أطلقت الجمعية أنشطة مشروع زراعة وإنتاج زعتر المائدة عبر سلاسل القيمة، وتطوير وحدة تجفيف وتعبئة زراعية، مما يوفر مصادر دخل مستدامة للمزارعين والمزارعات.",
       "date": "2023-06-15",
       "category": "سلاسل القيمة",
-      "image": "/media/news/thyme-value-chain-2023.webp"
+      "image": "/media/site/gallery__2023__029.webp"
     },
     {
       "id": "activity-social-security-law-2023",
@@ -298,7 +298,7 @@
       "description": "شاركت الجمعية في جلسات الحوار المجتمعي حول مسودة مشروع قانون الضمان الاجتماعي الفلسطيني لضمان شمول المزارعين والعاملين في التعاونيات بمظلة الحماية الاجتماعية.",
       "date": "2023-05-10",
       "category": "سياسات ومناصرة",
-      "image": "/media/news/social-security-zeina-meeting-2023.jpeg"
+      "image": "/media/site/news__social-security-zeina-meeting-2023.jpeg"
     },
     {
       "id": "activity-zeina-cooperation-2023",
@@ -307,7 +307,7 @@
       "description": "عقدت الجمعية لقاءات عمل مشتركة مع جمعية زينة التعاونية لتعزيز التنسيق وتطوير مبادرات اقتصادية واجتماعية مشتركة تجسيداً لمبدأ التعاون بين التعاونيات.",
       "date": "2023-03-15",
       "category": "العمل التعاوني",
-      "image": "/media/news/social-security-zeina-meeting-2023.jpeg"
+      "image": "/media/site/news__social-security-zeina-meeting-2023.jpeg"
     },
     {
       "id": "activity-al-baraka-insurance-2023",
@@ -316,10 +316,10 @@
       "description": "ناقشت الجمعية مع شركة البركة للتأمين سبل توفير برامج تأمين زراعي للمزارعين في قطاع الزراعات المحمية، للمساهمة في الحد من المخاطر ودعم صمود المنتجين الزراعيين.",
       "date": "2023-02-10",
       "category": "حماية وتأمين زراعي",
-      "image": "/media/news/al-baraka-insurance-2023-01.webp",
+      "image": "/media/site/news__al-baraka-insurance-2023-01.webp",
       "images": [
-        "/media/news/al-baraka-insurance-2023-01.webp",
-        "/media/news/al-baraka-insurance-2023-02.jpeg"
+        "/media/site/news__al-baraka-insurance-2023-01.webp",
+        "/media/site/news__al-baraka-insurance-2023-02.jpeg"
       ]
     },
     {
@@ -329,7 +329,7 @@
       "description": "نفذت الجمعية مكون «المال مقابل العمل» ضمن مشروع الاستجابة متعددة القطاعات لاحتياجات الأسر المتضررة في قطاع غزة، بتمويل من Sida وتنفيذ مجموعة غزة للثقافة عبر الإغاثة الإسلامية فلسطين.",
       "date": "2022-10-05",
       "category": "سبل العيش والتشغيل",
-      "image": "/media/projects/association-activities/activity-06.jpg"
+      "image": "/media/site/news__association-activities-activity-06.jpg"
     }
   ],
   "stories": [],
@@ -341,7 +341,7 @@
       "title": "مشروع توزيع قسائم شرائية رمضان المبارك 2022",
       "description": "استفادت منه 630 أسرة في شمال غزة، بتمويل من مؤسسة أنيرا (ANERA) وبالتعاون مع هيئة المستقبل للتنمية، بميزانية بلغت 45,000 دولار، في عام 2022.",
       "date": "2022-03-01",
-      "image": "/media/projects/agricultural-freezing-unit/freezing-unit-equipment.jpg",
+      "image": "/media/site/projects__agricultural-freezing-unit__food-processing-equipment.jpg",
       "gallery": "",
       "url": "",
       "sdgs": [
@@ -363,7 +363,7 @@
       "title": "مشروع توزيع لحوم الأضاحي (2022-Qurbani)",
       "description": "استفادت منه 700 أسرة في شمال غزة، بتمويل ودعم من مؤسسة أنيرا (ANERA)، بميزانية بلغت 21,000 دولار، في عام 2022.",
       "date": "2022-06-01",
-      "image": "/media/projects/qurbani-2022/qurbani-2022-01.webp",
+      "image": "/media/site/projects__qurbani-2022__qurbani-2022-01.webp",
       "gallery": "",
       "url": "",
       "sdgs": [
@@ -444,7 +444,7 @@
       "title": "مشروع توزيع قسائم شرائية لشهر رمضان المبارك 2023",
       "description": "استفادت منه 444 أسرة في شمال غزة لتأمين الغذاء الأساسي، بتمويل من مؤسسة أنيرا (ANERA)، بميزانية 44,400 دولار، في عام 2023.",
       "date": "2023-03-01",
-      "image": "/media/projects/ramadan-vouchers-2023/ramadan-vouchers.jpg",
+      "image": "/media/site/projects__ramadan-vouchers-2023__ramadan-vouchers.jpg",
       "gallery": "",
       "url": "",
       "sdgs": [
@@ -466,7 +466,7 @@
       "title": "مشروع توزيع لحوم الأضاحي (2023-Qurbani)",
       "description": "استفادت منه 350 أسرة في شمال غزة، بتمويل من مؤسسة أنيرا (ANERA) والإغاثة الإسلامية – الولايات المتحدة (Islamic Relief USA)، بميزانية 15,555 دولاراً، في عام 2023.",
       "date": "2023-06-01",
-      "image": "/media/projects/qurbani-2023/qurbani-2023-01.jpg",
+      "image": "/media/site/projects__qurbani-2023__qurbani-2023-01.jpg",
       "gallery": "",
       "url": "",
       "sdgs": [
@@ -488,7 +488,7 @@
       "title": "مشروع وحدة تجفيف زراعي وإنتاج زعتر المائدة",
       "description": "استفاد منه 30 مزارعاً لتطوير التجفيف والتصنيع الزراعي وسلاسل القيمة، بتمويل من مؤسسة أنيرا (ANERA)، بميزانية 27,520 دولاراً، في عام 2023.",
       "date": "2023-05-01",
-      "image": "/media/projects/table-thyme-production/drying-racks.webp",
+      "image": "/media/site/projects__table-thyme-production__drying-racks.webp",
       "gallery": "",
       "url": "",
       "sdgs": [
@@ -520,7 +520,7 @@
       "title": "مشروع الدعم الطارئ لصغار المزارعين ودعم الأمن الغذائي لأسر محتاجة في شمال غزة (زراعة 20 دونم زعتر)",
       "description": "استفاد منه 10 مزارعين لزراعة وتأهيل 20 دونماً من محصول الزعتر، بتنفيذ اتحاد لجان العمل الزراعي (UAWC) وبدعم من مؤسسة التعاون (Taawon)، بميزانية 16,000 دولار، في عام 2023.",
       "date": "2023-08-01",
-      "image": "/media/projects/north-gaza-thyme/thyme-field.webp",
+      "image": "/media/site/projects__north-gaza-thyme__thyme-field.webp",
       "gallery": "",
       "url": "",
       "sdgs": [
@@ -552,7 +552,7 @@
       "title": "مشروع توفير احتياجات غذائية طازجة للأسر النازحة جنوب قطاع غزة 2024",
       "description": "استفادت منه 1,180 أسرة نازحة في جنوب قطاع غزة لتأمين الخضار والمواد الغذائية الطازجة، بدعم وتمويل مؤسسة التعاون (Taawon)، بميزانية 55,550 دولاراً، في عام 2024.",
       "date": "2024-02-20",
-      "image": "/media/projects/fresh-food-assistance/fresh-food-01.webp",
+      "image": "/media/site/gallery__2026__057.webp",
       "gallery": "",
       "url": "",
       "sdgs": [
@@ -584,7 +584,7 @@
       "title": "مشروع مدرسة الأحبة التعاونية لتعليم الأطفال النازحين في مواصي خانيونس",
       "description": "استفاد منه 470 طفلاً لتوفير التعليم الأساسي والدعم النفسي في مواصي خانيونس، بالشراكة والتمويل من مركز شؤون المرأة ومؤسسة أوكسفام، بميزانية 30,000 دولار، في عام 2025.",
       "date": "2025-10-01",
-      "image": "/media/projects/al-ahba-cooperative-school/al-ahba-school-01.webp",
+      "image": "/media/site/gallery__2026__058.webp",
       "gallery": "",
       "url": "",
       "sdgs": [
@@ -611,8 +611,8 @@
       "title": "مشروع إغاثة الأسر النازحة والمتضررة في غزة",
       "description": "استفادت منه 6,622 أسرة في محافظتي غزة وشمال غزة لتأمين المساعدات الغذائية والإغاثية، بتمويل الصندوق العربي للإنماء الاقتصادي والاجتماعي – الكويت، معونة رقم (22/EE-03)، بميزانية 289,693 دولاراً، في عام 2026.",
       "date": "2026-01-01",
-      "image": "/media/projects/arab-fund-relief/relief-distribution-main.webp",
-      "gallery": "/media/projects/arab-fund-relief/relief-distribution-wide.webp\n/media/projects/arab-fund-relief/relief-food-packs.webp\n/media/projects/arab-fund-relief/relief-family-meal.webp",
+      "image": "/media/site/projects__arab-fund-relief__relief-distribution-main.webp",
+      "gallery": "/media/site/gallery__2026__056.webp\n/media/site/gallery__2026__054.webp\n/media/site/projects__arab-fund-relief__relief-family-meal.webp",
       "url": "",
       "sdgs": [
         {
@@ -643,98 +643,98 @@
       "id": "anera",
       "name": "مؤسسة أنيرا (ANERA)",
       "nameEn": "ANERA",
-      "logo": "/media/partners/anera.jpg",
+      "logo": "/media/site/partners__anera.jpg",
       "url": "https://anera.org/"
     },
     {
       "id": "taawon",
       "name": "مؤسسة التعاون (Taawon)",
       "nameEn": "Taawon (Welfare Association)",
-      "logo": "/media/partners/taawon.png?v=taawon-official-20261207",
+      "logo": "/media/site/partners__taawon.png?v=taawon-official-20261207",
       "url": "https://www.taawon.org/"
     },
     {
       "id": "oxfam",
       "name": "منظمة أوكسفام (Oxfam)",
       "nameEn": "Oxfam",
-      "logo": "/media/partners/oxfam.png",
+      "logo": "/media/site/partners__oxfam.png",
       "url": "https://www.oxfam.org/"
     },
     {
       "id": "islamic-relief",
       "name": "الإغاثة الإسلامية (Islamic Relief)",
       "nameEn": "Islamic Relief",
-      "logo": "/media/partners/islamic-relief.png",
+      "logo": "/media/site/partners__islamic-relief.png",
       "url": "https://islamic-relief.org/"
     },
     {
       "id": "giz",
       "name": "الوكالة الألمانية للتعاون الدولي (GIZ)",
       "nameEn": "GIZ",
-      "logo": "/media/partners/giz-official.svg",
+      "logo": "/media/site/partners__giz-official.svg",
       "url": "https://www.giz.de/"
     },
     {
       "id": "sida",
       "name": "الوكالة السويدية للتعاون الإنمائي الدولي (Sida)",
       "nameEn": "Swedish International Development Cooperation Agency (Sida)",
-      "logo": "/media/partners/sida.png",
+      "logo": "/media/site/partners__sida.png",
       "url": "https://www.sida.se/"
     },
     {
       "id": "aecid",
       "name": "الوكالة الإسبانية للتعاون الإنمائي الدولي (AECID)",
       "nameEn": "Spanish Agency for International Development Cooperation (AECID)",
-      "logo": "/media/partners/aecid.png",
+      "logo": "/media/site/partners__aecid.png",
       "url": "https://www.aecid.es/"
     },
     {
       "id": "european-union",
       "name": "الاتحاد الأوروبي",
       "nameEn": "European Union",
-      "logo": "/media/partners/european-union.png",
+      "logo": "/media/site/partners__european-union.png",
       "url": "https://european-union.europa.eu/"
     },
     {
       "id": "arab-fund",
       "name": "الصندوق العربي للإنماء الاقتصادي والاجتماعي – الكويت",
       "nameEn": "Arab Fund for Economic and Social Development – Kuwait",
-      "logo": "/media/partners/arab-fund.png",
+      "logo": "/media/site/partners__arab-fund.png",
       "url": "https://arabsfund.org/"
     },
     {
       "id": "future-development-commission",
       "name": "هيئة المستقبل للتنمية",
       "nameEn": "Future Development Commission",
-      "logo": "/media/partners/future-development-commission.png",
+      "logo": "/media/site/partners__future-development-commission.png",
       "url": "https://fdc.ps/"
     },
     {
       "id": "gaza-culture-development-group",
       "name": "مجموعة غزة للثقافة والتنمية",
       "nameEn": "Gaza Culture and Development Group",
-      "logo": "/media/partners/gaza-culture-development-group.jpg",
+      "logo": "/media/site/partners__gaza-culture-development-group.jpg",
       "url": "https://www.gcdgroup.org/"
     },
     {
       "id": "womens-affairs-center",
       "name": "مركز شؤون المرأة",
       "nameEn": "Women’s Affairs Center",
-      "logo": "/media/partners/womens-affairs-center.png",
+      "logo": "/media/site/partners__womens-affairs-center.png",
       "url": "https://wac.ps/"
     },
     {
       "id": "esdc",
       "name": "المركز الفلسطيني للتنمية الاقتصادية والاجتماعية",
       "nameEn": "Economic & Social Development Center of Palestine",
-      "logo": "/media/partners/esdc.jpg",
+      "logo": "/media/site/partners__esdc.jpg",
       "url": ""
     },
     {
       "id": "rural-womens-development-society",
       "name": "جمعية تنمية المرأة الريفية",
       "nameEn": "Rural Women’s Development Society",
-      "logo": "/media/partners/rural-womens-development-society.png",
+      "logo": "/media/site/partners__rural-womens-development-society.png",
       "url": ""
     }
   ],
@@ -744,21 +744,21 @@
       "title": "اجتماع الهيئة العامة للجمعية",
       "headline": "ندعم مزارعي غزة لاستعادة الأمن الغذائي وسبل العيش",
       "description": "مشاركة الأعضاء أساس بناء جمعية قوية وتنمية مستدامة.",
-      "image": "/media/hero/cooperative-meeting.webp"
+      "image": "/media/site/hero__cooperative-meeting.webp"
     },
     {
       "id": "home-farmers-greenhouse",
       "title": "مزارعون يعملون في بيت زراعي",
       "headline": "نساند المزارعين في الميدان",
       "description": "نعمل مع المزارعين على تطوير الإنتاج الزراعي وتعزيز سبل العيش.",
-      "image": "/media/hero/farmers-greenhouse.webp"
+      "image": "/media/site/hero__farmers-greenhouse.webp"
     },
     {
       "id": "home-sustainable-crops",
       "title": "محاصيل زراعية في حقل مستدام",
       "headline": "زراعة مستدامة لمستقبل أخضر",
       "description": "نطوّر حلولًا زراعية تحافظ على الموارد وتعزز الأمن الغذائي في غزة.",
-      "image": "/media/hero/sustainable-crops.webp"
+      "image": "/media/site/hero__sustainable-crops.webp"
     }
   ],
   "institutionFacts": [
@@ -833,25 +833,25 @@
       "id": "jehad",
       "name": "جهاد محمد حسن الكفارنة",
       "role": "رئيس لجنة الإدارة",
-      "image": "/media/board/jehad.webp"
+      "image": "/media/site/board__jehad.webp"
     },
     {
       "id": "issa",
       "name": "م. عيسى وليد عيسى خليفة",
       "role": "نائب رئيس لجنة الإدارة",
-      "image": "/media/board/issa.webp"
+      "image": "/media/site/board__issa.webp"
     },
     {
       "id": "abdul-qader",
       "name": "عبد القادر عطية عبد القادر الكيلاني",
       "role": "أمين الصندوق",
-      "image": "/media/board/abdul-qader.webp"
+      "image": "/media/site/board__abdul-qader.webp"
     },
     {
       "id": "kamla",
       "name": "كاملة أحمد محمد أبو بنات",
       "role": "أمينة السر",
-      "image": "/media/board/kamla.webp"
+      "image": "/media/site/board__kamla.webp"
     },
     {
       "id": "nasser",
@@ -867,7 +867,7 @@
       "id": "mohammad-al-shafie",
       "name": "محمد أحمد فؤاد الشافعي",
       "role": "عضو مجلس الإدارة",
-      "image": "/media/board/mohammad-al-shafie.webp"
+      "image": "/media/site/board__mohammad-al-shafie.webp"
     }
   ],
   "oversightCommittee": [

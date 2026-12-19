@@ -1,6 +1,7 @@
 'use client';
 
 import { useEffect, useMemo, useState } from 'react';
+import { normalizeImagePaths } from '../../src/lib/site-content';
 import styles from './admin.module.css';
 
 const BUCKET = 'site-media';
@@ -193,7 +194,7 @@ export default function AdminPanel({ initialPayload, initialConfig }) {
     }).then(async response => {
       if (!response.ok) throw new Error('تعذر الاتصال بمخزن المحتوى. تأكد من إعداد جدول Supabase.');
       const remote = getTablePayload(await response.json());
-      if (remote) setPayload(remote);
+      if (remote) setPayload(normalizeImagePaths(remote));
     }).catch(error => {
       setNotice({ type: 'error', text: error.message || 'تعذر قراءة المحتوى المحفوظ.' });
     }).finally(() => setLoading(false));
@@ -365,6 +366,7 @@ export default function AdminPanel({ initialPayload, initialConfig }) {
 
   async function savePayload(nextPayload) {
     const accessToken = await validAccessToken();
+    const normalizedPayload = normalizeImagePaths(nextPayload);
     const response = await fetch(`${normalizeBaseUrl(config.supabaseUrl)}/rest/v1/site_content?on_conflict=id`, {
       method: 'POST',
       headers: {
@@ -373,13 +375,13 @@ export default function AdminPanel({ initialPayload, initialConfig }) {
         'Content-Type': 'application/json',
         Prefer: 'resolution=merge-duplicates,return=minimal',
       },
-      body: JSON.stringify({ id: 1, payload: nextPayload }),
+      body: JSON.stringify({ id: 1, payload: normalizedPayload }),
     });
     if (!response.ok) {
       const error = await response.json().catch(() => ({}));
       throw new Error(error.message || 'تعذر حفظ المحتوى. راجع سياسات صلاحيات Supabase.');
     }
-    setPayload(nextPayload);
+    setPayload(normalizedPayload);
     setNotice({ type: 'success', text: 'تم حفظ التغييرات، وستظهر للزوار عند فتح الموقع أو تحديث الصفحة.' });
   }
 
@@ -527,7 +529,7 @@ export default function AdminPanel({ initialPayload, initialConfig }) {
     <section className={styles.shell}>
       <header className={styles.topline}>
         <a href="/ar/" className={styles.brand}>
-          <img src="/media/caade-logo.png" alt="" />
+          <img src="/media/site/caade-logo.png" alt="" />
           <span>إدارة محتوى الموقع<small>الجمعية التعاونية للتنمية الزراعية والبيئة</small></span>
         </a>
         {token
@@ -636,7 +638,7 @@ function ImageField({ name, fileName, label, value }) {
   }
 
   return <span className={styles.photoField}>
-    <input name={name} type="text" defaultValue={value || ''} placeholder="/media/... أو https://..." onChange={event => setPreview(event.target.value)} />
+    <input name={name} type="text" defaultValue={value || ''} placeholder="/media/site/... أو https://..." onChange={event => setPreview(event.target.value)} />
     {preview && <img className={styles.photoPreview} src={preview} alt={`معاينة ${label}`} />}
     <input name={fileName} type="file" accept="image/jpeg,image/png,image/webp,image/svg+xml" onChange={pickFile} />
     <small className={styles.photoHint}>اختر صورة جديدة (حتى 8 ميغابايت)، أو أدخل رابط صورة موجودة.</small>
