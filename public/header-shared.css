@@ -402,43 +402,109 @@ html body #siteHeader.is-compact .menu-toggle span {
 html body #siteHeader .header-utility-location {
   display: flex !important;
   min-width: 0 !important;
-  flex: 1 1 auto !important;
-  flex-wrap: wrap !important;
+  max-width: 100% !important;
+  flex: 0 1 auto !important;
   align-items: center !important;
   justify-content: center !important;
-  gap: 4px 12px !important;
   margin: 0 !important;
   padding: 0 !important;
   border: 0 !important;
   background: transparent !important;
   box-shadow: none !important;
+}
+html body #siteHeader .header-utility-location-pill {
+  display: flex !important;
+  min-width: 0 !important;
+  max-width: 100% !important;
+  flex: 0 1 auto !important;
+  align-items: center !important;
+  justify-content: center !important;
+  gap: 8px !important;
+  padding: 3px 5px 3px 9px !important;
+  padding-inline: 9px 5px !important;
+  border: 1px solid rgba(255, 255, 255, .16) !important;
+  border-radius: 999px !important;
+  background: rgba(255, 255, 255, .07) !important;
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, .06) !important;
   color: #f3f5ef !important;
   text-align: center !important;
 }
-html body #siteHeader .header-utility-location h3,
-html body #siteHeader .header-utility-location p {
+html body #siteHeader .header-utility-location-icon {
+  display: grid !important;
+  width: 24px !important;
+  height: 24px !important;
+  flex: 0 0 24px !important;
+  place-items: center !important;
+  border-radius: 50% !important;
+  background: rgba(255, 223, 132, .15) !important;
+  color: #ffdf84 !important;
+}
+html body #siteHeader .header-utility-location-icon svg {
+  display: block !important;
+  width: 15px !important;
+  height: 15px !important;
+  fill: none !important;
+  stroke: currentColor !important;
+  stroke-width: 1.7 !important;
+  stroke-linecap: round !important;
+  stroke-linejoin: round !important;
+}
+html body #siteHeader .header-utility-location-copy {
+  display: flex !important;
+  min-width: 0 !important;
+  align-items: center !important;
+  gap: 8px !important;
+}
+html body #siteHeader .header-utility-location-copy h3,
+html body #siteHeader .header-utility-location-copy p {
   margin: 0 !important;
-  color: #f3f5ef !important;
+  color: #f1f5ee !important;
   font-size: 10px !important;
   font-weight: 500 !important;
   line-height: 1.35 !important;
   white-space: nowrap !important;
 }
-html body #siteHeader .header-utility-location h3 {
+html body #siteHeader .header-utility-location-copy h3 {
   color: #ffdf84 !important;
   font-weight: 700 !important;
 }
-html body #siteHeader .header-utility-location a {
-  color: #ffdf84 !important;
-  font-size: 10px !important;
+html body #siteHeader .header-utility-location-copy p {
+  padding-inline-start: 8px !important;
+  border-inline-start: 1px solid rgba(255, 255, 255, .2) !important;
+  color: rgba(243, 245, 239, .88) !important;
+}
+html body #siteHeader .header-utility-map-link {
+  display: inline-flex !important;
+  min-height: 24px !important;
+  flex: 0 0 auto !important;
+  align-items: center !important;
+  justify-content: center !important;
+  gap: 5px !important;
+  padding: 3px 9px !important;
+  border: 0 !important;
+  border-radius: 999px !important;
+  background: #ffdf84 !important;
+  color: #244532 !important;
   font-weight: 700 !important;
+  font-size: 9px !important;
   line-height: 1.35 !important;
-  text-decoration: underline !important;
-  text-underline-offset: 2px;
   white-space: nowrap !important;
+  text-decoration: none !important;
+  transition: background-color .18s ease, transform .18s ease !important;
 }
-html body #siteHeader .header-utility-location a:hover {
-  color: #fff !important;
+html body #siteHeader .header-utility-map-link span {
+  display: grid !important;
+  width: 15px !important;
+  height: 15px !important;
+  place-items: center !important;
+  border-radius: 50% !important;
+  background: rgba(36, 69, 50, .12) !important;
+  font-size: 10px !important;
+  line-height: 1 !important;
+}
+html body #siteHeader .header-utility-map-link:hover {
+  transform: translateY(-1px) !important;
+  background: #ffe8aa !important;
 }
 @media (max-width: 700px) {
   html body.detail-body { padding-top: 124px !important; }
@@ -453,19 +519,23 @@ html body #siteHeader .header-utility-location a:hover {
     width: 100% !important;
     flex-basis: 100% !important;
     order: 3 !important;
-    gap: 3px 9px !important;
+    margin-inline: auto !important;
   }
-  html body #siteHeader .header-utility-location h3,
-  html body #siteHeader .header-utility-location p,
-  html body #siteHeader .header-utility-location a {
+  html body #siteHeader .header-utility-location-pill { margin-inline: auto !important; }
+  html body #siteHeader .header-utility-location-copy h3,
+  html body #siteHeader .header-utility-location-copy p {
     font-size: 9px !important;
   }
 }
 @media (max-width: 360px) {
-  html body #siteHeader .header-utility-location { gap: 3px 5px !important; }
-  html body #siteHeader .header-utility-location h3,
-  html body #siteHeader .header-utility-location p,
-  html body #siteHeader .header-utility-location a { font-size: 8px !important; }
+  html body #siteHeader .header-utility-location {
+    gap: 0 !important;
+  }
+  html body #siteHeader .header-utility-location-pill { gap: 5px !important; padding-inline: 6px !important; }
+  html body #siteHeader .header-utility-location-copy { gap: 5px !important; }
+  html body #siteHeader .header-utility-location-copy h3,
+  html body #siteHeader .header-utility-location-copy p,
+  html body #siteHeader .header-utility-map-link { font-size: 8px !important; }
 }
 
 @media (max-width: 360px) {

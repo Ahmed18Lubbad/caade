@@ -73,7 +73,7 @@ export default function RootLayout({ children }) {
         <link rel="preload" href="/fonts/Cairo-Variable.ttf" as="font" type="font/ttf" crossOrigin="anonymous" />
         <link rel="stylesheet" href="/site.css?v=program-card-spacing-v3-20261220" />
         <link rel="stylesheet" href="/board.css?v=board-carousel-restored-20261220" />
-        <link rel="stylesheet" href="/header-shared.css?v=utility-location-hours-20261220" />
+        <link rel="stylesheet" href="/header-shared.css?v=utility-location-pill-v2-20261220" />
         <link rel="stylesheet" href="/palette.css?v=support-text-contrast-v2-20261220" />
         <link rel="stylesheet" href="/subpage.css?v=board-subpage-centered-20261220" />
         <link rel="stylesheet" href="/accessibility.css?v=support-gallery-fill-v1-20261220" />

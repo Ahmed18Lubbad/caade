@@ -300,11 +300,22 @@ function SiteHeader({ language, data, pageKind, section, collection, detailId, m
             <Link href={home + '#contact'} data-nav='contact'>{t('contact')}</Link>
           </nav>
           {(officeHours || mapUrl) && <div className='header-utility-location' id='locationCard'>
-            <h3>{t('officeHours')}</h3>
-            {officeHours && <p id='officeHoursText'>{officeHours}</p>}
-            {mapUrl && <a id='mapLink' href={mapUrl} target='_blank' rel='noopener noreferrer'>
-              {t('openMap')} <span aria-hidden='true'>↗</span>
-            </a>}
+            <div className='header-utility-location-pill'>
+              <span className='header-utility-location-icon' aria-hidden='true'>
+                <svg viewBox='0 0 24 24' focusable='false'>
+                  <path d='M19 10.1c0 5.1-7 10.3-7 10.3S5 15.2 5 10.1a7 7 0 1 1 14 0Z' />
+                  <circle cx='12' cy='10' r='2.2' />
+                </svg>
+              </span>
+              <div className='header-utility-location-copy'>
+                <h3>{t('officeHours')}</h3>
+                {officeHours && <p id='officeHoursText'>{officeHours}</p>}
+              </div>
+              {mapUrl && <a className='header-utility-map-link' id='mapLink' href={mapUrl}
+                target='_blank' rel='noopener noreferrer'>
+                {t('openMap')} <span aria-hidden='true'>↗</span>
+              </a>}
+            </div>
           </div>}
           <div className='header-utility-actions'>
             <Link className='language-toggle' id='languageToggle' href={languageHref}
