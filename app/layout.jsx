@@ -76,7 +76,7 @@ export default function RootLayout({ children }) {
         <link rel="stylesheet" href="/header-shared.css?v=mobile-caade-brand-20261216" />
         <link rel="stylesheet" href="/palette.css?v=support-text-contrast-v2-20261220" />
         <link rel="stylesheet" href="/subpage.css?v=taawon-compact-footer-height-20261217" />
-        <link rel="stylesheet" href="/accessibility.css?v=project-images-cover-20261217" />
+        <link rel="stylesheet" href="/accessibility.css?v=support-gallery-fill-v1-20261220" />
       </head>
       <body>
         {children}

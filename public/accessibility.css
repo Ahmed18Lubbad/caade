@@ -157,23 +157,26 @@ html[lang="ar"] body main p:not(.eyebrow) {
 }
 
 /* Keep news images in one frame ratio and fill it without letterboxing. */
-#news .news-card-art,
-#support .support-gallery-item {
+#news .news-card-art {
   aspect-ratio: 16 / 9 !important;
 }
 
 #news .news-card-art img,
 #support .support-gallery-item img,
 #galleryGrid .gallery-tile img {
-  object-fit: contain !important;
   object-position: center !important;
   transform: none !important;
   transition: none !important;
 }
 
-#news .news-card-art img {
+#news .news-card-art img,
+#support .support-gallery-item img {
   object-fit: cover !important;
   object-position: center !important;
+}
+
+#galleryGrid .gallery-tile img {
+  object-fit: contain !important;
 }
 
 #projects .project-featured-card .project-card-art {
