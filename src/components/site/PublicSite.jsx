@@ -529,6 +529,8 @@ function SupportCards({ language }) {
 
 function HomePage({ language, data, staticIds, onOpenImage }) {
   const t = key => textFor(language, key);
+  const boardGridRef = useRef(null);
+  const boardControlsRef = useRef(null);
   const [expandedStoryCards, setExpandedStoryCards] = useState({});
   const profile = data.profile || {};
   const heroImages = (data.heroImages || []).filter(item => safeImage(item.image));
@@ -548,6 +550,70 @@ function HomePage({ language, data, staticIds, onOpenImage }) {
     [t('values'), getText(profile, 'values', language)],
     [t('vision'), getText(profile, 'vision', language)],
   ];
+
+  useEffect(() => {
+    if ((data.board || []).length < 2) return undefined;
+    const sectionElement = document.getElementById('board');
+    const grid = boardGridRef.current;
+    const controls = boardControlsRef.current;
+    if (!sectionElement || !grid || !controls) return undefined;
+
+    const cards = Array.from(grid.querySelectorAll(':scope > .board-profile-card'));
+    if (cards.length < 2) return undefined;
+
+    const closestIndex = () => {
+      const rtl = window.getComputedStyle(grid).direction === 'rtl';
+      const bounds = grid.getBoundingClientRect();
+      const start = rtl ? bounds.right : bounds.left;
+      return cards.reduce((closest, card, index) => {
+        const cardBounds = card.getBoundingClientRect();
+        const edge = rtl ? cardBounds.right : cardBounds.left;
+        const distance = Math.abs(edge - start);
+        return distance < closest.distance ? { index, distance } : closest;
+      }, { index: 0, distance: Number.POSITIVE_INFINITY }).index;
+    };
+    const goTo = index => {
+      const target = cards[(index + cards.length) % cards.length];
+      target?.scrollIntoView({
+        behavior: window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth',
+        block: 'nearest',
+        inline: 'start',
+      });
+    };
+    const onKeyDown = event => {
+      const rtl = window.getComputedStyle(grid).direction === 'rtl';
+      const forwardKey = rtl ? 'ArrowLeft' : 'ArrowRight';
+      const backwardKey = rtl ? 'ArrowRight' : 'ArrowLeft';
+      if (event.key === forwardKey) { goTo(closestIndex() + 1); event.preventDefault(); }
+      else if (event.key === backwardKey) { goTo(closestIndex() - 1); event.preventDefault(); }
+    };
+    const onPrevious = () => goTo(closestIndex() - 1);
+    const onNext = () => goTo(closestIndex() + 1);
+    const previous = controls.querySelector('[data-board-step="-1"]');
+    const next = controls.querySelector('[data-board-step="1"]');
+    grid.addEventListener('keydown', onKeyDown);
+    previous?.addEventListener('click', onPrevious);
+    next?.addEventListener('click', onNext);
+
+    const timer = window.matchMedia('(prefers-reduced-motion: reduce)').matches
+      ? null
+      : window.setInterval(() => {
+        const bounds = sectionElement.getBoundingClientRect();
+        const sectionIsVisible = bounds.bottom > 0 && bounds.top < window.innerHeight;
+        const userIsInteracting = grid.matches(':hover') || controls.matches(':hover')
+          || grid.contains(document.activeElement) || controls.contains(document.activeElement);
+        if (document.hidden || !sectionIsVisible || userIsInteracting) return;
+        goTo(closestIndex() + 1);
+      }, 3000);
+
+    return () => {
+      if (timer !== null) window.clearInterval(timer);
+      grid.removeEventListener('keydown', onKeyDown);
+      previous?.removeEventListener('click', onPrevious);
+      next?.removeEventListener('click', onNext);
+    };
+  }, [data.board, language]);
+
   return (
     <>
       <main id='main'>
@@ -664,9 +730,22 @@ function HomePage({ language, data, staticIds, onOpenImage }) {
         {!!(data.board || []).length && <section className='board-showcase-section section-pad' id='board' aria-labelledby='boardTitle'>
           <div className='container board-showcase-inner'>
             <div className='board-showcase-heading'><div><h2 id='boardTitle'>{t('board')}</h2><p id='boardSummary'>{language === 'en' ? 'Guiding cooperative action and advancing sustainable agricultural and environmental development.' : 'قيادة تعزز العمل التعاوني والتنمية الزراعية والبيئية المستدامة.'}</p></div></div>
-            <div className='board-profile-grid' id='boardGrid' aria-label={t('board')}>
+            <div className='board-profile-grid' id='boardGrid' ref={boardGridRef} role='region'
+              aria-roledescription={language === 'en' ? 'carousel' : 'شريط متحرك'}
+              aria-label={t('board')} tabIndex={data.board.length > 1 ? 0 : -1}>
               {data.board.map(member => <BoardCard member={member} language={language} key={member.id} />)}
             </div>
+            {data.board.length > 1 && <div className='board-carousel-controls' ref={boardControlsRef}
+              role='group' aria-label={language === 'en' ? 'Board carousel controls' : 'أزرار تحريك صور مجلس الإدارة'}>
+              <button className='board-carousel-btn' type='button' data-board-step='-1'
+                aria-label={language === 'en' ? 'Previous board member' : 'العضو السابق'}>
+                {language === 'en' ? '←' : '→'}
+              </button>
+              <button className='board-carousel-btn' type='button' data-board-step='1'
+                aria-label={language === 'en' ? 'Next board member' : 'العضو التالي'}>
+                {language === 'en' ? '→' : '←'}
+              </button>
+            </div>}
             <Link className='section-page-link' id='boardMore' href={'/' + language + '/about/#board'}>{language === 'en' ? 'Board and Oversight Committee' : 'مجلس الإدارة ولجنة الرقابة'}</Link>
           </div>
         </section>}
