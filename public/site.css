@@ -176,6 +176,7 @@ html[dir="ltr"] .identity-panel-header h3{letter-spacing:.08em}
 .feature-story .feature-story-grid{
   display:grid;
   grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr);
+  align-items:start;
   column-count:initial;
   column-gap:initial;
   gap:18px;
