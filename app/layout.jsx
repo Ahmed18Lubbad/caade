@@ -71,7 +71,7 @@ export default function RootLayout({ children }) {
         <meta name="theme-color" content="#174b31" />
         <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(organizationSchema) }} />
         <link rel="preload" href="/fonts/Cairo-Variable.ttf" as="font" type="font/ttf" crossOrigin="anonymous" />
-        <link rel="stylesheet" href="/site.css?v=support-gallery-flush-v1-20261220" />
+        <link rel="stylesheet" href="/site.css?v=program-card-spacing-v3-20261220" />
         <link rel="stylesheet" href="/board.css?v=board-home-transparent-20261216" />
         <link rel="stylesheet" href="/header-shared.css?v=mobile-caade-brand-20261216" />
         <link rel="stylesheet" href="/palette.css?v=support-text-contrast-v2-20261220" />
