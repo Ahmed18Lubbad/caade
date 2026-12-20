@@ -273,6 +273,10 @@ function SiteHeader({ language, data, pageKind, section, collection, detailId, m
     || (language === 'en'
       ? 'Cooperative Association for Agricultural Development and Environment – Gaza (CAADE)'
       : 'الجمعية التعاونية للتنمية الزراعية والبيئة – غزة');
+  const address = getText(profile, 'address', language);
+  const officeHours = getText(profile, 'officeHours', language);
+  const mapUrl = safeHref(profile.mapUrl) || (address
+    ? 'https://www.google.com/maps/search/?query=' + encodeURIComponent(address) : '');
   const headClass = pageKind === 'section' ? 'site-header subpage-header'
     : pageKind.indexOf('detail') === 0 ? 'site-header detail-header' : 'site-header';
   const home = '/' + language + '/';
@@ -295,6 +299,13 @@ function SiteHeader({ language, data, pageKind, section, collection, detailId, m
             <Link href={home + '#news'} data-nav='news'>{t('news')}</Link>
             <Link href={home + '#contact'} data-nav='contact'>{t('contact')}</Link>
           </nav>
+          {(officeHours || mapUrl) && <div className='header-utility-location' id='locationCard'>
+            <h3>{t('officeHours')}</h3>
+            {officeHours && <p id='officeHoursText'>{officeHours}</p>}
+            {mapUrl && <a id='mapLink' href={mapUrl} target='_blank' rel='noopener noreferrer'>
+              {t('openMap')} <span aria-hidden='true'>↗</span>
+            </a>}
+          </div>}
           <div className='header-utility-actions'>
             <Link className='language-toggle' id='languageToggle' href={languageHref}
               lang={language === 'ar' ? 'en' : 'ar'} aria-label={language === 'ar' ? 'Switch to English' : 'التبديل إلى العربية'}>
@@ -338,9 +349,6 @@ function SiteFooter({ language, data }) {
   const phone = String(profile.phone || '').trim();
   const email = String(profile.email || '').trim();
   const address = getText(profile, 'address', language);
-  const officeHours = getText(profile, 'officeHours', language);
-  const mapUrl = safeHref(profile.mapUrl) || (address
-    ? 'https://www.google.com/maps/search/?query=' + encodeURIComponent(address) : '');
   const entries = [
     phone ? { key: 'phone', label: t('phone'), value: phone, href: 'tel:' + phone.replace(/[^+\d]/g, ''), icon: 'phone' } : null,
     email ? { key: 'email', label: t('email'), value: email, href: 'mailto:' + email, icon: 'email' } : null,
@@ -386,12 +394,6 @@ function SiteFooter({ language, data }) {
                     </p>
               ))}
             </div>
-            {(officeHours || mapUrl) && <div className='location-card' id='locationCard'>
-              <h3>{t('officeHours')}</h3>
-              {officeHours && <p id='officeHoursText'>{officeHours}</p>}
-              {mapUrl && <a className='btn button button-outline' id='mapLink' href={mapUrl}
-                target='_blank' rel='noopener noreferrer'>{t('openMap')} ↗</a>}
-            </div>}
           </div>
           <span className='footer-copyright'>© {new Date().getFullYear()} <span data-organization-name>
             {getText(profile, 'name', language) || data.name}

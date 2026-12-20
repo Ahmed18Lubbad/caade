@@ -398,6 +398,76 @@ html body #siteHeader.is-compact .menu-toggle span {
   }
 }
 
+/* Keep location and office hours in the top utility strip. */
+html body #siteHeader .header-utility-location {
+  display: flex !important;
+  min-width: 0 !important;
+  flex: 1 1 auto !important;
+  flex-wrap: wrap !important;
+  align-items: center !important;
+  justify-content: center !important;
+  gap: 4px 12px !important;
+  margin: 0 !important;
+  padding: 0 !important;
+  border: 0 !important;
+  background: transparent !important;
+  box-shadow: none !important;
+  color: #f3f5ef !important;
+  text-align: center !important;
+}
+html body #siteHeader .header-utility-location h3,
+html body #siteHeader .header-utility-location p {
+  margin: 0 !important;
+  color: #f3f5ef !important;
+  font-size: 10px !important;
+  font-weight: 500 !important;
+  line-height: 1.35 !important;
+  white-space: nowrap !important;
+}
+html body #siteHeader .header-utility-location h3 {
+  color: #ffdf84 !important;
+  font-weight: 700 !important;
+}
+html body #siteHeader .header-utility-location a {
+  color: #ffdf84 !important;
+  font-size: 10px !important;
+  font-weight: 700 !important;
+  line-height: 1.35 !important;
+  text-decoration: underline !important;
+  text-underline-offset: 2px;
+  white-space: nowrap !important;
+}
+html body #siteHeader .header-utility-location a:hover {
+  color: #fff !important;
+}
+@media (max-width: 700px) {
+  html body.detail-body { padding-top: 124px !important; }
+  html body #siteHeader .header-utility-inner {
+    flex-wrap: wrap !important;
+    row-gap: 4px !important;
+    padding-block: 4px !important;
+  }
+  html body #siteHeader .header-utility-links { order: 1 !important; }
+  html body #siteHeader .header-utility-actions { order: 2 !important; }
+  html body #siteHeader .header-utility-location {
+    width: 100% !important;
+    flex-basis: 100% !important;
+    order: 3 !important;
+    gap: 3px 9px !important;
+  }
+  html body #siteHeader .header-utility-location h3,
+  html body #siteHeader .header-utility-location p,
+  html body #siteHeader .header-utility-location a {
+    font-size: 9px !important;
+  }
+}
+@media (max-width: 360px) {
+  html body #siteHeader .header-utility-location { gap: 3px 5px !important; }
+  html body #siteHeader .header-utility-location h3,
+  html body #siteHeader .header-utility-location p,
+  html body #siteHeader .header-utility-location a { font-size: 8px !important; }
+}
+
 @media (max-width: 360px) {
   html body #siteHeader .brand-mark.has-logo,
   html body #siteHeader .brand-mark.has-logo img {
