@@ -346,3 +346,15 @@ html body #impact .impact-note {
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
 }
+
+/* Support gallery copy sits over the dark image overlay, so keep its text light. */
+html body .support-gallery-copy h3 {
+  color: #fff !important;
+}
+html body .support-gallery-copy p {
+  color: #f7faf5 !important;
+}
+html body .support-gallery-copy-top a,
+html body .support-gallery-copy-top a:hover {
+  color: #ffe28a !important;
+}

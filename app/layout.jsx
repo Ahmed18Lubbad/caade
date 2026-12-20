@@ -74,7 +74,7 @@ export default function RootLayout({ children }) {
         <link rel="stylesheet" href="/site.css?v=program-card-spacing-v3-20261220" />
         <link rel="stylesheet" href="/board.css?v=board-home-transparent-20261216" />
         <link rel="stylesheet" href="/header-shared.css?v=mobile-caade-brand-20261216" />
-        <link rel="stylesheet" href="/palette.css?v=home-about-read-more-fix-20261217" />
+        <link rel="stylesheet" href="/palette.css?v=support-text-contrast-v2-20261220" />
         <link rel="stylesheet" href="/subpage.css?v=taawon-compact-footer-height-20261217" />
         <link rel="stylesheet" href="/accessibility.css?v=project-images-cover-20261217" />
       </head>
