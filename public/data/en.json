@@ -740,25 +740,18 @@
   ],
   "heroImages": [
     {
+      "id": "home-sustainable-crops",
+      "title": "Crops growing in a sustainable field",
+      "headline": "Sustainable farming for a greener future",
+      "description": "We develop agricultural solutions that conserve resources and strengthen food security in Gaza.",
+      "image": "/media/site/hero__farmers-greenhouse1.jpg"
+    },
+    {
       "id": "home-cooperative-meeting",
       "title": "Association general assembly meeting",
       "headline": "We support Gaza's farmers to restore food security and livelihoods",
       "description": "Member participation helps build a strong association and sustainable development.",
       "image": "/media/site/hero__cooperative-meeting.webp"
-    },
-    {
-      "id": "home-farmers-greenhouse",
-      "title": "Farmers working in a greenhouse",
-      "headline": "Supporting farmers in the field",
-      "description": "We work with farmers to improve agricultural production and strengthen livelihoods.",
-      "image": "/media/site/hero__farmers-greenhouse.webp"
-    },
-    {
-      "id": "home-sustainable-crops",
-      "title": "Crops growing in a sustainable field",
-      "headline": "Sustainable farming for a greener future",
-      "description": "We develop agricultural solutions that conserve resources and strengthen food security in Gaza.",
-      "image": "/media/site/hero__sustainable-crops.webp"
     }
   ],
   "institutionFacts": [

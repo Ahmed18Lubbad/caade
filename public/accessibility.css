@@ -44,7 +44,7 @@ html[lang="ar"] body main p:not(.eyebrow) {
   }
 }
 
-/* Keep the full-width homepage photos uniform and fully visible. */
+/* Match the homepage hero frame to its two wide source photographs. */
 .hero.has-hero-photos {
   --hero-header-height: 126px;
   overflow: visible;
@@ -68,7 +68,7 @@ html[lang="ar"] body main p:not(.eyebrow) {
   inset: auto !important;
   display: block;
   width: 100%;
-  aspect-ratio: 16 / 9;
+  aspect-ratio: 2.42 / 1;
   overflow: hidden;
 }
 
@@ -95,8 +95,8 @@ html[lang="ar"] body main p:not(.eyebrow) {
   width: 100% !important;
   height: 100% !important;
   max-height: none !important;
-  object-fit: contain !important;
-  object-position: center top !important;
+  object-fit: cover !important;
+  object-position: center !important;
   transform: none !important;
 }
 

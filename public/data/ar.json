@@ -740,25 +740,18 @@
   ],
   "heroImages": [
     {
+      "id": "home-sustainable-crops",
+      "title": "محاصيل زراعية في حقل مستدام",
+      "headline": "زراعة مستدامة لمستقبل أخضر",
+      "description": "نطوّر حلولًا زراعية تحافظ على الموارد وتعزز الأمن الغذائي في غزة.",
+      "image": "/media/site/hero__farmers-greenhouse1.jpg"
+    },
+    {
       "id": "home-cooperative-meeting",
       "title": "اجتماع الهيئة العامة للجمعية",
       "headline": "ندعم مزارعي غزة لاستعادة الأمن الغذائي وسبل العيش",
       "description": "مشاركة الأعضاء أساس بناء جمعية قوية وتنمية مستدامة.",
       "image": "/media/site/hero__cooperative-meeting.webp"
-    },
-    {
-      "id": "home-farmers-greenhouse",
-      "title": "مزارعون يعملون في بيت زراعي",
-      "headline": "نساند المزارعين في الميدان",
-      "description": "نعمل مع المزارعين على تطوير الإنتاج الزراعي وتعزيز سبل العيش.",
-      "image": "/media/site/hero__farmers-greenhouse.webp"
-    },
-    {
-      "id": "home-sustainable-crops",
-      "title": "محاصيل زراعية في حقل مستدام",
-      "headline": "زراعة مستدامة لمستقبل أخضر",
-      "description": "نطوّر حلولًا زراعية تحافظ على الموارد وتعزز الأمن الغذائي في غزة.",
-      "image": "/media/site/hero__sustainable-crops.webp"
     }
   ],
   "institutionFacts": [
