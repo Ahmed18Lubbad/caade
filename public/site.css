@@ -2743,13 +2743,17 @@ main>section:not(.hero):not(.stories-section){background-color:rgba(248,243,233,
     --tree-row-gap:6px;
     --tree-root-height:112px;
     --tree-seed-height:92px;
+    --tree-final-card-extra:0px;
     position:relative;
     isolation:isolate;
     display:block;
     width:100%;
-    height:calc(var(--tree-card-height) + var(--tree-card-height) + var(--tree-card-height) + var(--tree-card-height) + var(--tree-row-gap) + var(--tree-row-gap) + var(--tree-row-gap) + var(--tree-root-height));
+    height:calc(var(--tree-card-height) + var(--tree-card-height) + var(--tree-card-height) + var(--tree-card-height) + var(--tree-row-gap) + var(--tree-row-gap) + var(--tree-row-gap) + var(--tree-root-height) + var(--tree-final-card-extra));
     padding:0;
   }
+  #programGrid .program-track{--tree-final-card-extra:48px}
+  #programGrid #strategic-4{height:calc(var(--tree-card-height) + var(--tree-final-card-extra))}
+  #programGrid #strategic-4 .program-content{padding-block:24px}
   #programGrid .program-track::before{
     content:"";
     position:absolute;
@@ -2790,7 +2794,7 @@ main>section:not(.hero):not(.stories-section){background-color:rgba(248,243,233,
     position:absolute;
     z-index:2;
     top:var(--tree-top);
-    width:min(430px,calc(50% - 64px));
+    width:min(500px,calc(50% - 64px));
     height:var(--tree-card-height);
     min-width:0;
     min-height:0;
@@ -3029,7 +3033,7 @@ main>section:not(.hero):not(.stories-section){background-color:rgba(248,243,233,
   #programGrid .program-track::after{width:clamp(112px,12vw,132px);height:var(--tree-seed-height)}
   #programGrid>.section-page-link{width:104px}
   #programGrid .program-track>.program-card{
-    width:min(430px,calc(50% - 60px));
+    width:min(470px,calc(50% - 60px));
     border-radius:18px
   }
   #programGrid .program-track>.program-card::before{width:50px;height:8px}
@@ -3188,6 +3192,7 @@ main>section:not(.hero):not(.stories-section){background-color:rgba(248,243,233,
     transform:none;
     text-align:start;
   }
+  #programGrid #strategic-4 .program-content{padding-block:8px}
   #programGrid .program-content h3{
     grid-column:1;grid-row:1;align-self:end;margin:0;color:#173d2c;
     font-size:clamp(15px,3.8vw,17px);font-weight:800;line-height:1.35
