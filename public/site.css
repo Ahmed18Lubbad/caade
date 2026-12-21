@@ -4810,3 +4810,15 @@ body.site-nature-active #site-nature-effects {
     margin-bottom:0;
   }
 }
+
+/* Keep programme text aligned with the reading direction on every viewport. */
+html[dir="rtl"] #programGrid .program-content :is(h3,p),
+html[dir="rtl"] .subpage-program-tree .program-content :is(h3,p){
+  direction:rtl;
+  text-align:right;
+}
+html[dir="ltr"] #programGrid .program-content :is(h3,p),
+html[dir="ltr"] .subpage-program-tree .program-content :is(h3,p){
+  direction:ltr;
+  text-align:left;
+}
