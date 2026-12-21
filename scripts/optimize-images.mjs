@@ -26,11 +26,11 @@ function collectImageUrls(value, output) {
     return;
   }
   if (Array.isArray(value)) {
-    value.forEach(item => collectImageUrls(item, output));
+    value.forEach((item) => collectImageUrls(item, output));
     return;
   }
   if (value && typeof value === 'object') {
-    Object.values(value).forEach(item => collectImageUrls(item, output));
+    Object.values(value).forEach((item) => collectImageUrls(item, output));
   }
 }
 
@@ -39,7 +39,10 @@ for (const file of await readdir(path.join(publicRoot, 'data'))) {
   if (!file.endsWith('.json')) continue;
   collectImageUrls(JSON.parse(await readFile(path.join(publicRoot, 'data', file), 'utf8')), urls);
 }
-collectImageUrls(await readFile(path.join(root, 'src', 'components', 'site', 'PublicSite.jsx'), 'utf8'), urls);
+collectImageUrls(
+  await readFile(path.join(root, 'src', 'components', 'site', 'PublicSite.jsx'), 'utf8'),
+  urls,
+);
 
 const manifest = {};
 let originalBytes = 0;
@@ -86,12 +89,18 @@ for (const url of [...urls].sort()) {
 }
 
 if (!dryRun) await writeFile(manifestPath, `${JSON.stringify(manifest, null, 2)}\n`);
-console.log(JSON.stringify({
-  imagesFound: urls.size,
-  imagesOptimized: Object.keys(manifest).length || generatedCount,
-  variants: generatedCount,
-  sourceMB: +(originalBytes / 1024 / 1024).toFixed(2),
-  variantsMB: dryRun ? null : +(generatedBytes / 1024 / 1024).toFixed(2),
-  missing,
-  dryRun,
-}, null, 2));
+console.log(
+  JSON.stringify(
+    {
+      imagesFound: urls.size,
+      imagesOptimized: Object.keys(manifest).length || generatedCount,
+      variants: generatedCount,
+      sourceMB: +(originalBytes / 1024 / 1024).toFixed(2),
+      variantsMB: dryRun ? null : +(generatedBytes / 1024 / 1024).toFixed(2),
+      missing,
+      dryRun,
+    },
+    null,
+    2,
+  ),
+);

@@ -1,7 +1,8 @@
 import { SITE_SOCIAL_IMAGE } from '../src/lib/page-seo';
 
 const siteName = 'الجمعية التعاونية للتنمية الزراعية والبيئة – غزة';
-const siteDescription = 'الجمعية التعاونية للتنمية الزراعية والبيئة في غزة (CAADE): جمعية فلسطينية تدعم المزارعين والأمن الغذائي وسبل العيش والزراعة المستدامة في شمال غزة.';
+const siteDescription =
+  'الجمعية التعاونية للتنمية الزراعية والبيئة في غزة (CAADE): جمعية فلسطينية تدعم المزارعين والأمن الغذائي وسبل العيش والزراعة المستدامة في شمال غزة.';
 const siteKeywords = [
   'الجمعية التعاونية للتنمية الزراعية والبيئة',
   'جمعية تعاونية في غزة',
@@ -57,20 +58,52 @@ export const metadata = {
     siteName,
     title: siteName,
     description: siteDescription,
-    images: [{ url: SITE_SOCIAL_IMAGE, width: 1200, height: 630, alt: 'حقول زراعية مستدامة في غزة – CAADE' }],
+    images: [
+      {
+        url: SITE_SOCIAL_IMAGE,
+        width: 1200,
+        height: 630,
+        alt: 'حقول زراعية مستدامة في غزة – CAADE',
+      },
+    ],
   },
-  twitter: { card: 'summary_large_image', title: siteName, description: siteDescription, images: [SITE_SOCIAL_IMAGE] },
-  icons: { icon: [{ url: '/media/site/caade-logo.png', sizes: 'any' }, { url: '/media/site/caade-logo.png', type: 'image/png' }], apple: '/media/site/caade-logo.png' },
+  twitter: {
+    card: 'summary_large_image',
+    title: siteName,
+    description: siteDescription,
+    images: [SITE_SOCIAL_IMAGE],
+  },
+  icons: {
+    icon: [
+      { url: '/media/site/caade-logo.png', sizes: 'any' },
+      { url: '/media/site/caade-logo.png', type: 'image/png' },
+    ],
+    apple: '/media/site/caade-logo.png',
+  },
 };
 
 export default function RootLayout({ children }) {
   return (
     <html lang="ar" dir="rtl">
       <head>
-        <script dangerouslySetInnerHTML={{ __html: "if (/^\\/en(?:\\/|$)/.test(window.location.pathname)) { document.documentElement.lang = 'en'; document.documentElement.dir = 'ltr'; }" }} />
+        <script
+          dangerouslySetInnerHTML={{
+            __html:
+              "if (/^\\/en(?:\\/|$)/.test(window.location.pathname)) { document.documentElement.lang = 'en'; document.documentElement.dir = 'ltr'; }",
+          }}
+        />
         <meta name="theme-color" content="#174b31" />
-        <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(organizationSchema) }} />
-        <link rel="preload" href="/fonts/Cairo-Variable.ttf" as="font" type="font/ttf" crossOrigin="anonymous" />
+        <script
+          type="application/ld+json"
+          dangerouslySetInnerHTML={{ __html: JSON.stringify(organizationSchema) }}
+        />
+        <link
+          rel="preload"
+          href="/fonts/Cairo-Variable.ttf"
+          as="font"
+          type="font/ttf"
+          crossOrigin="anonymous"
+        />
         <link rel="stylesheet" href="/site.css?v=programme-copy-alignment-v1-20261221" />
         <link rel="stylesheet" href="/board.css?v=board-carousel-restored-20261220" />
         <link rel="stylesheet" href="/header-shared.css?v=utility-location-pill-v2-20261220" />
@@ -78,10 +111,7 @@ export default function RootLayout({ children }) {
         <link rel="stylesheet" href="/subpage.css?v=board-subpage-centered-20261220" />
         <link rel="stylesheet" href="/accessibility.css?v=footer-logo-visible-v3-20261221" />
       </head>
-      <body>
-        {children}
-      </body>
+      <body>{children}</body>
     </html>
   );
 }
-

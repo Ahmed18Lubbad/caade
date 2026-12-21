@@ -5,7 +5,8 @@ export const dynamicParams = false;
 const seo = {
   ar: {
     title: 'الجمعية التعاونية للتنمية الزراعية والبيئة – غزة',
-    description: 'الجمعية التعاونية للتنمية الزراعية والبيئة في غزة (CAADE): جمعية فلسطينية تدعم المزارعين والأمن الغذائي وسبل العيش والزراعة المستدامة في شمال غزة.',
+    description:
+      'الجمعية التعاونية للتنمية الزراعية والبيئة في غزة (CAADE): جمعية فلسطينية تدعم المزارعين والأمن الغذائي وسبل العيش والزراعة المستدامة في شمال غزة.',
     keywords: [
       'الجمعية التعاونية للتنمية الزراعية والبيئة',
       'جمعية تعاونية في غزة',
@@ -20,7 +21,8 @@ const seo = {
   },
   en: {
     title: 'Agricultural and Environmental Development Cooperative Association – Gaza',
-    description: 'The official website of the Agricultural and Environmental Development Cooperative Association in Gaza.',
+    description:
+      'The official website of the Agricultural and Environmental Development Cooperative Association in Gaza.',
     keywords: [
       'Agricultural Cooperative in Gaza',
       'Agricultural and Environmental Development Cooperative Association',
@@ -50,9 +52,24 @@ export async function generateMetadata({ params }) {
       title: content.title,
       description: content.description,
       locale: lang === 'ar' ? 'ar_PS' : 'en_US',
-      images: [{ url: SITE_SOCIAL_IMAGE, width: 1200, height: 630, alt: lang === 'ar' ? 'حقول زراعية مستدامة في غزة – CAADE' : 'Sustainable agriculture in Gaza – CAADE' }],
+      images: [
+        {
+          url: SITE_SOCIAL_IMAGE,
+          width: 1200,
+          height: 630,
+          alt:
+            lang === 'ar'
+              ? 'حقول زراعية مستدامة في غزة – CAADE'
+              : 'Sustainable agriculture in Gaza – CAADE',
+        },
+      ],
     },
-    twitter: { card: 'summary_large_image', title: content.title, description: content.description, images: [SITE_SOCIAL_IMAGE] },
+    twitter: {
+      card: 'summary_large_image',
+      title: content.title,
+      description: content.description,
+      images: [SITE_SOCIAL_IMAGE],
+    },
   };
 }
 

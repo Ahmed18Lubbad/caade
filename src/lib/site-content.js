@@ -22,7 +22,9 @@ export function normalizeImagePaths(value) {
   }
   if (Array.isArray(value)) return value.map(normalizeImagePaths);
   if (value && typeof value === 'object') {
-    return Object.fromEntries(Object.entries(value).map(([key, entry]) => [key, normalizeImagePaths(entry)]));
+    return Object.fromEntries(
+      Object.entries(value).map(([key, entry]) => [key, normalizeImagePaths(entry)]),
+    );
   }
   return value;
 }
@@ -34,14 +36,15 @@ function combineLocalizedValues(arValue, enValue) {
   if (Array.isArray(arValue) || Array.isArray(enValue)) {
     const left = Array.isArray(arValue) ? arValue : [];
     const right = Array.isArray(enValue) ? enValue : [];
-    const rightById = new Map(right
-      .filter(item => item && typeof item === 'object' && item.id)
-      .map(item => [item.id, item]));
+    const rightById = new Map(
+      right
+        .filter((item) => item && typeof item === 'object' && item.id)
+        .map((item) => [item.id, item]),
+    );
     const used = new Set();
     const merged = left.map((item, index) => {
-      const match = item && typeof item === 'object' && item.id
-        ? rightById.get(item.id)
-        : right[index];
+      const match =
+        item && typeof item === 'object' && item.id ? rightById.get(item.id) : right[index];
       if (match && typeof match === 'object' && match.id) used.add(match.id);
       return combineLocalizedValues(item, match);
     });
@@ -62,8 +65,14 @@ function combineLocalizedValues(arValue, enValue) {
     for (const key of new Set([...Object.keys(left), ...Object.keys(right)])) {
       const hasArabic = Object.hasOwn(left, key);
       const hasEnglish = Object.hasOwn(right, key);
-      if (hasArabic && hasEnglish && left[key] && right[key]
-        && typeof left[key] === 'object' && typeof right[key] === 'object') {
+      if (
+        hasArabic &&
+        hasEnglish &&
+        left[key] &&
+        right[key] &&
+        typeof left[key] === 'object' &&
+        typeof right[key] === 'object'
+      ) {
         result[key] = combineLocalizedValues(left[key], right[key]);
       } else if (hasArabic && hasEnglish && left[key] !== right[key]) {
         result[key] = left[key];
@@ -86,11 +95,13 @@ function combineLocalizedValues(arValue, enValue) {
 export function combineSitePayload(payload) {
   const normalizedPayload = normalizeImagePaths(payload);
   const combined = combineLocalizedValues(normalizedPayload?.ar || {}, normalizedPayload?.en || {});
-  const fieldGallery = Array.isArray(normalizedPayload?.fieldGallery) ? normalizedPayload.fieldGallery : [];
+  const fieldGallery = Array.isArray(normalizedPayload?.fieldGallery)
+    ? normalizedPayload.fieldGallery
+    : [];
   combined.gallery = fieldGallery;
   combined.heroImages = [
     ...(Array.isArray(combined.heroImages) ? combined.heroImages : []),
-    ...fieldGallery.filter(item => item?.featured),
+    ...fieldGallery.filter((item) => item?.featured),
   ];
   return combined;
 }
@@ -110,11 +121,21 @@ export function detailHref(language, collection, item, staticIds) {
   const id = String(item?.id || '');
   const route = language + '/detail/' + collection + '/' + encodeURIComponent(id) + '/';
   if (staticIds?.has(collection + ':' + id)) return '/' + route;
-  return '/' + language + '/detail/?collection=' + encodeURIComponent(collection)
-    + '&id=' + encodeURIComponent(id);
+  return (
+    '/' +
+    language +
+    '/detail/?collection=' +
+    encodeURIComponent(collection) +
+    '&id=' +
+    encodeURIComponent(id)
+  );
 }
 
-export function formatDate(value, language, options = { year: 'numeric', month: 'long', day: 'numeric' }) {
+export function formatDate(
+  value,
+  language,
+  options = { year: 'numeric', month: 'long', day: 'numeric' },
+) {
   const date = new Date(String(value || '') + 'T00:00:00');
   if (Number.isNaN(date.getTime())) return value || '';
   return new Intl.DateTimeFormat(language === 'en' ? 'en-US' : 'ar', options).format(date);

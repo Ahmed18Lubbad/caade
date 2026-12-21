@@ -6,8 +6,13 @@ let cachedPayload;
 // Read the editable content files once at build time so every page can embed them.
 export async function readContentPayload() {
   if (!cachedPayload) {
-    const read = async (name) => JSON.parse(await readFile(path.join(process.cwd(), 'public', 'data', name), 'utf8'));
-    cachedPayload = Promise.all([read('ar.json'), read('en.json'), read('field-gallery.json')]).then(([ar, en, fieldGallery]) => ({
+    const read = async (name) =>
+      JSON.parse(await readFile(path.join(process.cwd(), 'public', 'data', name), 'utf8'));
+    cachedPayload = Promise.all([
+      read('ar.json'),
+      read('en.json'),
+      read('field-gallery.json'),
+    ]).then(([ar, en, fieldGallery]) => ({
       ar,
       en,
       fieldGallery,

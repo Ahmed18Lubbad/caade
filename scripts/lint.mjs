@@ -9,16 +9,22 @@ function walk(directory) {
     if (['node_modules', '.next', 'out'].includes(entry.name)) continue;
     const full = path.join(directory, entry.name);
     if (entry.isDirectory()) walk(full);
-    else if (entry.isFile() && ['.js', '.mjs'].includes(path.extname(full))
-      && !full.endsWith('.config.js')) scriptFiles.push(full);
+    else if (
+      entry.isFile() &&
+      ['.js', '.mjs'].includes(path.extname(full)) &&
+      !full.endsWith('.config.js')
+    )
+      scriptFiles.push(full);
   }
 }
 for (const directory of ['public', 'scripts']) {
   const full = path.join(root, directory);
   if (fs.existsSync(full)) walk(full);
 }
-for (const file of scriptFiles) execFileSync(process.execPath, ['--check', file], { stdio: 'pipe' });
+for (const file of scriptFiles)
+  execFileSync(process.execPath, ['--check', file], { stdio: 'pipe' });
 
 const packageJson = JSON.parse(fs.readFileSync(path.join(root, 'package.json'), 'utf8'));
-for (const script of ['build', 'lint', 'check']) if (!packageJson.scripts?.[script]) throw new Error(`Missing npm script: ${script}`);
+for (const script of ['build', 'lint', 'check'])
+  if (!packageJson.scripts?.[script]) throw new Error(`Missing npm script: ${script}`);
 console.log(`Lint passed (${scriptFiles.length} JavaScript and build scripts syntax-checked).`);

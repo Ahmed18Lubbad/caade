@@ -1,11 +1,11 @@
 import PublicSite from '../../../src/components/site/PublicSite';
-import { readContentPayload } from '../../../src/lib/content';
+import { getPublicPageData } from '../../../src/lib/page-data';
 import { PUBLIC_SECTIONS, SECTION_METADATA, SITE_SOCIAL_IMAGE } from '../../../src/lib/page-seo';
 
 export const dynamicParams = false;
 
 export function generateStaticParams() {
-  return ['ar', 'en'].flatMap(lang => PUBLIC_SECTIONS.map(section => ({ lang, section })));
+  return ['ar', 'en'].flatMap((lang) => PUBLIC_SECTIONS.map((section) => ({ lang, section })));
 }
 
 export async function generateMetadata({ params }) {
@@ -15,7 +15,10 @@ export async function generateMetadata({ params }) {
   return {
     title: content[0],
     description: content[1],
-    alternates: { canonical: url, languages: { ar: '/ar/' + section + '/', en: '/en/' + section + '/' } },
+    alternates: {
+      canonical: url,
+      languages: { ar: '/ar/' + section + '/', en: '/en/' + section + '/' },
+    },
     openGraph: {
       type: 'website',
       siteName: lang === 'ar' ? 'الجمعية التعاونية للتنمية الزراعية والبيئة – غزة' : 'CAADE Gaza',
@@ -23,19 +26,37 @@ export async function generateMetadata({ params }) {
       description: content[1],
       url,
       locale: lang === 'ar' ? 'ar_PS' : 'en_US',
-      images: [{ url: SITE_SOCIAL_IMAGE, width: 1200, height: 630, alt: lang === 'ar' ? 'حقول زراعية مستدامة في غزة – CAADE' : 'Sustainable agriculture in Gaza – CAADE' }],
+      images: [
+        {
+          url: SITE_SOCIAL_IMAGE,
+          width: 1200,
+          height: 630,
+          alt:
+            lang === 'ar'
+              ? 'حقول زراعية مستدامة في غزة – CAADE'
+              : 'Sustainable agriculture in Gaza – CAADE',
+        },
+      ],
     },
-    twitter: { card: 'summary_large_image', title: content[0], description: content[1], images: [SITE_SOCIAL_IMAGE] },
+    twitter: {
+      card: 'summary_large_image',
+      title: content[0],
+      description: content[1],
+      images: [SITE_SOCIAL_IMAGE],
+    },
   };
 }
 
 export default async function SectionPage({ params }) {
   const { lang, section } = await params;
-  const initialPayload = await readContentPayload();
-  const cmsConfig = {
-    supabaseUrl: process.env.NEXT_PUBLIC_SUPABASE_URL || '',
-    supabaseAnonKey: process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY || '',
-  };
-  return <PublicSite language={lang} pageKind='section' section={section}
-    initialPayload={initialPayload} cmsConfig={cmsConfig} />;
+  const { initialPayload, cmsConfig } = await getPublicPageData();
+  return (
+    <PublicSite
+      language={lang}
+      pageKind="section"
+      section={section}
+      initialPayload={initialPayload}
+      cmsConfig={cmsConfig}
+    />
+  );
 }

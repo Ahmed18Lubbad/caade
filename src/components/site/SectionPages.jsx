@@ -1,0 +1,427 @@
+import { useState } from 'react';
+import {
+  DEFAULT_SDGS,
+  getText,
+  Link,
+  paragraphs,
+  responsiveImageProps,
+  textFor,
+  uniquePrograms,
+} from './site-shared';
+import { BoardCard, NewsCard, ProjectCard, SdgList } from './ContentCards';
+import { PartnerLogo, ProgramCard, StoriesSection, SupportSection } from './HomePage';
+import {
+  detailHref,
+  formatDate,
+  getLocalizedValue,
+  safeHref,
+  safeImage,
+} from '../../lib/site-content';
+
+export function Subpage({ language, section, data, staticIds, onOpenImage }) {
+  const t = (key) => textFor(language, key);
+  const profile = data.profile || {};
+  const title =
+    {
+      about: t('about'),
+      programs: t('strategicProgrammes'),
+      projects: t('interventions'),
+      partners: t('partnersTitle'),
+      news: t('news'),
+      stories: t('stories'),
+      gallery: t('photoGallery'),
+      support: t('support'),
+      contact: t('contact'),
+    }[section] || t('about');
+  const intro =
+    {
+      about: t('aboutIntro'),
+      programs:
+        language === 'en'
+          ? 'Programmes supporting agriculture, the environment, and community resilience.'
+          : 'برامج تدعم التنمية الزراعية والبيئية والصمود المجتمعي.',
+      projects:
+        language === 'en'
+          ? 'Selected projects supporting households, farmers, and food security in Gaza.'
+          : 'نماذج من المشاريع التي دعمت الأسر والمزارعين والأمن الغذائي في غزة.',
+      partners: t('organizationsNote'),
+      news: t('latestActivities'),
+      stories:
+        language === 'en'
+          ? 'Firsthand stories documenting the impact of community work.'
+          : 'قصص وتجارب من أصحابها توثق أثر العمل المجتمعي.',
+      gallery: t('galleryIntro'),
+      support: t('supportIntroPage'),
+      contact: t('contactIntro'),
+    }[section] || t('aboutIntro');
+
+  return (
+    <main id="subpageMain" className="subpage-main">
+      <section className="subpage-hero">
+        <div className="container">
+          <div className="subpage-hero-copy">
+            <h1 id="pageTitle">{title}</h1>
+            <p id="pageIntro">{intro}</p>
+          </div>
+        </div>
+      </section>
+      <div id="pageContent" className="container subpage-content" aria-live="polite">
+        {section === 'about' && <AboutSubpage data={data} language={language} />}
+        {section === 'programs' && (
+          <ProgramsSubpage items={data.programs || []} language={language} />
+        )}
+        {section === 'projects' && (
+          <ProjectsSubpage items={data.projects || []} language={language} staticIds={staticIds} />
+        )}
+        {section === 'partners' && (
+          <PartnersSubpage items={data.partners || []} language={language} />
+        )}
+        {section === 'news' && (
+          <NewsSubpage items={data.news || []} language={language} staticIds={staticIds} />
+        )}
+        {section === 'stories' && <StoriesSubpage items={data.stories || []} language={language} />}
+        {section === 'gallery' && (
+          <GallerySubpage
+            items={data.gallery || []}
+            language={language}
+            onOpenImage={onOpenImage}
+          />
+        )}
+        {section === 'support' && <SupportSection language={language} subpage />}
+        {section === 'contact' && <ContactSubpage data={data} language={language} />}
+      </div>
+    </main>
+  );
+}
+
+export function AboutSubpage({ data, language }) {
+  const p = data.profile || {};
+  const cards = [
+    [textFor(language, 'aboutUs'), getText(p, 'about', language)],
+    [textFor(language, 'origin'), getText(p, 'origin', language)],
+    [textFor(language, 'mission'), getText(p, 'mission', language)],
+    [textFor(language, 'values'), getText(p, 'values', language)],
+    [textFor(language, 'vision'), getText(p, 'vision', language)],
+  ];
+  return (
+    <>
+      <section className="subpage-section">
+        <h2>{textFor(language, 'aboutUs')}</h2>
+        <div className="feature-story-grid subpage-feature-story-grid">
+          {cards.map(([heading, copy], index) => (
+            <article
+              className="feature-story-card subpage-feature-story-card"
+              data-index={String(index + 1).padStart(2, '0')}
+              key={heading}
+            >
+              <span className="feature-story-index" aria-hidden="true">
+                {String(index + 1).padStart(2, '0')}
+              </span>
+              <div className="feature-story-copy">
+                <h3>{heading}</h3>
+                {paragraphs(copy)}
+              </div>
+            </article>
+          ))}
+        </div>
+      </section>
+      {!!(data.board || []).length && (
+        <section className="subpage-section leadership-section leadership-board-section" id="board">
+          <h2>{textFor(language, 'board')}</h2>
+          <div className="board-grid board-profile-grid">
+            {data.board.map((member) => (
+              <BoardCard member={member} language={language} subpage key={member.id} />
+            ))}
+          </div>
+        </section>
+      )}
+      {!!(data.oversightCommittee || []).length && (
+        <section className="subpage-section leadership-section oversight-section">
+          <h2>{language === 'en' ? 'Supervisory Committee' : 'لجنة الرقابة'}</h2>
+          <div className="board-grid board-profile-grid oversight-profile-grid">
+            {data.oversightCommittee.map((member) => (
+              <BoardCard member={member} language={language} subpage key={member.id} />
+            ))}
+          </div>
+        </section>
+      )}
+    </>
+  );
+}
+
+export function ProgramsSubpage({ items, language }) {
+  const programs = uniquePrograms(items);
+  return (
+    <section className="subpage-section subpage-program-section" id="programs">
+      <h2>{textFor(language, 'strategicProgrammes')}</h2>
+      <div className="program-grid" id="programGrid">
+        <div className="program-track">
+          {programs.map((item) => (
+            <ProgramCard item={item} language={language} key={item.id} />
+          ))}
+        </div>
+      </div>
+    </section>
+  );
+}
+
+export function ProjectsSubpage({ items, language, staticIds }) {
+  return (
+    <section className="subpage-section projects-section" id="projects">
+      <h2>{textFor(language, 'interventions')}</h2>
+      {items.length ? (
+        <div className="project-placeholder-grid subpage-home-project-grid" id="projectGrid">
+          <div className="project-stack">
+            {items.map((item, index) => (
+              <ProjectCard
+                item={item}
+                language={language}
+                index={index}
+                staticIds={staticIds}
+                stacked
+                key={item.id}
+              />
+            ))}
+          </div>
+        </div>
+      ) : (
+        <p className="empty-content">{textFor(language, 'noProjects')}</p>
+      )}
+    </section>
+  );
+}
+
+export function PartnersSubpage({ items, language }) {
+  return (
+    <section className="subpage-section partners-section">
+      <p className="partners-lead">{textFor(language, 'organizationsNote')}</p>
+      <div className="subpage-cards">
+        {items.map((partner) => (
+          <article
+            className={
+              'subpage-card partner-logo partner-subpage-card partner-subpage-' + partner.id
+            }
+            key={partner.id}
+          >
+            {safeImage(partner.logo) && (
+              <img
+                className="partner-subpage-logo"
+                src={safeImage(partner.logo)}
+                {...responsiveImageProps(safeImage(partner.logo), '(max-width: 700px) 45vw, 25vw')}
+                alt={getText(partner, 'name', language)}
+                loading="lazy"
+                decoding="async"
+              />
+            )}
+            <h2>{getText(partner, 'name', language)}</h2>
+            {getText(partner, 'role', language) && <p>{getText(partner, 'role', language)}</p>}
+          </article>
+        ))}
+      </div>
+    </section>
+  );
+}
+
+export function NewsSubpage({ items, language, staticIds }) {
+  return (
+    <section className="subpage-section news-section" id="news">
+      <h2>{textFor(language, 'latestNews')}</h2>
+      <div className="news-card-grid" id="newsGrid">
+        {items.length ? (
+          items.map((item, index) => (
+            <NewsCard
+              item={item}
+              language={language}
+              index={index}
+              staticIds={staticIds}
+              key={item.id}
+            />
+          ))
+        ) : (
+          <p className="empty-content">{textFor(language, 'noContent')}</p>
+        )}
+      </div>
+    </section>
+  );
+}
+
+export function StoriesSubpage({ items, language }) {
+  return (
+    <section className="subpage-section stories-section">
+      <h2>{textFor(language, 'stories')}</h2>
+      {items.length ? (
+        <div className="subpage-cards">
+          {items.map((item) => (
+            <article className="subpage-card subpage-story story-card" key={item.id}>
+              <span className="quote-mark" aria-hidden="true">
+                “
+              </span>
+              <p>
+                {getText(item, 'quote', language) ||
+                  getText(item, 'description', language) ||
+                  getText(item, 'title', language)}
+              </p>
+              {getText(item, 'attribution', language) && (
+                <span className="story-credit">{getText(item, 'attribution', language)}</span>
+              )}
+            </article>
+          ))}
+        </div>
+      ) : (
+        <p className="empty-content">{textFor(language, 'noStories')}</p>
+      )}
+    </section>
+  );
+}
+
+export function GallerySubpage({ items, language, onOpenImage }) {
+  const years = [
+    ...new Set(
+      items
+        .map((item) =>
+          String(
+            item.year || item.date || item.image?.match(/\/gallery\/(\d{4})\//)?.[1] || '',
+          ).slice(0, 4),
+        )
+        .filter(Boolean),
+    ),
+  ]
+    .sort()
+    .reverse();
+  const [year, setYear] = useState('');
+  const filtered = items.filter(
+    (item) =>
+      !year ||
+      String(
+        item.year || item.date || item.image?.match(/\/gallery\/(\d{4})\//)?.[1] || '',
+      ).startsWith(year),
+  );
+  return (
+    <section className="subpage-section gallery-section">
+      <h2>{textFor(language, 'photoGallery')}</h2>
+      <div
+        className="gallery-filters"
+        role="toolbar"
+        aria-label={textFor(language, 'photoGallery')}
+      >
+        <button
+          type="button"
+          className={'gallery-filter' + (!year ? ' is-active' : '')}
+          aria-pressed={!year}
+          onClick={() => setYear('')}
+        >
+          {textFor(language, 'allPhotos')}
+        </button>
+        {years.map((value) => (
+          <button
+            type="button"
+            className={'gallery-filter' + (year === value ? ' is-active' : '')}
+            aria-pressed={year === value}
+            onClick={() => setYear(value)}
+            key={value}
+          >
+            {value}
+          </button>
+        ))}
+      </div>
+      <div className="subpage-gallery subpage-home-gallery">
+        {filtered.map((item) => (
+          <figure className="subpage-gallery-item gallery-tile" key={item.id}>
+            <button
+              className="subpage-gallery-open"
+              type="button"
+              onClick={() => onOpenImage(filtered, item.id)}
+              aria-label={textFor(language, 'enlarge') + ': ' + getText(item, 'title', language)}
+            >
+              <img
+                src={safeImage(item.image)}
+                {...responsiveImageProps(
+                  safeImage(item.image),
+                  '(max-width: 430px) 33vw, (max-width: 700px) 25vw, (max-width: 1100px) 16vw, 12.5vw',
+                )}
+                alt={getText(item, 'title', language)}
+                loading="lazy"
+                decoding="async"
+              />
+            </button>
+            <figcaption>
+              {getText(item, 'title', language)}
+              {item.year || year ? ' · ' + (item.year || year) : ''}
+            </figcaption>
+          </figure>
+        ))}
+      </div>
+    </section>
+  );
+}
+
+export function ContactSubpage({ data, language }) {
+  const p = data.profile || {};
+  const phone = String(p.phone || '').trim();
+  const email = String(p.email || '').trim();
+  const address = getText(p, 'address', language);
+  const map =
+    safeHref(p.mapUrl) ||
+    (address ? 'https://www.google.com/maps/search/?query=' + encodeURIComponent(address) : '');
+  const entries = [
+    phone && ['phone', textFor(language, 'phone'), phone, 'tel:' + phone.replace(/[^+\d]/g, '')],
+    email && ['email', textFor(language, 'email'), email, 'mailto:' + email],
+    address && ['location', textFor(language, 'address'), address, ''],
+  ].filter(Boolean);
+  const social = [
+    ['Facebook', p.facebook],
+    ['Instagram', p.instagram],
+    ['WhatsApp', p.whatsapp || (phone ? 'https://wa.me/' + phone.replace(/\D/g, '') : '')],
+  ].filter(([, href]) => safeHref(href));
+  return (
+    <section className="subpage-section contact-section">
+      <h2>{textFor(language, 'contact')}</h2>
+      <p>{textFor(language, 'contactIntro')}</p>
+      <div className="subpage-cards contact-cards">
+        {entries.map(([icon, label, value, href]) => {
+          const content = (
+            <>
+              <span className="contact-icon" aria-hidden="true">
+                <img
+                  className="contact-icon-symbol"
+                  src={'/media/site/contact-icons__' + icon + '.png'}
+                  alt=""
+                />
+              </span>
+              <span>{label}</span>
+              <strong>{value}</strong>
+            </>
+          );
+          return href ? (
+            <a className="contact-entry subpage-card" href={href} key={icon}>
+              {content}
+            </a>
+          ) : (
+            <p className="contact-entry contact-entry--address subpage-card" key={icon}>
+              {content}
+            </p>
+          );
+        })}
+        {social.map(([label, href]) => (
+          <a
+            className="detail-link"
+            href={safeHref(href)}
+            target="_blank"
+            rel="noopener noreferrer"
+            key={label}
+          >
+            {label} ↗
+          </a>
+        ))}
+        {map && (
+          <a className="detail-link" href={map} target="_blank" rel="noopener noreferrer">
+            {textFor(language, 'map')} ↗
+          </a>
+        )}
+      </div>
+      {getText(p, 'officeHours', language) && (
+        <p className="office-hours">{getText(p, 'officeHours', language)}</p>
+      )}
+    </section>
+  );
+}

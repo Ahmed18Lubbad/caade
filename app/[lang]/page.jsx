@@ -1,15 +1,17 @@
 import PublicSite from '../../src/components/site/PublicSite';
-import { readContentPayload } from '../../src/lib/content';
+import { getPublicPageData } from '../../src/lib/page-data';
 import { SITE_SOCIAL_IMAGE } from '../../src/lib/page-seo';
 
 const homeMetadata = {
   ar: {
     title: 'الجمعية التعاونية للتنمية الزراعية والبيئة – غزة (CAADE)',
-    description: 'الجمعية التعاونية للتنمية الزراعية والبيئة في غزة: دعم المزارعين والأمن الغذائي وسبل العيش والزراعة المستدامة.',
+    description:
+      'الجمعية التعاونية للتنمية الزراعية والبيئة في غزة: دعم المزارعين والأمن الغذائي وسبل العيش والزراعة المستدامة.',
   },
   en: {
     title: 'Agricultural and Environmental Development Cooperative Association – Gaza (CAADE)',
-    description: 'CAADE supports farmers, food security, livelihoods, and sustainable agriculture in Gaza.',
+    description:
+      'CAADE supports farmers, food security, livelihoods, and sustainable agriculture in Gaza.',
   },
 };
 
@@ -26,18 +28,36 @@ export async function generateMetadata({ params }) {
       description: metadata.description,
       url: `/${lang}/`,
       locale: lang === 'ar' ? 'ar_PS' : 'en_US',
-      images: [{ url: SITE_SOCIAL_IMAGE, width: 1200, height: 630, alt: lang === 'ar' ? 'حقول زراعية مستدامة في غزة – CAADE' : 'Sustainable agriculture in Gaza – CAADE' }],
+      images: [
+        {
+          url: SITE_SOCIAL_IMAGE,
+          width: 1200,
+          height: 630,
+          alt:
+            lang === 'ar'
+              ? 'حقول زراعية مستدامة في غزة – CAADE'
+              : 'Sustainable agriculture in Gaza – CAADE',
+        },
+      ],
     },
-    twitter: { card: 'summary_large_image', title: metadata.title, description: metadata.description, images: [SITE_SOCIAL_IMAGE] },
+    twitter: {
+      card: 'summary_large_image',
+      title: metadata.title,
+      description: metadata.description,
+      images: [SITE_SOCIAL_IMAGE],
+    },
   };
 }
 
 export default async function HomePage({ params }) {
   const { lang } = await params;
-  const initialPayload = await readContentPayload();
-  const cmsConfig = {
-    supabaseUrl: process.env.NEXT_PUBLIC_SUPABASE_URL || '',
-    supabaseAnonKey: process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY || '',
-  };
-  return <PublicSite language={lang} pageKind='home' initialPayload={initialPayload} cmsConfig={cmsConfig} />;
+  const { initialPayload, cmsConfig } = await getPublicPageData();
+  return (
+    <PublicSite
+      language={lang}
+      pageKind="home"
+      initialPayload={initialPayload}
+      cmsConfig={cmsConfig}
+    />
+  );
 }
