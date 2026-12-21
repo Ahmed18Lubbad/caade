@@ -268,15 +268,15 @@ html body .site-footer .footer-org-heading {
   gap: 24px;
 }
 html body .site-footer .footer-org-heading .footer-brand {
-  flex: 0 0 38px;
-  width: 38px;
-  height: 38px;
+  flex: 0 0 46px;
+  width: 46px;
+  height: 46px;
   max-width: none;
 }
 html body .site-footer .footer-org-heading .brand-mark {
-  flex-basis: 38px;
-  width: 38px;
-  height: 38px;
+  flex-basis: 46px;
+  width: 46px;
+  height: 46px;
   border: 0;
   background: #f7f8f4;
 }
