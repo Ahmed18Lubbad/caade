@@ -375,7 +375,7 @@ function SiteFooter({ language, data }) {
       <div className='container footer-main'>
         <div className='footer-org footer-contact-compact'>
           <div className='footer-org-heading'>
-          <Link className='footer-brand' href={'/' + language + '/'} aria-label={language === 'en' ? 'CAADE home' : 'الصفحة الرئيسية للجمعية'}>
+          <Link className='footer-brand' href='/admin/' aria-label={language === 'en' ? 'Open content management' : 'فتح إدارة المحتوى'}>
             <span className='brand-mark has-logo' aria-hidden='true'>
               <img src='/media/site/caade-logo.png' alt='' />
             </span>
