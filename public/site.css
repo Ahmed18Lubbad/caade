@@ -2740,7 +2740,7 @@ main>section:not(.hero):not(.stories-section){background-color:rgba(248,243,233,
 @media(min-width:761px){
   #programs.section-pad{padding-bottom:0}
   #programGrid .program-track{
-    --tree-card-height:144px;
+    --tree-card-height:180px;
     --tree-row-gap:6px;
     --tree-root-height:112px;
     --tree-seed-height:92px;
@@ -3023,8 +3023,8 @@ main>section:not(.hero):not(.stories-section){background-color:rgba(248,243,233,
 }
 @media(min-width:761px) and (max-width:1100px){
   #programGrid .program-track{
-    /* Keep tablet cards compact while leaving enough room for the longest copy. */
-    --tree-card-height:clamp(144px,14vw,160px);
+    /* Let tablet cards contain the full programme titles and descriptions. */
+    --tree-card-height:clamp(176px,17vw,190px);
     --tree-row-gap:clamp(10px,1.3vw,14px);
     --tree-root-height:112px;
     --tree-seed-height:clamp(78px,8.4vw,92px)
