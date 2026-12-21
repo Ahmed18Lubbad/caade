@@ -265,7 +265,7 @@ html body .site-footer .footer-org {
 html body .site-footer .footer-org-heading {
   display: flex;
   align-items: center;
-  gap: 10px;
+  gap: 16px;
 }
 html body .site-footer .footer-org-heading .footer-brand {
   flex: 0 0 38px;
