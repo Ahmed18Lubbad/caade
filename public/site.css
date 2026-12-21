@@ -2740,7 +2740,7 @@ main>section:not(.hero):not(.stories-section){background-color:rgba(248,243,233,
 @media(min-width:761px){
   #programs.section-pad{padding-bottom:0}
   #programGrid .program-track{
-    --tree-card-height:180px;
+    --tree-card-height:204px;
     --tree-row-gap:6px;
     --tree-root-height:112px;
     --tree-seed-height:92px;
@@ -2795,7 +2795,7 @@ main>section:not(.hero):not(.stories-section){background-color:rgba(248,243,233,
     position:absolute;
     z-index:2;
     top:var(--tree-top);
-    width:min(500px,calc(50% - 64px));
+    width:min(520px,calc(50% - 50px));
     height:var(--tree-card-height);
     min-width:0;
     min-height:0;
@@ -3024,7 +3024,7 @@ main>section:not(.hero):not(.stories-section){background-color:rgba(248,243,233,
 @media(min-width:761px) and (max-width:1100px){
   #programGrid .program-track{
     /* Let tablet cards contain the full programme titles and descriptions. */
-    --tree-card-height:clamp(176px,17vw,190px);
+    --tree-card-height:clamp(196px,19vw,218px);
     --tree-row-gap:clamp(10px,1.3vw,14px);
     --tree-root-height:112px;
     --tree-seed-height:clamp(78px,8.4vw,92px)
@@ -3045,11 +3045,11 @@ main>section:not(.hero):not(.stories-section){background-color:rgba(248,243,233,
   }
   #programGrid .program-content{
     grid-template-columns:minmax(0,1fr) 56px;
-    gap:2px 6px;
-    padding:12px
+    gap:4px 8px;
+    padding:16px 12px
   }
-  #programGrid .program-content h3{font-size:clamp(14px,1.6vw,16px)}
-  #programGrid .program-content p{font-size:clamp(11px,1.25vw,13px)}
+  #programGrid .program-content h3{font-size:clamp(15px,1.7vw,17px)}
+  #programGrid .program-content p{font-size:clamp(12px,1.35vw,14px)}
   #programGrid .program-content .sdg-list{gap:3px;width:56px}
   #programGrid .program-content .sdg-badge{width:22px;height:22px;flex-basis:22px}
   #programGrid .program-content .sdg-badge-icon{width:20px!important;height:20px!important;flex-basis:20px}
