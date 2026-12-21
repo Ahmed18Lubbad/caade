@@ -76,7 +76,7 @@ export default function RootLayout({ children }) {
         <link rel="stylesheet" href="/header-shared.css?v=utility-location-pill-v2-20261220" />
         <link rel="stylesheet" href="/palette.css?v=impact-circles-refined-v1-20261220" />
         <link rel="stylesheet" href="/subpage.css?v=board-subpage-centered-20261220" />
-        <link rel="stylesheet" href="/accessibility.css?v=homepage-hero-pair-v1-20261220" />
+        <link rel="stylesheet" href="/accessibility.css?v=footer-reference-layout-v1-20261221" />
       </head>
       <body>
         {children}
