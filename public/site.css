@@ -89,7 +89,7 @@ body:has(.utility-bar) .site-header{top:40px}
 .eyebrow{display:flex;align-items:center;gap:10px;margin:0 0 14px;color:var(--gold);font-size:11px;font-weight:600;line-height:1.4;letter-spacing:.02em}
 .eyebrow-dark{color:var(--leaf)}
 h1,h2,h3,p{margin-top:0}
-p{margin-block:0 .8em;text-align:justify;text-justify:inter-word;line-height:1.9}
+p{margin-block:0 .8em;text-align:start;text-justify:auto;line-height:1.9}
 .hero h1{margin:0 0 20px;font-size:clamp(43px,5.2vw,68px);line-height:1.2;letter-spacing:-.04em}
 .hero h1 em,.section-heading h2 em,.section-lead h2 em,.stories-heading h2 em,.contact-layout h2 em{font-style:normal;color:var(--gold)}
 .hero-description{max-width:500px;margin-bottom:26px;color:#d7e2d7;font-size:15px;line-height:2;text-align:center}
@@ -1407,7 +1407,7 @@ body{font-size:14px}
 }
 
 /* Keep body copy readable across languages and narrow cards. */
-p{text-align:justify;text-justify:inter-word;text-wrap:pretty}
+p{text-align:start;text-justify:auto;text-wrap:pretty}
 
 .detail-body{padding-top:104px;background:#f8faf6}
 .detail-page{min-height:calc(100vh - 240px)}
@@ -2914,7 +2914,7 @@ main>section:not(.hero):not(.stories-section){background-color:rgba(248,243,233,
   #programGrid .program-track>.program-card:nth-child(even) .program-content h3,
   #programGrid .program-track>.program-card:nth-child(even) .program-content p{grid-column:1}
   html[dir="rtl"] #programGrid .program-content h3,
-  html[dir="rtl"] #programGrid .program-content p{direction:rtl;text-align:justify;text-justify:inter-word}
+  html[dir="rtl"] #programGrid .program-content p{direction:rtl;text-align:start;text-justify:auto}
   #programGrid .program-content h3{
     grid-column:1;
     grid-row:1;
@@ -4801,17 +4801,8 @@ body.site-nature-active #site-nature-effects {
   .hero.has-hero-photos .hero-copy h1 { font-size: clamp(21px,6.2vw,29px); line-height: 1.38; text-wrap: balance; }
 }
 
-/* Final mobile corrections. Keep these after the page-specific rules above. */
+/* Keep featured project cards stacked while they scroll on mobile. */
 @media(max-width:700px){
-  main p{ text-align:start; text-justify:auto; }
-  main .section-summary,
-  main .hero-description,
-  main .impact-heading>p:last-child,
-  main .impact-note{ text-align:center; text-justify:auto; }
-  html[dir="rtl"] #programGrid .program-content h3,
-  html[dir="rtl"] #programGrid .program-content p,
-  body.english-layout #programGrid .program-content h3,
-  body.english-layout #programGrid .program-content p{ text-align:start; text-justify:auto; }
   .project-stack{ gap:0; padding-block:4px var(--stack-overlap); }
   .project-placeholder-grid .project-featured-card.is-stacked-project{
     position:sticky;
