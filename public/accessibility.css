@@ -288,20 +288,20 @@ html body .site-footer .footer-org-heading .brand-mark img {
 html body .site-footer .footer-org-heading h2 {
   margin: 0;
   color: #f4f5f2;
-  font-size: clamp(13px, 1.15vw, 16px);
-  line-height: 1.55;
+  font-size: clamp(15px, 1.25vw, 18px);
+  line-height: 1.5;
 }
 html body .site-footer .footer-org-description {
   margin: 12px 0 10px;
   color: #d4d8d4;
-  font-size: 11px;
-  line-height: 1.7;
+  font-size: 13px;
+  line-height: 1.65;
 }
 html body .site-footer .footer-org-contact {
   display: grid;
   gap: 4px;
   color: #e3e6e2;
-  font-size: 10px;
+  font-size: 12px;
   line-height: 1.55;
 }
 html body .site-footer .footer-org-contact p { margin: 0; }
@@ -317,7 +317,7 @@ html body .site-footer .footer-governance-links { grid-area: governance; }
 html body .site-footer .footer-link-column h2 {
   margin: 4px 0 11px;
   color: #f4f5f2;
-  font-size: 13px;
+  font-size: 15px;
   font-weight: 700;
   line-height: 1.5;
 }
@@ -326,8 +326,8 @@ html body .site-footer .footer-link-column nav {
   justify-items: center;
   gap: 5px;
   color: #d0d5d0;
-  font-size: 10px;
-  line-height: 1.5;
+  font-size: 12px;
+  line-height: 1.55;
 }
 html body .site-footer .footer-link-column nav a {
   width: fit-content;
@@ -349,7 +349,7 @@ html body .site-footer .footer-bottom {
   min-height: 0;
   padding-block: 15px 16px;
   color: #c9cfca;
-  font-size: 9px;
+  font-size: 11px;
   white-space: normal;
 }
 html body .site-footer .footer-signoff {
@@ -361,7 +361,7 @@ html body .site-footer .footer-signoff {
 html body .site-footer .footer-signoff p {
   margin: 0;
   color: #d6dbd6;
-  font-size: 9px;
+  font-size: 11px;
   line-height: 1.5;
 }
 html body .site-footer .footer-whatsapp {
@@ -375,7 +375,7 @@ html body .site-footer .footer-whatsapp {
   border-radius: 999px;
   background: #287b00;
   color: #fff;
-  font-size: 10px;
+  font-size: 12px;
   font-weight: 700;
   line-height: 1.3;
   text-decoration: none;
@@ -393,7 +393,7 @@ html body .site-footer .footer-whatsapp svg {
 html body .site-footer .footer-copyright {
   flex: 0 1 auto;
   color: #d0d5d0;
-  font-size: 9px;
+  font-size: 11px;
   line-height: 1.5;
   text-align: end;
   white-space: normal;
@@ -419,11 +419,11 @@ html[dir='rtl'] body .site-footer .footer-copyright { direction: rtl; }
     gap: 21px;
     padding-block: 25px 22px;
   }
-  html body .site-footer .footer-org-heading h2 { font-size: 13px; }
-  html body .site-footer .footer-org-description { margin-block: 9px; font-size: 10px; }
-  html body .site-footer .footer-org-contact { font-size: 10px; }
-  html body .site-footer .footer-link-column h2 { margin: 0 0 7px; text-align: start; }
-  html body .site-footer .footer-link-column nav { gap: 4px 12px; }
+  html body .site-footer .footer-org-heading h2 { font-size: 15px; }
+  html body .site-footer .footer-org-description { margin-block: 9px; font-size: 12px; }
+  html body .site-footer .footer-org-contact { font-size: 11px; }
+  html body .site-footer .footer-link-column h2 { margin: 0 0 7px; font-size: 14px; text-align: start; }
+  html body .site-footer .footer-link-column nav { gap: 5px 12px; font-size: 12px; }
   html body .site-footer .footer-bottom {
     align-items: flex-start;
     flex-direction: column !important;
@@ -431,5 +431,5 @@ html[dir='rtl'] body .site-footer .footer-copyright { direction: rtl; }
     padding-block: 13px 16px;
   }
   html body .site-footer .footer-signoff { width: 100%; }
-  html body .site-footer .footer-copyright { text-align: start; }
+  html body .site-footer .footer-copyright { font-size: 11px; text-align: start; }
 }
