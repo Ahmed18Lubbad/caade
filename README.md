@@ -1,5 +1,7 @@
 # موقع CAADE Gaza
 
+[![Architecture diagram of ahmed18lubbad/caade](https://gitdiagram.com/ahmed18lubbad/caade/diagram.png)](https://gitdiagram.com/ahmed18lubbad/caade?utm_source=readme&utm_medium=picture)
+
 موقع الجمعية التعاونية للتنمية الزراعية والبيئة – غزة. يستخدم المشروع Next.js 16 وReact 19، ويُصدّر صفحات ثابتة للنشر على Vercel أو أي استضافة ملفات ثابتة.
 
 ## التشغيل
