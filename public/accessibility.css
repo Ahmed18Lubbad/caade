@@ -241,7 +241,7 @@ html[lang="ar"] body main p:not(.eyebrow) {
 /* Compact three-column footer inspired by the supplied reference. */
 html body .site-footer {
   overflow: hidden;
-  background: #2b302d !important;
+  background: var(--palette-30-deep) !important;
   color: #e8ebe7;
 }
 html body .site-footer .footer-main {
@@ -363,32 +363,6 @@ html body .site-footer .footer-signoff p {
   color: #d6dbd6;
   font-size: 11px;
   line-height: 1.5;
-}
-html body .site-footer .footer-whatsapp {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  gap: 7px;
-  min-height: 34px;
-  padding: 5px 15px;
-  border: 1px solid #79a945;
-  border-radius: 999px;
-  background: #287b00;
-  color: #fff;
-  font-size: 12px;
-  font-weight: 700;
-  line-height: 1.3;
-  text-decoration: none;
-}
-html body .site-footer .footer-whatsapp:hover {
-  background: #358d08;
-  color: #fff !important;
-}
-html body .site-footer .footer-whatsapp svg {
-  display: block;
-  width: 16px;
-  height: 16px;
-  fill: currentColor;
 }
 html body .site-footer .footer-copyright {
   flex: 0 1 auto;
