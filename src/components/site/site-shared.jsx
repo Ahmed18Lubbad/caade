@@ -1,6 +1,9 @@
 import NextLink from 'next/link';
+import { KashidaParagraph } from './KashidaParagraph';
 import { getLocalizedValue } from '../../lib/site-content';
 import responsiveImages from '../../lib/responsive-images.json';
+
+export { KashidaParagraph };
 
 export const SECTIONS = [
   'about',
@@ -320,15 +323,15 @@ export function uniquePrograms(items) {
   });
 }
 
-export function paragraphs(value, className) {
+export function paragraphs(value, className, language = 'ar') {
   return String(value || '')
     .split(/\r?\n+/)
     .map((part) => part.trim())
     .filter(Boolean)
     .map((part, index) => (
-      <p className={className || undefined} key={index}>
+      <KashidaParagraph className={className || undefined} language={language} key={index}>
         {part}
-      </p>
+      </KashidaParagraph>
     ));
 }
 

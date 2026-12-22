@@ -1,4 +1,4 @@
-import { getText, languagePath, Link, textFor } from './site-shared';
+import { getText, KashidaParagraph, languagePath, Link, textFor } from './site-shared';
 import { safeHref, safeImage } from '../../lib/site-content';
 
 export function SiteHeader({
@@ -221,11 +221,11 @@ export function SiteFooter({ language, data }) {
             </Link>
             <h2 data-organization-name>{organizationName}</h2>
           </div>
-          <p className="footer-org-description">
+          <KashidaParagraph className="footer-org-description" language={language}>
             {language === 'en'
               ? 'Supporting agricultural communities and strengthening resilience through cooperative work and sustainable development.'
               : 'ندعم المجتمعات الزراعية ونعزز صمودها من خلال العمل التعاوني وبرامج التنمية المستدامة.'}
-          </p>
+          </KashidaParagraph>
           <div className="footer-org-contact" id="publicContact">
             {address && (
               <p>
@@ -275,7 +275,7 @@ export function SiteFooter({ language, data }) {
       >
         <div className="container footer-bottom">
           <div className="footer-signoff">
-            <p>{motto}</p>
+            <KashidaParagraph language={language}>{motto}</KashidaParagraph>
           </div>
           <span className="footer-copyright">
             © {new Date().getFullYear()}{' '}

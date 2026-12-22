@@ -2,6 +2,7 @@ import { useState } from 'react';
 import {
   DEFAULT_SDGS,
   getText,
+  KashidaParagraph,
   Link,
   paragraphs,
   responsiveImageProps,
@@ -61,7 +62,9 @@ export function Subpage({ language, section, data, staticIds, onOpenImage }) {
         <div className="container">
           <div className="subpage-hero-copy">
             <h1 id="pageTitle">{title}</h1>
-            <p id="pageIntro">{intro}</p>
+            <KashidaParagraph id="pageIntro" language={language}>
+              {intro}
+            </KashidaParagraph>
           </div>
         </div>
       </section>
@@ -119,7 +122,7 @@ export function AboutSubpage({ data, language }) {
               </span>
               <div className="feature-story-copy">
                 <h3>{heading}</h3>
-                {paragraphs(copy)}
+                {paragraphs(copy, undefined, language)}
               </div>
             </article>
           ))}
@@ -194,7 +197,9 @@ export function ProjectsSubpage({ items, language, staticIds }) {
 export function PartnersSubpage({ items, language }) {
   return (
     <section className="subpage-section partners-section">
-      <p className="partners-lead">{textFor(language, 'organizationsNote')}</p>
+      <KashidaParagraph className="partners-lead" language={language}>
+        {textFor(language, 'organizationsNote')}
+      </KashidaParagraph>
       <div className="subpage-cards">
         {items.map((partner) => (
           <article
@@ -256,11 +261,11 @@ export function StoriesSubpage({ items, language }) {
               <span className="quote-mark" aria-hidden="true">
                 “
               </span>
-              <p>
+              <KashidaParagraph language={language}>
                 {getText(item, 'quote', language) ||
                   getText(item, 'description', language) ||
                   getText(item, 'title', language)}
-              </p>
+              </KashidaParagraph>
               {getText(item, 'attribution', language) && (
                 <span className="story-credit">{getText(item, 'attribution', language)}</span>
               )}
@@ -376,7 +381,7 @@ export function ContactSubpage({ data, language }) {
   return (
     <section className="subpage-section contact-section">
       <h2>{textFor(language, 'contact')}</h2>
-      <p>{textFor(language, 'contactIntro')}</p>
+      <KashidaParagraph language={language}>{textFor(language, 'contactIntro')}</KashidaParagraph>
       <div className="subpage-cards contact-cards">
         {entries.map(([icon, label, value, href]) => {
           const content = (

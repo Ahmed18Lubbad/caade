@@ -104,7 +104,7 @@ export default function RootLayout({ children }) {
           type="font/ttf"
           crossOrigin="anonymous"
         />
-        <link rel="stylesheet" href="/site.css?v=programme-copy-alignment-v1-20261221" />
+        <link rel="stylesheet" href="/site.css?v=arabic-kashida-v1-20261222" />
         <link rel="stylesheet" href="/board.css?v=board-carousel-restored-20261220" />
         <link rel="stylesheet" href="/header-shared.css?v=utility-location-pill-v2-20261220" />
         <link rel="stylesheet" href="/palette.css?v=impact-circles-refined-v1-20261220" />

@@ -1418,6 +1418,13 @@ img,video,iframe{max-width:116%}
 .contact-entry strong,.contact-entry span,.social-link,.footer-brand strong,.footer-bottom>span,.project-card h3,.project-card p,.subpage-copy,.subpage-card,.subpage-project,.detail-article{overflow-wrap:anywhere}
 .content-toolbar label,.content-toolbar input,.content-toolbar select{min-width:0;max-width:100%}
 .detail-gallery{grid-template-columns:repeat(2,minmax(0,1fr))}
+
+/* Arabic long-form copy uses measured kashida with native justification as fallback. */
+.kashida-paragraph{direction:rtl;text-align:justify;text-justify:inter-word}
+.kashida-visual{display:block}
+.kashida-line{display:block;white-space:normal;overflow-wrap:anywhere;text-align:justify;text-justify:inter-word}
+.kashida-line:not(.is-last){text-align-last:justify}
+.kashida-line.is-last{text-align:start}
 @media(max-width:420px){
   .container{width:calc(100% - 24px)}
   .utility-inner{min-width:0}

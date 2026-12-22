@@ -2,6 +2,7 @@ import {
   DEFAULT_SDGS,
   getText,
   hideSdgHoverPreview,
+  KashidaParagraph,
   Link,
   PROJECT_GALLERY_IMAGES,
   responsiveImageProps,
@@ -96,7 +97,11 @@ export function NewsCard({ item, language, index, staticIds }) {
           )}
         </div>
         <h3 className="news-card-title">{title}</h3>
-        {summary && <p className="news-card-excerpt">{summary}</p>}
+        {summary && (
+          <KashidaParagraph className="news-card-excerpt" language={language}>
+            {summary}
+          </KashidaParagraph>
+        )}
         <div className="news-card-actions">
           <Link className="news-card-link" href={detailHref(language, 'news', item, staticIds)}>
             {textFor(language, 'readMore')}
@@ -169,7 +174,9 @@ export function ProjectCard({ item, language, index, staticIds, stacked }) {
         )}
         <SdgList item={item} language={language} />
         {getText(item, 'description', language) && (
-          <p className="project-card-description">{getText(item, 'description', language)}</p>
+          <KashidaParagraph className="project-card-description" language={language}>
+            {getText(item, 'description', language)}
+          </KashidaParagraph>
         )}
         <div className="project-card-links">
           <Link className="detail-link" href={detailHref(language, 'projects', item, staticIds)}>
@@ -254,7 +261,9 @@ export function SupportCards({ language }) {
                 <span aria-hidden="true">↗</span>
               </Link>
             </div>
-            <p>{language === 'en' ? item.enDescription : item.arDescription}</p>
+            <KashidaParagraph language={language}>
+              {language === 'en' ? item.enDescription : item.arDescription}
+            </KashidaParagraph>
           </div>
         </article>
       ))}

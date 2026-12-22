@@ -1,5 +1,6 @@
 import {
   getText,
+  KashidaParagraph,
   Link,
   paragraphs,
   PROJECT_GALLERY_IMAGES,
@@ -98,8 +99,14 @@ export function DetailPage({ language, item, collection, staticIds, onOpenImage 
             {formatDate(item.date, language)}
           </time>
         )}
-        {summary && <p className="detail-summary">{summary}</p>}
-        {body && body !== summary && <div className="detail-copy">{paragraphs(body)}</div>}
+        {summary && (
+          <KashidaParagraph className="detail-summary" language={language}>
+            {summary}
+          </KashidaParagraph>
+        )}
+        {body && body !== summary && (
+          <div className="detail-copy">{paragraphs(body, undefined, language)}</div>
+        )}
         {!isNews && <SdgList item={item} language={language} />}
         {/^https?:\/\//i.test(item.url || '') && (
           <a

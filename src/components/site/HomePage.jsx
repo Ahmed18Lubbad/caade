@@ -1,6 +1,7 @@
 import { useEffect, useRef, useState } from 'react';
 import {
   getText,
+  KashidaParagraph,
   Link,
   paragraphs,
   previewText,
@@ -136,10 +137,10 @@ export function HomePage({ language, data, staticIds, onOpenImage }) {
                   getText(profile, 'name', language) ||
                   data.name}
               </h1>
-              <p className="hero-description" id="heroDescription">
+              <KashidaParagraph className="hero-description" id="heroDescription" language={language}>
                 {getText(heroImages[0], 'description', language) ||
                   getText(profile, 'heroIntro', language)}
-              </p>
+              </KashidaParagraph>
               <ul
                 className="hero-metrics"
                 aria-label={
@@ -189,9 +190,9 @@ export function HomePage({ language, data, staticIds, onOpenImage }) {
                           return (
                             <>
                               {!expanded && (
-                                <p className="feature-story-preview">
+                                <KashidaParagraph className="feature-story-preview" language={language}>
                                   {previewText(copy, language === 'en' ? 210 : 190)}
-                                </p>
+                                </KashidaParagraph>
                               )}
                               <div
                                 className="feature-story-full-copy"
@@ -199,7 +200,7 @@ export function HomePage({ language, data, staticIds, onOpenImage }) {
                                 hidden={!expanded}
                                 data-expanded={expanded}
                               >
-                                {paragraphs(copy)}
+                                {paragraphs(copy, undefined, language)}
                               </div>
                               <div className="feature-story-details">
                                 <button
@@ -223,7 +224,7 @@ export function HomePage({ language, data, staticIds, onOpenImage }) {
                             </>
                           );
                         })()
-                      : paragraphs(copy)}
+                      : paragraphs(copy, undefined, language)}
                   </div>
                 </article>
               ))}
@@ -251,11 +252,11 @@ export function HomePage({ language, data, staticIds, onOpenImage }) {
                       : 'برامج استراتيجية (2026–2030)'}
                   </h2>
                 </div>
-                <p className="section-summary">
+                <KashidaParagraph className="section-summary" language={language}>
                   {language === 'en'
                     ? 'Cooperative Work; Agricultural Development; Environment and Sustainability; Community Development; Livelihoods and Economic Empowerment.'
                     : 'العمل التعاوني؛ التنمية الزراعية؛ البيئة والاستدامة؛ التنمية المجتمعية؛ سبل العيش والتمكين الاقتصادي.'}
-                </p>
+                </KashidaParagraph>
               </div>
               <div className="program-grid" id="programGrid">
                 <div className="program-track">
@@ -283,7 +284,9 @@ export function HomePage({ language, data, staticIds, onOpenImage }) {
                 <p className="eyebrow">{language === 'en' ? 'Latest updates' : 'آخر المستجدات'}</p>
                 <h2>{t('latest')}</h2>
               </div>
-              <p className="section-summary">{textFor(language, 'latestActivities')}</p>
+              <KashidaParagraph className="section-summary" language={language}>
+                {textFor(language, 'latestActivities')}
+              </KashidaParagraph>
             </div>
             <div className="news-heading-actions">
               <Link className="news-all-link" href={'/' + language + '/news/'}>
@@ -315,11 +318,11 @@ export function HomePage({ language, data, staticIds, onOpenImage }) {
                 <p className="eyebrow">{t('projects')}</p>
                 <h2>{t('featuredProjects')}</h2>
               </div>
-              <p className="section-summary">
+              <KashidaParagraph className="section-summary" language={language}>
                 {language === 'en'
                   ? 'Agricultural development, food security, and relief activities carried out by the Association.'
                   : 'مشاريع وأنشطة تنموية وإغاثية نفذتها الجمعية.'}
-              </p>
+              </KashidaParagraph>
             </div>
             <div className="project-placeholder-grid" id="projectGrid">
               <div className="project-stack">
@@ -359,11 +362,11 @@ export function HomePage({ language, data, staticIds, onOpenImage }) {
               <div className="board-showcase-heading">
                 <div>
                   <h2 id="boardTitle">{t('board')}</h2>
-                  <p id="boardSummary">
+                  <KashidaParagraph id="boardSummary" language={language}>
                     {language === 'en'
                       ? 'Guiding cooperative action and advancing sustainable agricultural and environmental development.'
                       : 'قيادة تعزز العمل التعاوني والتنمية الزراعية والبيئية المستدامة.'}
-                  </p>
+                  </KashidaParagraph>
                 </div>
               </div>
               <div
@@ -425,11 +428,11 @@ export function HomePage({ language, data, staticIds, onOpenImage }) {
                   {language === 'en' ? 'Creating impact together' : 'أثر نصنعه معًا'}
                 </p>
                 <h2>{t('partnersTitle')}</h2>
-                <p className="section-summary">
+                <KashidaParagraph className="section-summary" language={language}>
                   {language === 'en'
                     ? 'Organizations supporting agricultural and community development.'
                     : 'المؤسسات الشريكة والداعمة للعمل التنموي والمجتمعي.'}
-                </p>
+                </KashidaParagraph>
               </div>
               <div className="partner-slots" id="partnerGrid" aria-label={t('partners')}>
                 {data.partners.map((partner) => (
@@ -547,11 +550,11 @@ export function ImpactBand({ language, profile }) {
           <h2 id="impactTitle">
             {t('impactTitle')} <em>{t('impactAccent')}</em>
           </h2>
-          <p>
+          <KashidaParagraph language={language}>
             {language === 'en'
               ? 'Key highlights of the Association’s work and community service.'
               : 'مؤشرات موجزة عن مسيرة الجمعية ومشاريعها وخدمة المجتمع.'}
-          </p>
+          </KashidaParagraph>
         </div>
         <div className="impact-grid">
           {metrics.map(([label, value, image]) => (
@@ -565,9 +568,9 @@ export function ImpactBand({ language, profile }) {
           ))}
         </div>
         {impactNote && (
-          <p className="impact-note" id="impactNote">
+          <KashidaParagraph className="impact-note" id="impactNote" language={language}>
             {impactNote}
-          </p>
+          </KashidaParagraph>
         )}
       </div>
     </section>
@@ -579,7 +582,9 @@ export function ProgramCard({ item, language, showContactLink = false }) {
     <article className="program-card" id={item.id}>
       <div className="program-content">
         <h3>{getText(item, 'title', language)}</h3>
-        <p>{getText(item, 'description', language)}</p>
+        <KashidaParagraph language={language}>
+          {getText(item, 'description', language)}
+        </KashidaParagraph>
         <SdgList item={item} language={language} />
         {showContactLink && (
           <a
@@ -639,11 +644,11 @@ export function StoriesSection({ language, stories }) {
             {language === 'en' ? 'Stories from the field' : 'قصص من الميدان'}
           </p>
           <h2>{t('stories')}</h2>
-          <p>
+          <KashidaParagraph language={language}>
             {language === 'en'
               ? 'Firsthand stories documenting the impact of community work.'
               : 'قصص وتجارب من أصحابها توثق أثر العمل المجتمعي.'}
-          </p>
+          </KashidaParagraph>
           <Link className="btn button button-light" href={'/' + language + '/contact/'}>
             {t('shareStory')} ↗
           </Link>
@@ -654,11 +659,11 @@ export function StoriesSection({ language, stories }) {
               <span className="quote-mark" aria-hidden="true">
                 “
               </span>
-              <p>
+              <KashidaParagraph language={language}>
                 {getText(item, 'quote', language) ||
                   getText(item, 'description', language) ||
                   getText(item, 'title', language)}
-              </p>
+              </KashidaParagraph>
               {getText(item, 'attribution', language) && (
                 <span className="story-credit">{getText(item, 'attribution', language)}</span>
               )}
@@ -684,7 +689,9 @@ export function SupportSection({ language, subpage = false }) {
               <em>{t('supportSubtitle')}</em>
             </h2>
           </div>
-          <p className="section-summary">{subpage ? t('supportIntroPage') : t('supportIntro')}</p>
+          <KashidaParagraph className="section-summary" language={language}>
+            {subpage ? t('supportIntroPage') : t('supportIntro')}
+          </KashidaParagraph>
         </div>
         <SupportCards language={language} />
         <div className="support-cta-wrap">
