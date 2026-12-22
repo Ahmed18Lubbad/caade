@@ -764,9 +764,6 @@ html[dir='rtl'] body .site-footer .footer-copyright { direction: rtl; }
   }
 }
 
-.footer-whatsapp-mobile {
-  display: none;
-}
 
 @media (max-width: 600px) {
   html body .site-footer {
@@ -842,28 +839,7 @@ html[dir='rtl'] body .site-footer .footer-copyright { direction: rtl; }
     display: none;
   }
 
-  html body .site-footer .footer-whatsapp-mobile {
-    display: inline-flex;
-    align-items: center;
-    justify-content: center;
-    gap: 5px;
-    min-height: 30px;
-    padding: 5px 10px;
-    border-radius: 999px;
-    background: #39734b;
-    color: #fff;
-    font-size: 10px;
-    font-weight: 700;
-    line-height: 1;
-    text-decoration: none;
-    white-space: nowrap;
-  }
 
-  html body .site-footer .footer-whatsapp-mobile svg {
-    width: 14px;
-    height: 14px;
-    fill: currentColor;
-  }
 
   html body .site-footer .footer-copyright {
     grid-row: 1;
