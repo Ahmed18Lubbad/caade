@@ -268,14 +268,14 @@ export function HomePage({ language, data, staticIds, onOpenImage }) {
                       key={program.id}
                     />
                   ))}
+                  <Link
+                    className="section-page-link"
+                    href={'/' + language + '/programs/'}
+                    aria-label={t('more')}
+                  >
+                    <span className="program-seed-label">{t('more')}</span>
+                  </Link>
                 </div>
-                <Link
-                  className="section-page-link"
-                  href={'/' + language + '/programs/'}
-                  aria-label={t('more')}
-                >
-                  <span className="program-seed-label">{t('more')}</span>
-                </Link>
               </div>
             </div>
           </section>
