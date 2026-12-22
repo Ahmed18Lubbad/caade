@@ -3961,13 +3961,16 @@ html[dir="ltr"] .hero.has-hero-photos .hero-copy :is(.eyebrow,h1,.hero-descripti
 #programGrid>.section-page-link .program-seed-label{
   position:relative;
   z-index:1;
-  display:block;
-  padding:0 12px;
+  display:grid;
+  place-items:center;
+  width:100%;
+  height:100%;
+  padding:0;
   background:transparent;
   color:#24412c;
-  font-size:14px;
+  font-size:30px;
   font-weight:800;
-  line-height:1.2;
+  line-height:1;
   text-align:center;
   white-space:nowrap;
 }
@@ -3997,7 +4000,7 @@ html[dir="ltr"] .hero.has-hero-photos .hero-copy :is(.eyebrow,h1,.hero-descripti
 #programGrid>.section-page-link:focus-visible{outline:2px solid #f0c65c;outline-offset:1px}
 @media(max-width:760px){
   #programGrid>.section-page-link{width:136px;height:52px;min-height:52px}
-  #programGrid>.section-page-link .program-seed-label{font-size:13px}
+  #programGrid>.section-page-link .program-seed-label{font-size:28px}
 }
 
 /* Compact contact details in the footer's lower bar. */
