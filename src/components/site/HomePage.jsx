@@ -274,7 +274,7 @@ export function HomePage({ language, data, staticIds, onOpenImage }) {
                   href={'/' + language + '/programs/'}
                   aria-label={t('more')}
                 >
-                  <span className="program-seed-label" aria-hidden="true">+</span>
+                  <span className="program-seed-label">{t('more')}</span>
                 </Link>
               </div>
             </div>
