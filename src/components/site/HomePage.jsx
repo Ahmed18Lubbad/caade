@@ -35,6 +35,11 @@ export function HomePage({ language, data, staticIds, onOpenImage }) {
     .slice(0, 4);
   const about = getText(profile, 'about', language);
   const heroHeadline = heroImages.length ? getHomepageHeroHeadline(heroImages[0], language) : '';
+  const heroMetrics = [
+    ['years', profile.statYears, '/media/site/impact-icons__years.png'],
+    ['implemented', profile.statProjects, '/media/site/impact-icons__projects.png'],
+    ['beneficiaries', profile.statBeneficiaries, '/media/site/impact-icons__beneficiaries.png'],
+  ];
   const storyCards = [
     [t('about'), about],
     [t('origin'), getText(profile, 'origin', language)],
@@ -135,31 +140,30 @@ export function HomePage({ language, data, staticIds, onOpenImage }) {
                 {getText(heroImages[0], 'description', language) ||
                   getText(profile, 'heroIntro', language)}
               </p>
-            </div>
-            <div className="hero-visual">
-              <div
-                className="hero-landscape"
-                id="heroLandscape"
-                role="img"
+              <ul
+                className="hero-metrics"
                 aria-label={
-                  language === 'en'
-                    ? 'Illustration of agricultural fields and plants'
-                    : 'رسم توضيحي لحقول زراعية ونباتات'
+                  language === 'en' ? 'Association impact statistics' : 'مؤشرات أثر الجمعية'
                 }
-              />
-              <div className="feature-card">
-                <span className="feature-kicker">{t('fromField')}</span>
-                <strong>{t('latest')}</strong>
-                <Link
-                  href={'/' + language + '/news/'}
-                  aria-label={language === 'en' ? 'Go to news' : 'انتقل إلى الأخبار'}
-                >
-                  ↗
+              >
+                {heroMetrics.map(([label, value, icon]) => (
+                  <li className="hero-metric" key={label}>
+                    <div className="hero-metric-value">
+                      <img src={icon} alt="" aria-hidden="true" />
+                      <strong>{value || '—'}</strong>
+                    </div>
+                    <span className="hero-metric-label">{t(label)}</span>
+                  </li>
+                ))}
+              </ul>
+              <div className="hero-actions">
+                <Link className="button button-gold" href={'/' + language + '/#programs'}>
+                  {language === 'en' ? 'Explore programs' : 'استكشف البرامج'}
+                </Link>
+                <Link className="button hero-action-secondary" href={'/' + language + '/projects/'}>
+                  {language === 'en' ? 'Explore projects' : 'استكشف المشاريع'}
                 </Link>
               </div>
-              <span className="visual-note">
-                {language === 'en' ? 'We plant today, to grow together' : 'نزرع اليوم، لننمو معًا'}
-              </span>
             </div>
           </div>
         </section>
