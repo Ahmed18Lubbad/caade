@@ -6,7 +6,11 @@ export function ProgramCard({ item, language, showContactLink = false }) {
     <article className="program-card" id={item.id}>
       <div className="program-content">
         <h3>{getText(item, 'title', language)}</h3>
-        <KashidaParagraph language={language}>
+        <KashidaParagraph
+          className={showContactLink ? 'program-description home-program-description' : 'program-description'}
+          language={language}
+          wideScreenMaxTatweelPerWord={showContactLink ? 1 : undefined}
+        >
           {getText(item, 'description', language)}
         </KashidaParagraph>
         <SdgList item={item} language={language} />

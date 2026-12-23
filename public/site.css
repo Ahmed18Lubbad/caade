@@ -1621,7 +1621,19 @@ main,.container,.section-heading,.section-heading>div,.program-grid,.program-tra
 .project-featured-card .project-card-category{position:relative;z-index:2;color:var(--leaf);font-size:clamp(12px,1vw,15px);font-weight:700}
 .project-featured-card .project-card-title{position:relative;z-index:2;margin:10px 0 8px;color:var(--deep);font-size:clamp(20px,1.7vw,28px);line-height:1.4}
 .project-featured-card .project-card-date{margin:0 0 16px;color:#778174;font-size:13px;font-weight:600}
-.project-featured-card .project-card-description{position:relative;z-index:2;margin:18px 0 0;color:#526156;font-size:clamp(14px,1.1vw,16px);line-height:1.9}
+.project-featured-card .project-card-description{
+  position:relative;
+  z-index:2;
+  align-self:stretch;
+  width:100%;
+  min-width:0;
+  max-width:100%;
+  box-sizing:border-box;
+  margin:18px 0 0;
+  color:#526156;
+  font-size:clamp(14px,1.1vw,16px);
+  line-height:1.9;
+}
 .project-featured-card .sdg-list{position:relative;z-index:2;margin-top:8px}
 .project-featured-card .project-card-links{position:relative;z-index:2;display:flex;flex-wrap:wrap;gap:12px 20px;margin-top:24px}
 .project-featured-card .detail-link,.project-featured-card .external-link{margin:0;padding:0;color:var(--forest);font-size:13px;font-weight:700;text-decoration:none}
@@ -4886,4 +4898,26 @@ html[dir="ltr"] .subpage-program-tree .program-content :is(h3,p){
   text-align:center;
   overflow-wrap:normal;
   word-break:normal;
+}
+
+@media(min-width:1101px){
+  #programGrid .program-content p.home-program-description{
+    width:100%;
+    max-width:100%;
+    font-size:clamp(14px,1.05vw,15px);
+    line-height:1.65;
+    overflow-wrap:normal;
+    word-break:normal;
+    text-align:justify;
+  }
+  #programGrid .program-content p.home-program-description .kashida-line{
+    line-height:inherit;
+    overflow-wrap:normal;
+    word-break:normal;
+    text-align:justify;
+  }
+  #programGrid .program-content h3{
+    max-width:100%;
+    text-wrap:balance;
+  }
 }
