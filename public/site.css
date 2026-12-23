@@ -2189,23 +2189,48 @@ main>section:not(.hero):not(.stories-section){background-color:rgba(248,243,233,
   }
 }
 
-/* 5. Scroll Reveal Animations */
-.reveal-on-scroll {
-  opacity: 0;
-  transform: translateY(24px);
-  transition: opacity 0.65s ease-out, transform 0.65s cubic-bezier(0.16, 1, 0.3, 1);
-  will-change: opacity, transform;
+/* Enter near the viewport center, then exit as the element reaches the upper quarter. */
+body.scroll-motion-ready .scroll-motion-target{
+  opacity:1!important;
+  translate:0 0;
+  transition:opacity .48s cubic-bezier(.2,.7,.25,1),translate .56s cubic-bezier(.2,.7,.25,1);
 }
-.reveal-on-scroll.is-revealed {
-  opacity: 1;
-  transform: translateY(0);
+body.scroll-motion-ready .scroll-motion-target:not(.is-motion-visible){
+  opacity:0!important;
+  translate:0 28px;
+  pointer-events:none;
 }
-#programs.reveal-on-scroll{opacity:1;transform:none;transition:none;will-change:auto}
-@media (prefers-reduced-motion: reduce) {
-  .reveal-on-scroll {
-    opacity: 1;
-    transform: none;
-    transition: none;
+body.scroll-motion-ready .scroll-motion-target.is-motion-exiting{
+  opacity:0!important;
+  translate:0 -24px;
+  pointer-events:none;
+}
+body.scroll-motion-ready .scroll-motion-target:focus-within{
+  opacity:1!important;
+  translate:0 0;
+  pointer-events:auto;
+}
+@supports not (translate:0 1px){
+  body.scroll-motion-ready .scroll-motion-target{
+    transition:opacity .48s cubic-bezier(.2,.7,.25,1),transform .56s cubic-bezier(.2,.7,.25,1);
+  }
+  body.scroll-motion-ready .scroll-motion-target:not(.is-motion-visible){
+    opacity:0!important;
+    transform:translateY(28px);
+  }
+  body.scroll-motion-ready .scroll-motion-target.is-motion-exiting{transform:translateY(-24px)}
+  body.scroll-motion-ready .scroll-motion-target:focus-within{opacity:1!important;transform:none}
+}
+@media(prefers-reduced-motion:reduce){
+  body.scroll-motion-ready .scroll-motion-target,
+  body.scroll-motion-ready .scroll-motion-target:not(.is-motion-visible),
+  body.scroll-motion-ready .scroll-motion-target.is-motion-exiting,
+  body.scroll-motion-ready .scroll-motion-target:focus-within{
+    opacity:1!important;
+    translate:0 0;
+    transform:none;
+    transition:none;
+    pointer-events:auto;
   }
 }
 
