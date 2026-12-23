@@ -130,13 +130,13 @@ export function HomePage({ language, data, staticIds, onOpenImage }) {
     const cards = track ? Array.from(track.querySelectorAll(':scope > .program-card')) : [];
     if (!track || !cards.length) return undefined;
 
-    const desktopLayout = window.matchMedia('(min-width: 1101px)');
+    const treeLayout = window.matchMedia('(min-width: 761px)');
     let frame = 0;
     let active = true;
 
     const updateLayout = () => {
       if (!active) return;
-      if (!desktopLayout.matches) {
+      if (!treeLayout.matches) {
         track.style.removeProperty('height');
         cards.forEach((card) => card.style.removeProperty('--tree-top-runtime'));
         return;
