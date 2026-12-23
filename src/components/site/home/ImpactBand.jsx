@@ -1,4 +1,4 @@
-import { getText, KashidaParagraph, textFor } from '../site-shared';
+import { getText, textFor } from '../site-shared';
 
 export function ImpactBand({ language, profile }) {
   const t = (key) => textFor(language, key);
@@ -19,11 +19,15 @@ export function ImpactBand({ language, profile }) {
           <h2 id="impactTitle">
             {t('impactTitle')} <em>{t('impactAccent')}</em>
           </h2>
-          <KashidaParagraph language={language}>
+          <p
+            className="home-section-summary"
+            lang={language}
+            dir={language === 'en' ? 'ltr' : 'rtl'}
+          >
             {language === 'en'
               ? 'Key highlights of the Association’s work and community service.'
               : 'مؤشرات موجزة عن مسيرة الجمعية ومشاريعها وخدمة المجتمع.'}
-          </KashidaParagraph>
+          </p>
         </div>
         <div className="impact-grid">
           {metrics.map(([label, value, image]) => (
@@ -37,9 +41,14 @@ export function ImpactBand({ language, profile }) {
           ))}
         </div>
         {impactNote && (
-          <KashidaParagraph className="impact-note" id="impactNote" language={language}>
+          <p
+            className="impact-note home-section-summary"
+            id="impactNote"
+            lang={language}
+            dir={language === 'en' ? 'ltr' : 'rtl'}
+          >
             {impactNote}
-          </KashidaParagraph>
+          </p>
         )}
       </div>
     </section>

@@ -10,11 +10,15 @@ export function StoriesSection({ language, stories }) {
             {language === 'en' ? 'Stories from the field' : 'قصص من الميدان'}
           </p>
           <h2>{t('stories')}</h2>
-          <KashidaParagraph language={language}>
+          <p
+            className="home-section-summary"
+            lang={language}
+            dir={language === 'en' ? 'ltr' : 'rtl'}
+          >
             {language === 'en'
               ? 'Firsthand stories documenting the impact of community work.'
               : 'قصص وتجارب من أصحابها توثق أثر العمل المجتمعي.'}
-          </KashidaParagraph>
+          </p>
           <Link className="btn button button-light" href={'/' + language + '/contact/'}>
             {t('shareStory')} ↗
           </Link>

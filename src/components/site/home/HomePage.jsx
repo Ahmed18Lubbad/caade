@@ -136,14 +136,15 @@ export function HomePage({ language, data, staticIds, onOpenImage }) {
                   getText(profile, 'name', language) ||
                   data.name}
               </h1>
-              <KashidaParagraph
-                className="hero-description"
+              <p
+                className="hero-description home-section-summary"
                 id="heroDescription"
-                language={language}
+                lang={language}
+                dir={language === 'en' ? 'ltr' : 'rtl'}
               >
                 {getText(heroImages[0], 'description', language) ||
                   getText(profile, 'heroIntro', language)}
-              </KashidaParagraph>
+              </p>
               <ul
                 className="hero-metrics"
                 aria-label={
@@ -258,11 +259,15 @@ export function HomePage({ language, data, staticIds, onOpenImage }) {
                       : 'برامج استراتيجية (2026–2030)'}
                   </h2>
                 </div>
-                <KashidaParagraph className="section-summary" language={language}>
+                <p
+                  className="section-summary home-section-summary"
+                  lang={language}
+                  dir={language === 'en' ? 'ltr' : 'rtl'}
+                >
                   {language === 'en'
                     ? 'Cooperative Work; Agricultural Development; Environment and Sustainability; Community Development; Livelihoods and Economic Empowerment.'
                     : 'العمل التعاوني؛ التنمية الزراعية؛ البيئة والاستدامة؛ التنمية المجتمعية؛ سبل العيش والتمكين الاقتصادي.'}
-                </KashidaParagraph>
+                </p>
               </div>
               <div className="program-grid" id="programGrid">
                 <div className="program-track">
@@ -294,9 +299,13 @@ export function HomePage({ language, data, staticIds, onOpenImage }) {
                 <p className="eyebrow">{language === 'en' ? 'Latest updates' : 'آخر المستجدات'}</p>
                 <h2>{t('latest')}</h2>
               </div>
-              <KashidaParagraph className="section-summary" language={language}>
+              <p
+                className="section-summary home-section-summary news-section-summary"
+                dir={language === 'en' ? 'ltr' : 'rtl'}
+                lang={language}
+              >
                 {textFor(language, 'latestActivities')}
-              </KashidaParagraph>
+              </p>
             </div>
             <div className="news-heading-actions">
               <Link className="news-all-link" href={'/' + language + '/news/'}>
@@ -328,11 +337,15 @@ export function HomePage({ language, data, staticIds, onOpenImage }) {
                 <p className="eyebrow">{t('projects')}</p>
                 <h2>{t('featuredProjects')}</h2>
               </div>
-              <KashidaParagraph className="section-summary" language={language}>
+              <p
+                className="section-summary home-section-summary"
+                lang={language}
+                dir={language === 'en' ? 'ltr' : 'rtl'}
+              >
                 {language === 'en'
                   ? 'Agricultural development, food security, and relief activities carried out by the Association.'
                   : 'مشاريع وأنشطة تنموية وإغاثية نفذتها الجمعية.'}
-              </KashidaParagraph>
+              </p>
             </div>
             <div className="project-placeholder-grid" id="projectGrid">
               <div className="project-stack">
@@ -372,11 +385,16 @@ export function HomePage({ language, data, staticIds, onOpenImage }) {
               <div className="board-showcase-heading">
                 <div>
                   <h2 id="boardTitle">{t('board')}</h2>
-                  <KashidaParagraph id="boardSummary" language={language}>
+                  <p
+                    className="home-section-summary"
+                    id="boardSummary"
+                    lang={language}
+                    dir={language === 'en' ? 'ltr' : 'rtl'}
+                  >
                     {language === 'en'
                       ? 'Guiding cooperative action and advancing sustainable agricultural and environmental development.'
                       : 'قيادة تعزز العمل التعاوني والتنمية الزراعية والبيئية المستدامة.'}
-                  </KashidaParagraph>
+                  </p>
                 </div>
               </div>
               <div
@@ -438,11 +456,15 @@ export function HomePage({ language, data, staticIds, onOpenImage }) {
                   {language === 'en' ? 'Creating impact together' : 'أثر نصنعه معًا'}
                 </p>
                 <h2>{t('partnersTitle')}</h2>
-                <KashidaParagraph className="section-summary" language={language}>
+                <p
+                  className="section-summary home-section-summary"
+                  lang={language}
+                  dir={language === 'en' ? 'ltr' : 'rtl'}
+                >
                   {language === 'en'
                     ? 'Organizations supporting agricultural and community development.'
                     : 'المؤسسات الشريكة والداعمة للعمل التنموي والمجتمعي.'}
-                </KashidaParagraph>
+                </p>
               </div>
               <div className="partner-slots" id="partnerGrid" aria-label={t('partners')}>
                 {data.partners.map((partner) => (

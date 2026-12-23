@@ -15,9 +15,19 @@ export function SupportSection({ language, subpage = false }) {
               <em>{t('supportSubtitle')}</em>
             </h2>
           </div>
-          <KashidaParagraph className="section-summary" language={language}>
-            {subpage ? t('supportIntroPage') : t('supportIntro')}
-          </KashidaParagraph>
+          {subpage ? (
+            <KashidaParagraph className="section-summary" language={language}>
+              {t('supportIntroPage')}
+            </KashidaParagraph>
+          ) : (
+            <p
+              className="section-summary home-section-summary"
+              lang={language}
+              dir={language === 'en' ? 'ltr' : 'rtl'}
+            >
+              {t('supportIntro')}
+            </p>
+          )}
         </div>
         <SupportCards language={language} />
         <div className="support-cta-wrap">

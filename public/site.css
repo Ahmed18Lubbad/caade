@@ -4865,3 +4865,25 @@ html[dir="ltr"] .subpage-program-tree .program-content :is(h3,p){
   direction:ltr;
   text-align:left;
 }
+
+/* Keep homepage section leads at their available width and let the browser wrap naturally. */
+.home-section-summary{
+  display:block;
+  width:min(100%,65ch);
+  max-width:100%;
+  margin-inline:auto;
+  text-align:center;
+  overflow-wrap:normal;
+  word-break:normal;
+}
+
+.news-section .news-section-summary{
+  max-width:46ch;
+  margin:0 auto 5px;
+  color:var(--palette-muted,#657269);
+  font-size:clamp(14px,1.1vw,16px);
+  line-height:1.75;
+  text-align:center;
+  overflow-wrap:normal;
+  word-break:normal;
+}
