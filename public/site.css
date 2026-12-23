@@ -4902,7 +4902,24 @@ html[dir="ltr"] .subpage-program-tree .program-content :is(h3,p){
 
 @media(min-width:1101px){
   #programGrid .program-track{
-    --tree-card-height:clamp(220px,18vw,248px);
+    --tree-card-height:180px;
+    --tree-final-card-extra:0px;
+    --tree-bottom-clearance:108px;
+    row-gap:var(--tree-row-gap);
+  }
+  #programGrid .program-track>.program-card{
+    height:auto;
+    min-height:0;
+    top:var(--tree-top-runtime,var(--tree-top));
+  }
+  #programGrid #strategic-4{
+    height:auto;
+  }
+  #programGrid .program-content,
+  #programGrid #strategic-4 .program-content{
+    height:auto;
+    min-height:0;
+    padding-block:14px;
   }
   #programGrid .program-content p.home-program-description{
     width:100%;

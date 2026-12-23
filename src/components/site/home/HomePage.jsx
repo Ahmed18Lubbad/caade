@@ -1,4 +1,4 @@
-import { useEffect, useRef, useState } from 'react';
+import { useEffect, useLayoutEffect, useRef, useState } from 'react';
 import {
   getText,
   KashidaParagraph,
@@ -16,6 +16,8 @@ import { ProgramCard } from './ProgramCard';
 import { PartnerLogo } from './PartnerLogo';
 import { StoriesSection } from './StoriesSection';
 import { SupportSection } from './SupportSection';
+
+const useBrowserLayoutEffect = typeof window === 'undefined' ? useEffect : useLayoutEffect;
 
 export function HomePage({ language, data, staticIds, onOpenImage }) {
   const t = (key) => textFor(language, key);
@@ -121,6 +123,63 @@ export function HomePage({ language, data, staticIds, onOpenImage }) {
       next?.removeEventListener('click', onNext);
     };
   }, [data.board, language]);
+
+  useBrowserLayoutEffect(() => {
+    const grid = document.getElementById('programGrid');
+    const track = grid?.querySelector('.program-track');
+    const cards = track ? Array.from(track.querySelectorAll(':scope > .program-card')) : [];
+    if (!track || !cards.length) return undefined;
+
+    const desktopLayout = window.matchMedia('(min-width: 1101px)');
+    let frame = 0;
+    let active = true;
+
+    const updateLayout = () => {
+      if (!active) return;
+      if (!desktopLayout.matches) {
+        track.style.removeProperty('height');
+        cards.forEach((card) => card.style.removeProperty('--tree-top-runtime'));
+        return;
+      }
+
+      const trackStyles = window.getComputedStyle(track);
+      const rowGap = Number.parseFloat(trackStyles.rowGap) || 6;
+      const bottomClearance =
+        Number.parseFloat(trackStyles.getPropertyValue('--tree-bottom-clearance')) || 108;
+      let nextTop = 4;
+
+      cards.forEach((card) => {
+        card.style.setProperty('--tree-top-runtime', `${nextTop}px`);
+        nextTop += card.offsetHeight + rowGap;
+      });
+
+      track.style.height = `${Math.ceil(nextTop - rowGap + bottomClearance)}px`;
+    };
+    const scheduleLayout = () => {
+      if (!active) return;
+      window.cancelAnimationFrame(frame);
+      frame = window.requestAnimationFrame(updateLayout);
+    };
+
+    updateLayout();
+    const observer = window.ResizeObserver ? new window.ResizeObserver(scheduleLayout) : null;
+    cards.forEach((card) => observer?.observe(card));
+    window.addEventListener('resize', scheduleLayout, { passive: true });
+    window.addEventListener('orientationchange', scheduleLayout, { passive: true });
+    document.fonts?.ready?.then(scheduleLayout);
+    document.fonts?.addEventListener?.('loadingdone', scheduleLayout);
+
+    return () => {
+      active = false;
+      window.cancelAnimationFrame(frame);
+      observer?.disconnect();
+      window.removeEventListener('resize', scheduleLayout);
+      window.removeEventListener('orientationchange', scheduleLayout);
+      document.fonts?.removeEventListener?.('loadingdone', scheduleLayout);
+      track.style.removeProperty('height');
+      cards.forEach((card) => card.style.removeProperty('--tree-top-runtime'));
+    };
+  }, [data.programs, language]);
 
   return (
     <>
