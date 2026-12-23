@@ -2938,7 +2938,11 @@ main>section:not(.hero):not(.stories-section){background-color:rgba(248,243,233,
   #programGrid .program-track>.program-card:nth-child(even) .program-content .sdg-list{grid-column:2}
   #programGrid .program-track>.program-card:nth-child(even) .program-content h3,
   #programGrid .program-track>.program-card:nth-child(even) .program-content p{grid-column:1}
-  #programGrid .program-track>.program-card .program-content h3{grid-column:1 / -1;grid-row:1}
+  #programGrid .program-track>.program-card:nth-child(n) .program-content h3{
+    grid-column:1 / -1;
+    grid-row:1;
+    font-size:clamp(15px,1.25vw,16px)
+  }
   #programGrid .program-track>.program-card .program-content .sdg-list{grid-row:2}
   html[dir="rtl"] #programGrid .program-content h3,
   html[dir="rtl"] #programGrid .program-content p{direction:rtl;text-align:start;text-justify:auto}

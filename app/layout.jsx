@@ -110,7 +110,7 @@ export default function RootLayout({ children }) {
           rel="stylesheet"
           href="https://fonts.googleapis.com/css2?family=Noto+Naskh+Arabic:wght@400;500;600;700&display=swap"
         />
-        <link rel="stylesheet" href="/site.css?v=program-card-fit-v2-20261223" />
+        <link rel="stylesheet" href="/site.css?v=program-card-fit-v3-20261223" />
         <link rel="stylesheet" href="/board.css?v=board-carousel-restored-20261220" />
         <link rel="stylesheet" href="/header-shared.css?v=utility-location-pill-v2-20261220" />
         <link rel="stylesheet" href="/palette.css?v=impact-circles-refined-v1-20261220" />
