@@ -4901,6 +4901,9 @@ html[dir="ltr"] .subpage-program-tree .program-content :is(h3,p){
 }
 
 @media(min-width:1101px){
+  #programGrid .program-track{
+    --tree-card-height:clamp(220px,18vw,248px);
+  }
   #programGrid .program-content p.home-program-description{
     width:100%;
     max-width:100%;

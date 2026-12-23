@@ -45,7 +45,7 @@ function stretchWord(word, count) {
   return word.slice(0, point) + TATWEEL.repeat(count) + word.slice(point);
 }
 
-function stretchLine(words, measure, maxWidth, maxTatweelPerWord = MAX_TATWEEL_PER_WORD) {
+function stretchLine(words, measure, maxWidth) {
   const result = [...words];
   const points = words.map(kashidaPoint);
   const counts = words.map(() => 0);
@@ -54,7 +54,7 @@ function stretchLine(words, measure, maxWidth, maxTatweelPerWord = MAX_TATWEEL_P
   while (changed) {
     changed = false;
     for (let index = words.length - 1; index >= 0; index -= 1) {
-      if (points[index] < 0 || counts[index] >= maxTatweelPerWord) continue;
+      if (points[index] < 0 || counts[index] >= MAX_TATWEEL_PER_WORD) continue;
       const nextCount = counts[index] + 1;
       const candidate = stretchWord(words[index], nextCount);
       const previous = result[index];
@@ -71,12 +71,7 @@ function stretchLine(words, measure, maxWidth, maxTatweelPerWord = MAX_TATWEEL_P
   return result.join(' ');
 }
 
-function makeLines(
-  element,
-  text,
-  justifyLast,
-  maxTatweelPerWord = MAX_TATWEEL_PER_WORD,
-) {
+function makeLines(element, text, justifyLast) {
   const probe = document.createElement('span');
   probe.setAttribute('aria-hidden', 'true');
   probe.style.cssText =
@@ -112,7 +107,7 @@ function makeLines(
     return {
       text:
         (!isLast || justifyLast) && row.length
-          ? stretchLine(row, measure, maxWidth, maxTatweelPerWord)
+          ? stretchLine(row, measure, maxWidth)
           : row.join(' '),
       isLast,
       justifyLast: isLast && justifyLast,
@@ -143,7 +138,6 @@ export function KashidaJustify({
   style,
   as: Element = 'p',
   justifyLast = false,
-  wideScreenMaxTatweelPerWord,
 }) {
   const text = typeof children === 'string' ? children : '';
   const isArabicText = language === 'ar' && ARABIC_SCRIPT.test(text);
@@ -161,12 +155,7 @@ export function KashidaJustify({
 
     const layoutText = () => {
       if (!active || !element?.isConnected) return;
-      const maxTatweelPerWord =
-        wideScreenMaxTatweelPerWord &&
-        window.matchMedia('(min-width: 1101px)').matches
-          ? wideScreenMaxTatweelPerWord
-          : MAX_TATWEEL_PER_WORD;
-      const lines = makeLines(element, normalizedText, justifyLast, maxTatweelPerWord);
+      const lines = makeLines(element, normalizedText, justifyLast);
       setLayout((previous) => {
         if (
           previous?.source === normalizedText &&
@@ -205,7 +194,7 @@ export function KashidaJustify({
       window.visualViewport?.removeEventListener?.('scroll', scheduleLayout);
       document.fonts?.removeEventListener?.('loadingdone', scheduleLayout);
     };
-  }, [shouldJustify, text, justifyLast, wideScreenMaxTatweelPerWord]);
+  }, [shouldJustify, text, justifyLast]);
 
   const paragraphClass = [isArabicText ? 'kashida-paragraph' : '', className]
     .filter(Boolean)
