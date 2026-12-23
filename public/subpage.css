@@ -1281,7 +1281,8 @@ main .subpage-content { background-color: transparent !important; }
 }
 
 /* Responsive contact page form and contact details. */
-.contact-section.contact-page-layout{display:grid;grid-template-columns:minmax(0,1.12fr) minmax(260px,.88fr);grid-template-areas:"form details";align-items:start;gap:clamp(28px,7vw,100px);max-width:1200px;margin-inline:auto;padding-inline:clamp(16px,3vw,36px);background:transparent;direction:ltr}
+.contact-section.contact-page-layout{display:grid;grid-template-columns:minmax(0,1.12fr) minmax(260px,.88fr);grid-template-areas:"form details";align-items:start;gap:clamp(28px,7vw,100px);max-width:1200px;margin-inline:auto;padding-inline:clamp(16px,3vw,36px);background:transparent!important;direction:ltr}
+.contact-section.contact-page-layout::before{display:none!important;content:none!important;background:none!important}
 .contact-page-layout>.contact-information-panel{grid-area:details;min-width:0}
 .contact-page-layout .contact-info-lead>h2{margin:0 0 8px;color:var(--palette-30-deep);font-size:clamp(1.75rem,2.4vw,2.4rem);line-height:1.35}
 .contact-page-layout .contact-info-lead>.kashida-paragraph{margin:0 0 22px;color:var(--palette-muted);font-size:clamp(.95rem,1vw,1.08rem)}
