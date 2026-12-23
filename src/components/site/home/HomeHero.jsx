@@ -1,4 +1,4 @@
-import { useEffect, useRef, useState } from 'react';
+import { useEffect, useRef } from 'react';
 import { getText, responsiveImageProps } from '../site-shared';
 import { safeImage } from '../../../lib/site-content';
 
@@ -12,16 +12,26 @@ export function getHomepageHeroHeadline(item, language) {
     : 'ندعم مزارعي غزة لاستعادة الأمن الغذائي وسبل العيش';
 }
 
-export function HeroImages({ images, language }) {
-  const [active, setActive] = useState(0);
+export function HeroImages({ images, language, activeIndex = 0, onActiveChange }) {
   const start = useRef(null);
+  const active = images.length ? activeIndex % images.length : 0;
   useEffect(() => {
-    if (images.length < 2 || window.matchMedia('(prefers-reduced-motion: reduce)').matches)
+    if (
+      images.length < 2 ||
+      !onActiveChange ||
+      window.matchMedia('(prefers-reduced-motion: reduce)').matches
+    )
       return undefined;
-    const timer = window.setInterval(() => setActive((index) => (index + 1) % images.length), 5000);
+    const timer = window.setInterval(
+      () => onActiveChange((index) => (index + 1) % images.length),
+      5000,
+    );
     return () => window.clearInterval(timer);
-  }, [images.length]);
-  const move = (delta) => setActive((index) => (index + delta + images.length) % images.length);
+  }, [images.length, onActiveChange]);
+  const move = (delta) => {
+    if (!images.length || !onActiveChange) return;
+    onActiveChange((index) => (index + delta + images.length) % images.length);
+  };
   return (
     <div
       className="hero-pattern"

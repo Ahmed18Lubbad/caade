@@ -24,8 +24,10 @@ export function HomePage({ language, data, staticIds, onOpenImage }) {
   const boardGridRef = useRef(null);
   const boardControlsRef = useRef(null);
   const [expandedStoryCards, setExpandedStoryCards] = useState({});
+  const [activeHeroIndex, setActiveHeroIndex] = useState(0);
   const profile = data.profile || {};
   const heroImages = (data.heroImages || []).filter((item) => safeImage(item.image));
+  const activeHeroImage = heroImages[activeHeroIndex] || heroImages[0];
   const programs = uniquePrograms(data.programs).slice(0, 4);
   const news = (data.news || []).filter((item) => item && item.id).slice(0, 3);
   const projects = [...(data.projects || [])]
@@ -36,7 +38,7 @@ export function HomePage({ language, data, staticIds, onOpenImage }) {
     })
     .slice(0, 4);
   const about = getText(profile, 'about', language);
-  const heroHeadline = heroImages.length ? getHomepageHeroHeadline(heroImages[0], language) : '';
+  const heroHeadline = activeHeroImage ? getHomepageHeroHeadline(activeHeroImage, language) : '';
   const heroMetrics = [
     ['years', profile.statYears, '/media/site/impact-icons__years.png'],
     ['implemented', profile.statProjects, '/media/site/impact-icons__projects.png'],
@@ -185,13 +187,18 @@ export function HomePage({ language, data, staticIds, onOpenImage }) {
     <>
       <main id="main">
         <section className={'hero' + (heroImages.length ? ' has-hero-photos' : '')} id="home">
-          <HeroImages images={heroImages} language={language} />
+          <HeroImages
+            images={heroImages}
+            language={language}
+            activeIndex={activeHeroIndex}
+            onActiveChange={setActiveHeroIndex}
+          />
           <div className="container hero-layout">
             <div className="hero-copy glass">
               <p className="eyebrow">{getText(profile, 'name', language) || data.name}</p>
               <h1 id="heroTitle">
                 {heroHeadline ||
-                  getText(heroImages[0], 'title', language) ||
+                  getText(activeHeroImage, 'title', language) ||
                   getText(profile, 'name', language) ||
                   data.name}
               </h1>
@@ -201,7 +208,7 @@ export function HomePage({ language, data, staticIds, onOpenImage }) {
                 lang={language}
                 dir={language === 'en' ? 'ltr' : 'rtl'}
               >
-                {getText(heroImages[0], 'description', language) ||
+                {getText(activeHeroImage, 'description', language) ||
                   getText(profile, 'heroIntro', language)}
               </p>
               <ul
