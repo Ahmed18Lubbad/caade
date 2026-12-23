@@ -1,4 +1,4 @@
-import AdminPanel from './AdminPanel';
+import AdminPanel from './_components/AdminPanel';
 import { getAdminPageData } from '../../src/lib/page-data';
 
 export const metadata = {

@@ -5,18 +5,17 @@ import {
   Link,
   paragraphs,
   previewText,
-  responsiveImageProps,
   textFor,
   uniquePrograms,
-} from './site-shared';
-import { BoardCard, NewsCard, ProjectCard, SdgList, SupportCards } from './ContentCards';
-import {
-  detailHref,
-  formatDate,
-  getLocalizedValue,
-  safeHref,
-  safeImage,
-} from '../../lib/site-content';
+} from '../site-shared';
+import { BoardCard, NewsCard, ProjectCard } from '../ContentCards';
+import { safeImage } from '../../../lib/site-content';
+import { getHomepageHeroHeadline, HeroImages } from './HomeHero';
+import { ImpactBand } from './ImpactBand';
+import { ProgramCard } from './ProgramCard';
+import { PartnerLogo } from './PartnerLogo';
+import { StoriesSection } from './StoriesSection';
+import { SupportSection } from './SupportSection';
 
 export function HomePage({ language, data, staticIds, onOpenImage }) {
   const t = (key) => textFor(language, key);
@@ -137,7 +136,11 @@ export function HomePage({ language, data, staticIds, onOpenImage }) {
                   getText(profile, 'name', language) ||
                   data.name}
               </h1>
-              <KashidaParagraph className="hero-description" id="heroDescription" language={language}>
+              <KashidaParagraph
+                className="hero-description"
+                id="heroDescription"
+                language={language}
+              >
                 {getText(heroImages[0], 'description', language) ||
                   getText(profile, 'heroIntro', language)}
               </KashidaParagraph>
@@ -190,7 +193,10 @@ export function HomePage({ language, data, staticIds, onOpenImage }) {
                           return (
                             <>
                               {!expanded && (
-                                <KashidaParagraph className="feature-story-preview" language={language}>
+                                <KashidaParagraph
+                                  className="feature-story-preview"
+                                  language={language}
+                                >
                                   {previewText(copy, language === 'en' ? 210 : 190)}
                                 </KashidaParagraph>
                               )}
@@ -450,260 +456,5 @@ export function HomePage({ language, data, staticIds, onOpenImage }) {
         <SupportSection language={language} />
       </main>
     </>
-  );
-}
-
-export function getHomepageHeroHeadline(item, language) {
-  const headline = String(getText(item, 'headline', language) || '').trim();
-  const existingGeneric =
-    language === 'en' ? 'Participatory governance creates impact' : 'حوكمة تشاركية تصنع أثرًا';
-  if (headline && headline !== existingGeneric) return headline;
-  return language === 'en'
-    ? 'We support Gaza’s farmers to restore food security and livelihoods'
-    : 'ندعم مزارعي غزة لاستعادة الأمن الغذائي وسبل العيش';
-}
-
-export function HeroImages({ images, language }) {
-  const [active, setActive] = useState(0);
-  const start = useRef(null);
-  useEffect(() => {
-    if (images.length < 2 || window.matchMedia('(prefers-reduced-motion: reduce)').matches)
-      return undefined;
-    const timer = window.setInterval(() => setActive((index) => (index + 1) % images.length), 5000);
-    return () => window.clearInterval(timer);
-  }, [images.length]);
-  const move = (delta) => setActive((index) => (index + delta + images.length) % images.length);
-  return (
-    <div
-      className="hero-pattern"
-      id="heroPattern"
-      aria-label={language === 'en' ? 'Homepage images' : 'صور الواجهة الرئيسية'}
-    >
-      <div
-        className="hero-image-track"
-        id="heroImageTrack"
-        role={images.length > 1 ? 'region' : undefined}
-        aria-roledescription={
-          images.length > 1 ? (language === 'en' ? 'carousel' : 'عرض صور') : undefined
-        }
-        aria-label={
-          images.length > 1
-            ? language === 'en'
-              ? 'Agricultural photo carousel'
-              : 'عرض صور زراعية'
-            : undefined
-        }
-        tabIndex={images.length > 1 ? 0 : -1}
-        onKeyDown={(event) => {
-          if (event.key === 'ArrowRight') {
-            move(1);
-            event.preventDefault();
-          }
-          if (event.key === 'ArrowLeft') {
-            move(-1);
-            event.preventDefault();
-          }
-        }}
-        onPointerDown={(event) => {
-          if (event.isPrimary) start.current = event.clientX;
-        }}
-        onPointerUp={(event) => {
-          if (start.current === null) return;
-          const distance = event.clientX - start.current;
-          start.current = null;
-          if (Math.abs(distance) > 40) move(distance < 0 ? 1 : -1);
-        }}
-      >
-        {images.map((item, index) => (
-          <div
-            className={'hero-photo' + (index === active ? ' is-active' : '')}
-            aria-hidden={index !== active}
-            key={item.id || item.image}
-          >
-            <img
-              src={safeImage(item.image)}
-              {...responsiveImageProps(safeImage(item.image), '100vw')}
-              alt={getText(item, 'title', language)}
-              loading={index === 0 ? 'eager' : 'lazy'}
-              decoding="async"
-              fetchPriority={index === 0 ? 'high' : 'auto'}
-            />
-          </div>
-        ))}
-      </div>
-    </div>
-  );
-}
-
-export function ImpactBand({ language, profile }) {
-  const t = (key) => textFor(language, key);
-  const note = getText(profile, 'impactNote', language);
-  const impactNote = String(note || '')
-    .replace(/\{projects\}/g, String(profile.statProjects || ''))
-    .replace(/\{beneficiaries\}/g, String(profile.statBeneficiaries || ''))
-    .replace(/\{years\}/g, String(profile.statYears || ''));
-  const metrics = [
-    ['years', profile.statYears, '/media/site/impact-icons__years.png'],
-    ['implemented', profile.statProjects, '/media/site/impact-icons__projects.png'],
-    ['beneficiaries', profile.statBeneficiaries, '/media/site/impact-icons__beneficiaries.png'],
-  ];
-  return (
-    <section className="impact-band" id="impact" aria-labelledby="impactTitle">
-      <div className="container impact-inner">
-        <div className="impact-heading">
-          <h2 id="impactTitle">
-            {t('impactTitle')} <em>{t('impactAccent')}</em>
-          </h2>
-          <KashidaParagraph language={language}>
-            {language === 'en'
-              ? 'Key highlights of the Association’s work and community service.'
-              : 'مؤشرات موجزة عن مسيرة الجمعية ومشاريعها وخدمة المجتمع.'}
-          </KashidaParagraph>
-        </div>
-        <div className="impact-grid">
-          {metrics.map(([label, value, image]) => (
-            <article className="impact-card" key={label}>
-              <span className="impact-icon" aria-hidden="true">
-                <img src={image} alt="" loading="lazy" decoding="async" />
-              </span>
-              <span className="impact-number">{value || '—'}</span>
-              <span className="impact-label">{t(label)}</span>
-            </article>
-          ))}
-        </div>
-        {impactNote && (
-          <KashidaParagraph className="impact-note" id="impactNote" language={language}>
-            {impactNote}
-          </KashidaParagraph>
-        )}
-      </div>
-    </section>
-  );
-}
-
-export function ProgramCard({ item, language, showContactLink = false }) {
-  return (
-    <article className="program-card" id={item.id}>
-      <div className="program-content">
-        <h3>{getText(item, 'title', language)}</h3>
-        <KashidaParagraph language={language}>
-          {getText(item, 'description', language)}
-        </KashidaParagraph>
-        <SdgList item={item} language={language} />
-        {showContactLink && (
-          <a
-            href="#contact"
-            aria-label={
-              (language === 'en' ? 'Ask about ' : 'استفسر عن ') + getText(item, 'title', language)
-            }
-          >
-            ↗
-          </a>
-        )}
-      </div>
-      <span className="program-tree-leaf" aria-hidden="true" />
-    </article>
-  );
-}
-
-export function PartnerLogo({ partner, language }) {
-  const logo = safeImage(partner.logo);
-  const name = getText(partner, 'name', language);
-  const href = safeHref(partner.url);
-  const content = logo ? (
-    <img
-      src={logo}
-      {...responsiveImageProps(logo, '(max-width: 700px) 45vw, 180px')}
-      alt={name}
-      loading="lazy"
-      decoding="async"
-    />
-  ) : (
-    <span>{name}</span>
-  );
-  return href && /^https?:\/\//i.test(href) ? (
-    <a
-      className={'partner-logo partner-' + partner.id}
-      href={href}
-      target="_blank"
-      rel="noopener noreferrer"
-      key={partner.id}
-    >
-      {content}
-    </a>
-  ) : (
-    <div className={'partner-logo partner-' + partner.id} key={partner.id}>
-      {content}
-    </div>
-  );
-}
-
-export function StoriesSection({ language, stories }) {
-  const t = (key) => textFor(language, key);
-  return (
-    <section className="stories-section section-pad" id="stories">
-      <div className="container stories-layout">
-        <div className="stories-heading">
-          <p className="eyebrow">
-            {language === 'en' ? 'Stories from the field' : 'قصص من الميدان'}
-          </p>
-          <h2>{t('stories')}</h2>
-          <KashidaParagraph language={language}>
-            {language === 'en'
-              ? 'Firsthand stories documenting the impact of community work.'
-              : 'قصص وتجارب من أصحابها توثق أثر العمل المجتمعي.'}
-          </KashidaParagraph>
-          <Link className="btn button button-light" href={'/' + language + '/contact/'}>
-            {t('shareStory')} ↗
-          </Link>
-        </div>
-        <div className="story-placeholder" id="storyList">
-          {stories.map((item) => (
-            <article className="story-card" key={item.id}>
-              <span className="quote-mark" aria-hidden="true">
-                “
-              </span>
-              <KashidaParagraph language={language}>
-                {getText(item, 'quote', language) ||
-                  getText(item, 'description', language) ||
-                  getText(item, 'title', language)}
-              </KashidaParagraph>
-              {getText(item, 'attribution', language) && (
-                <span className="story-credit">{getText(item, 'attribution', language)}</span>
-              )}
-            </article>
-          ))}
-        </div>
-      </div>
-    </section>
-  );
-}
-
-export function SupportSection({ language, subpage = false }) {
-  const t = (key) => textFor(language, key);
-  return (
-    <section className="support-section section-pad" id={subpage ? undefined : 'support'}>
-      <div className="container">
-        <div className="section-heading">
-          <div>
-            <p className="eyebrow">{t('support')}</p>
-            <h2>
-              {t('supportTitle')}
-              <br />
-              <em>{t('supportSubtitle')}</em>
-            </h2>
-          </div>
-          <KashidaParagraph className="section-summary" language={language}>
-            {subpage ? t('supportIntroPage') : t('supportIntro')}
-          </KashidaParagraph>
-        </div>
-        <SupportCards language={language} />
-        <div className="support-cta-wrap">
-          <Link className="button button-gold support-cta" href={'/' + language + '/contact/'}>
-            {language === 'en' ? 'Contact us to support our projects' : 'تواصل معنا لدعم مشاريعنا'}
-          </Link>
-        </div>
-      </div>
-    </section>
   );
 }

@@ -1279,3 +1279,48 @@ main .subpage-content { background-color: transparent !important; }
   .site-footer .footer-contact-compact,
   .site-footer .footer-contact-compact .public-contact { gap: 6px 10px; }
 }
+
+/* Responsive contact page form and contact details. */
+.contact-section.contact-page-layout{display:grid;grid-template-columns:minmax(0,1.12fr) minmax(260px,.88fr);grid-template-areas:"form details";align-items:start;gap:clamp(28px,7vw,100px);max-width:1200px;margin-inline:auto;padding-inline:clamp(16px,3vw,36px);background:transparent;direction:ltr}
+.contact-page-layout>.contact-information-panel{grid-area:details;min-width:0}
+.contact-page-layout .contact-info-lead>h2{margin:0 0 8px;color:var(--palette-30-deep);font-size:clamp(1.75rem,2.4vw,2.4rem);line-height:1.35}
+.contact-page-layout .contact-info-lead>.kashida-paragraph{margin:0 0 22px;color:var(--palette-muted);font-size:clamp(.95rem,1vw,1.08rem)}
+.contact-page-layout .contact-cards{display:grid;grid-template-columns:1fr;gap:10px;margin:0}
+.contact-page-layout .contact-entry{min-height:58px;padding:10px 12px;border-radius:9px;box-shadow:none}
+.contact-page-layout .contact-entry--address{grid-column:1;min-height:58px}
+.contact-page-layout .contact-icon-symbol{display:block;width:21px;height:21px;fill:none;stroke:currentColor;stroke-width:1.75;stroke-linecap:round;stroke-linejoin:round}
+.contact-page-layout .detail-link{display:inline-flex;align-items:center;width:max-content;max-width:100%;padding:3px 0;color:var(--palette-30-deep);font-size:12px}
+.contact-page-layout .office-hours{margin:14px 0 0;color:var(--palette-muted);font-size:13px}
+.contact-message-form{grid-area:form;display:grid;gap:10px;min-width:0;margin:0;padding:16px;border:1px solid var(--palette-line);border-radius:12px;background:#fff;box-shadow:0 5px 18px rgba(28,57,39,.045)}
+.contact-form-fields{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px 8px}
+.contact-form-field{display:grid;align-content:start;gap:5px;min-width:0;color:var(--palette-30-deep);font-size:12px;font-weight:700}
+.contact-form-field input,.contact-form-field textarea{width:100%;min-width:0;min-height:42px;padding:9px 11px;border:1px solid var(--palette-line);border-radius:6px;background:#f8faf6;color:var(--ink);font:inherit;font-size:13px;font-weight:400;line-height:1.5}
+.contact-form-field input::placeholder,.contact-form-field textarea::placeholder{color:#7a867c;opacity:1}
+.contact-form-field textarea{min-height:112px;resize:vertical}
+.contact-form-field input:focus-visible,.contact-form-field textarea:focus-visible{border-color:var(--palette-30-soft);outline:3px solid rgba(71,118,75,.2);outline-offset:1px}
+.contact-form-field--subject,.contact-form-field--message{grid-column:1/-1}
+.contact-form-honeypot{position:absolute!important;width:1px!important;height:1px!important;padding:0!important;margin:-1px!important;overflow:hidden!important;clip:rect(0,0,0,0)!important;white-space:nowrap!important;border:0!important}
+.contact-form-submit{justify-self:end;min-width:92px;min-height:40px;padding:7px 18px;border:0;border-radius:6px;background:var(--palette-30-deep);color:#fff;font:inherit;font-size:12px;font-weight:700;cursor:pointer}
+.contact-form-submit:hover:not(:disabled){background:var(--palette-30)}
+.contact-form-submit:disabled{cursor:wait;opacity:.72}
+.contact-form-status{min-height:1.5em;margin:-7px 0 0;color:var(--palette-muted);font-size:12px}
+.contact-form-status:empty{display:none}
+.contact-form-status.is-success{color:#246c3b}
+.contact-form-status.is-error{color:#a83232}
+.contact-message-form :focus-visible{outline-offset:3px}
+@media(max-width:700px){
+  .contact-section.contact-page-layout{grid-template-columns:minmax(0,1fr);grid-template-areas:"details" "form" "contact-details";gap:22px;padding-inline:clamp(2px,2vw,12px)}
+  .contact-page-layout>.contact-information-panel{display:contents}
+  .contact-page-layout .contact-info-lead{grid-area:details}
+  .contact-page-layout>.contact-information-panel>.contact-details{grid-area:contact-details}
+  .contact-page-layout .contact-info-lead>h2{font-size:1.7rem}
+  .contact-page-layout .contact-info-lead>.kashida-paragraph{margin-bottom:14px}
+  .contact-page-layout .contact-cards{gap:8px}
+  .contact-message-form{gap:9px;padding:12px}
+  .contact-form-fields{grid-template-columns:minmax(0,1fr);gap:9px}
+  .contact-form-field--subject{grid-column:1}
+  .contact-form-field--message{grid-column:1}
+  .contact-form-field input{min-height:40px}
+  .contact-form-field textarea{min-height:94px}
+  .contact-form-submit{justify-self:stretch}
+}

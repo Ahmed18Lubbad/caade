@@ -5,8 +5,7 @@ import { useEffect, useRef, useState } from 'react';
 const TATWEEL = '\u0640';
 const DUAL_JOINING =
   '\u0628\u062A\u062B\u062C\u062D\u062E\u0633\u0634\u0635\u0636\u0637\u0638\u0639\u063A\u0641\u0642\u0643\u0644\u0645\u0646\u0647\u064A';
-const RIGHT_JOINING =
-  '\u0622\u0623\u0625\u0627\u0629\u062F\u0630\u0631\u0632\u0648\u0649\u0624';
+const RIGHT_JOINING = '\u0622\u0623\u0625\u0627\u0629\u062F\u0630\u0631\u0632\u0648\u0649\u0624';
 const DIACRITIC = /[\u064B-\u065F\u0670]/u;
 const ARABIC_SCRIPT = /[\u0600-\u06FF\u0750-\u077F\u08A0-\u08FF]/u;
 const MAX_TATWEEL_PER_WORD = 2;
@@ -72,7 +71,7 @@ function stretchLine(words, measure, maxWidth) {
   return result.join(' ');
 }
 
-function makeLines(element, text) {
+function makeLines(element, text, justifyLast) {
   const probe = document.createElement('span');
   probe.setAttribute('aria-hidden', 'true');
   probe.style.cssText =
@@ -94,7 +93,7 @@ function makeLines(element, text) {
 
   if (maxWidth <= 0 || !words.length) {
     probe.remove();
-    return [text];
+    return [{ text, isLast: true, justifyLast: false }];
   }
 
   for (const word of words) {
@@ -106,8 +105,12 @@ function makeLines(element, text) {
   const result = rows.map((row, index) => {
     const isLast = index === rows.length - 1;
     return {
-      text: !isLast && row.length > 1 ? stretchLine(row, measure, maxWidth) : row.join(' '),
+      text:
+        (!isLast || justifyLast) && row.length
+          ? stretchLine(row, measure, maxWidth)
+          : row.join(' '),
       isLast,
+      justifyLast: isLast && justifyLast,
     };
   });
   probe.remove();
@@ -127,10 +130,18 @@ const visuallyHidden = {
   border: 0,
 };
 
-export function KashidaParagraph({ children, className, language = 'ar', id, style }) {
+export function KashidaJustify({
+  children,
+  className,
+  language = 'ar',
+  id,
+  style,
+  as: Element = 'p',
+  justifyLast = false,
+}) {
   const text = typeof children === 'string' ? children : '';
-  const shouldJustify =
-    language === 'ar' && ARABIC_SCRIPT.test(text) && text.trim().length >= 22;
+  const isArabicText = language === 'ar' && ARABIC_SCRIPT.test(text);
+  const shouldJustify = isArabicText && text.trim().length >= 22;
   const paragraphRef = useRef(null);
   const [layout, setLayout] = useState(null);
 
@@ -144,53 +155,64 @@ export function KashidaParagraph({ children, className, language = 'ar', id, sty
 
     const layoutText = () => {
       if (!active || !element?.isConnected) return;
-      const lines = makeLines(element, normalizedText);
+      const lines = makeLines(element, normalizedText, justifyLast);
       setLayout((previous) => {
         if (
           previous?.source === normalizedText &&
+          previous?.justifyLast === justifyLast &&
           JSON.stringify(previous.lines) === JSON.stringify(lines)
         ) {
           return previous;
         }
-        return { source: normalizedText, lines };
+        return { source: normalizedText, justifyLast, lines };
       });
     };
     const scheduleLayout = () => {
+      if (!active) return;
       window.cancelAnimationFrame(frame);
       frame = window.requestAnimationFrame(layoutText);
     };
 
     scheduleLayout();
-    document.fonts?.ready.then(scheduleLayout);
+    document.fonts?.ready?.then(scheduleLayout);
     document.fonts?.addEventListener?.('loadingdone', scheduleLayout);
 
-    const observer = window.ResizeObserver ? new ResizeObserver(scheduleLayout) : null;
+    const observer = window.ResizeObserver ? new window.ResizeObserver(scheduleLayout) : null;
     observer?.observe(element);
     window.addEventListener('resize', scheduleLayout, { passive: true });
+    window.addEventListener('orientationchange', scheduleLayout, { passive: true });
+    window.visualViewport?.addEventListener?.('resize', scheduleLayout, { passive: true });
+    window.visualViewport?.addEventListener?.('scroll', scheduleLayout, { passive: true });
 
     return () => {
       active = false;
       window.cancelAnimationFrame(frame);
       observer?.disconnect();
       window.removeEventListener('resize', scheduleLayout);
+      window.removeEventListener('orientationchange', scheduleLayout);
+      window.visualViewport?.removeEventListener?.('resize', scheduleLayout);
+      window.visualViewport?.removeEventListener?.('scroll', scheduleLayout);
       document.fonts?.removeEventListener?.('loadingdone', scheduleLayout);
     };
-  }, [shouldJustify, text]);
+  }, [shouldJustify, text, justifyLast]);
 
-  const paragraphClass = [shouldJustify ? 'kashida-paragraph' : '', className]
+  const paragraphClass = [isArabicText ? 'kashida-paragraph' : '', className]
     .filter(Boolean)
     .join(' ');
   if (!shouldJustify) {
     return (
-      <p className={paragraphClass} id={id} lang={language} style={style}>
+      <Element className={paragraphClass} id={id} lang={language} style={style}>
         {children}
-      </p>
+      </Element>
     );
   }
 
-  const visibleLines = layout?.source === text.replace(/\s+/gu, ' ').trim() ? layout.lines : null;
+  const visibleLines =
+    layout?.source === text.replace(/\s+/gu, ' ').trim() && layout?.justifyLast === justifyLast
+      ? layout.lines
+      : null;
   return (
-    <p
+    <Element
       ref={paragraphRef}
       className={paragraphClass}
       id={id}
@@ -202,7 +224,11 @@ export function KashidaParagraph({ children, className, language = 'ar', id, sty
         {visibleLines
           ? visibleLines.map((line, index) => (
               <span
-                className={'kashida-line' + (line.isLast ? ' is-last' : '')}
+                className={
+                  'kashida-line' +
+                  (line.isLast ? ' is-last' : '') +
+                  (line.justifyLast ? ' is-last-justified' : '')
+                }
                 key={`${index}-${line.text}`}
               >
                 {line.text}
@@ -211,6 +237,10 @@ export function KashidaParagraph({ children, className, language = 'ar', id, sty
           : text}
       </span>
       <span style={visuallyHidden}>{text}</span>
-    </p>
+    </Element>
   );
+}
+
+export function KashidaParagraph(props) {
+  return <KashidaJustify {...props} as="p" />;
 }

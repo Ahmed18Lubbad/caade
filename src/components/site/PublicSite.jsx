@@ -4,7 +4,7 @@ import { useEffect, useMemo, useState } from 'react';
 import { combineSitePayload } from '../../lib/site-content';
 import { SiteHeader, SiteFooter } from './SiteChrome';
 import { DetailPage } from './DetailPage';
-import { HomePage } from './HomePage';
+import { HomePage } from './home';
 import { NatureEffects } from './NatureEffects';
 import { FloatingActions, GalleryLightbox } from './SiteOverlays';
 import { Subpage } from './SectionPages';

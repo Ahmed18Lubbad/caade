@@ -104,11 +104,17 @@ export default function RootLayout({ children }) {
           type="font/ttf"
           crossOrigin="anonymous"
         />
-        <link rel="stylesheet" href="/site.css?v=program-seed-mobile-plus-v4-20261222" />
+        <link rel="preconnect" href="https://fonts.googleapis.com" />
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossOrigin="anonymous" />
+        <link
+          rel="stylesheet"
+          href="https://fonts.googleapis.com/css2?family=Noto+Naskh+Arabic:wght@400;500;600;700&display=swap"
+        />
+        <link rel="stylesheet" href="/site.css?v=kashida-contact-v1-20261222" />
         <link rel="stylesheet" href="/board.css?v=board-carousel-restored-20261220" />
         <link rel="stylesheet" href="/header-shared.css?v=utility-location-pill-v2-20261220" />
         <link rel="stylesheet" href="/palette.css?v=impact-circles-refined-v1-20261220" />
-        <link rel="stylesheet" href="/subpage.css?v=board-subpage-centered-20261220" />
+        <link rel="stylesheet" href="/subpage.css?v=contact-form-v2-20261223" />
         <link rel="stylesheet" href="/accessibility.css?v=utility-mobile-single-row-v1-20261222" />
       </head>
       <body>{children}</body>

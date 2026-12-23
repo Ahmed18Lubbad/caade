@@ -1,11 +1,11 @@
 'use client';
 
 import { useEffect, useMemo, useState } from 'react';
-import { normalizeImagePaths } from '../../src/lib/site-content';
+import { normalizeImagePaths } from '../../../src/lib/site-content';
 import styles from './admin.module.css';
 import AdminAccessForms from './AdminAccessForms';
 import AdminContentWorkspace from './AdminContentWorkspace';
-import { BUCKET, MAX_IMAGE_BYTES, SESSION_KEY, sections } from './content-schema';
+import { BUCKET, MAX_IMAGE_BYTES, SESSION_KEY, sections } from '../_lib/content-schema';
 import {
   createId,
   currentRows,
@@ -13,7 +13,7 @@ import {
   getTablePayload,
   normalizeBaseUrl,
   parseSdgGoals,
-} from './admin-utils';
+} from '../_lib/admin-utils';
 
 export default function AdminPanel({ initialPayload, initialConfig }) {
   const [config, setConfig] = useState(initialConfig || null);

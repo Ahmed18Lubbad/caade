@@ -1,6 +1,6 @@
 import ImageField from './ImageField';
-import { fieldForEnglishTitle, formatSdgGoals, itemLabel } from './admin-utils';
-import { sections } from './content-schema';
+import { fieldForEnglishTitle, formatSdgGoals, itemLabel } from '../_lib/admin-utils';
+import { sections } from '../_lib/content-schema';
 import styles from './admin.module.css';
 
 function renderField(field, { active, arabicRecord, englishRecord, galleryRecord }) {

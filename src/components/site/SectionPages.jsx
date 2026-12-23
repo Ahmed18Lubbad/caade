@@ -2,6 +2,7 @@ import { useState } from 'react';
 import {
   DEFAULT_SDGS,
   getText,
+  KashidaJustify,
   KashidaParagraph,
   Link,
   paragraphs,
@@ -10,7 +11,8 @@ import {
   uniquePrograms,
 } from './site-shared';
 import { BoardCard, NewsCard, ProjectCard, SdgList } from './ContentCards';
-import { PartnerLogo, ProgramCard, StoriesSection, SupportSection } from './HomePage';
+import ContactForm from './ContactForm';
+import { PartnerLogo, ProgramCard, StoriesSection, SupportSection } from './home';
 import {
   detailHref,
   formatDate,
@@ -61,7 +63,9 @@ export function Subpage({ language, section, data, staticIds, onOpenImage }) {
       <section className="subpage-hero">
         <div className="container">
           <div className="subpage-hero-copy">
-            <h1 id="pageTitle">{title}</h1>
+            <KashidaJustify as="h1" id="pageTitle" language={language}>
+              {title}
+            </KashidaJustify>
             <KashidaParagraph id="pageIntro" language={language}>
               {intro}
             </KashidaParagraph>
@@ -360,6 +364,33 @@ export function GallerySubpage({ items, language, onOpenImage }) {
   );
 }
 
+function ContactIcon({ type }) {
+  return (
+    <svg
+      className="contact-icon-symbol"
+      viewBox="0 0 24 24"
+      aria-hidden="true"
+      focusable="false"
+    >
+      {type === 'phone' && (
+        <path d="M7.2 3.5 4.6 4.7c-.7.3-1.1 1-1 1.8.8 7.1 6.4 12.7 13.5 13.5.8.1 1.5-.3 1.8-1l1.2-2.6-4.4-2.1-1.4 1.8a14.4 14.4 0 0 1-6.3-6.3l1.8-1.4-2.1-4.4Z" />
+      )}
+      {type === 'email' && (
+        <>
+          <rect x="3" y="5" width="18" height="14" rx="2" />
+          <path d="m3 7 9 6 9-6" />
+        </>
+      )}
+      {type === 'location' && (
+        <>
+          <path d="M20 10c0 5-8 11-8 11S4 15 4 10a8 8 0 1 1 16 0Z" />
+          <circle cx="12" cy="10" r="2.5" />
+        </>
+      )}
+    </svg>
+  );
+}
+
 export function ContactSubpage({ data, language }) {
   const p = data.profile || {};
   const phone = String(p.phone || '').trim();
@@ -379,54 +410,61 @@ export function ContactSubpage({ data, language }) {
     ['WhatsApp', p.whatsapp || (phone ? 'https://wa.me/' + phone.replace(/\D/g, '') : '')],
   ].filter(([, href]) => safeHref(href));
   return (
-    <section className="subpage-section contact-section">
-      <h2>{textFor(language, 'contact')}</h2>
-      <KashidaParagraph language={language}>{textFor(language, 'contactIntro')}</KashidaParagraph>
-      <div className="subpage-cards contact-cards">
-        {entries.map(([icon, label, value, href]) => {
-          const content = (
-            <>
-              <span className="contact-icon" aria-hidden="true">
-                <img
-                  className="contact-icon-symbol"
-                  src={'/media/site/contact-icons__' + icon + '.png'}
-                  alt=""
-                />
-              </span>
-              <span>{label}</span>
-              <strong>{value}</strong>
-            </>
-          );
-          return href ? (
-            <a className="contact-entry subpage-card" href={href} key={icon}>
-              {content}
-            </a>
-          ) : (
-            <p className="contact-entry contact-entry--address subpage-card" key={icon}>
-              {content}
-            </p>
-          );
-        })}
-        {social.map(([label, href]) => (
-          <a
-            className="detail-link"
-            href={safeHref(href)}
-            target="_blank"
-            rel="noopener noreferrer"
-            key={label}
-          >
-            {label} ↗
-          </a>
-        ))}
-        {map && (
-          <a className="detail-link" href={map} target="_blank" rel="noopener noreferrer">
-            {textFor(language, 'map')} ↗
-          </a>
-        )}
+    <section className="subpage-section contact-section contact-page-layout">
+      <div className="contact-information-panel" dir={language === 'en' ? 'ltr' : 'rtl'}>
+        <div className="contact-info-lead">
+          <KashidaJustify as="h2" language={language}>
+            {textFor(language, 'contact')}
+          </KashidaJustify>
+          <KashidaParagraph language={language}>
+            {textFor(language, 'contactIntro')}
+          </KashidaParagraph>
+        </div>
+        <div className="contact-details">
+          <div className="subpage-cards contact-cards">
+            {entries.map(([icon, label, value, href]) => {
+              const content = (
+                <>
+                  <span className="contact-icon" aria-hidden="true">
+                    <ContactIcon type={icon} />
+                  </span>
+                  <span>{label}</span>
+                  <strong>{value}</strong>
+                </>
+              );
+              return href ? (
+                <a className="contact-entry subpage-card" href={href} key={icon}>
+                  {content}
+                </a>
+              ) : (
+                <p className="contact-entry contact-entry--address subpage-card" key={icon}>
+                  {content}
+                </p>
+              );
+            })}
+            {social.map(([label, href]) => (
+              <a
+                className="detail-link"
+                href={safeHref(href)}
+                target="_blank"
+                rel="noopener noreferrer"
+                key={label}
+              >
+                {label} ↗
+              </a>
+            ))}
+            {map && (
+              <a className="detail-link" href={map} target="_blank" rel="noopener noreferrer">
+                {textFor(language, 'map')} ↗
+              </a>
+            )}
+          </div>
+          {getText(p, 'officeHours', language) && (
+            <p className="office-hours">{getText(p, 'officeHours', language)}</p>
+          )}
+        </div>
       </div>
-      {getText(p, 'officeHours', language) && (
-        <p className="office-hours">{getText(p, 'officeHours', language)}</p>
-      )}
+      <ContactForm language={language} />
     </section>
   );
 }

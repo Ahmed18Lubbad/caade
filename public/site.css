@@ -1425,6 +1425,11 @@ img,video,iframe{max-width:116%}
 .kashida-line{display:block;white-space:normal;overflow-wrap:anywhere;text-align:justify;text-justify:inter-word}
 .kashida-line:not(.is-last){text-align-last:justify}
 .kashida-line.is-last{text-align:start}
+.kashida-line.is-last-justified{text-align:justify;text-align-last:justify}
+.kashida-paragraph{font-family:"Noto Naskh Arabic",var(--sans),serif;font-size:clamp(1rem,calc(1rem + .35vw),1.25rem);line-height:1.9}
+.kashida-paragraph:is(h1,h2){font-family:"Noto Naskh Arabic",var(--sans),serif;font-weight:700;line-height:1.5}
+.kashida-paragraph:is(h1){font-size:clamp(2rem,calc(1.45rem + 2.6vw),3.8rem)}
+.kashida-paragraph:is(h2){font-size:clamp(1.6rem,calc(1.35rem + 1.3vw),2.5rem)}
 @media(max-width:420px){
   .container{width:calc(100% - 24px)}
   .utility-inner{min-width:0}

@@ -34,3 +34,4 @@ Click the logo in the footer, enter the admin PIN, choose a section, then add, e
 The first save copies the current built-in content into the shared database. Later edits are available to all visitors without another Vercel deployment. Visitors see the latest content when a page loads or reloads.
 
 The Supabase Free plan has usage limits, and Supabase may pause a Free project after a week of low activity. A paused database needs to be resumed in the Supabase dashboard before live content and admin login work again; the site falls back to its built-in files while the store is unavailable.
+\n## Contact form\n\nSee [CONTACT.md](./CONTACT.md) for the contact form migration, Edge Function, Resend secrets, and anti-spam setup.\n

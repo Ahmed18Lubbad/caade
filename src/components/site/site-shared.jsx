@@ -1,9 +1,9 @@
 import NextLink from 'next/link';
-import { KashidaParagraph } from './KashidaParagraph';
+import { KashidaJustify, KashidaParagraph } from './KashidaParagraph';
 import { getLocalizedValue } from '../../lib/site-content';
 import responsiveImages from '../../lib/responsive-images.json';
 
-export { KashidaParagraph };
+export { KashidaJustify, KashidaParagraph };
 
 export const SECTIONS = [
   'about',

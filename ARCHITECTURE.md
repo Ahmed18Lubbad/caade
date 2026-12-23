@@ -2,76 +2,85 @@
 
 ## نظرة عامة
 
-المشروع تطبيق Next.js 16 يستخدم App Router مع `output: 'export'`. صفحات المسارات تُنشأ على الخادم وقت البناء، وتُسلّم البيانات الأولية إلى واجهة React تفاعلية. لا يعتمد التصدير المنشور على خادم Node دائم.
+المشروع موقع Next.js 16 يستخدم App Router و`output: 'export'`. تُنشأ صفحات العربية والإنجليزية وبياناتها في وقت البناء، ثم تُنشر ملفات `out/` كملفات ثابتة. يتصل المتصفح بـ Supabase اختياريًا لقراءة أحدث محتوى منشور، بينما تحفظ لوحة الإدارة التغييرات هناك.
 
-## الطبقات
-
-### 1. المسارات وتجهيز الصفحة
-
-- `app/` يعرّف الصفحات العربية والإنجليزية، أقسام الموقع، تفاصيل الأخبار والمشاريع، ومسارات التوافق القديمة.
-- صفحات الخادم تقرأ المحتوى المحلي من `src/lib/content.js` وتستدعي `src/lib/page-data.js` لإعداد بيانات العرض ومفاتيح الاتصال العامة بـ CMS.
-- ملفات `page.jsx` تحتفظ بمسؤوليات المسار وSEO، ثم تمرر البيانات إلى المكوّن المناسب.
-
-### 2. واجهة الموقع
-
-- `src/components/site/PublicSite.jsx` هو منسق الواجهة: يهيئ المحتوى، يحمّل أحدث نسخة منشورة من CMS في المتصفح عند توفر الإعدادات، ويشغّل حالات الصفحة والتفاعلات العامة.
-- `site-shared.jsx` يجمع النصوص المترجمة والثوابت والمساعدات المشتركة.
-- `SiteChrome.jsx` مسؤول عن الترويسة والفوتر.
-- `ContentCards.jsx` مسؤول عن بطاقات الأخبار والمشاريع ومجلس الإدارة وأهداف التنمية.
-- `HomePage.jsx` يجمع أقسام الواجهة الرئيسية ومكوناتها المساندة.
-- `SectionPages.jsx` يعرض صفحات الأقسام ومحتواها.
-- `DetailPage.jsx` يعرض تفاصيل الخبر أو المشروع.
-- `SiteOverlays.jsx` يحتوي صندوق الصور والإجراءات العائمة.
-- `NatureEffects.jsx` يدير المؤثرات البصرية المرتبطة بالتمرير وتنظيفها.
-
-هذه الملفات تظل ضمن حد Client Component لأن التفاعل يعتمد على الحالة وأحداث المتصفح. ملفات المسارات التي تقرأ البيانات الأولية تبقى Server Components.
-
-### 3. البيانات والمنطق المشترك
-
-- `src/lib/content.js` يقرأ ملفات JSON مرة واحدة خلال عملية البناء ويعيد تجميع العربية والإنجليزية ومعرض الصور.
-- `src/lib/page-data.js` يوحّد تجهيز البيانات وإعداد CMS لصفحات الموقع ولوحة الإدارة.
-- `src/lib/site-content.js` يحتوي تطبيع البيانات وروابط التفاصيل ومعالجة قيم اللغة والصور.
-- `src/lib/image-aliases.json` يحل أسماء الصور القديمة إلى الملفات المعتمدة.
-- `src/lib/page-seo.js` يعرّف بيانات SEO العامة وبيانات تفاصيل العناصر.
-
-### 4. لوحة الإدارة
-
-- `app/admin/page.jsx` يجهز البيانات الأولية والإعدادات.
-- `app/admin/AdminPanel.jsx` يدير الجلسة والمصادقة والحفظ والرفع والتعديل والحذف.
-- `AdminAccessForms.jsx` يعرض حالات الإعداد وتسجيل الدخول واستعادة PIN.
-- `content-schema.js` يصف أقسام المحتوى وحقولها.
-- `admin-utils.js` يضم معالجة العناصر والجلسات والقيم المشتركة.
-- `AdminContentWorkspace.jsx` يعرض محرر القسم وقائمة العناصر.
-- `ImageField.jsx` يعرض رابط الصورة ومعاينتها ورفع ملف جديد.
-- `admin.module.css` يحصر أنماط لوحة الإدارة.
-
-تذهب تغييرات لوحة الإدارة إلى Supabase. تُخزّن الصور في `site-media` ويُكتب المحتوى المنشور في صف `site_content` ذي المعرّف `1`.
-
-### 5. الأنماط والملفات العامة
-
-ملفات CSS العامة موجودة في `public/` وتُحمّل من `app/layout.jsx`. ترتيب التحميل مقصود بسبب التدرج والتجاوزات بين الأنماط؛ حافظ عليه عند التعديل. ملفات `app/admin/admin.module.css` تخص لوحة الإدارة.
-
-## تدفق البيانات
+## مخطط المعمارية
 
 ```mermaid
-flowchart TD
-  A[public/data JSON] --> B[src/lib/content.js]
-  B --> C[صفحات الخادم في app/]
-  C --> D[PublicSite أو AdminPanel]
-  D --> E[المكونات المرئية]
-  F[Supabase site_content] -->|تحميل عند فتح الموقع| D
-  D -->|حفظ وإدارة| F
-  D -->|رفع صورة| G[Supabase site-media]
-  H[image-aliases.json] --> I[تطبيع مسارات الصور]
-  I --> E
+flowchart LR
+  subgraph CONTENT[مصادر المحتوى والبناء]
+    JSON["public/data<br/>العربية والإنجليزية ومعرض الصور"] --> READER["src/lib/content.js"]
+    READER --> PAGE_DATA["src/lib/page-data.js"]
+    PAGE_DATA --> ROUTES["app/[lang]<br/>الصفحة الرئيسية والأقسام والتفاصيل"]
+  end
+
+  subgraph SITE[واجهة الزوار]
+    ROUTES --> PUBLIC[src/components/site/PublicSite.jsx]
+    PUBLIC --> HOME["home/<br/>الصفحة الرئيسية ومكوناتها"]
+    PUBLIC --> SECTIONS["SectionPages.jsx"]
+    PUBLIC --> DETAIL["DetailPage.jsx"]
+    PUBLIC --> CHROME["SiteChrome.jsx<br/>الترويسة والفوتر"]
+    HOME --> CARDS["ContentCards.jsx"]
+    SECTIONS --> CARDS
+    PUBLIC --> DOMAIN["src/lib/site-content.js<br/>تطبيع المحتوى والروابط والصور"]
+    ALIASES["image-aliases.json<br/>responsive-images.json"] --> DOMAIN
+  end
+
+  subgraph ADMIN[إدارة المحتوى]
+    ADMIN_ROUTE["app/admin/page.jsx"] --> PANEL["_components/AdminPanel.jsx"]
+    PANEL --> FORMS["AdminAccessForms.jsx"]
+    PANEL --> WORKSPACE["AdminContentWorkspace.jsx"]
+    WORKSPACE --> IMAGE["ImageField.jsx"]
+    PANEL --> ADMIN_LIB["_lib/<br/>admin-utils.js و content-schema.js"]
+    PANEL <-->|قراءة وحفظ| DB[("Supabase<br/>site_content")]
+    IMAGE --> MEDIA[("Supabase Storage<br/>site-media")]
+  end
+
+  ROUTES --> EXPORT["next build → out/"]
+
+  classDef app fill:#e8f2ec,stroke:#376746,color:#163d27,stroke-width:1.5px
+  classDef storage fill:#fff2ce,stroke:#b38a22,color:#403414,stroke-width:1.5px
+  classDef output fill:#eaf0f3,stroke:#607783,color:#1d303a,stroke-width:1.5px
+  class JSON,READER,PAGE_DATA,ROUTES,PUBLIC,HOME,SECTIONS,DETAIL,CHROME,CARDS,DOMAIN,ALIASES,ADMIN_ROUTE,PANEL,FORMS,WORKSPACE,IMAGE,ADMIN_LIB app
+  class DB,MEDIA storage
+  class EXPORT output
 ```
 
-1. تُقرأ ملفات JSON وقت البناء وتُنشأ منها صفحات ثابتة، بما فيها مسارات التفاصيل التي تُشتق من معرّفات الأخبار والمشاريع.
-2. تستقبل واجهة الموقع البيانات الأولية وتوحّد القيم العربية والإنجليزية ومسارات الوسائط.
-3. عند وجود إعدادات Supabase، يحاول المتصفح جلب أحدث محتوى منشور؛ إذا تعذر الاتصال تبقى بيانات التصدير الثابت معروضة.
-4. لوحة الإدارة تحفظ نسخة ثنائية اللغة في Supabase، وترفع الملفات إلى مخزن الصور قبل ربط مسارها بالسجل.
+## مسارات البيانات
 
-## الفحوصات والتطوير
+### الموقع العام
+
+1. `src/lib/content.js` يقرأ `public/data/ar.json` و`public/data/en.json` و`public/data/field-gallery.json`.
+2. صفحات الخادم في `app/[lang]/` تطلب البيانات عبر `src/lib/page-data.js` وتولّد صفحات ثابتة وروابط التفاصيل.
+3. `PublicSite.jsx` يمرّر البيانات إلى الصفحة الرئيسية أو صفحة القسم أو التفاصيل. إذا توفرت إعدادات Supabase، يحاول المتصفح جلب المحتوى المنشور؛ وعند تعذر الاتصال تبقى بيانات JSON المضمّنة متاحة.
+4. `src/lib/site-content.js` يوحّد القيم والروابط ومسارات الصور قبل عرضها.
+
+### لوحة الإدارة
+
+- `app/admin/page.jsx` يجهز بيانات البداية وإعدادات Supabase.
+- `app/admin/_components/` يحتوي الواجهة: `AdminPanel` ينسّق الدخول والتحرير، و`AdminContentWorkspace` يعرض السجلات، و`ImageField` يتعامل مع الصور.
+- `app/admin/_lib/` يحتوي تعريف الحقول والأقسام في `content-schema.js` والدوال المشتركة في `admin-utils.js`.
+- تُحفظ السجلات في صف `site_content`، وتُرفع الصور إلى مخزن `site-media`.
+
+## تنظيم الواجهة
+
+- `src/components/site/PublicSite.jsx` ينسّق الحالة العامة والتبديل بين أنواع الصفحات.
+- `src/components/site/home/` يفصل أقسام الصفحة الرئيسية إلى ملفات صغيرة، ويجمعها `HomePage.jsx`.
+- `SectionPages.jsx` يعرض صفحات الأقسام ويستخدم مكونات الصفحة الرئيسية القابلة لإعادة الاستخدام.
+- `DetailPage.jsx` يعرض تفاصيل الأخبار والمشاريع.
+- `ContentCards.jsx` يجمع بطاقات المحتوى المشتركة.
+- `SiteChrome.jsx` مسؤول عن الترويسة والفوتر، و`SiteOverlays.jsx` عن المعرض والإجراءات العائمة.
+- `site-shared.jsx` يجمع النصوص المترجمة ومساعدات العرض.
+
+## الأصول والنشر
+
+- `public/media/` يحتوي الملفات التي تُخدم للزوار.
+- `assets/source-media/` يحتفظ بالصور الأصلية، و`assets/models/` بالنموذج المحلي لأداة إخفاء الوجوه. هذه الملفات ليست جزءًا من عنوان وسائط الموقع العام.
+- `tmp/` مساحة عمل محلية مستبعدة من Git.
+- `npm run build` ينشئ نسخة الموقع الثابتة داخل `out/`.
+- ملفات CSS العامة في `public/` وترتيب تحميلها في `app/layout.jsx` مقصود، لذلك ينبغي الحفاظ عليه عند تعديل الأنماط.
+
+## أوامر الفحص
 
 ```bash
 npm run check
@@ -79,11 +88,11 @@ npm run lint
 npm run build
 ```
 
-لا يوجد إطار اختبارات وحدات مستقل في المشروع حاليًا. يعتمد التحقق على فحص المحتوى والسكربتات، ثم بناء Next.js الذي يولّد كل صفحات التصدير ويكشف أخطاء العرض وقت البناء.
+لا يوجد إطار اختبارات وحدات مستقل حاليًا. يفحص `npm run check` البيانات والمسارات والسكربتات، ثم يكشف البناء أخطاء المسارات والتصدير الثابت.
 
-## حدود الصيانة
+## قواعد صيانة
 
-- اترك `legacy/` للأرشفة؛ لا تستورد منه مكونات إلى المسارات الحالية.
-- عند إضافة صفحة جديدة، ضع مسؤولية المسار وبيانات SEO في `app/`، ومحتوى العرض في الوحدة المناسبة داخل `src/components/site/`.
-- ضع قواعد العمل العامة في `src/lib/` بدل ربطها بعناصر الواجهة.
-- حافظ على معرّفات المحتوى وروابط الصور القائمة، واستخدم `npm run check` بعد تغيير JSON أو الأصول.
+- اترك `legacy/` للأرشفة ولا تستورد منه إلى المسارات الحالية.
+- ضع مسؤولية المسار وبيانات SEO في `app/`، ومكونات العرض في `src/components/site/`، والمنطق المشترك في `src/lib/`.
+- استخدم مجلدات `_components/` و`_lib/` داخل `app/admin/` لتجميع ملفات الإدارة دون إنشاء مسارات إضافية.
+- حافظ على تطابق معرّفات المحتوى العربية والإنجليزية وعلى مسارات الصور المعتمدة.

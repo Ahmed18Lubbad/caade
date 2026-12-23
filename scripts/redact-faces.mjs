@@ -4,7 +4,7 @@ import sharp from 'sharp';
 import * as ort from 'onnxruntime-web';
 
 const root = path.resolve('public/media');
-const model = path.resolve('tmp/face_detection_yunet_2023mar.onnx');
+const model = path.resolve('assets/models/yunet-face-detection.onnx');
 const size = 640;
 const threshold = 0.55;
 const requestedFile = process.env.CAADE_REDACT_FILE
