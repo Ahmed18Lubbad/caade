@@ -162,12 +162,12 @@ export function HomePage({ language, data, staticIds, onOpenImage }) {
     };
 
     updateLayout();
-    const observer = window.ResizeObserver ? new window.ResizeObserver(scheduleLayout) : null;
+    const observer = window.ResizeObserver ? new window.ResizeObserver(updateLayout) : null;
     cards.forEach((card) => observer?.observe(card));
     window.addEventListener('resize', scheduleLayout, { passive: true });
     window.addEventListener('orientationchange', scheduleLayout, { passive: true });
-    document.fonts?.ready?.then(scheduleLayout);
-    document.fonts?.addEventListener?.('loadingdone', scheduleLayout);
+    document.fonts?.ready?.then(updateLayout);
+    document.fonts?.addEventListener?.('loadingdone', updateLayout);
 
     return () => {
       active = false;
@@ -175,7 +175,7 @@ export function HomePage({ language, data, staticIds, onOpenImage }) {
       observer?.disconnect();
       window.removeEventListener('resize', scheduleLayout);
       window.removeEventListener('orientationchange', scheduleLayout);
-      document.fonts?.removeEventListener?.('loadingdone', scheduleLayout);
+      document.fonts?.removeEventListener?.('loadingdone', updateLayout);
       track.style.removeProperty('height');
       cards.forEach((card) => card.style.removeProperty('--tree-top-runtime'));
     };

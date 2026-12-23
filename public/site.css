@@ -1427,6 +1427,7 @@ img,video,iframe{max-width:116%}
 .kashida-line.is-last{text-align:start}
 .kashida-line.is-last-justified{text-align:justify;text-align-last:justify}
 .kashida-paragraph{font-family:"Noto Naskh Arabic",var(--sans),serif;font-size:clamp(1rem,calc(1rem + .35vw),1.25rem);line-height:1.9}
+#programGrid .program-content p.home-program-description{font-family:"Cairo",var(--sans),sans-serif}
 .kashida-paragraph:is(h1,h2){font-family:"Noto Naskh Arabic",var(--sans),serif;font-weight:700;line-height:1.5}
 .kashida-paragraph:is(h1){font-size:clamp(2rem,calc(1.45rem + 2.6vw),3.8rem)}
 .kashida-paragraph:is(h2){font-size:clamp(1.6rem,calc(1.35rem + 1.3vw),2.5rem)}
@@ -2199,6 +2200,7 @@ main>section:not(.hero):not(.stories-section){background-color:rgba(248,243,233,
   opacity: 1;
   transform: translateY(0);
 }
+#programs.reveal-on-scroll{opacity:1;transform:none;transition:none;will-change:auto}
 @media (prefers-reduced-motion: reduce) {
   .reveal-on-scroll {
     opacity: 1;
@@ -2907,12 +2909,11 @@ main>section:not(.hero):not(.stories-section){background-color:rgba(248,243,233,
     --leaf-angle:-24deg;--leaf-scale:-1;
     left:calc(100% + 42px)
   }
-  #programs.is-visible #programGrid .program-track>.program-card:not([aria-hidden="true"]){
-    animation:program-tree-card-enter .7s cubic-bezier(.2,.75,.25,1) both;
+  #programGrid .program-track>.program-card:not([aria-hidden="true"]){
+    animation:none;
+    opacity:1;
+    transform:none;
   }
-  #programs.is-visible #programGrid .program-track>.program-card:nth-child(2){animation-delay:.12s}
-  #programs.is-visible #programGrid .program-track>.program-card:nth-child(3){animation-delay:.24s}
-  #programs.is-visible #programGrid .program-track>.program-card:nth-child(4){animation-delay:.36s}
   #programGrid .program-content{
     position:relative;
     inset:auto;

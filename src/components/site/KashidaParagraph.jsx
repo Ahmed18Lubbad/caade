@@ -1,6 +1,6 @@
 'use client';
 
-import { useEffect, useRef, useState } from 'react';
+import { useEffect, useLayoutEffect, useRef, useState } from 'react';
 
 const TATWEEL = '\u0640';
 const DUAL_JOINING =
@@ -9,6 +9,7 @@ const RIGHT_JOINING = '\u0622\u0623\u0625\u0627\u0629\u062F\u0630\u0631\u0632\u0
 const DIACRITIC = /[\u064B-\u065F\u0670]/u;
 const ARABIC_SCRIPT = /[\u0600-\u06FF\u0750-\u077F\u08A0-\u08FF]/u;
 const MAX_TATWEEL_PER_WORD = 2;
+const useBrowserLayoutEffect = typeof window === 'undefined' ? useEffect : useLayoutEffect;
 
 function kashidaPoint(word) {
   const unmarked = word.replace(/[\u064B-\u065F\u0670]/gu, '');
@@ -145,7 +146,7 @@ export function KashidaJustify({
   const paragraphRef = useRef(null);
   const [layout, setLayout] = useState(null);
 
-  useEffect(() => {
+  useBrowserLayoutEffect(() => {
     if (!shouldJustify || !paragraphRef.current) return undefined;
 
     let active = true;
@@ -173,7 +174,8 @@ export function KashidaJustify({
       frame = window.requestAnimationFrame(layoutText);
     };
 
-    scheduleLayout();
+    // Measure on the first pre-paint pass so the natural wrap is never shown first.
+    layoutText();
     document.fonts?.ready?.then(scheduleLayout);
     document.fonts?.addEventListener?.('loadingdone', scheduleLayout);
 
