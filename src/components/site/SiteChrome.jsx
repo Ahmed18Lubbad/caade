@@ -116,7 +116,7 @@ export function SiteHeader({
           }
         >
           <span className="brand-mark has-logo" aria-hidden="true">
-            <img src="/media/site/caade-logo-dark.webp" alt="" />
+            <img src="/media/site/caade-logo-light.webp" alt="" />
           </span>
           <span className="brand-name" data-organization-name>
             {organizationName}
@@ -221,7 +221,7 @@ export function SiteFooter({ language, data }) {
             </Link>
             <h2 data-organization-name>{organizationName}</h2>
           </div>
-          <KashidaParagraph className="footer-org-description" language={language}>
+          <KashidaParagraph className="footer-org-description" language={language} justify={false}>
             {language === 'en'
               ? 'Supporting agricultural communities and strengthening resilience through cooperative work and sustainable development.'
               : 'ندعم المجتمعات الزراعية ونعزز صمودها من خلال العمل التعاوني وبرامج التنمية المستدامة.'}
@@ -275,7 +275,7 @@ export function SiteFooter({ language, data }) {
       >
         <div className="container footer-bottom">
           <div className="footer-signoff">
-            <KashidaParagraph language={language}>{motto}</KashidaParagraph>
+            <KashidaParagraph language={language} justify={false}>{motto}</KashidaParagraph>
           </div>
           <span className="footer-copyright">
             © {new Date().getFullYear()}{' '}

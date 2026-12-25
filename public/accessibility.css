@@ -48,7 +48,6 @@ html[lang="ar"] body main p:not(.eyebrow) {
 .hero.has-hero-photos {
   --hero-header-height: 126px;
   overflow: visible;
-  padding-top: var(--hero-header-height);
   background: var(--deep) !important;
 }
 
@@ -406,6 +405,51 @@ html[dir='rtl'] body .site-footer .footer-copyright { direction: rtl; }
   }
   html body .site-footer .footer-signoff { width: 100%; }
   html body .site-footer .footer-copyright { font-size: 11px; text-align: start; }
+}
+
+/* Opaque base background: avoids a dark/blank flash before sections paint. */
+html {
+  background-color: #f4eee3 !important;
+}
+html body {
+  background-color: #f4eee3 !important;
+}
+
+/* Footer sits on the dark green surface: guarantee high-contrast, opaque text. */
+html body .site-footer,
+html body .shared-page-footer,
+html body .subpage-footer {
+  background-color: var(--palette-30-deep) !important;
+  background-image: none !important;
+  color: #e8ebe7 !important;
+}
+html body .site-footer :is(h1, h2, h3, h4, h5, h6),
+html body .shared-page-footer :is(h1, h2, h3, h4, h5, h6),
+html body .subpage-footer :is(h1, h2, h3, h4, h5, h6) {
+  color: #f4f6f2 !important;
+}
+html body .site-footer :is(p, li, span, small, time, a, div),
+html body .shared-page-footer :is(p, li, span, small, time, a, div),
+html body .subpage-footer :is(p, li, span, small, time, a, div) {
+  color: #e2e7e2 !important;
+}
+html body .site-footer .footer-org-description,
+html body .site-footer .footer-signoff p,
+html body .site-footer .footer-copyright,
+html body .site-footer .footer-org-contact p > span,
+html body .site-footer .footer-link-column nav,
+html body .site-footer .footer-bottom {
+  color: #d7dcd7 !important;
+}
+html body .site-footer a,
+html body .shared-page-footer a,
+html body .subpage-footer a {
+  color: #eaefea !important;
+}
+html body .site-footer a:hover,
+html body .shared-page-footer a:hover,
+html body .subpage-footer a:hover {
+  color: #ffdf84 !important;
 }
 
 /* Homepage hero: readable copy and impact metrics directly over the photo. */

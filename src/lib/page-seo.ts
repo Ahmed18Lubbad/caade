@@ -10,7 +10,26 @@ export const PUBLIC_SECTIONS = [
   'partners',
   'support',
   'contact',
-];
+] as const;
+
+export type SectionKey = (typeof PUBLIC_SECTIONS)[number];
+
+export interface SectionMeta {
+  ar: [string, string];
+  en: [string, string];
+}
+
+export interface SectionMetadataMap {
+  [key: string]: SectionMeta;
+  about: SectionMeta;
+  programs: SectionMeta;
+  projects: SectionMeta;
+  news: SectionMeta;
+  gallery: SectionMeta;
+  partners: SectionMeta;
+  support: SectionMeta;
+  contact: SectionMeta;
+}
 
 export const SECTION_METADATA = {
   about: {
@@ -93,9 +112,24 @@ export const SECTION_METADATA = {
       'Contact the Agricultural and Environmental Development Cooperative Association in Gaza about enquiries and partnerships.',
     ],
   },
-};
+} satisfies SectionMetadataMap;
 
-export function localizedDetailMetadata(item, lang, collection) {
+export interface DetailItem {
+  title?: string;
+  description?: string;
+  excerpt?: string;
+}
+
+export interface DetailMetadata {
+  title: string;
+  description: string;
+}
+
+export function localizedDetailMetadata(
+  item: DetailItem,
+  lang: string,
+  collection: string,
+): DetailMetadata {
   const title = item.title || (lang === 'en' ? 'CAADE update' : 'خبر من الجمعية');
   const description =
     collection === 'news' ? item.excerpt || item.description || title : item.description || title;

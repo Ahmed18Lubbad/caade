@@ -1,10 +1,39 @@
+import { type Dispatch, type SetStateAction, type FormEvent } from 'react';
 import ImageField from './ImageField';
 import { fieldForEnglishTitle, formatSdgGoals, itemLabel } from '../_lib/admin-utils';
+import type { ContentItem, SitePayload } from '../_lib/admin-utils';
 import { sections } from '../_lib/content-schema';
+import type { Field, Section } from '../_lib/content-schema';
 import styles from './admin.module.css';
 
-function renderField(field, { active, arabicRecord, englishRecord, galleryRecord }) {
-  const renderInput = (name, label, value, type = 'text') => (
+type RecordMap = Record<string, unknown>;
+
+interface AdminWorkspaceProps {
+  active: Section;
+  activeSection: string;
+  editingId: string | null;
+  profileRevision: number;
+  editing: boolean;
+  records: ContentItem[];
+  payload: SitePayload;
+  busy: boolean;
+  beginNew: () => void;
+  setActiveSection: Dispatch<SetStateAction<string>>;
+  clearNotice: () => void;
+  setEditingId: Dispatch<SetStateAction<string | null>>;
+  saveEditor: (event: FormEvent<HTMLFormElement>) => Promise<void>;
+  deleteItem: (id: string) => Promise<void>;
+}
+
+interface RenderFieldContext {
+  active: Section;
+  arabicRecord: RecordMap | null;
+  englishRecord: RecordMap | null;
+  galleryRecord: RecordMap;
+}
+
+function renderField(field: Field, { active, arabicRecord, englishRecord, galleryRecord }: RenderFieldContext) {
+  const renderInput = (name: string, label: string, value: unknown, type = 'text') => (
     <label
       className={field.type === 'textarea' || field.type === 'sdgs' ? 'wide-field' : ''}
       key={name}
@@ -13,14 +42,14 @@ function renderField(field, { active, arabicRecord, englishRecord, galleryRecord
       {field.type === 'textarea' || field.type === 'sdgs' ? (
         <textarea
           name={name}
-          defaultValue={field.type === 'sdgs' ? formatSdgGoals(value) : value || ''}
+          defaultValue={field.type === 'sdgs' ? formatSdgGoals(value) : ((value || '') as string)}
           rows={field.type === 'sdgs' ? 6 : 4}
           placeholder={field.type === 'sdgs' ? 'SDG 1 | الاسم بالعربية | English name' : undefined}
         />
       ) : field.type === 'image' ? (
-        <ImageField name={name} fileName={`file.${field.key}`} label={label} value={value} />
+        <ImageField name={name} fileName={`file.${field.key}`} label={label} value={value as string} />
       ) : (
-        <input name={name} type={type} defaultValue={value || ''} />
+        <input name={name} type={type} defaultValue={(value || '') as string} />
       )}
     </label>
   );
@@ -28,17 +57,17 @@ function renderField(field, { active, arabicRecord, englishRecord, galleryRecord
   if (field.localized) {
     const arabicValue =
       active.kind === 'profile'
-        ? arabicRecord[field.key]
+        ? arabicRecord?.[field.key]
         : active.gallery
           ? galleryRecord[field.key]
-          : arabicRecord[field.key];
+          : arabicRecord?.[field.key];
     const englishKey = field.specialEnKey || field.key;
     const englishValue =
       active.kind === 'profile'
-        ? englishRecord[field.key]
+        ? englishRecord?.[field.key]
         : active.gallery
           ? galleryRecord[englishKey]
-          : englishRecord[englishKey];
+          : englishRecord?.[englishKey];
     return (
       <div className={`admin-fields ${styles.fullWidth}`} key={`group-${field.key}`}>
         {renderInput(`ar.${field.key}`, field.label, arabicValue, field.type || 'text')}
@@ -54,10 +83,10 @@ function renderField(field, { active, arabicRecord, englishRecord, galleryRecord
 
   const value =
     active.kind === 'profile'
-      ? arabicRecord[field.key]
+      ? arabicRecord?.[field.key]
       : active.gallery
         ? galleryRecord[field.key]
-        : (arabicRecord[field.key] ?? englishRecord[field.key]);
+        : (arabicRecord?.[field.key] ?? englishRecord?.[field.key]);
   return renderInput(
     `shared.${field.key}`,
     field.label,
@@ -81,22 +110,26 @@ export default function AdminContentWorkspace({
   setEditingId,
   saveEditor,
   deleteItem,
-}) {
-  const arabicRecord =
+}: AdminWorkspaceProps) {
+  const arabicRecord: RecordMap | null =
     active.kind === 'profile'
-      ? payload?.ar?.profile || {}
+      ? ((payload?.ar?.profile as RecordMap | undefined) || ({} as RecordMap))
       : active.gallery
         ? null
-        : (payload?.ar?.[active.key] || []).find((item) => item.id === editingId) || {};
-  const englishRecord =
+        : ((payload?.ar?.[active.key] as ContentItem[] | undefined) || []).find(
+            (item) => item.id === editingId,
+          ) || ({} as RecordMap);
+  const englishRecord: RecordMap | null =
     active.kind === 'profile'
-      ? payload?.en?.profile || {}
+      ? ((payload?.en?.profile as RecordMap | undefined) || ({} as RecordMap))
       : active.gallery
         ? null
-        : (payload?.en?.[active.key] || []).find((item) => item.id === editingId) || {};
-  const galleryRecord = active.gallery ? records.find((item) => item.id === editingId) || {} : {};
+        : ((payload?.en?.[active.key] as ContentItem[] | undefined) || []).find(
+            (item) => item.id === editingId,
+          ) || ({} as RecordMap);
+  const galleryRecord: RecordMap = active.gallery ? records.find((item) => item.id === editingId) || {} : {};
   const shouldShowForm = active.kind === 'profile' || editing;
-  const renderActiveField = (field) =>
+  const renderActiveField = (field: Field) =>
     renderField(field, { active, arabicRecord, englishRecord, galleryRecord });
 
   return (
@@ -177,14 +210,14 @@ export default function AdminContentWorkspace({
             records.map((item, index) => {
               const englishItem = active.gallery
                 ? item
-                : (payload.en?.[active.key] || []).find((entry) => entry.id === item.id);
+                : ((payload.en?.[active.key] as ContentItem[]) || []).find((entry) => entry.id === item.id);
               return (
                 <article className="admin-item" key={item.id || index}>
                   <div className="admin-item-info">
                     <strong>{itemLabel(item, active)}</strong>
                     <small>
                       {active.gallery
-                        ? item.titleEn || item.id
+                        ? (item.titleEn as string) || item.id
                         : englishItem
                           ? itemLabel(englishItem, active)
                           : item.id}
@@ -195,7 +228,7 @@ export default function AdminContentWorkspace({
                       type="button"
                       className="item-edit"
                       onClick={() => {
-                        setEditingId(item.id);
+                        setEditingId(item.id as string);
                         clearNotice();
                       }}
                     >
@@ -205,7 +238,7 @@ export default function AdminContentWorkspace({
                       type="button"
                       className="item-delete"
                       disabled={busy}
-                      onClick={() => deleteItem(item.id)}
+                      onClick={() => deleteItem(item.id as string)}
                     >
                       حذف
                     </button>

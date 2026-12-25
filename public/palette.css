@@ -213,8 +213,8 @@ html body :is(input, select, textarea):focus-visible {
 }
 
 /* Shared header and footer colors stay aligned with the same brand palette. */
-html body #siteHeader .header-utility {
-  background-color: var(--palette-30-deep) !important;
+html body #siteHeader:not(.is-compact) .header-utility {
+  background-color: transparent !important;
 }
 
 html body #siteHeader .header-utility-links a:hover,
@@ -264,6 +264,10 @@ html body:has(.admin-login-form) .admin-login-form h1,
 html body:has(.admin-header) .admin-header h1,
 html body:has(.admin-header) .admin-form h2 {
   color: var(--palette-heading) !important;
+}
+
+html body:has(.admin-header) .admin-header h1 {
+  color: #fff !important;
 }
 
 html body:has(.admin-login-form) .admin-login-form p,
@@ -357,4 +361,39 @@ html body .support-gallery-copy p {
 html body .support-gallery-copy-top a,
 html body .support-gallery-copy-top a:hover {
   color: #ffe28a !important;
+}
+
+/* Footer sits on the dark green surface; keep every text layer high-contrast. */
+html body .site-footer,
+html body .shared-page-footer,
+html body .subpage-footer {
+  color: #e8ebe7 !important;
+}
+html body .site-footer :is(h1, h2, h3, h4, h5, h6),
+html body .shared-page-footer :is(h1, h2, h3, h4, h5, h6),
+html body .subpage-footer :is(h1, h2, h3, h4, h5, h6) {
+  color: #f4f6f2 !important;
+}
+html body .site-footer :is(p, li, span, small, time, a, div),
+html body .shared-page-footer :is(p, li, span, small, time, a, div),
+html body .subpage-footer :is(p, li, span, small, time, a, div) {
+  color: #dfe4df !important;
+}
+html body .site-footer .footer-copyright,
+html body .shared-page-footer .footer-copyright,
+html body .subpage-footer .footer-copyright,
+html body .site-footer .footer-org-description,
+html body .site-footer .footer-signoff p,
+html body .site-footer .footer-org-contact p > span {
+  color: #d3d9d3 !important;
+}
+html body .site-footer a,
+html body .shared-page-footer a,
+html body .subpage-footer a {
+  color: #e9ede8 !important;
+}
+html body .site-footer a:hover,
+html body .shared-page-footer a:hover,
+html body .subpage-footer a:hover {
+  color: #ffdf84 !important;
 }

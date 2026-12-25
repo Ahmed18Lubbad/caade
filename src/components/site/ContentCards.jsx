@@ -98,7 +98,7 @@ export function NewsCard({ item, language, index, staticIds }) {
         </div>
         <h3 className="news-card-title">{title}</h3>
         {summary && (
-          <KashidaParagraph className="news-card-excerpt" language={language}>
+          <KashidaParagraph className="news-card-excerpt" language={language} justify={false}>
             {summary}
           </KashidaParagraph>
         )}
@@ -174,7 +174,7 @@ export function ProjectCard({ item, language, index, staticIds, stacked }) {
         )}
         <SdgList item={item} language={language} />
         {getText(item, 'description', language) && (
-          <KashidaParagraph className="project-card-description" language={language}>
+          <KashidaParagraph className="project-card-description" language={language} justify={false}>
             {getText(item, 'description', language)}
           </KashidaParagraph>
         )}

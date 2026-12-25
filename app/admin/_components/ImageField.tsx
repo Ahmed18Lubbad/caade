@@ -1,13 +1,17 @@
-import { useEffect, useState } from 'react';
+import { useState, type ChangeEvent } from 'react';
 import styles from './admin.module.css';
 
-export default function ImageField({ name, fileName, label, value }) {
-  const [preview, setPreview] = useState(value || '');
-  useEffect(() => {
-    setPreview(value || '');
-  }, [value]);
+interface ImageFieldProps {
+  name: string;
+  fileName: string;
+  label: string;
+  value?: string;
+}
 
-  function pickFile(event) {
+export default function ImageField({ name, fileName, label, value }: ImageFieldProps) {
+  const [preview, setPreview] = useState(value || '');
+
+  function pickFile(event: ChangeEvent<HTMLInputElement>) {
     const file = event.target.files?.[0];
     if (!file) return;
     if (preview.startsWith('blob:')) URL.revokeObjectURL(preview);

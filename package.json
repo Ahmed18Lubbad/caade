@@ -12,12 +12,11 @@
     "lint": "node scripts/lint.mjs",
     "check": "node scripts/check-content.mjs && npm run lint",
     "optimize:images": "node scripts/optimize-images.mjs",
-    "format": "prettier --write \"app/**/*.{js,jsx}\" \"src/**/*.{js,jsx}\" \"scripts/**/*.mjs\""
+    "format": "prettier --write \"app/**/*.{js,jsx,ts,tsx}\" \"src/**/*.{js,jsx,ts,tsx}\" \"scripts/**/*.mjs\""
   },
   "dependencies": {
     "@supabase/supabase-js": "2.112.3",
     "next": "16.4.6",
-    "onnxruntime-web": "^1.31.1",
     "react": "19.2.0",
     "react-dom": "19.2.0"
   },
@@ -25,6 +24,12 @@
     "sharp": "^0.35.5"
   },
   "devDependencies": {
-    "prettier": "3.10.0"
+    "@types/react": "^19.3.4",
+    "@types/react-dom": "^19.3.0",
+    "eslint": "^9.39.5",
+    "eslint-config-next": "^16.4.6",
+    "onnxruntime-web": "^1.31.1",
+    "prettier": "3.10.0",
+    "typescript": "^6.0.3"
   }
 }

@@ -13,6 +13,7 @@ import {
 import { BoardCard, NewsCard, ProjectCard, SdgList } from './ContentCards';
 import ContactForm from './ContactForm';
 import { PartnerLogo, ProgramCard, StoriesSection, SupportSection } from './home';
+import { sectionIntro, sectionTitle } from './section-config';
 import {
   detailHref,
   formatDate,
@@ -24,39 +25,8 @@ import {
 export function Subpage({ language, section, data, staticIds, onOpenImage }) {
   const t = (key) => textFor(language, key);
   const profile = data.profile || {};
-  const title =
-    {
-      about: t('about'),
-      programs: t('strategicProgrammes'),
-      projects: t('interventions'),
-      partners: t('partnersTitle'),
-      news: t('news'),
-      stories: t('stories'),
-      gallery: t('photoGallery'),
-      support: t('support'),
-      contact: t('contact'),
-    }[section] || t('about');
-  const intro =
-    {
-      about: t('aboutIntro'),
-      programs:
-        language === 'en'
-          ? 'Programmes supporting agriculture, the environment, and community resilience.'
-          : 'برامج تدعم التنمية الزراعية والبيئية والصمود المجتمعي.',
-      projects:
-        language === 'en'
-          ? 'Selected projects supporting households, farmers, and food security in Gaza.'
-          : 'نماذج من المشاريع التي دعمت الأسر والمزارعين والأمن الغذائي في غزة.',
-      partners: t('organizationsNote'),
-      news: t('latestActivities'),
-      stories:
-        language === 'en'
-          ? 'Firsthand stories documenting the impact of community work.'
-          : 'قصص وتجارب من أصحابها توثق أثر العمل المجتمعي.',
-      gallery: t('galleryIntro'),
-      support: t('supportIntroPage'),
-      contact: t('contactIntro'),
-    }[section] || t('aboutIntro');
+  const title = sectionTitle(section, t);
+  const intro = sectionIntro(section, language, t);
 
   return (
     <main id="subpageMain" className="subpage-main">

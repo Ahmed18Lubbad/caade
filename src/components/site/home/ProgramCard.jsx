@@ -9,6 +9,7 @@ export function ProgramCard({ item, language, showContactLink = false }) {
         <KashidaParagraph
           className={showContactLink ? 'program-description home-program-description' : 'program-description'}
           language={language}
+          justify={false}
         >
           {getText(item, 'description', language)}
         </KashidaParagraph>

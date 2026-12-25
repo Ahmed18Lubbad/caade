@@ -7,3 +7,4 @@ out/
 cookies.txt
 *.docx
 /tmp/
+tsconfig.tsbuildinfo

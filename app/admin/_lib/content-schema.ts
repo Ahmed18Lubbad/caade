@@ -1,8 +1,28 @@
+export type FieldType = 'text' | 'textarea' | 'image' | 'sdgs' | 'date' | 'tel' | 'email' | 'url';
+
+export interface Field {
+  key: string;
+  label: string;
+  enLabel?: string;
+  type?: FieldType;
+  localized?: boolean;
+  shared?: boolean;
+  specialEnKey?: string;
+}
+
+export interface Section {
+  key: string;
+  label: string;
+  kind?: string;
+  gallery?: boolean;
+  fields: Field[];
+}
+
 export const BUCKET = 'site-media';
 export const MAX_IMAGE_BYTES = 8 * 1024 * 1024;
 export const SESSION_KEY = 'caade-admin-session';
 
-export const sections = [
+export const sections: Section[] = [
   {
     key: 'profile',
     label: 'بيانات الجمعية',

@@ -1,4 +1,4 @@
-import { useEffect, useLayoutEffect, useRef, useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import {
   getText,
   KashidaParagraph,
@@ -16,8 +16,8 @@ import { ProgramCard } from './ProgramCard';
 import { PartnerLogo } from './PartnerLogo';
 import { StoriesSection } from './StoriesSection';
 import { SupportSection } from './SupportSection';
-
-const useBrowserLayoutEffect = typeof window === 'undefined' ? useEffect : useLayoutEffect;
+import { useBoardCarousel } from './hooks/useBoardCarousel';
+import { useProgramTreeLayout } from './hooks/useProgramTreeLayout';
 
 export function HomePage({ language, data, staticIds, onOpenImage }) {
   const t = (key) => textFor(language, key);
@@ -52,136 +52,8 @@ export function HomePage({ language, data, staticIds, onOpenImage }) {
     [t('vision'), getText(profile, 'vision', language)],
   ];
 
-  useEffect(() => {
-    if ((data.board || []).length < 2) return undefined;
-    const sectionElement = document.getElementById('board');
-    const grid = boardGridRef.current;
-    const controls = boardControlsRef.current;
-    if (!sectionElement || !grid || !controls) return undefined;
-
-    const cards = Array.from(grid.querySelectorAll(':scope > .board-profile-card'));
-    if (cards.length < 2) return undefined;
-
-    const closestIndex = () => {
-      const rtl = window.getComputedStyle(grid).direction === 'rtl';
-      const bounds = grid.getBoundingClientRect();
-      const start = rtl ? bounds.right : bounds.left;
-      return cards.reduce(
-        (closest, card, index) => {
-          const cardBounds = card.getBoundingClientRect();
-          const edge = rtl ? cardBounds.right : cardBounds.left;
-          const distance = Math.abs(edge - start);
-          return distance < closest.distance ? { index, distance } : closest;
-        },
-        { index: 0, distance: Number.POSITIVE_INFINITY },
-      ).index;
-    };
-    const goTo = (index) => {
-      const target = cards[(index + cards.length) % cards.length];
-      target?.scrollIntoView({
-        behavior: window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth',
-        block: 'nearest',
-        inline: 'start',
-      });
-    };
-    const onKeyDown = (event) => {
-      const rtl = window.getComputedStyle(grid).direction === 'rtl';
-      const forwardKey = rtl ? 'ArrowLeft' : 'ArrowRight';
-      const backwardKey = rtl ? 'ArrowRight' : 'ArrowLeft';
-      if (event.key === forwardKey) {
-        goTo(closestIndex() + 1);
-        event.preventDefault();
-      } else if (event.key === backwardKey) {
-        goTo(closestIndex() - 1);
-        event.preventDefault();
-      }
-    };
-    const onPrevious = () => goTo(closestIndex() - 1);
-    const onNext = () => goTo(closestIndex() + 1);
-    const previous = controls.querySelector('[data-board-step="-1"]');
-    const next = controls.querySelector('[data-board-step="1"]');
-    grid.addEventListener('keydown', onKeyDown);
-    previous?.addEventListener('click', onPrevious);
-    next?.addEventListener('click', onNext);
-
-    const timer = window.matchMedia('(prefers-reduced-motion: reduce)').matches
-      ? null
-      : window.setInterval(() => {
-          const bounds = sectionElement.getBoundingClientRect();
-          const sectionIsVisible = bounds.bottom > 0 && bounds.top < window.innerHeight;
-          const userIsInteracting =
-            grid.matches(':hover') ||
-            controls.matches(':hover') ||
-            grid.contains(document.activeElement) ||
-            controls.contains(document.activeElement);
-          if (document.hidden || !sectionIsVisible || userIsInteracting) return;
-          goTo(closestIndex() + 1);
-        }, 3000);
-
-    return () => {
-      if (timer !== null) window.clearInterval(timer);
-      grid.removeEventListener('keydown', onKeyDown);
-      previous?.removeEventListener('click', onPrevious);
-      next?.removeEventListener('click', onNext);
-    };
-  }, [data.board, language]);
-
-  useBrowserLayoutEffect(() => {
-    const grid = document.getElementById('programGrid');
-    const track = grid?.querySelector('.program-track');
-    const cards = track ? Array.from(track.querySelectorAll(':scope > .program-card')) : [];
-    if (!track || !cards.length) return undefined;
-
-    const treeLayout = window.matchMedia('(min-width: 761px)');
-    let frame = 0;
-    let active = true;
-
-    const updateLayout = () => {
-      if (!active) return;
-      if (!treeLayout.matches) {
-        track.style.removeProperty('height');
-        cards.forEach((card) => card.style.removeProperty('--tree-top-runtime'));
-        return;
-      }
-
-      const trackStyles = window.getComputedStyle(track);
-      const rowGap = Number.parseFloat(trackStyles.rowGap) || 6;
-      const bottomClearance =
-        Number.parseFloat(trackStyles.getPropertyValue('--tree-bottom-clearance')) || 108;
-      let nextTop = 4;
-
-      cards.forEach((card) => {
-        card.style.setProperty('--tree-top-runtime', `${nextTop}px`);
-        nextTop += card.offsetHeight + rowGap;
-      });
-
-      track.style.height = `${Math.ceil(nextTop - rowGap + bottomClearance)}px`;
-    };
-    const scheduleLayout = () => {
-      if (!active) return;
-      window.cancelAnimationFrame(frame);
-      frame = window.requestAnimationFrame(updateLayout);
-    };
-
-    updateLayout();
-    const observer = window.ResizeObserver ? new window.ResizeObserver(updateLayout) : null;
-    cards.forEach((card) => observer?.observe(card));
-    window.addEventListener('resize', scheduleLayout, { passive: true });
-    window.addEventListener('orientationchange', scheduleLayout, { passive: true });
-    document.fonts?.ready?.then(updateLayout);
-    document.fonts?.addEventListener?.('loadingdone', updateLayout);
-
-    return () => {
-      active = false;
-      window.cancelAnimationFrame(frame);
-      observer?.disconnect();
-      window.removeEventListener('resize', scheduleLayout);
-      window.removeEventListener('orientationchange', scheduleLayout);
-      document.fonts?.removeEventListener?.('loadingdone', updateLayout);
-      track.style.removeProperty('height');
-      cards.forEach((card) => card.style.removeProperty('--tree-top-runtime'));
-    };
-  }, [data.programs, language]);
+  useBoardCarousel(boardGridRef, boardControlsRef, data.board, language);
+  useProgramTreeLayout(data.programs, language);
 
   return (
     <>

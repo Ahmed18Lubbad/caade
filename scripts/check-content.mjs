@@ -26,7 +26,7 @@ for (const collection of ['programs', 'news', 'stories', 'gallery', 'projects', 
 
 const mediaReferences = new Set();
 const sourceRoots = ['app', 'src', 'public', 'scripts'];
-const sourceExtensions = new Set(['.css', '.html', '.js', '.jsx', '.json', '.mjs']);
+const sourceExtensions = new Set(['.css', '.html', '.js', '.jsx', '.json', '.mjs', '.ts', '.tsx']);
 const mediaPathPattern =
   /\/media\/[A-Za-z0-9_./-]+\.(?:avif|gif|jpe?g|png|svg|webp|woff2?)(?=$|[?#"'\s),])/gi;
 function scan(directory) {

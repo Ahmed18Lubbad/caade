@@ -97,25 +97,18 @@ export default function RootLayout({ children }) {
           type="application/ld+json"
           dangerouslySetInnerHTML={{ __html: JSON.stringify(organizationSchema) }}
         />
-        <link
-          rel="preload"
-          href="/fonts/Cairo-Variable.ttf"
-          as="font"
-          type="font/ttf"
-          crossOrigin="anonymous"
-        />
         <link rel="preconnect" href="https://fonts.googleapis.com" />
         <link rel="preconnect" href="https://fonts.gstatic.com" crossOrigin="anonymous" />
         <link
           rel="stylesheet"
           href="https://fonts.googleapis.com/css2?family=Noto+Naskh+Arabic:wght@400;500;600;700&display=swap"
         />
-        <link rel="stylesheet" href="/site.css?v=scroll-motion-v1-20261223" />
+        <link rel="stylesheet" href="/site.css?v=scroll-motion-v1-20261224" />
         <link rel="stylesheet" href="/board.css?v=board-carousel-restored-20261220" />
-        <link rel="stylesheet" href="/header-shared.css?v=utility-location-pill-v2-20261220" />
+        <link rel="stylesheet" href="/header-shared.css?v=utility-location-single-line-20261224" />
         <link rel="stylesheet" href="/palette.css?v=impact-circles-refined-v1-20261220" />
-        <link rel="stylesheet" href="/subpage.css?v=contact-form-v2-20261223" />
-        <link rel="stylesheet" href="/accessibility.css?v=utility-mobile-single-row-v1-20261222" />
+        <link rel="stylesheet" href="/subpage.css?v=contact-form-v2-20261224" />
+        <link rel="stylesheet" href="/accessibility.css?v=utility-mobile-single-row-v1-20261224" />
       </head>
       <body>{children}</body>
     </html>

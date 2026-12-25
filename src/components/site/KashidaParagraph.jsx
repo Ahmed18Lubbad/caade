@@ -139,10 +139,11 @@ export function KashidaJustify({
   style,
   as: Element = 'p',
   justifyLast = false,
+  justify = true,
 }) {
   const text = typeof children === 'string' ? children : '';
   const isArabicText = language === 'ar' && ARABIC_SCRIPT.test(text);
-  const shouldJustify = isArabicText && text.trim().length >= 22;
+  const shouldJustify = justify && isArabicText && text.trim().length >= 22;
   const paragraphRef = useRef(null);
   const [layout, setLayout] = useState(null);
 
