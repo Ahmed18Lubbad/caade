@@ -9,6 +9,9 @@
   "scripts": {
     "dev": "next dev",
     "build": "next build",
+    "test": "vitest run",
+    "test:watch": "vitest",
+    "test:coverage": "vitest run --coverage",
     "lint": "node scripts/lint.mjs",
     "check": "node scripts/check-content.mjs && npm run lint",
     "optimize:images": "node scripts/optimize-images.mjs",
@@ -24,12 +27,17 @@
     "sharp": "^0.35.5"
   },
   "devDependencies": {
+    "@testing-library/jest-dom": "^6.6.3",
+    "@testing-library/react": "^16.3.0",
     "@types/react": "^19.3.4",
     "@types/react-dom": "^19.3.0",
+    "@vitest/coverage-v8": "^2.1.9",
     "eslint": "^9.39.5",
     "eslint-config-next": "^16.4.6",
+    "jsdom": "^26.1.0",
     "onnxruntime-web": "^1.31.1",
     "prettier": "3.10.0",
-    "typescript": "^6.0.3"
+    "typescript": "^6.0.3",
+    "vitest": "^2.1.9"
   }
 }
