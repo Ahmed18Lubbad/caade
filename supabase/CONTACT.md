@@ -43,6 +43,11 @@ supabase functions serve send-contact --env-file supabase/functions/.env
 
 The function currently accepts browser requests only from `https://caade.vercel.app`, so local browser submission is intentionally rejected until a local origin is temporarily added for development.
 
-## Abuse protection
+## Rate-limit and migration notes
 
-The form includes a hidden honeypot as a basic filter. CORS only controls browser access; it does not stop direct scripts. Add Cloudflare Turnstile and validate its token in the Edge Function before enabling the form for high-volume public use.
+- The `send-contact` function uses the contact rate-limit RPC (`check_contact_rate_limit`).
+- `RATE_LIMIT_PEPPER` is required for non-honeypot submissions; valid honeypot submissions return success before reading it. Configure it as a secret in the deployment environment, with at least 32 bytes. Never commit, print, or expose it to the client.
+- The current email-based rate limit is not a complete defense against distributed spam; IP limits are intentionally disabled in untrusted mode.
+- The contact migrations have not been verified as applied remotely; remote migration history is UNKNOWN.
+- Verify migration order and compatibility before deployment. Do not remove the old RPC until the deployed Edge Function is confirmed to use the new RPC.
+- `supabase/schema.sql` documents CMS/content setup and is not a complete representation of contact endpoint migrations.

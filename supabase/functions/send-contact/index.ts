@@ -257,6 +257,10 @@ Deno.serve(async (request: Request) => {
   const valid = validatePayload(payload);
   if ('error' in valid) return jsonResponse(400, { error: valid.error }, origin);
 
+  if (valid.website) {
+    return jsonResponse(200, { success: true }, origin);
+  }
+
   const pepper = readRateLimitPepper();
   const serviceKey = readServiceKey();
   const supabaseUrl = Deno.env.get('SUPABASE_URL');
@@ -266,10 +270,6 @@ Deno.serve(async (request: Request) => {
   if (!pepper || !serviceKey || !supabaseUrl || !resendApiKey || !contactTo || !contactFrom) {
     console.error('Contact function configuration is incomplete.');
     return jsonResponse(500, { error: 'Contact service is not configured.' }, origin);
-  }
-
-  if (valid.website) {
-    return jsonResponse(200, { success: true }, origin);
   }
 
   const supabase = createClient(supabaseUrl, serviceKey, {

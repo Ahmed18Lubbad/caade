@@ -361,6 +361,16 @@ async function main() {
     assert.strictEqual(mock.getHits('email_3600', emailKey(email)), 3);
   });
 
+  await test('honeypot returns generic success without rate-limit secret configuration', async () => {
+    global.__env.RATE_LIMIT_PEPPER = '';
+    const response = await post(payload({ email: 'no-pepper-honeypot@example.com', website: 'spam' }));
+    assert.strictEqual(response.status, 200);
+    assert.strictEqual(response.body, JSON.stringify({ success: true }));
+    assert.strictEqual(mock.calls.length, 0);
+    assert.strictEqual(mock.inserts.length, 0);
+    assert.strictEqual(mock.resend, 0);
+  });
+
   await test('untrusted IP mode skips IP buckets and ignores IP headers', async () => {
     const ip = ipKey(IP);
     mock.setHits('ip_600', ip, 5);
