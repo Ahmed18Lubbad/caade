@@ -90,6 +90,11 @@ npm run build
 
 لا يوجد إطار اختبارات وحدات مستقل حاليًا. يفحص `npm run check` البيانات والمسارات والسكربتات، ثم يكشف البناء أخطاء المسارات والتصدير الثابت.
 
+## إعداد قاعدة البيانات
+
+- `supabase/schema.sql` يمثل إعداد CMS/content (site_content, site-media) فقط.
+- إعداد contact endpoint (migrations, rate-limit RPC, `RATE_LIMIT_PEPPER`) موثق في `supabase/CONTACT.md`; remote migration history unknown.
+
 ## قواعد صيانة
 
 - اترك `legacy/` للأرشفة ولا تستورد منه إلى المسارات الحالية.

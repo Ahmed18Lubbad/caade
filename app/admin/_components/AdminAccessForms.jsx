@@ -24,8 +24,8 @@ export default function AdminAccessForms({
           <strong>يلزم إعداد مخزن المحتوى مرة واحدة.</strong>
           <ol className={styles.setupList}>
             <li>
-              أنشئ مشروع Supabase وشغّل ملف <code>supabase/schema.sql</code> بعد وضع بريد حساب
-              الإدارة مكان القيمة التوضيحية.
+               أنشئ مشروع Supabase وشغّل ملف <code>supabase/schema.sql</code> (CMS/content setup only) بعد وضع بريد حساب
+               الإدارة مكان القيمة التوضيحية.
             </li>
             <li>أضف متغيرات Supabase وبريد الإدارة في إعدادات Vercel، ثم أعد النشر مرة واحدة.</li>
             <li>

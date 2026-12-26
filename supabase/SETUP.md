@@ -6,7 +6,7 @@ The site is exported as static files. Supabase stores shared content and authent
 
 The Supabase project **caade-content** has been created in the Frankfurt region. [Open its dashboard](https://supabase.com/dashboard/project/qhlalmufishtydodarzf). Its Project URL is `https://qhlalmufishtydodarzf.supabase.co`.
 
-The database table, row-level security policies, and public `site-media` bucket are already set up. The applied SQL is saved in `supabase/schema.sql`.
+The database table, row-level security policies, and public `site-media` bucket for the CMS/content setup are already set up. The applied SQL for that CMS/content setup is saved in `supabase/schema.sql`; it does not configure the contact endpoint migrations or `RATE_LIMIT_PEPPER`.
 
 Create one confirmed user in Supabase **Authentication > Users** with email `ahmedlubbad920@gmail.com` and set its password to your CMS PIN (at least 8 characters). Then disable public sign-ups in **Authentication > Settings**. Do not put the PIN in this repository.
 

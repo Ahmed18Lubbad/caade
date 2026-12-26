@@ -82,6 +82,6 @@ tmp/                         ملفات عمل محلية؛ مستبعدة من 
 | `NEXT_PUBLIC_CMS_ADMIN_EMAIL`   | بريد حساب إدارة المحتوى             |
 | `NEXT_PUBLIC_SITE_URL`          | عنوان الموقع للنشر وروابط الاستعادة |
 
-إعداد قاعدة البيانات وسياسات الوصول موضحة في `supabase/SETUP.md` و`supabase/schema.sql`. لا تضف مفتاح `service_role` إلى متغيرات `NEXT_PUBLIC_`.
+إعداد قاعدة البيانات وسياسات الوصول للـ CMS موضحة في `supabase/SETUP.md` و`supabase/schema.sql` (CMS/content setup only). إعداد contact endpoint (migrations, `RATE_LIMIT_PEPPER`, compatibility) موثق في `supabase/CONTACT.md`. لا تضف مفتاح `service_role` إلى متغيرات `NEXT_PUBLIC_`.
 
 عند تعذّر اتصال الموقع بـ Supabase، يعرض الموقع بيانات JSON المحلية. تغييرات لوحة الإدارة تظهر فور تحميل المحتوى المنشور، بينما تغييرات ملفات JSON تدخل في التصدير الثابت التالي.
