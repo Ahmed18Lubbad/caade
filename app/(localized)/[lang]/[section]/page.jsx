@@ -1,6 +1,8 @@
-import PublicSite from '../../../src/components/site/PublicSite';
-import { getPublicPageData } from '../../../src/lib/page-data';
-import { PUBLIC_SECTIONS, SECTION_METADATA, SITE_SOCIAL_IMAGE } from '../../../src/lib/page-seo';
+import PublicSite from '../../../../src/components/site/PublicSite';
+import { getPublicPageData } from '../../../../src/lib/page-data';
+import { PUBLIC_SECTIONS, SECTION_METADATA, SITE_SOCIAL_IMAGE } from '../../../../src/lib/page-seo';
+import { webPageSchema, breadcrumbListSchema, breadcrumbItemsForSection } from '../../../../src/lib/json-ld';
+import JsonLd from '../../../../src/components/layout/JsonLd';
 
 export const dynamicParams = false;
 
@@ -26,6 +28,7 @@ export async function generateMetadata({ params }) {
       description: content[1],
       url,
       locale: lang === 'ar' ? 'ar_PS' : 'en_US',
+      alternateLocale: lang === 'ar' ? ['en_US'] : ['ar_PS'],
       images: [
         {
           url: SITE_SOCIAL_IMAGE,
@@ -50,13 +53,29 @@ export async function generateMetadata({ params }) {
 export default async function SectionPage({ params }) {
   const { lang, section } = await params;
   const { initialPayload, cmsConfig } = await getPublicPageData();
+  const content = SECTION_METADATA[section]?.[lang] || SECTION_METADATA.about[lang];
+  const url = `https://caade.vercel.app/${lang}/${section}/`;
+  const schemas = [
+    webPageSchema({
+      url,
+      name: content[0],
+      description: content[1],
+      language: lang,
+    }),
+    breadcrumbListSchema({
+      items: breadcrumbItemsForSection({ language: lang, section }),
+    }),
+  ];
   return (
-    <PublicSite
-      language={lang}
-      pageKind="section"
-      section={section}
-      initialPayload={initialPayload}
-      cmsConfig={cmsConfig}
-    />
+    <>
+      <JsonLd schemas={schemas} />
+      <PublicSite
+        language={lang}
+        pageKind="section"
+        section={section}
+        initialPayload={initialPayload}
+        cmsConfig={cmsConfig}
+      />
+    </>
   );
 }

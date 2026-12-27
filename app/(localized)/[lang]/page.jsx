@@ -1,6 +1,8 @@
-import PublicSite from '../../src/components/site/PublicSite';
-import { getPublicPageData } from '../../src/lib/page-data';
-import { SITE_SOCIAL_IMAGE } from '../../src/lib/page-seo';
+import PublicSite from '../../../src/components/site/PublicSite';
+import { getPublicPageData } from '../../../src/lib/page-data';
+import { SITE_SOCIAL_IMAGE } from '../../../src/lib/page-seo';
+import { webPageSchema } from '../../../src/lib/json-ld';
+import JsonLd from '../../../src/components/layout/JsonLd';
 
 const homeMetadata = {
   ar: {
@@ -28,6 +30,7 @@ export async function generateMetadata({ params }) {
       description: metadata.description,
       url: `/${lang}/`,
       locale: lang === 'ar' ? 'ar_PS' : 'en_US',
+      alternateLocale: lang === 'ar' ? ['en_US'] : ['ar_PS'],
       images: [
         {
           url: SITE_SOCIAL_IMAGE,
@@ -52,12 +55,25 @@ export async function generateMetadata({ params }) {
 export default async function HomePage({ params }) {
   const { lang } = await params;
   const { initialPayload, cmsConfig } = await getPublicPageData();
+  const metadata = homeMetadata[lang] || homeMetadata.ar;
+  const url = `https://caade.vercel.app/${lang}/`;
+  const schemas = [
+    webPageSchema({
+      url,
+      name: metadata.title,
+      description: metadata.description,
+      language: lang,
+    }),
+  ];
   return (
-    <PublicSite
-      language={lang}
-      pageKind="home"
-      initialPayload={initialPayload}
-      cmsConfig={cmsConfig}
-    />
+    <>
+      <JsonLd schemas={schemas} />
+      <PublicSite
+        language={lang}
+        pageKind="home"
+        initialPayload={initialPayload}
+        cmsConfig={cmsConfig}
+      />
+    </>
   );
 }

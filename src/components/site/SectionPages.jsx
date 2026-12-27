@@ -48,7 +48,7 @@ export function Subpage({ language, section, data, staticIds, onOpenImage }) {
           <ProgramsSubpage items={data.programs || []} language={language} />
         )}
         {section === 'projects' && (
-          <ProjectsSubpage items={data.projects || []} language={language} staticIds={staticIds} />
+          <ProjectsSubpage items={data.projects || []} language={language} staticIds={staticIds} data={data} />
         )}
         {section === 'partners' && (
           <PartnersSubpage items={data.partners || []} language={language} />
@@ -102,6 +102,84 @@ export function AboutSubpage({ data, language }) {
           ))}
         </div>
       </section>
+      {(p.memberCount || p.strategicPlanPeriod) && (
+        <section className="subpage-section">
+          <h2>{language === 'en' ? 'Membership and Strategic Plan' : 'العضوية والخطة الاستراتيجية'}</h2>
+          <div className="feature-story-grid subpage-feature-story-grid">
+            {p.memberCount && (
+              <article className="feature-story-card subpage-feature-story-card">
+                <div className="feature-story-copy">
+                  <h3>{language === 'en' ? 'Total Members' : 'عدد الأعضاء'}</h3>
+                  <p>{p.memberCount} ({language === 'en' ? '19 male, 9 female' : '19 ذكور، 9 إناث'})</p>
+                </div>
+              </article>
+            )}
+            {p.foundingMembers && (
+              <article className="feature-story-card subpage-feature-story-card">
+                <div className="feature-story-copy">
+                  <h3>{language === 'en' ? 'Founding Members' : 'الأعضاء المؤسسون'}</h3>
+                  <p>{p.foundingMembers}</p>
+                </div>
+              </article>
+            )}
+            {p.strategicPlanPeriod && (
+              <article className="feature-story-card subpage-feature-story-card">
+                <div className="feature-story-copy">
+                  <h3>{language === 'en' ? 'Strategic Plan Period' : 'فترة الخطة الاستراتيجية'}</h3>
+                  <p>{p.strategicPlanPeriod}</p>
+                </div>
+              </article>
+            )}
+            {p.lastElectionDate && (
+              <article className="feature-story-card subpage-feature-story-card">
+                <div className="feature-story-copy">
+                  <h3>{language === 'en' ? 'Last Election Date' : 'تاريخ آخر انتخابات'}</h3>
+                  <p>{p.lastElectionDate}</p>
+                </div>
+              </article>
+            )}
+            {p.boardTermEndDate && (
+              <article className="feature-story-card subpage-feature-story-card">
+                <div className="feature-story-copy">
+                  <h3>{language === 'en' ? 'Board Term Valid Until' : 'صلاحية مجلس الإدارة حتى'}</h3>
+                  <p>{p.boardTermEndDate}</p>
+                </div>
+              </article>
+            )}
+          </div>
+        </section>
+      )}
+      {Array.isArray(p.partnershipPriorities) && p.partnershipPriorities.length > 0 && (
+        <section className="subpage-section">
+          <h2>{language === 'en' ? 'Partnership Priority Areas' : 'أولويات الشراكة والتعاون'}</h2>
+          <ul>
+            {p.partnershipPriorities.map((item, i) => (
+              <li key={i}>{item}</li>
+            ))}
+          </ul>
+        </section>
+      )}
+      {Array.isArray(p.strategicObjectives) && p.strategicObjectives.length > 0 && (
+        <section className="subpage-section">
+          <h2>{language === 'en' ? 'Strategic Objectives' : 'الأهداف الاستراتيجية'}</h2>
+          <ol>
+            {p.strategicObjectives.map((item, i) => (
+              <li key={i}>{item}</li>
+            ))}
+          </ol>
+        </section>
+      )}
+      {Array.isArray(p.institutionalManualAreas) && p.institutionalManualAreas.length > 0 && (
+        <section className="subpage-section">
+          <h2>{language === 'en' ? 'Institutional Manuals and Policies (14)' : 'الكتيبات والسياسات المؤسسية (14)'}</h2>
+          <p>{language === 'en' ? 'The Association is working to update 14 institutional manuals, policies and procedures. Documented coverage areas:' : 'تعمل الجمعية على تحديث 14 كتيباً وسياسة وإجراء مؤسسي. مجالات التغطية الموثقة:'}</p>
+          <ul>
+            {p.institutionalManualAreas.map((item, i) => (
+              <li key={i}>{item}</li>
+            ))}
+          </ul>
+        </section>
+      )}
       {!!(data.board || []).length && (
         <section className="subpage-section leadership-section leadership-board-section" id="board">
           <h2>{textFor(language, 'board')}</h2>
@@ -142,10 +220,24 @@ export function ProgramsSubpage({ items, language }) {
   );
 }
 
-export function ProjectsSubpage({ items, language, staticIds }) {
+export function ProjectsSubpage({ items, language, staticIds, data }) {
+  const p = (data && data.profile) || {};
+  const dist = Array.isArray(p.projectDistribution) ? p.projectDistribution : [];
   return (
     <section className="subpage-section projects-section" id="projects">
       <h2>{textFor(language, 'interventions')}</h2>
+      {dist.length > 0 && (
+        <div className="feature-story-grid subpage-feature-story-grid">
+          {dist.map((d, i) => (
+            <article className="feature-story-card subpage-feature-story-card" key={i}>
+              <div className="feature-story-copy">
+                <h3>{d.type}</h3>
+                <p>{d.count} ({d.percentage})</p>
+              </div>
+            </article>
+          ))}
+        </div>
+      )}
       {items.length ? (
         <div className="project-placeholder-grid subpage-home-project-grid" id="projectGrid">
           <div className="project-stack">
@@ -278,58 +370,64 @@ export function GallerySubpage({ items, language, onOpenImage }) {
   return (
     <section className="subpage-section gallery-section">
       <h2>{textFor(language, 'photoGallery')}</h2>
-      <div
-        className="gallery-filters"
-        role="toolbar"
-        aria-label={textFor(language, 'photoGallery')}
-      >
-        <button
-          type="button"
-          className={'gallery-filter' + (!year ? ' is-active' : '')}
-          aria-pressed={!year}
-          onClick={() => setYear('')}
-        >
-          {textFor(language, 'allPhotos')}
-        </button>
-        {years.map((value) => (
-          <button
-            type="button"
-            className={'gallery-filter' + (year === value ? ' is-active' : '')}
-            aria-pressed={year === value}
-            onClick={() => setYear(value)}
-            key={value}
+      {items.length === 0 ? (
+        <p className="empty-content">{textFor(language, 'noGallery')}</p>
+      ) : (
+        <>
+          <div
+            className="gallery-filters"
+            role="toolbar"
+            aria-label={textFor(language, 'photoGallery')}
           >
-            {value}
-          </button>
-        ))}
-      </div>
-      <div className="subpage-gallery subpage-home-gallery">
-        {filtered.map((item) => (
-          <figure className="subpage-gallery-item gallery-tile" key={item.id}>
             <button
-              className="subpage-gallery-open"
               type="button"
-              onClick={() => onOpenImage(filtered, item.id)}
-              aria-label={textFor(language, 'enlarge') + ': ' + getText(item, 'title', language)}
+              className={'gallery-filter' + (!year ? ' is-active' : '')}
+              aria-pressed={!year}
+              onClick={() => setYear('')}
             >
-              <img
-                src={safeImage(item.image)}
-                {...responsiveImageProps(
-                  safeImage(item.image),
-                  '(max-width: 430px) 33vw, (max-width: 700px) 25vw, (max-width: 1100px) 16vw, 12.5vw',
-                )}
-                alt={getText(item, 'title', language)}
-                loading="lazy"
-                decoding="async"
-              />
+              {textFor(language, 'allPhotos')}
             </button>
-            <figcaption>
-              {getText(item, 'title', language)}
-              {item.year || year ? ' · ' + (item.year || year) : ''}
-            </figcaption>
-          </figure>
-        ))}
-      </div>
+            {years.map((value) => (
+              <button
+                type="button"
+                className={'gallery-filter' + (year === value ? ' is-active' : '')}
+                aria-pressed={year === value}
+                onClick={() => setYear(value)}
+                key={value}
+              >
+                {value}
+              </button>
+            ))}
+          </div>
+          <div className="subpage-gallery subpage-home-gallery">
+            {filtered.map((item) => (
+              <figure className="subpage-gallery-item gallery-tile" key={item.id}>
+                <button
+                  className="subpage-gallery-open"
+                  type="button"
+                  onClick={() => onOpenImage(filtered, item.id)}
+                  aria-label={textFor(language, 'enlarge') + ': ' + getText(item, 'title', language)}
+                >
+                  <img
+                    src={safeImage(item.image)}
+                    {...responsiveImageProps(
+                      safeImage(item.image),
+                      '(max-width: 430px) 33vw, (max-width: 700px) 25vw, (max-width: 1100px) 16vw, 12.5vw',
+                    )}
+                    alt={getText(item, 'title', language)}
+                    loading="lazy"
+                    decoding="async"
+                  />
+                </button>
+                <figcaption>
+                  {getText(item, 'title', language)}
+                  {item.year || year ? ' · ' + (item.year || year) : ''}
+                </figcaption>
+              </figure>
+            ))}
+          </div>
+        </>
+      )}
     </section>
   );
 }

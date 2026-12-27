@@ -11,7 +11,7 @@
     "statYears": "5",
     "statProjects": "11",
     "statBeneficiaries": "10,471",
-    "impactNote": "Between 2022 and 2026, the Association implemented {projects} projects reaching {beneficiaries} direct beneficiaries, with an estimated total value of $564K and 10+ funding and implementing partners.",
+    "impactNote": "Between 2022 and 2026, the Association implemented {projects} projects reaching {beneficiaries} direct beneficiaries, with an estimated total value of $569K and 10+ funding and implementing partners.",
     "phone": "+970599807090",
     "email": "caade.coop@gmail.com",
     "address": "Palestine – Gaza – Al-Rimal Al-Gharbi – The Beach",
@@ -20,7 +20,70 @@
     "facebook": "https://www.facebook.com/p/%D8%A7%D9%84%D8%AC%D9%85%D8%B9%D9%8A%D8%A9-%D8%A7%D9%84%D8%AA%D8%B9%D8%A7%D9%88%D9%86%D9%8A%D8%A9-%D9%84%D9%84%D8%AA%D9%86%D9%85%D9%8A%D8%A9-%D8%A7%D9%84%D8%B2%D8%B1%D8%A7%D8%B9%D9%8A%D8%A9-%D9%88%D8%A7%D9%84%D8%A8%D9%8A%D8%A6%D8%A9-%D8%BA%D8%B2%D8%A9-100076959926696",
     "instagram": "",
     "whatsapp": "https://wa.me/970599807090",
-    "heroIntro": "A Palestinian cooperative operating in line with the principles of the Social and Solidarity Economy to advance sustainable agricultural and environmental development and empower communities in the Gaza Strip."
+    "heroIntro": "A Palestinian cooperative operating in line with the principles of the Social and Solidarity Economy to advance sustainable agricultural and environmental development and empower communities in the Gaza Strip.",
+    "memberCount": "28",
+    "maleMembers": "19",
+    "femaleMembers": "9",
+    "foundingMembers": "21",
+    "lastElectionDate": "20/08/2025",
+    "boardTermEndDate": "20/08/2028",
+    "strategicPlanPeriod": "2027–2031",
+    "projectDistribution": [
+      {
+        "type": "Development and Productive Projects",
+        "count": "2",
+        "percentage": "18.2%"
+      },
+      {
+        "type": "Humanitarian and Relief Projects",
+        "count": "4",
+        "percentage": "36.4%"
+      },
+      {
+        "type": "Emergency Response and Livelihood Support Projects",
+        "count": "5",
+        "percentage": "45.4%"
+      }
+    ],
+    "partnershipPriorities": [
+      "Sustainable Agricultural Development",
+      "Cooperative Economy and Value Chains",
+      "Humanitarian Response and Early Recovery",
+      "Women's and Youth Empowerment and Entrepreneurship",
+      "Environmental Sustainability and Resource Management"
+    ],
+    "strategicObjectives": [
+      "Encourage, support, and develop members' agricultural enterprises and provide the necessary services to enhance their growth and sustainability.",
+      "Provide agricultural inputs, modern equipment, and technologies, and promote collective purchasing and marketing approaches in accordance with cooperative principles.",
+      "Raise awareness and build the capacities of members and farmers in producing high-value agricultural products based on market needs and value chain approaches.",
+      "Promote intensive and urban agriculture practices and encourage the adoption of Good Agricultural Practices (GAP) in accordance with local and international standards for safe production and environmental protection.",
+      "Support agro-processing and value addition activities, particularly the processing of surplus agricultural products, to increase profitability, protect producers, and contribute to import substitution.",
+      "Lease and cultivate agricultural land to generate income and economic benefits for members.",
+      "Support the local and international marketing of members' and farmers' products through sorting, packaging, storage, processing, and transportation.",
+      "Establish and promote modern integrated agricultural production models that enhance productivity and income generation and serve as successful and replicable models.",
+      "Promote the principles and practices of green and circular economy approaches in agricultural production and operations.",
+      "Strengthen community-oriented interventions, particularly the economic empowerment of vulnerable households, and enhance the Association's role in serving local communities.",
+      "Encourage youth engagement in cooperative work and support development initiatives that contribute to reducing unemployment and creating employment opportunities.",
+      "Support women's and youth empowerment, develop their capacities, enhance their productive roles, and strengthen their participation in community development.",
+      "Establish communication and partnerships with relevant local and international institutions to achieve the Association's objectives and provide effective services to communities.",
+      "Establish cooperative projects and partnerships that strengthen the Association's operations, serve members and farmers, generate sustainable income, and ensure the financial sustainability and continuity of the Association's work towards achieving its objectives."
+    ],
+    "institutionalManualCount": "14",
+    "institutionalManualAreas": [
+      "Financial management",
+      "Human resources",
+      "Project management",
+      "Procurement",
+      "Fraud prevention",
+      "Communication",
+      "Complaints handling",
+      "Resource mobilization",
+      "Advocacy and lobbying",
+      "Monitoring and evaluation",
+      "Code of Conduct",
+      "Protection from Sexual Exploitation and Abuse (PSEA)",
+      "Other related areas"
+    ]
   },
   "programs": [
     {

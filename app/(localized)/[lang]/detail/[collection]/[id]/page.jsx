@@ -1,8 +1,20 @@
 import { notFound } from 'next/navigation';
-import PublicSite from '../../../../../src/components/site/PublicSite';
-import { readContentPayload } from '../../../../../src/lib/content';
-import { getPublicCmsConfig } from '../../../../../src/lib/page-data';
-import { localizedDetailMetadata, SITE_SOCIAL_IMAGE } from '../../../../../src/lib/page-seo';
+import PublicSite from '../../../../../../src/components/site/PublicSite';
+import { readContentPayload } from '../../../../../../src/lib/content';
+import { getPublicCmsConfig } from '../../../../../../src/lib/page-data';
+import {
+  localizedDetailMetadata,
+  SITE_SOCIAL_IMAGE,
+} from '../../../../../../src/lib/page-seo';
+import {
+  webPageSchema,
+  breadcrumbListSchema,
+  breadcrumbItemsForDetail,
+  newsArticleSchema,
+  toIsoDate,
+  absoluteUrl,
+} from '../../../../../../src/lib/json-ld';
+import JsonLd from '../../../../../../src/components/layout/JsonLd';
 
 const LANGUAGES = ['ar', 'en'];
 const COLLECTIONS = ['news', 'projects'];
@@ -42,6 +54,7 @@ export async function generateMetadata({ params }) {
       url,
       images: [{ url: item.image || SITE_SOCIAL_IMAGE, alt: text.title }],
       locale: lang === 'ar' ? 'ar_PS' : 'en_US',
+      alternateLocale: lang === 'ar' ? ['en_US'] : ['ar_PS'],
     },
     twitter: {
       card: 'summary_large_image',
@@ -59,14 +72,45 @@ export default async function DetailItemPage({ params }) {
   const item = (initialPayload[lang]?.[collection] || []).find((entry) => entry.id === id);
   if (!item) notFound();
   const cmsConfig = getPublicCmsConfig();
+  const text = localizedDetailMetadata(item, lang, collection);
+  const url = `https://caade.vercel.app/${lang}/detail/${collection}/${id}/`;
+  const schemas = [
+    webPageSchema({
+      url,
+      name: text.title,
+      description: text.description,
+      language: lang,
+    }),
+    breadcrumbListSchema({
+      items: breadcrumbItemsForDetail({ language: lang, section: collection, item }),
+    }),
+  ];
+  if (collection === 'news') {
+    const datePublished = toIsoDate(item.date);
+    if (datePublished) {
+      schemas.push(
+        newsArticleSchema({
+          url,
+          headline: text.title,
+          description: text.description,
+          datePublished,
+          image: absoluteUrl(item.image),
+          language: lang,
+        }),
+      );
+    }
+  }
   return (
-    <PublicSite
-      language={lang}
-      pageKind="detail"
-      collection={collection}
-      detailId={id}
-      initialPayload={initialPayload}
-      cmsConfig={cmsConfig}
-    />
+    <>
+      <JsonLd schemas={schemas} />
+      <PublicSite
+        language={lang}
+        pageKind="detail"
+        collection={collection}
+        detailId={id}
+        initialPayload={initialPayload}
+        cmsConfig={cmsConfig}
+      />
+    </>
   );
 }

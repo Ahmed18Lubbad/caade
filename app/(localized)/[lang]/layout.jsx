@@ -1,4 +1,6 @@
-import { SITE_SOCIAL_IMAGE } from '../../src/lib/page-seo';
+import { SITE_SOCIAL_IMAGE } from '../../../src/lib/page-seo';
+import { baseMetadata } from '../../../src/lib/layout-shared';
+import RootHead from '../../../src/components/layout/RootHead';
 
 export const dynamicParams = false;
 
@@ -43,6 +45,7 @@ export async function generateMetadata({ params }) {
   const { lang } = await params;
   const content = seo[lang] || seo.ar;
   return {
+    ...baseMetadata,
     title: content.title,
     description: content.description,
     keywords: content.keywords,
@@ -73,6 +76,16 @@ export async function generateMetadata({ params }) {
   };
 }
 
-export default function LanguageLayout({ children }) {
-  return children;
+export default async function LocalizedRootLayout({ children, params }) {
+  const { lang } = await params;
+  const dir = lang === 'en' ? 'ltr' : 'rtl';
+  const resolvedLang = ['ar', 'en'].includes(lang) ? lang : 'ar';
+  return (
+    <html lang={resolvedLang} dir={dir}>
+      <head>
+        <RootHead />
+      </head>
+      <body>{children}</body>
+    </html>
+  );
 }
