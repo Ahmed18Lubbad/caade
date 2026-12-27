@@ -1,5 +1,5 @@
-import PublicSite from '../src/components/site/PublicSite';
-import { getPublicPageData } from '../src/lib/page-data';
+import PublicSite from '../src/features/site/components/PublicSite';
+import { getPublicPageData } from '../src/features/site/data/page-data';
 
 export const metadata = {
   title: 'الجمعية التعاونية للتنمية الزراعية والبيئة – غزة (CAADE)',

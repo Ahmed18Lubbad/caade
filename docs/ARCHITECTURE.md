@@ -9,20 +9,20 @@
 ```mermaid
 flowchart LR
   subgraph CONTENT[مصادر المحتوى والبناء]
-    JSON["public/data<br/>العربية والإنجليزية ومعرض الصور"] --> READER["src/lib/content.js"]
-    READER --> PAGE_DATA["src/lib/page-data.js"]
+    JSON["public/data<br/>العربية والإنجليزية ومعرض الصور"] --> READER["src/features/site/data/content.js"]
+    READER --> PAGE_DATA["src/features/site/data/page-data.js"]
     PAGE_DATA --> ROUTES["app/[lang]<br/>الصفحة الرئيسية والأقسام والتفاصيل"]
   end
 
   subgraph SITE[واجهة الزوار]
-    ROUTES --> PUBLIC[src/components/site/PublicSite.jsx]
+    ROUTES --> PUBLIC[src/features/site/components/PublicSite.jsx]
     PUBLIC --> HOME["home/<br/>الصفحة الرئيسية ومكوناتها"]
     PUBLIC --> SECTIONS["SectionPages.jsx"]
     PUBLIC --> DETAIL["DetailPage.jsx"]
     PUBLIC --> CHROME["SiteChrome.jsx<br/>الترويسة والفوتر"]
     HOME --> CARDS["ContentCards.jsx"]
     SECTIONS --> CARDS
-    PUBLIC --> DOMAIN["src/lib/site-content.js<br/>تطبيع المحتوى والروابط والصور"]
+    PUBLIC --> DOMAIN["src/features/site/data/site-content.ts<br/>تطبيع المحتوى والروابط والصور"]
     ALIASES["image-aliases.json<br/>responsive-images.json"] --> DOMAIN
   end
 
@@ -50,10 +50,10 @@ flowchart LR
 
 ### الموقع العام
 
-1. `src/lib/content.js` يقرأ `public/data/ar.json` و`public/data/en.json` و`public/data/field-gallery.json`.
-2. صفحات الخادم في `app/[lang]/` تطلب البيانات عبر `src/lib/page-data.js` وتولّد صفحات ثابتة وروابط التفاصيل.
+1. `src/features/site/data/content.js` يقرأ `public/data/ar.json` و`public/data/en.json` و`public/data/field-gallery.json`.
+2. صفحات الخادم في `app/[lang]/` تطلب البيانات عبر `src/features/site/data/page-data.js` وتولّد صفحات ثابتة وروابط التفاصيل.
 3. `PublicSite.jsx` يمرّر البيانات إلى الصفحة الرئيسية أو صفحة القسم أو التفاصيل. إذا توفرت إعدادات Supabase، يحاول المتصفح جلب المحتوى المنشور؛ وعند تعذر الاتصال تبقى بيانات JSON المضمّنة متاحة.
-4. `src/lib/site-content.js` يوحّد القيم والروابط ومسارات الصور قبل عرضها.
+4. `src/features/site/data/site-content.ts` يوحّد القيم والروابط ومسارات الصور قبل عرضها.
 
 ### لوحة الإدارة
 
@@ -64,8 +64,8 @@ flowchart LR
 
 ## تنظيم الواجهة
 
-- `src/components/site/PublicSite.jsx` ينسّق الحالة العامة والتبديل بين أنواع الصفحات.
-- `src/components/site/home/` يفصل أقسام الصفحة الرئيسية إلى ملفات صغيرة، ويجمعها `HomePage.jsx`.
+- `src/features/site/components/PublicSite.jsx` ينسّق الحالة العامة والتبديل بين أنواع الصفحات.
+- `src/features/site/components/home/` يفصل أقسام الصفحة الرئيسية إلى ملفات صغيرة، ويجمعها `HomePage.jsx`.
 - `SectionPages.jsx` يعرض صفحات الأقسام ويستخدم مكونات الصفحة الرئيسية القابلة لإعادة الاستخدام.
 - `DetailPage.jsx` يعرض تفاصيل الأخبار والمشاريع.
 - `ContentCards.jsx` يجمع بطاقات المحتوى المشتركة.
@@ -92,7 +92,7 @@ npm run build
 
 ## قواعد صيانة
 
-- اترك `legacy/` للأرشفة ولا تستورد منه إلى المسارات الحالية.
-- ضع مسؤولية المسار وبيانات SEO في `app/`، ومكونات العرض في `src/components/site/`، والمنطق المشترك في `src/lib/`.
+- اترك `archive/legacy/` للأرشفة ولا تستورد منه إلى المسارات الحالية.
+- ضع مسؤولية المسار وبيانات SEO في `app/`، ومكونات العرض في `src/features/site/components/`، وبيانات الموقع والمنطق المشترك في `src/features/site/data/`.
 - استخدم مجلدات `_components/` و`_lib/` داخل `app/admin/` لتجميع ملفات الإدارة دون إنشاء مسارات إضافية.
 - حافظ على تطابق معرّفات المحتوى العربية والإنجليزية وعلى مسارات الصور المعتمدة.

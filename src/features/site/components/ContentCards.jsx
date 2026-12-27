@@ -16,7 +16,7 @@ import {
   getLocalizedValue,
   safeHref,
   safeImage,
-} from '../../lib/site-content';
+} from '../data/site-content';
 
 export function SdgList({ item, language }) {
   const goals =

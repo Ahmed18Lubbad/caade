@@ -1,7 +1,7 @@
 'use client';
 
 import { useState } from 'react';
-import { getSupabaseBrowserClient } from '../../lib/supabase/browser-client';
+import { getSupabaseBrowserClient } from '../../../lib/supabase/browser-client';
 
 const COPY = {
   ar: {

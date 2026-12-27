@@ -1,7 +1,7 @@
 import NextLink from 'next/link';
 import { KashidaJustify, KashidaParagraph } from './KashidaParagraph';
-import { getLocalizedValue } from '../../lib/site-content';
-import responsiveImages from '../../lib/responsive-images.json';
+import { getLocalizedValue } from '../data/site-content';
+import responsiveImages from '../data/responsive-images.json';
 
 export { KashidaJustify, KashidaParagraph };
 

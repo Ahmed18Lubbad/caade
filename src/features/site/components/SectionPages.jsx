@@ -20,7 +20,7 @@ import {
   getLocalizedValue,
   safeHref,
   safeImage,
-} from '../../lib/site-content';
+} from '../data/site-content';
 
 export function Subpage({ language, section, data, staticIds, onOpenImage }) {
   const t = (key) => textFor(language, key);

@@ -1,7 +1,7 @@
 'use client';
 
 import { useEffect, useMemo, useState } from 'react';
-import { combineSitePayload } from '../../lib/site-content';
+import { combineSitePayload } from '../data/site-content';
 import { SiteHeader, SiteFooter } from './SiteChrome';
 import { DetailPage } from './DetailPage';
 import { HomePage } from './home';

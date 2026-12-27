@@ -1,6 +1,6 @@
 import { Suspense } from 'react';
-import { QueryDetailClient } from '../../../src/components/site/QueryRouteClient';
-import { getPublicPageData } from '../../../src/lib/page-data';
+import { QueryDetailClient } from '../../../src/features/site/components/QueryRouteClient';
+import { getPublicPageData } from '../../../src/features/site/data/page-data';
 
 export const metadata = { robots: { index: false, follow: true } };
 

@@ -14,7 +14,7 @@ import {
   getLocalizedValue,
   safeHref,
   safeImage,
-} from '../../lib/site-content';
+} from '../data/site-content';
 
 export function DetailPage({ language, item, collection, staticIds, onOpenImage }) {
   if (!item)

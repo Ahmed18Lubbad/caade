@@ -1,7 +1,7 @@
 'use client';
 
 import { useEffect, useMemo, useState, type FormEvent } from 'react';
-import { normalizeImagePaths } from '../../../src/lib/site-content';
+import { normalizeImagePaths } from '../../../src/features/site/data/site-content';
 import styles from './admin.module.css';
 import AdminAccessForms from './AdminAccessForms';
 import AdminContentWorkspace from './AdminContentWorkspace';

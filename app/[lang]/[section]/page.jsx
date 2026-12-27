@@ -1,6 +1,6 @@
-import PublicSite from '../../../src/components/site/PublicSite';
-import { getPublicPageData } from '../../../src/lib/page-data';
-import { PUBLIC_SECTIONS, SECTION_METADATA, SITE_SOCIAL_IMAGE } from '../../../src/lib/page-seo';
+import PublicSite from '../../../src/features/site/components/PublicSite';
+import { getPublicPageData } from '../../../src/features/site/data/page-data';
+import { PUBLIC_SECTIONS, SECTION_METADATA, SITE_SOCIAL_IMAGE } from '../../../src/features/site/data/page-seo';
 
 export const dynamicParams = false;
 

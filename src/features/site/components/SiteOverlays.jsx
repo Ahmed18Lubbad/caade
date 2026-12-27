@@ -1,6 +1,6 @@
 import { useEffect, useRef } from 'react';
 import { Link, textFor } from './site-shared';
-import { safeHref, safeImage } from '../../lib/site-content';
+import { safeHref, safeImage } from '../data/site-content';
 
 export function FloatingActions({ language, data }) {
   const profile = data.profile || {};

@@ -1,8 +1,8 @@
 import { notFound } from 'next/navigation';
-import PublicSite from '../../../../../src/components/site/PublicSite';
-import { readContentPayload } from '../../../../../src/lib/content';
-import { getPublicCmsConfig } from '../../../../../src/lib/page-data';
-import { localizedDetailMetadata, SITE_SOCIAL_IMAGE } from '../../../../../src/lib/page-seo';
+import PublicSite from '../../../../../src/features/site/components/PublicSite';
+import { readContentPayload } from '../../../../../src/features/site/data/content';
+import { getPublicCmsConfig } from '../../../../../src/features/site/data/page-data';
+import { localizedDetailMetadata, SITE_SOCIAL_IMAGE } from '../../../../../src/features/site/data/page-seo';
 
 const LANGUAGES = ['ar', 'en'];
 const COLLECTIONS = ['news', 'projects'];

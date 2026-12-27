@@ -1,4 +1,4 @@
-import { SITE_SOCIAL_IMAGE } from '../src/lib/page-seo';
+import { SITE_SOCIAL_IMAGE } from '../src/features/site/data/page-seo';
 
 const siteName = 'الجمعية التعاونية للتنمية الزراعية والبيئة – غزة';
 const siteDescription =

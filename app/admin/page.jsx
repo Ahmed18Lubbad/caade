@@ -1,5 +1,5 @@
 import AdminPanel from './_components/AdminPanel';
-import { getAdminPageData } from '../../src/lib/page-data';
+import { getAdminPageData } from '../../src/features/site/data/page-data';
 
 export const metadata = {
   title: 'إدارة محتوى الموقع',

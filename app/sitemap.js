@@ -1,8 +1,8 @@
 const siteUrl = process.env.NEXT_PUBLIC_SITE_URL || 'https://caade.vercel.app';
 export const dynamic = 'force-static';
 
-import { readContentPayload } from '../src/lib/content';
-import { PUBLIC_SECTIONS } from '../src/lib/page-seo';
+import { readContentPayload } from '../src/features/site/data/content';
+import { PUBLIC_SECTIONS } from '../src/features/site/data/page-seo';
 
 export default async function sitemap() {
   const content = await readContentPayload();

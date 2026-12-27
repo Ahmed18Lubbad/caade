@@ -1,5 +1,5 @@
 import { getText, responsiveImageProps } from '../site-shared';
-import { safeHref, safeImage } from '../../../lib/site-content';
+import { safeHref, safeImage } from '../../data/site-content';
 
 export function PartnerLogo({ partner, language }) {
   const logo = safeImage(partner.logo);

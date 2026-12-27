@@ -6,7 +6,7 @@ const errors = [];
 const readJson = (file) => JSON.parse(fs.readFileSync(path.join(root, file), 'utf8'));
 const ar = readJson('public/data/ar.json');
 const en = readJson('public/data/en.json');
-const imageAliases = readJson('src/lib/image-aliases.json');
+const imageAliases = readJson('src/features/site/data/image-aliases.json');
 
 for (const collection of ['programs', 'news', 'stories', 'gallery', 'projects', 'partners']) {
   // Gallery captions are maintained independently in each language because the

@@ -1,6 +1,6 @@
 import { useEffect, useRef } from 'react';
 import { getText, responsiveImageProps } from '../site-shared';
-import { safeImage } from '../../../lib/site-content';
+import { safeImage } from '../../data/site-content';
 
 export function getHomepageHeroHeadline(item, language) {
   const headline = String(getText(item, 'headline', language) || '').trim();

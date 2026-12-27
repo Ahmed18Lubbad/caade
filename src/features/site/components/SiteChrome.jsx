@@ -1,5 +1,5 @@
 import { getText, KashidaParagraph, languagePath, Link, textFor } from './site-shared';
-import { safeHref, safeImage } from '../../lib/site-content';
+import { safeHref, safeImage } from '../data/site-content';
 
 export function SiteHeader({
   language,

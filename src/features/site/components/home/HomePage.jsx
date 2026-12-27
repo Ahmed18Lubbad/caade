@@ -9,7 +9,7 @@ import {
   uniquePrograms,
 } from '../site-shared';
 import { BoardCard, NewsCard, ProjectCard } from '../ContentCards';
-import { safeImage } from '../../../lib/site-content';
+import { safeImage } from '../../data/site-content';
 import { getHomepageHeroHeadline, HeroImages } from './HomeHero';
 import { ImpactBand } from './ImpactBand';
 import { ProgramCard } from './ProgramCard';
