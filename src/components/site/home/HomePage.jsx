@@ -23,7 +23,6 @@ export function HomePage({ language, data, staticIds, onOpenImage }) {
   const t = (key) => textFor(language, key);
   const boardGridRef = useRef(null);
   const boardControlsRef = useRef(null);
-  const [expandedStoryCards, setExpandedStoryCards] = useState({});
   const [activeHeroIndex, setActiveHeroIndex] = useState(0);
   const profile = data.profile || {};
   const heroImages = (data.heroImages || []).filter((item) => safeImage(item.image));
@@ -39,11 +38,6 @@ export function HomePage({ language, data, staticIds, onOpenImage }) {
     .slice(0, 4);
   const about = getText(profile, 'about', language);
   const heroHeadline = activeHeroImage ? getHomepageHeroHeadline(activeHeroImage, language) : '';
-  const heroMetrics = [
-    ['years', profile.statYears, '/media/site/impact-icons__years.png'],
-    ['implemented', profile.statProjects, '/media/site/impact-icons__projects.png'],
-    ['beneficiaries', profile.statBeneficiaries, '/media/site/impact-icons__beneficiaries.png'],
-  ];
   const storyCards = [
     [t('about'), about],
     [t('origin'), getText(profile, 'origin', language)],
@@ -51,6 +45,15 @@ export function HomePage({ language, data, staticIds, onOpenImage }) {
     [t('values'), getText(profile, 'values', language)],
     [t('vision'), getText(profile, 'vision', language)],
   ];
+
+  useEffect(() => {
+    if (heroImages.length < 2) return undefined;
+    const hero = document.getElementById('home');
+    if (!hero) return undefined;
+    hero.classList.add('is-changing');
+    const timer = window.setTimeout(() => hero.classList.remove('is-changing'), 450);
+    return () => window.clearTimeout(timer);
+  }, [activeHeroIndex, heroImages.length]);
 
   useBoardCarousel(boardGridRef, boardControlsRef, data.board, language);
   useProgramTreeLayout(data.programs, language);
@@ -83,30 +86,6 @@ export function HomePage({ language, data, staticIds, onOpenImage }) {
                 {getText(activeHeroImage, 'description', language) ||
                   getText(profile, 'heroIntro', language)}
               </p>
-              <ul
-                className="hero-metrics"
-                aria-label={
-                  language === 'en' ? 'Association impact statistics' : 'مؤشرات أثر الجمعية'
-                }
-              >
-                {heroMetrics.map(([label, value, icon]) => (
-                  <li className="hero-metric" key={label}>
-                    <div className="hero-metric-value">
-                      <img src={icon} alt="" aria-hidden="true" />
-                      <strong>{value || '—'}</strong>
-                    </div>
-                    <span className="hero-metric-label">{t(label)}</span>
-                  </li>
-                ))}
-              </ul>
-              <div className="hero-actions">
-                <Link className="button button-gold" href={'/' + language + '/#programs'}>
-                  {language === 'en' ? 'Explore programs' : 'استكشف البرامج'}
-                </Link>
-                <Link className="button hero-action-secondary" href={'/' + language + '/projects/'}>
-                  {language === 'en' ? 'Explore projects' : 'استكشف المشاريع'}
-                </Link>
-              </div>
             </div>
           </div>
         </section>
@@ -125,51 +104,12 @@ export function HomePage({ language, data, staticIds, onOpenImage }) {
                   </span>
                   <div className="feature-story-copy">
                     <h2>{heading}</h2>
-                    {index < 2
-                      ? (() => {
-                          const expanded = Boolean(expandedStoryCards[index]);
-                          const copyId = `about-copy-${language}-${index}`;
-                          return (
-                            <>
-                              {!expanded && (
-                                <KashidaParagraph
-                                  className="feature-story-preview"
-                                  language={language}
-                                >
-                                  {previewText(copy, language === 'en' ? 210 : 190)}
-                                </KashidaParagraph>
-                              )}
-                              <div
-                                className="feature-story-full-copy"
-                                id={copyId}
-                                hidden={!expanded}
-                                data-expanded={expanded}
-                              >
-                                {paragraphs(copy, undefined, language)}
-                              </div>
-                              <div className="feature-story-details">
-                                <button
-                                  className="feature-story-toggle"
-                                  type="button"
-                                  aria-expanded={expanded}
-                                  aria-controls={copyId}
-                                  onClick={() =>
-                                    setExpandedStoryCards((current) => ({
-                                      ...current,
-                                      [index]: !current[index],
-                                    }))
-                                  }
-                                >
-                                  <span>{expanded ? t('readLess') : t('readMore')}</span>
-                                  <span className="feature-story-details-icon" aria-hidden="true">
-                                    ⌄
-                                  </span>
-                                </button>
-                              </div>
-                            </>
-                          );
-                        })()
-                      : paragraphs(copy, undefined, language)}
+                    <KashidaParagraph className="feature-story-preview" language={language}>
+                      {previewText(copy, language === 'en' ? 210 : 190)}
+                    </KashidaParagraph>
+                    <div className="feature-story-full-copy">
+                      {paragraphs(copy, undefined, language, index === 0 || index === 1 ? false : true)}
+                    </div>
                   </div>
                 </article>
               ))}
@@ -179,7 +119,7 @@ export function HomePage({ language, data, staticIds, onOpenImage }) {
               id="aboutMore"
               href={'/' + language + '/about/'}
             >
-              {t('more')}
+              {language === 'en' ? 'Learn about the Association' : 'تعرّف على الجمعية'}
             </Link>
           </div>
         </section>
@@ -404,10 +344,31 @@ export function HomePage({ language, data, staticIds, onOpenImage }) {
                     : 'المؤسسات الشريكة والداعمة للعمل التنموي والمجتمعي.'}
                 </p>
               </div>
-              <div className="partner-slots" id="partnerGrid" aria-label={t('partners')}>
-                {data.partners.map((partner) => (
-                  <PartnerLogo partner={partner} language={language} key={partner.id} />
-                ))}
+              <div
+                className="partner-marquee"
+                id="partnerGrid"
+                role="region"
+                aria-label={t('partners')}
+                tabIndex={data.partners.length > 1 ? 0 : -1}
+              >
+                <div
+                  className={
+                    'partner-marquee-track' + (data.partners.length > 1 ? ' is-moving' : '')
+                  }
+                >
+                  <div className="partner-marquee-group">
+                    {data.partners.map((partner) => (
+                      <PartnerLogo partner={partner} language={language} key={partner.id} />
+                    ))}
+                  </div>
+                  {data.partners.length > 1 && (
+                    <div className="partner-marquee-group" aria-hidden="true" inert>
+                      {data.partners.map((partner) => (
+                        <PartnerLogo partner={partner} language={language} key={partner.id} />
+                      ))}
+                    </div>
+                  )}
+                </div>
               </div>
             </div>
           </section>

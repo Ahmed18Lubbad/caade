@@ -18,6 +18,7 @@ import {
   detailHref,
   formatDate,
   getLocalizedValue,
+  getLocalizedStringArray,
   safeHref,
   safeImage,
 } from '../../lib/site-content';
@@ -73,6 +74,9 @@ export function Subpage({ language, section, data, staticIds, onOpenImage }) {
 
 export function AboutSubpage({ data, language }) {
   const p = data.profile || {};
+  const priorities = getLocalizedStringArray(p, 'partnershipPriorities', language);
+  const objectives = getLocalizedStringArray(p, 'strategicObjectives', language);
+  const manuals = getLocalizedStringArray(p, 'institutionalManualAreas', language);
   const cards = [
     [textFor(language, 'aboutUs'), getText(p, 'about', language)],
     [textFor(language, 'origin'), getText(p, 'origin', language)],
@@ -149,32 +153,32 @@ export function AboutSubpage({ data, language }) {
           </div>
         </section>
       )}
-      {Array.isArray(p.partnershipPriorities) && p.partnershipPriorities.length > 0 && (
+      {priorities.length > 0 && (
         <section className="subpage-section">
           <h2>{language === 'en' ? 'Partnership Priority Areas' : 'أولويات الشراكة والتعاون'}</h2>
           <ul>
-            {p.partnershipPriorities.map((item, i) => (
+            {priorities.map((item, i) => (
               <li key={i}>{item}</li>
             ))}
           </ul>
         </section>
       )}
-      {Array.isArray(p.strategicObjectives) && p.strategicObjectives.length > 0 && (
+      {objectives.length > 0 && (
         <section className="subpage-section">
           <h2>{language === 'en' ? 'Strategic Objectives' : 'الأهداف الاستراتيجية'}</h2>
           <ol>
-            {p.strategicObjectives.map((item, i) => (
+            {objectives.map((item, i) => (
               <li key={i}>{item}</li>
             ))}
           </ol>
         </section>
       )}
-      {Array.isArray(p.institutionalManualAreas) && p.institutionalManualAreas.length > 0 && (
+      {manuals.length > 0 && (
         <section className="subpage-section">
           <h2>{language === 'en' ? 'Institutional Manuals and Policies (14)' : 'الكتيبات والسياسات المؤسسية (14)'}</h2>
           <p>{language === 'en' ? 'The Association is working to update 14 institutional manuals, policies and procedures. Documented coverage areas:' : 'تعمل الجمعية على تحديث 14 كتيباً وسياسة وإجراء مؤسسي. مجالات التغطية الموثقة:'}</p>
           <ul>
-            {p.institutionalManualAreas.map((item, i) => (
+            {manuals.map((item, i) => (
               <li key={i}>{item}</li>
             ))}
           </ul>

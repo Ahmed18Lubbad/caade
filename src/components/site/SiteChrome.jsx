@@ -1,5 +1,7 @@
+import { useEffect, useRef, useState } from 'react';
 import { getText, KashidaParagraph, languagePath, Link, textFor } from './site-shared';
 import { safeHref, safeImage } from '../../lib/site-content';
+import WeatherSection from './WeatherSection';
 
 export function SiteHeader({
   language,
@@ -13,6 +15,10 @@ export function SiteHeader({
   setMenuOpen,
 }) {
   const t = (key) => textFor(language, key);
+  const headerRef = useRef(null);
+  const dropdownTriggers = useRef({});
+  const hoverOpenedDropdown = useRef(null);
+  const [openDropdown, setOpenDropdown] = useState(null);
   const profile = data.profile || {};
   const organizationName =
     getText(profile, 'name', language) ||
@@ -40,18 +46,115 @@ export function SiteHeader({
     detailId,
     mode,
   );
-  const navItems = [
-    ['home', t('home'), home + '#home'],
-    ['about', t('about'), home + '#about'],
-    ['programs', t('programs'), home + '#programs'],
-    ['news', t('news'), home + '#news'],
-    ['projects', t('projects'), home + '#projects'],
-    ['gallery', t('gallery'), home + 'gallery/'],
-    ['partners', t('partners'), home + '#partners'],
-    ['support', t('support'), home + '#support'],
+  const closeNavigation = () => {
+    setMenuOpen(false);
+    setOpenDropdown(null);
+  };
+  const toggleDropdown = (key) => {
+    setOpenDropdown((current) => (current === key ? null : key));
+  };
+  const aboutLinks = [
+    [t('about'), home + '#about'],
+    [t('board'), home + 'about/#board'],
+    [t('partners'), home + '#partners'],
   ];
+  const projectLinks = [
+    [t('featuredProjects'), home + '#projects'],
+    [t('projects'), home + 'projects/'],
+    [t('impactTitle'), home + '#impact'],
+  ];
+
+  useEffect(() => {
+    const closeOutsideHeader = (event) => {
+      if (headerRef.current?.contains(event.target)) return;
+      setOpenDropdown(null);
+      if (menuOpen) setMenuOpen(false);
+    };
+    const closeOnEscape = (event) => {
+      if (event.key !== 'Escape') return;
+      if (openDropdown) {
+        dropdownTriggers.current[openDropdown]?.focus();
+        setOpenDropdown(null);
+      }
+      if (menuOpen) {
+        setMenuOpen(false);
+        headerRef.current?.querySelector('.menu-toggle')?.focus();
+      }
+    };
+
+    document.addEventListener('pointerdown', closeOutsideHeader);
+    document.addEventListener('keydown', closeOnEscape);
+    return () => {
+      document.removeEventListener('pointerdown', closeOutsideHeader);
+      document.removeEventListener('keydown', closeOnEscape);
+    };
+  }, [menuOpen, openDropdown, setMenuOpen]);
+
+  const renderDropdown = (key, label, links) => {
+    const isOpen = openDropdown === key;
+    const panelId = 'mainNav-' + key;
+    return (
+      <div
+        className={'nav-dropdown' + (isOpen ? ' is-open' : '')}
+        key={key}
+        onMouseEnter={() => {
+          if (window.matchMedia('(hover: hover) and (min-width: 1201px)').matches) {
+            hoverOpenedDropdown.current = key;
+            setOpenDropdown(key);
+          }
+        }}
+        onMouseLeave={(event) => {
+          if (window.matchMedia('(hover: hover) and (min-width: 1201px)').matches) {
+            hoverOpenedDropdown.current = null;
+            if (event.currentTarget.contains(document.activeElement)) return;
+            setOpenDropdown((current) => (current === key ? null : current));
+          }
+        }}
+        onBlur={(event) => {
+          if (!event.currentTarget.contains(event.relatedTarget))
+            setOpenDropdown((current) => (current === key ? null : current));
+        }}
+      >
+        <button
+          className="nav-link nav-dropdown-trigger"
+          type="button"
+          aria-expanded={isOpen}
+          aria-controls={panelId}
+          ref={(element) => {
+            dropdownTriggers.current[key] = element;
+          }}
+          onClick={(event) => {
+            if (event.detail && hoverOpenedDropdown.current === key) {
+              hoverOpenedDropdown.current = null;
+              setOpenDropdown(key);
+            } else {
+              toggleDropdown(key);
+            }
+          }}
+        >
+          {label}
+          <span className="nav-dropdown-arrow" aria-hidden="true">
+            ⌄
+          </span>
+        </button>
+        <div
+          className="dropdown-panel"
+          id={panelId}
+          aria-hidden={!isOpen}
+          inert={!isOpen}
+        >
+          {links.map(([itemLabel, href]) => (
+            <Link className="dropdown-link" key={href} href={href} onClick={closeNavigation}>
+              {itemLabel}
+            </Link>
+          ))}
+        </div>
+      </div>
+    );
+  };
+
   return (
-    <header id="siteHeader" className={headClass}>
+    <header id="siteHeader" className={headClass} ref={headerRef}>
       <div className="header-utility">
         <div className="header-utility-inner">
           <nav
@@ -78,6 +181,7 @@ export function SiteHeader({
                   <h3>{t('officeHours')}</h3>
                   {officeHours && <p id="officeHoursText">{officeHours}</p>}
                 </div>
+                <WeatherSection language={language} variant="header" />
                 {mapUrl && (
                   <a
                     className="header-utility-map-link"
@@ -116,7 +220,7 @@ export function SiteHeader({
           }
         >
           <span className="brand-mark has-logo" aria-hidden="true">
-            <img src="/media/site/caade-logo-light.webp" alt="" />
+            <img src="/media/site/caade-logo-light.webp" alt="" width="512" height="512" />
           </span>
           <span className="brand-name" data-organization-name>
             {organizationName}
@@ -139,7 +243,10 @@ export function SiteHeader({
                 ? 'Open menu'
                 : 'فتح القائمة'
           }
-          onClick={() => setMenuOpen(!menuOpen)}
+          onClick={() => {
+            setMenuOpen(!menuOpen);
+            setOpenDropdown(null);
+          }}
         >
           <span></span>
           <span></span>
@@ -150,17 +257,48 @@ export function SiteHeader({
           id="mainNav"
           aria-label={language === 'en' ? 'Main navigation' : 'القائمة الرئيسية'}
         >
-          {navItems.map(([key, label, href]) => (
-            <Link
-              key={key}
-              className={key === 'support' ? 'nav-cta' : 'nav-link'}
-              data-nav={key}
-              href={href}
-              onClick={() => setMenuOpen(false)}
-            >
-              {label}
-            </Link>
-          ))}
+          <Link
+            className="nav-link"
+            data-nav="home"
+            href={home + '#home'}
+            onClick={closeNavigation}
+          >
+            {t('home')}
+          </Link>
+          {renderDropdown('about', t('about'), aboutLinks)}
+          <Link
+            className="nav-link"
+            data-nav="programs"
+            href={home + '#programs'}
+            onClick={closeNavigation}
+          >
+            {t('programs')}
+          </Link>
+          <Link
+            className="nav-link"
+            data-nav="news"
+            href={home + '#news'}
+            onClick={closeNavigation}
+          >
+            {t('news')}
+          </Link>
+          {renderDropdown('projects', t('projects'), projectLinks)}
+          <Link
+            className="nav-link"
+            data-nav="gallery"
+            href={home + 'gallery/'}
+            onClick={closeNavigation}
+          >
+            {t('gallery')}
+          </Link>
+          <Link
+            className="nav-cta"
+            data-nav="support"
+            href={home + '#support'}
+            onClick={closeNavigation}
+          >
+            {t('support')}
+          </Link>
         </nav>
       </div>
     </header>
@@ -216,7 +354,7 @@ export function SiteFooter({ language, data }) {
               aria-label={language === 'en' ? 'Open content management' : 'فتح إدارة المحتوى'}
             >
               <span className="brand-mark has-logo" aria-hidden="true">
-                <img src="/media/site/caade-logo.png" alt="" />
+                <img src="/media/site/caade-logo.png" alt="" width="800" height="800" />
               </span>
             </Link>
             <h2 data-organization-name>{organizationName}</h2>

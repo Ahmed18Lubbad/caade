@@ -35,6 +35,22 @@ export function useScrollMotion(data, pageKind, section) {
     const targets = Array.from(document.querySelectorAll(selector));
     if (!targets.length) return undefined;
 
+    const textSelector = ':is(h1,h2,h3,h4,h5,h6,p,li,time,figcaption,dt,dd,a,button,summary)';
+    const textTargets = Array.from(
+      document.querySelectorAll(`.site-page-shell ${textSelector}`),
+    ).filter((element) => {
+      const text = element.textContent?.replace(/\s+/gu, ' ').trim() || '';
+      return text && !/^[\p{P}\p{S}\s]+$/u.test(text) && !element.querySelector(textSelector);
+    });
+    textTargets.forEach((element) => {
+      const characterCount = [...element.textContent.replace(/\s+/gu, ' ').trim()].length;
+      const steps = Math.min(Math.max(characterCount, 8), 80);
+      const duration = Math.min(Math.max(characterCount * 16, 400), 1800);
+      element.classList.add('text-write-target');
+      element.style.setProperty('--text-write-steps', String(steps));
+      element.style.setProperty('--text-write-duration', `${duration}ms`);
+    });
+
     const body = document.body;
     let previousScrollY = window.scrollY;
     let frame = 0;
@@ -46,20 +62,45 @@ export function useScrollMotion(data, pageKind, section) {
     };
 
     const siblingMotionOrder = new Map();
-    targets.forEach((element) => {
-      element.classList.add('scroll-motion-target');
-      const parent = element.parentElement;
-      const order = siblingMotionOrder.get(parent) || 0;
-      siblingMotionOrder.set(parent, order + 1);
-      element.style.setProperty('--motion-delay', `${Math.min(order, 3) * 40}ms`);
-      const bounds = element.getBoundingClientRect();
-      setMotionState(element, bounds.bottom > 0 && bounds.top < window.innerHeight);
-    });
-    if (programSection) {
-      const bounds = programSection.getBoundingClientRect();
-      programSection.classList.toggle('is-visible', bounds.bottom > 0 && bounds.top < window.innerHeight);
-    }
+const motionOrder = new Map();
+const motionBounds = new Map();
+targets.forEach((element) => {
+  const parent = element.parentElement;
+  const order = siblingMotionOrder.get(parent) || 0;
+  siblingMotionOrder.set(parent, order + 1);
+  motionOrder.set(element, order);
+  motionBounds.set(element, element.getBoundingClientRect());
+});
+const programBounds = programSection ? programSection.getBoundingClientRect() : null;
+targets.forEach((element) => {
+  element.classList.add('scroll-motion-target');
+  const order = motionOrder.get(element) || 0;
+  element.style.setProperty('--motion-delay', `${Math.min(order, 3) * 40}ms`);
+  const bounds = motionBounds.get(element);
+  setMotionState(element, bounds.bottom > 0 && bounds.top < window.innerHeight);
+});
+if (programSection && programBounds) {
+  programSection.classList.toggle('is-visible', programBounds.bottom > 0 && programBounds.top < window.innerHeight);
+}
     body.classList.add('scroll-motion-ready');
+
+    let textObserver;
+    if ('IntersectionObserver' in window) {
+      textObserver = new IntersectionObserver(
+        (entries) => {
+          entries.forEach((entry) => {
+            if (!entry.isIntersecting) return;
+            entry.target.classList.add('is-text-writing');
+            textObserver.unobserve(entry.target);
+          });
+        },
+        { rootMargin: '0px 0px -25% 0px', threshold: 0 },
+      );
+      textTargets.forEach((element) => textObserver.observe(element));
+      body.classList.add('text-write-motion-ready');
+    } else {
+      textTargets.forEach((element) => element.classList.add('is-text-writing'));
+    }
 
     const updateMotion = () => {
       frame = 0;
@@ -74,41 +115,45 @@ export function useScrollMotion(data, pageKind, section) {
       const returnLine = viewportHeight * 0.4;
       const exitLine = viewportHeight * 0.25;
 
-      targets.forEach((element) => {
-        const bounds = element.getBoundingClientRect();
-        const isVisible = element.classList.contains('is-motion-visible');
+const targetBounds = new Map();
+targets.forEach((element) => {
+  targetBounds.set(element, element.getBoundingClientRect());
+});
+targets.forEach((element) => {
+  const bounds = targetBounds.get(element);
+  const isVisible = element.classList.contains('is-motion-visible');
 
-        if (direction > 0) {
-          if (bounds.bottom <= exitLine) setMotionState(element, false, true);
-          else if (!isVisible && bounds.top <= enterLine && bounds.bottom > exitLine)
-            setMotionState(element, true);
-          else if (bounds.top >= viewportHeight) setMotionState(element, false);
-        } else if (direction < 0) {
-          if (bounds.top >= viewportHeight) setMotionState(element, false);
-          else if (!isVisible && bounds.bottom >= returnLine && bounds.top < viewportHeight)
-            setMotionState(element, true);
-        } else {
-          setMotionState(element, bounds.bottom > 0 && bounds.top < viewportHeight);
-        }
-      });
+  if (direction > 0) {
+    if (bounds.bottom <= exitLine) setMotionState(element, false, true);
+    else if (!isVisible && bounds.top <= enterLine && bounds.bottom > exitLine)
+      setMotionState(element, true);
+    else if (bounds.top >= viewportHeight) setMotionState(element, false);
+  } else if (direction < 0) {
+    if (bounds.top >= viewportHeight) setMotionState(element, false);
+    else if (!isVisible && bounds.bottom >= returnLine && bounds.top < viewportHeight)
+      setMotionState(element, true);
+  } else {
+    setMotionState(element, bounds.bottom > 0 && bounds.top < viewportHeight);
+  }
+});
 
-      if (programSection) {
-        const bounds = programSection.getBoundingClientRect();
-        if (direction > 0) {
-          if (bounds.bottom <= exitLine) programSection.classList.remove('is-visible');
-          else if (bounds.top <= enterLine && bounds.bottom > exitLine)
-            programSection.classList.add('is-visible');
-        } else if (direction < 0) {
-          if (bounds.top >= viewportHeight) programSection.classList.remove('is-visible');
-          else if (bounds.bottom >= returnLine && bounds.top < viewportHeight)
-            programSection.classList.add('is-visible');
-        } else {
-          programSection.classList.toggle(
-            'is-visible',
-            bounds.bottom > 0 && bounds.top < viewportHeight,
-          );
-        }
-      }
+const programBoundsScroll = programSection ? programSection.getBoundingClientRect() : null;
+if (programSection && programBoundsScroll) {
+  if (direction > 0) {
+    if (programBoundsScroll.bottom <= exitLine) programSection.classList.remove('is-visible');
+    else if (programBoundsScroll.top <= enterLine && programBoundsScroll.bottom > exitLine)
+      programSection.classList.add('is-visible');
+  } else if (direction < 0) {
+    if (programBoundsScroll.top >= viewportHeight) programSection.classList.remove('is-visible');
+    else if (programBoundsScroll.bottom >= returnLine && programBoundsScroll.top < viewportHeight)
+      programSection.classList.add('is-visible');
+  } else {
+    programSection.classList.toggle(
+      'is-visible',
+      programBoundsScroll.bottom > 0 && programBoundsScroll.top < viewportHeight,
+    );
+  }
+}
     };
 
     const scheduleUpdate = () => {
@@ -127,9 +172,16 @@ export function useScrollMotion(data, pageKind, section) {
       window.removeEventListener('resize', scheduleUpdate);
       window.removeEventListener('orientationchange', scheduleUpdate);
       body.classList.remove('scroll-motion-ready');
+      body.classList.remove('text-write-motion-ready');
+      textObserver?.disconnect();
       targets.forEach((element) => {
         element.classList.remove('scroll-motion-target', 'is-motion-visible', 'is-motion-exiting');
         element.style.removeProperty('--motion-delay');
+      });
+      textTargets.forEach((element) => {
+        element.classList.remove('text-write-target', 'is-text-writing');
+        element.style.removeProperty('--text-write-steps');
+        element.style.removeProperty('--text-write-duration');
       });
       programSection?.classList.remove('is-visible');
     };

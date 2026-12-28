@@ -94,6 +94,7 @@ export default async function DetailItemPage({ params }) {
           headline: text.title,
           description: text.description,
           datePublished,
+          dateModified: toIsoDate(item.dateModified),
           image: absoluteUrl(item.image),
           language: lang,
         }),

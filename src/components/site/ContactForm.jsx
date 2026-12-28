@@ -1,7 +1,6 @@
 'use client';
 
 import { useState } from 'react';
-import { getSupabaseBrowserClient } from '../../lib/supabase/browser-client';
 
 const COPY = {
   ar: {
@@ -50,7 +49,8 @@ export default function ContactForm({ language = 'ar' }) {
 
     const form = event.currentTarget;
     const formData = new FormData(form);
-    const client = getSupabaseBrowserClient();
+    const clientModule = await import('../../lib/supabase/browser-client');
+    const client = clientModule.getSupabaseBrowserClient();
     if (!client) {
       setStatus({ type: 'error', text: t.unavailable });
       return;

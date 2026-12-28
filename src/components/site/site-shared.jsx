@@ -323,13 +323,13 @@ export function uniquePrograms(items) {
   });
 }
 
-export function paragraphs(value, className, language = 'ar') {
+export function paragraphs(value, className, language = 'ar', justify = true) {
   return String(value || '')
     .split(/\r?\n+/)
     .map((part) => part.trim())
     .filter(Boolean)
     .map((part, index) => (
-      <KashidaParagraph className={className || undefined} language={language} key={index}>
+      <KashidaParagraph className={className || undefined} language={language} justify={justify} key={index}>
         {part}
       </KashidaParagraph>
     ));

@@ -19,6 +19,22 @@ export function getLocalizedValue(
   return String(item?.[field] || item?.[`${field}En`] || '');
 }
 
+export function getLocalizedStringArray(
+  profile: Record<string, unknown> | null | undefined,
+  key: string,
+  language: string,
+): string[] {
+  const strings = (value: unknown): string[] | null =>
+    Array.isArray(value)
+      ? value.filter((item): item is string => typeof item === 'string')
+      : null;
+
+  const arabic = strings(profile?.[key]);
+  const english = strings(profile?.[`${key}En`]);
+  const selected = language === 'en' ? english ?? arabic : arabic ?? english;
+  return selected ?? [];
+}
+
 export function normalizeImagePaths(value: unknown): unknown {
   if (typeof value === 'string') {
     return value.replace(
@@ -87,7 +103,13 @@ function combineLocalizedValues(arValue: unknown, enValue: unknown): unknown {
         leftValue &&
         rightValue &&
         typeof leftValue === 'object' &&
-        typeof rightValue === 'object'
+        typeof rightValue === 'object' &&
+        !(
+          Array.isArray(leftValue) &&
+          Array.isArray(rightValue) &&
+          leftValue.every((x) => typeof x === 'string') &&
+          rightValue.every((x) => typeof x === 'string')
+        )
       ) {
         result[key] = combineLocalizedValues(leftValue, rightValue);
       } else if (hasArabic && hasEnglish && leftValue !== rightValue) {

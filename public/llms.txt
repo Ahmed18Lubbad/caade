@@ -1,0 +1,107 @@
+# CAADE Gaza
+
+> الجمعية التعاونية للتنمية الزراعية والبيئة – Gaza (CAADE) — جمعية تعاونية فلسطينية تعمل في قطاع Gaza في مجالات التنمية الزراعية والبيئة والتمكين الاقتصادي والمجتمعي.
+
+## معلومات أساسية (العربية)
+
+- الاسم الرسمي: الجمعية التعاونية للتنمية الزراعية والبيئة – Gaza
+- الاسم (English): Cooperative Association for Agricultural Development and Environment – Gaza (CAADE)
+- الموقع: فلسطين – Gaza – الرمال الغربي – معسكر الشاطئ
+- الهاتف: +970599807090
+- البريد الإلكتروني: caade.coop@gmail.com
+- ساعات العمل: الأحد – الخميس / 8:00 – 14:30
+- واتساب: https://wa.me/970599807090
+- فيسبوك: https://www.facebook.com/p/الجمعية-التعاونية-للتنمية-الزراعية-والبيئة-غزة-100076959926696
+
+## الرؤية والرسالة والقيم (العربية)
+
+- الرؤية: بيئة زراعية مستدامة ومجتمع متمكّن.
+- الرسالة: تعزيز العمل التعاوني والتنمية الزراعية والبيئية في قطاع Gaza.
+- القيم: Cooperation، Sustainability، Transparency، Empowerment.
+
+## مجالات العمل والبرامج والمشاريع
+
+- العمل التعاوني.
+- التنمية الزراعية.
+- البيئة والاستدامة.
+- التنمية المجتمعية.
+- سبل العيش والتمكين الاقتصادي.
+
+## الصفحات الرئيسية (العربية)
+
+- [الرئيسية](https://caade.vercel.app/ar/) — الصفحة الرئيسية
+- [من نحن](https://caade.vercel.app/ar/about/) — نبذة عن الجمعية
+- [البرامج](https://caade.vercel.app/ar/programs/) — البرامج الاستراتيجية
+- [المشاريع](https://caade.vercel.app/ar/projects/) — مشاريع وأنشطة
+- [الأخبار](https://caade.vercel.app/ar/news/) — آخر المستجدات
+- [الشركاء](https://caade.vercel.app/ar/partners/) — شركاء الدعم
+- [المعرض](https://caade.vercel.app/ar/gallery/) — معرض الصور
+- [الدعم](https://caade.vercel.app/ar/support/) — دعم الجمعية
+- [اتصل بنا](https://caade.vercel.app/ar/contact/) — معلومات التواصل
+
+## الصفحات الرئيسية (الإنجليزية)
+
+- [Home](https://caade.vercel.app/en/) — Home page
+- [About](https://caade.vercel.app/en/about/) — About the association
+- [Programs](https://caade.vercel.app/en/programs/) — Strategic programmes
+- [Projects](https://caade.vercel.app/en/projects/) — Projects and activities
+- [News](https://caade.vercel.app/en/news/) — Latest updates
+- [Partners](https://caade.vercel.app/en/partners/) — Partner organisations
+- [Gallery](https://caade.vercel.app/en/gallery/) — Photo gallery
+- [Support](https://caade.vercel.app/en/support/) — Support the association
+- [Contact](https://caade.vercel.app/en/contact/) — Contact information
+
+## ملاحظات
+
+- المحتوى ثنائي اللغة (العربية والإنجليزية) مع دعم RTL/LTR.
+- يتم تحديث المحتوى عبر Supabase CMS مع fallback محلي.
+- قسم الطقس يستخدم Open-Meteo لGaza (API عام للقراءة فقط).
+
+---
+
+# CAADE Gaza (English)
+
+> Cooperative Association for Agricultural Development and Environment – Gaza (CAADE) — a Palestinian cooperative association operating in the Gaza Strip in agricultural development, environment, economic empowerment, and community development.
+
+## Basic Information
+
+- Official name (AR): الجمعية التعاونية للتنمية الزراعية والبيئة – Gaza
+- Official name (EN): Cooperative Association for Agricultural Development and Environment – Gaza (CAADE)
+- Location: Palestine – Gaza – West Al-Rimal – Al-Shati Camp
+- Phone: +970599807090
+- Email: caade.coop@gmail.com
+- Office hours: Sunday – Thursday / 8:00 – 14:30
+- WhatsApp: https://wa.me/970599807090
+- Facebook: https://www.facebook.com/p/الجمعية-التعاونية-للتنمية-الزراعية-والبيئة-غزة-100076959926696
+
+## Vision / Mission / Values
+
+- Vision: Sustainable agricultural environment and empowered community.
+- Mission: Promote cooperative work and agricultural and environmental development in the Gaza Strip.
+- Values: Cooperation, sustainability, transparency, empowerment.
+
+## Fields of Work
+
+- Cooperative work
+- Agricultural development
+- Environment and sustainability
+- Community development
+- Livelihoods and economic empowerment
+
+## Key Pages
+
+- [Home](https://caade.vercel.app/en/) — Home page
+- [About](https://caade.vercel.app/en/about/) — About the association
+- [Programs](https://caade.vercel.app/en/programs/) — Strategic programmes
+- [Projects](https://caade.vercel.app/en/projects/) — Projects and activities
+- [News](https://caade.vercel.app/en/news/) — Latest updates
+- [Partners](https://caade.vercel.app/en/partners/) — Partner organisations
+- [Gallery](https://caade.vercel.app/en/gallery/) — Photo gallery
+- [Support](https://caade.vercel.app/en/support/) — Support the association
+- [Contact](https://caade.vercel.app/en/contact/) — Contact information
+
+## Notes
+
+- Content is bilingual (Arabic / English) with RTL/LTR support.
+- Content updates via Supabase CMS with local fallback.
+- Weather section uses the public Open-Meteo API for Gaza city.

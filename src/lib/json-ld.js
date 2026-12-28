@@ -45,7 +45,13 @@ export function organizationReference() {
 }
 
 export function websiteReference() {
-  return { '@type': 'WebSite', '@id': WEBSITE_ID };
+  return {
+    '@type': 'WebSite',
+    '@id': WEBSITE_ID,
+    url: SITE_URL + '/',
+    name: 'CAADE Gaza',
+    inLanguage: ['ar-PS', 'en-US'],
+  };
 }
 
 export function absoluteUrl(path) {
@@ -117,7 +123,7 @@ export function breadcrumbItemsForDetail({ language, section, item }) {
   return items;
 }
 
-export function newsArticleSchema({ url, headline, description, datePublished, image, language }) {
+export function newsArticleSchema({ url, headline, description, datePublished, dateModified, image, language }) {
   const schema = {
     '@context': 'https://schema.org',
     '@type': 'NewsArticle',
@@ -127,9 +133,11 @@ export function newsArticleSchema({ url, headline, description, datePublished, i
     description,
     datePublished,
     inLanguage: LANGUAGE_CODES[language] || LANGUAGE_CODES.ar,
+    author: organizationReference(),
     publisher: organizationReference(),
     mainEntityOfPage: { '@type': 'WebPage', '@id': `${url}#webpage` },
   };
+  if (dateModified) schema.dateModified = dateModified;
   if (image) {
     schema.image = { '@type': 'ImageObject', url: image };
   }

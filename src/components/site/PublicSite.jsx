@@ -1,12 +1,14 @@
 'use client';
 
+import { lazy, Suspense } from 'react';
 import { useEffect, useMemo, useState } from 'react';
 import { combineSitePayload } from '../../lib/site-content';
 import { SiteHeader, SiteFooter } from './SiteChrome';
 import { DetailPage } from './DetailPage';
 import { HomePage } from './home';
-import { NatureEffects } from './NatureEffects';
-import { FloatingActions, GalleryLightbox } from './SiteOverlays';
+const NatureEffects = lazy(() => import('./NatureEffects').then((m) => ({ default: m.NatureEffects })));
+const GalleryLightbox = lazy(() => import('./SiteOverlays').then((m) => ({ default: m.GalleryLightbox })));
+import { FloatingActions } from './SiteOverlays';
 import { Subpage } from './SectionPages';
 import { useSiteData } from './hooks/useSiteData';
 import { usePageLocale } from './hooks/usePageLocale';
@@ -106,15 +108,19 @@ export default function PublicSite({
       )}
       <SiteFooter language={language} data={data} />
       <FloatingActions language={language} data={data} />
-      <NatureEffects pageKind={pageKind} />
+      <Suspense fallback={null}>
+        <NatureEffects pageKind={pageKind} />
+      </Suspense>
       {lightboxItems.length > 0 && (
-        <GalleryLightbox
-          items={lightboxItems}
-          index={lightboxIndex}
-          setIndex={setLightboxIndex}
-          onClose={closeImage}
-          language={language}
-        />
+        <Suspense fallback={null}>
+          <GalleryLightbox
+            items={lightboxItems}
+            index={lightboxIndex}
+            setIndex={setLightboxIndex}
+            onClose={closeImage}
+            language={language}
+          />
+        </Suspense>
       )}
       {loadError && (
         <span className="sr-only" role="status">

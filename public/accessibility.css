@@ -80,7 +80,6 @@ html[lang="ar"] body main p:not(.eyebrow) {
   background: #f0f4ec;
   transform: none !important;
   animation: none !important;
-  transition: opacity .7s ease !important;
 }
 
 .hero.has-hero-photos .hero-photo.is-active {
@@ -96,7 +95,6 @@ html[lang="ar"] body main p:not(.eyebrow) {
   max-height: none !important;
   object-fit: cover !important;
   object-position: center !important;
-  transform: none !important;
 }
 
 .hero.has-hero-photos .hero-photo::after {
@@ -999,5 +997,407 @@ html body .subpage-footer a:hover {
     font-size: 9px;
     line-height: 1.45;
     text-align: center;
+  }
+}
+
+/* Header dropdowns and the collapsible mobile navigation. */
+#siteHeader .nav-dropdown {
+  position: relative;
+}
+
+#siteHeader .nav-dropdown-trigger {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 5px;
+  min-height: 44px;
+  padding: 8px 0;
+  border: 0;
+  background: transparent;
+  color: inherit;
+  font: inherit;
+  cursor: pointer;
+}
+
+#siteHeader .nav-dropdown-arrow {
+  display: inline-block;
+  line-height: 1;
+  transition: transform .22s ease;
+}
+
+#siteHeader .nav-dropdown.is-open .nav-dropdown-arrow {
+  transform: rotate(180deg);
+}
+
+#siteHeader .dropdown-panel {
+  position: absolute;
+  z-index: 125;
+  top: 100%;
+  inset-inline-start: -14px;
+  display: grid;
+  min-width: 210px;
+  padding: 7px;
+  border: 1px solid #e3eae0;
+  border-top: 3px solid #e9b93a;
+  border-radius: 0 0 12px 12px;
+  background: #fff;
+  box-shadow: 0 12px 28px rgba(23, 61, 44, .14);
+  opacity: 0;
+  visibility: hidden;
+  transform: translateY(7px);
+  pointer-events: none;
+  transition: opacity .2s ease, transform .2s ease, visibility 0s linear .2s;
+}
+
+#siteHeader .nav-dropdown.is-open .dropdown-panel {
+  opacity: 1;
+  visibility: visible;
+  transform: none;
+  pointer-events: auto;
+  transition-delay: 0s;
+}
+
+#siteHeader .dropdown-link {
+  display: block;
+  padding: 9px 12px;
+  border-bottom: 1px solid #edf1eb;
+  border-radius: 6px;
+  color: #43584a;
+  font-size: 12px;
+  line-height: 1.6;
+  white-space: nowrap;
+}
+
+#siteHeader .dropdown-link:last-child {
+  border-bottom: 0;
+}
+
+#siteHeader .dropdown-link:hover,
+#siteHeader .dropdown-link:focus-visible {
+  background: #f2f6ee;
+  color: #245c38;
+}
+
+@media (max-width: 1200px) {
+  html body #siteHeader .main-nav {
+    display: flex !important;
+    opacity: 0 !important;
+    visibility: hidden !important;
+    transform: translateY(-8px) !important;
+    pointer-events: none !important;
+    max-height: 0 !important;
+    overflow: hidden !important;
+    transition: opacity .22s ease, transform .24s ease, max-height .28s ease,
+      visibility 0s linear .28s !important;
+  }
+
+  html body #siteHeader .main-nav.is-open {
+    opacity: 1 !important;
+    visibility: visible !important;
+    transform: none !important;
+    pointer-events: auto !important;
+    max-height: min(calc(100dvh - 96px), 720px) !important;
+    overflow: auto !important;
+    transition: opacity .22s ease, transform .24s ease, max-height .28s ease,
+      visibility 0s !important;
+  }
+
+  #siteHeader .nav-dropdown {
+    width: 100%;
+  }
+
+  #siteHeader .nav-dropdown-trigger {
+    display: flex;
+    width: 100%;
+    justify-content: space-between;
+    padding: 12px 0;
+    border-bottom: 1px solid rgba(255, 255, 255, .14);
+    color: #f3f5ef;
+    text-align: start;
+  }
+
+  #siteHeader .dropdown-panel {
+    position: static;
+    min-width: 0;
+    max-height: 0;
+    overflow: hidden;
+    padding: 0 12px;
+    border: 0;
+    border-inline-start: 2px solid #e9b93a;
+    border-radius: 0;
+    background: rgba(255, 255, 255, .06);
+    box-shadow: none;
+    transform: none;
+    transition: max-height .26s ease, opacity .2s ease, padding .26s ease,
+      visibility 0s linear .26s;
+  }
+
+  #siteHeader .nav-dropdown.is-open .dropdown-panel {
+    max-height: 260px;
+    padding: 5px 12px 9px;
+    transition-delay: 0s;
+  }
+
+  #siteHeader .dropdown-link {
+    padding: 9px 10px;
+    border-bottom-color: rgba(255, 255, 255, .12);
+    color: #dcebe2;
+    white-space: normal;
+  }
+
+  #siteHeader .dropdown-link:hover,
+  #siteHeader .dropdown-link:focus-visible {
+    background: rgba(255, 255, 255, .12);
+    color: #ffda6d;
+  }
+}
+
+.hero.is-changing .hero-copy .hero-actions .button {
+  animation: caade-hero-copy-enter .45s ease both;
+  animation-delay: .1s;
+}
+
+@keyframes caade-hero-copy-enter {
+  from { opacity: .55; transform: translateY(6px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+/* Partner logos move as a single repeated track and stop for pointer or keyboard focus. */
+.partner-marquee {
+  width: 100%;
+  overflow: hidden;
+  direction: ltr;
+  mask-image: linear-gradient(90deg, transparent, #000 4%, #000 96%, transparent);
+  -webkit-mask-image: linear-gradient(90deg, transparent, #000 4%, #000 96%, transparent);
+}
+
+.partner-marquee:focus-visible {
+  outline: 3px solid #e9b93a;
+  outline-offset: 4px;
+}
+
+.partner-marquee-track {
+  display: flex;
+  width: max-content;
+}
+
+.partner-marquee-track.is-moving {
+  animation: caade-partner-marquee 54s linear infinite;
+  will-change: transform;
+}
+
+.partner-marquee-group {
+  display: flex;
+  flex: 0 0 auto;
+  align-items: stretch;
+  gap: 12px;
+  padding-inline-end: 12px;
+  direction: rtl;
+}
+
+html[lang="en"] .partner-marquee-group {
+  direction: ltr;
+}
+
+.partner-marquee .partner-logo {
+  flex: 0 0 clamp(145px, 16vw, 205px);
+  width: clamp(145px, 16vw, 205px);
+  min-height: 96px;
+}
+
+.partner-marquee:hover .partner-marquee-track,
+.partner-marquee:focus-within .partner-marquee-track {
+  animation-play-state: paused;
+}
+
+@keyframes caade-partner-marquee {
+  to { transform: translateX(-50%); }
+}
+
+@media (max-width: 700px) {
+  .partner-marquee .partner-logo {
+    flex-basis: 150px;
+    width: 150px;
+    min-height: 82px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .hero.is-changing .hero-copy .hero-actions .button,
+  .partner-marquee-track.is-moving {
+    animation: none !important;
+  }
+
+  .partner-marquee {
+    overflow-x: auto;
+    mask-image: none;
+    -webkit-mask-image: none;
+  }
+
+  .partner-marquee-group[aria-hidden="true"] {
+    display: none;
+  }
+}
+
+/* Keep the homepage photo full-screen and show a compact current weather brief in the utility bar. */
+html body #siteHeader:not(.is-compact) .header-utility {
+  background: #0c3b2a !important;
+  background-color: #0c3b2a !important;
+  background-image: none !important;
+}
+
+html body #siteHeader .header-utility .header-weather-summary {
+  display: inline-flex !important;
+  flex: 0 0 auto !important;
+  align-items: center !important;
+  gap: 4px !important;
+  min-height: 22px !important;
+  padding-inline: 8px 2px !important;
+  border-inline-start: 1px solid rgba(255, 255, 255, .2) !important;
+  color: #fff !important;
+  font-size: 10px !important;
+  line-height: 1.2 !important;
+  white-space: nowrap !important;
+}
+
+html body #siteHeader .header-weather-icon {
+  display: grid !important;
+  width: 16px !important;
+  height: 16px !important;
+  flex: 0 0 16px !important;
+  place-items: center !important;
+  color: #ffdf84 !important;
+}
+
+html body #siteHeader .header-weather-icon svg {
+  display: block !important;
+  width: 16px !important;
+  height: 16px !important;
+}
+
+html body #siteHeader .header-weather-temp {
+  color: #ffdf84 !important;
+  font-size: 12px !important;
+  font-weight: 800 !important;
+}
+
+html body #siteHeader .header-weather-description {
+  max-width: 18ch !important;
+  overflow: hidden !important;
+  color: #f3f5ef !important;
+  font-size: 9px !important;
+  text-overflow: ellipsis !important;
+}
+
+.hero.has-hero-photos {
+  height: 100vh !important;
+  height: 100svh !important;
+  min-height: 100vh !important;
+  min-height: 100svh !important;
+}
+
+.hero.has-hero-photos .hero-pattern {
+  height: 100% !important;
+  min-height: 100% !important;
+}
+
+.hero.has-hero-photos .hero-image-track {
+  height: 100vh !important;
+  height: 100svh !important;
+  min-height: 100vh !important;
+  min-height: 100svh !important;
+  aspect-ratio: auto !important;
+  cursor: grab;
+  touch-action: pan-y;
+}
+
+.hero.has-hero-photos .hero-image-track.is-dragging {
+  cursor: grabbing;
+}
+
+@media (max-width: 700px) {
+  html body #siteHeader .header-utility .header-weather-summary {
+    gap: 3px !important;
+    padding-inline: 5px 1px !important;
+  }
+
+  html body #siteHeader .header-weather-description {
+    display: none !important;
+  }
+}
+
+/* Match the source prototype's wipe transition: the incoming photo reveals over the previous one. */
+.hero.has-hero-photos .hero-photo {
+  z-index: 0;
+  visibility: hidden;
+  opacity: 1;
+  clip-path: inset(0 0 0 100%);
+  transform: none;
+  transition: clip-path 1.6s cubic-bezier(.22, .75, .2, 1),
+    visibility 0s linear 1.6s;
+}
+
+html[dir="ltr"] .hero.has-hero-photos .hero-photo {
+  clip-path: inset(0 100% 0 0);
+}
+
+.hero.has-hero-photos .hero-photo.is-active {
+  z-index: 2;
+  visibility: visible;
+  opacity: 1;
+  clip-path: inset(0);
+  transform: none;
+  transition: clip-path 1.6s cubic-bezier(.22, .75, .2, 1), visibility 0s;
+}
+
+.hero.has-hero-photos .hero-photo.is-outgoing {
+  z-index: 1;
+  visibility: visible;
+  opacity: 1;
+  clip-path: inset(0);
+  transform: none;
+  transition: none;
+}
+
+.hero.has-hero-photos .hero-photo:is(.is-active, .is-outgoing) img {
+  animation: caade-hero-photo-drift 11s linear both;
+}
+
+@keyframes caade-hero-photo-drift {
+  from { transform: scale(1.1); }
+  to { transform: scale(1); }
+}
+
+.hero.is-changing .hero-copy h1,
+.hero.is-changing .hero-description {
+  animation: caade-hero-text-rise .85s cubic-bezier(.22, .75, .2, 1) both;
+}
+
+.hero.is-changing .hero-description {
+  animation-delay: .14s;
+}
+
+.hero.is-changing .hero-copy .hero-actions .button {
+  animation: caade-hero-text-rise .85s cubic-bezier(.22, .75, .2, 1) both;
+  animation-delay: .34s;
+}
+
+@keyframes caade-hero-text-rise {
+  from { opacity: 0; transform: translateY(20px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .hero.has-hero-photos .hero-photo,
+  .hero.has-hero-photos .hero-photo.is-active,
+  .hero.has-hero-photos .hero-photo.is-outgoing,
+  .hero.has-hero-photos .hero-photo:is(.is-active, .is-outgoing) img,
+  .hero.is-changing .hero-copy h1,
+  .hero.is-changing .hero-description,
+  .hero.is-changing .hero-copy .hero-actions .button {
+    animation: none !important;
+    transition: none !important;
+    transform: none !important;
+    clip-path: none !important;
   }
 }

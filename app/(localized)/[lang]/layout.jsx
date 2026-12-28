@@ -81,7 +81,7 @@ export default async function LocalizedRootLayout({ children, params }) {
   const dir = lang === 'en' ? 'ltr' : 'rtl';
   const resolvedLang = ['ar', 'en'].includes(lang) ? lang : 'ar';
   return (
-    <html lang={resolvedLang} dir={dir}>
+    <html lang={resolvedLang} dir={dir} data-scroll-behavior="smooth">
       <head>
         <RootHead />
       </head>
