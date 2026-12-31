@@ -22,6 +22,9 @@ import {
   safeImage,
 } from '../../lib/site-content';
 
+const WHATSAPP_NUMBER = '970599807090';
+const CONTACT_EMAIL = 'caade.coop@gmail.com';
+
 export function Subpage({ language, section, data, staticIds, onOpenImage }) {
   const t = (key) => textFor(language, key);
   const profile = data.profile || {};
@@ -42,7 +45,13 @@ export function Subpage({ language, section, data, staticIds, onOpenImage }) {
           </div>
         </div>
       </section>
-      <div id="pageContent" className="container subpage-content" aria-live="polite">
+      <div
+        id="pageContent"
+        className={
+          'container subpage-content' + (section === 'contact' ? ' contact-page-content' : '')
+        }
+        aria-live="polite"
+      >
         {section === 'about' && <AboutSubpage data={data} language={language} />}
         {section === 'programs' && (
           <ProgramsSubpage items={data.programs || []} language={language} />
@@ -336,12 +345,7 @@ export function GallerySubpage({ items, language, onOpenImage }) {
 
 function ContactIcon({ type }) {
   return (
-    <svg
-      className="contact-icon-symbol"
-      viewBox="0 0 24 24"
-      aria-hidden="true"
-      focusable="false"
-    >
+    <svg className="contact-icon-symbol" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
       {type === 'phone' && (
         <path d="M7.2 3.5 4.6 4.7c-.7.3-1.1 1-1 1.8.8 7.1 6.4 12.7 13.5 13.5.8.1 1.5-.3 1.8-1l1.2-2.6-4.4-2.1-1.4 1.8a14.4 14.4 0 0 1-6.3-6.3l1.8-1.4-2.1-4.4Z" />
       )}
@@ -361,7 +365,7 @@ function ContactIcon({ type }) {
   );
 }
 
-export function ContactSubpage({ data, language }) {
+export function LegacyContactSubpage({ data, language }) {
   const p = data.profile || {};
   const phone = String(p.phone || '').trim();
   const email = String(p.email || '').trim();
@@ -434,7 +438,105 @@ export function ContactSubpage({ data, language }) {
           )}
         </div>
       </div>
-      <ContactForm language={language} />
+      <section className="contact-form-section" aria-label={textFor(language, 'contact')}>
+        <ContactForm language={language} />
+      </section>
+    </section>
+  );
+}
+
+function ContactMailIcon() {
+  return (
+    <svg
+      className="contact-channel-icon-symbol"
+      viewBox="0 0 24 24"
+      aria-hidden="true"
+      focusable="false"
+    >
+      <rect x="3" y="5" width="18" height="14" rx="2" />
+      <path d="m3 7 9 6 9-6" />
+    </svg>
+  );
+}
+
+function ContactWhatsappIcon() {
+  return (
+    <svg
+      className="contact-channel-icon-symbol"
+      viewBox="0 0 24 24"
+      aria-hidden="true"
+      focusable="false"
+    >
+      <path d="M20 11.5a8 8 0 0 1-11.8 7L4 20l1.5-4A8 8 0 1 1 20 11.5Z" />
+      <path d="M8.2 8.4c.2-.4.4-.4.7-.4h.5c.2 0 .4.1.5.4l.6 1.5c.1.2.1.4 0 .6l-.4.5c-.1.1-.1.3 0 .4.5.8 1.2 1.4 2.1 1.8.2.1.3.1.4-.1l.5-.6c.1-.2.3-.2.5-.1l1.5.7c.2.1.3.3.2.5-.1.7-.5 1.2-1.2 1.4-1 .2-2.4-.3-3.8-1.5-1.2-1-2-2.2-2.2-3.2-.1-.7.1-1.4.6-1.9Z" />
+    </svg>
+  );
+}
+
+export function ContactSubpage({ language }) {
+  const isArabic = language !== 'en';
+  const copy = isArabic
+    ? {
+        emailTitle:
+          '\u062a\u0641\u0636\u0644 \u0627\u0644\u062a\u0648\u0627\u0635\u0644 \u0639\u0628\u0631 \u0627\u0644\u0628\u0631\u064a\u062f\u061f',
+        emailText:
+          '\u0631\u0627\u0633\u0644\u0646\u0627 \u0645\u0628\u0627\u0634\u0631\u0629 \u0639\u0644\u0649 \u0627\u0644\u0639\u0646\u0648\u0627\u0646 \u0627\u0644\u062a\u0627\u0644\u064a \u0648\u0633\u0646\u0631\u062f \u0641\u064a \u0623\u0642\u0631\u0628 \u0648\u0642\u062a.',
+        whatsappTitle:
+          '\u062a\u0641\u0636\u0644 \u0627\u0644\u062a\u0648\u0627\u0635\u0644 \u0639\u0628\u0631 \u0648\u0627\u062a\u0633\u0627\u0628\u061f',
+        whatsappText:
+          '\u0631\u0627\u0633\u0644\u0646\u0627 \u0645\u0628\u0627\u0634\u0631\u0629 \u0639\u0628\u0631 \u0648\u0627\u062a\u0633\u0627\u0628 \u0648\u0633\u0646\u0631\u062f \u0641\u064a \u0623\u0642\u0631\u0628 \u0648\u0642\u062a.',
+        whatsappLink:
+          '\u0641\u062a\u062d \u0645\u062d\u0627\u062f\u062b\u0629 \u0648\u0627\u062a\u0633\u0627\u0628',
+      }
+    : {
+        emailTitle: 'Prefer to contact us by email?',
+        emailText:
+          'Write to us directly at the address below and we will reply as soon as possible.',
+        whatsappTitle: 'Prefer to contact us on WhatsApp?',
+        whatsappText: 'Write to us directly on WhatsApp and we will reply as soon as possible.',
+        whatsappLink: 'Open WhatsApp chat',
+      };
+
+  return (
+    <section
+      className="subpage-section contact-section contact-page-layout"
+      dir={isArabic ? 'rtl' : 'ltr'}
+    >
+      <div className="contact-information-panel">
+        <div className="contact-channel-cards">
+          <a className="contact-channel-card" href={'mailto:' + CONTACT_EMAIL}>
+            <span className="contact-channel-icon" aria-hidden="true">
+              <ContactMailIcon />
+            </span>
+            <span className="contact-channel-copy">
+              <strong>{copy.emailTitle}</strong>
+              <span>{copy.emailText}</span>
+              <b>{CONTACT_EMAIL}</b>
+            </span>
+          </a>
+          <a
+            className="contact-channel-card"
+            href={'https://wa.me/' + WHATSAPP_NUMBER}
+            target="_blank"
+            rel="noopener noreferrer"
+          >
+            <span
+              className="contact-channel-icon contact-channel-icon--whatsapp"
+              aria-hidden="true"
+            >
+              <ContactWhatsappIcon />
+            </span>
+            <span className="contact-channel-copy">
+              <strong>{copy.whatsappTitle}</strong>
+              <span>{copy.whatsappText}</span>
+              <b>{copy.whatsappLink}</b>
+            </span>
+          </a>
+        </div>
+      </div>
+      <section className="contact-form-section" aria-label={isArabic ? 'تواصل معنا' : 'Contact us'}>
+        <ContactForm language={language} />
+      </section>
     </section>
   );
 }

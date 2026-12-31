@@ -1,22 +1,19 @@
 # Contact form setup
 
-The public contact form invokes the `send-contact` Edge Function. The function saves each message using a server-side Supabase key, then sends an email through Resend. The browser receives only the existing public Supabase URL and publishable key.
+The public contact form invokes the `send-contact` Edge Function. The function saves each message directly in the Supabase `public.messages` table. No external email provider is required. The browser receives only the existing public Supabase URL and publishable key.
 
 ## Configure and apply
 
-1. Create a Resend API key and verify the domain or sender address used for `CONTACT_FROM`.
-2. Set the Edge Function secrets:
+1. Set the Edge Function secret used by the rate limiter:
 
    ```sh
    supabase secrets set --project-ref qhlalmufishtydodarzf \
-     RESEND_API_KEY="your-resend-api-key" \
-     CONTACT_TO="caade.coop@gmail.com" \
-     CONTACT_FROM="CAADE <contact@your-verified-domain.example>"
+     RATE_LIMIT_PEPPER="use-a-long-random-value-at-least-32-bytes"
    ```
 
-   Supabase provides its secret API key to hosted Edge Functions through `SUPABASE_SECRET_KEYS`. The handler also accepts the legacy `SUPABASE_SERVICE_ROLE_KEY` if the project needs it. Never set either key in a `NEXT_PUBLIC_` variable.
+   Supabase provides its server key to hosted Edge Functions through `SUPABASE_SECRET_KEYS`. The handler also accepts the legacy `SUPABASE_SERVICE_ROLE_KEY` if the project needs it. Never set either key in a `NEXT_PUBLIC_` variable.
 
-3. Apply the database migration:
+2. Apply the database migration:
 
    ```sh
    supabase link --project-ref qhlalmufishtydodarzf
@@ -25,23 +22,23 @@ The public contact form invokes the `send-contact` Edge Function. The function s
 
    The migration creates `public.messages`, enables RLS, and grants table access only to `service_role`. It creates no public policies.
 
-4. Deploy the function after reviewing the code:
+3. Deploy the function after reviewing the code:
 
    ```sh
    supabase functions deploy send-contact --project-ref qhlalmufishtydodarzf
    ```
 
-5. Build and publish the site through the normal Vercel workflow. The site must have `NEXT_PUBLIC_SUPABASE_URL` and `NEXT_PUBLIC_SUPABASE_ANON_KEY` or `NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY` configured.
+4. Build and publish the site through the normal Vercel workflow. The site must have `NEXT_PUBLIC_SUPABASE_URL` and `NEXT_PUBLIC_SUPABASE_ANON_KEY` or `NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY` configured.
 
 ## Local function testing
 
-For local Supabase, create an ignored `supabase/functions/.env` file with `RESEND_API_KEY`, `CONTACT_TO`, `CONTACT_FROM`, and `SUPABASE_SERVICE_ROLE_KEY`. Serve the function with:
+For local Supabase, create an ignored `supabase/functions/.env` file with `RATE_LIMIT_PEPPER` and `SUPABASE_SERVICE_ROLE_KEY`. Serve the function with:
 
 ```sh
 supabase functions serve send-contact --env-file supabase/functions/.env
 ```
 
-The function currently accepts browser requests only from `https://caade.vercel.app`, so local browser submission is intentionally rejected until a local origin is temporarily added for development.
+The function accepts the production site and `http://localhost:3000` / `http://127.0.0.1:3000` for local browser testing.
 
 ## Abuse protection
 
