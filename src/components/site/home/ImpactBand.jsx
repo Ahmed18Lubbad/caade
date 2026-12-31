@@ -52,7 +52,6 @@ export function ImpactBand({ language, profile }) {
 
     const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
     if (reducedMotion || !('IntersectionObserver' in window)) {
-      setImpactProgress(1);
       return undefined;
     }
 
