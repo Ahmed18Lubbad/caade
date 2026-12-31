@@ -1,7 +1,9 @@
 import { describe, it, expect, vi, beforeEach, afterEach, afterAll, beforeAll } from 'vitest';
 import crypto from 'node:crypto';
-import { join } from 'node:path';
+import { basename, dirname, join, relative, resolve } from 'node:path';
+import { fileURLToPath } from 'node:url';
 import fs from 'node:fs/promises';
+import { tmpdir } from 'node:os';
 import argon2 from 'argon2';
 import { Resend } from 'resend';
 
@@ -47,6 +49,7 @@ vi.mock('../src/database/prisma.js', () => {
       mediaFile: fullModel(),
       contactMessage: { create: vi.fn() },
       auditLog: { findMany: vi.fn(), create: vi.fn() },
+      $transaction: vi.fn(),
     },
   };
 });
@@ -64,12 +67,74 @@ import { env } from '../src/config/env.js';
 
 const ResendMock = vi.mocked(ResendClass);
 const mockPrisma = prisma as unknown as Record<string, Record<string, ReturnType<typeof vi.fn>>>;
+const txTransaction = (mockPrisma as any).$transaction as vi.fn;
+
+type TransactionFailure = 'update' | 'revoke' | 'audit';
+
+function installDefaultTransaction(): void {
+  txTransaction.mockReset();
+  txTransaction.mockImplementation(async (fn: (tx: any) => Promise<unknown>) => fn(mockPrisma));
+}
+
+function installRollbackTransaction(failure?: TransactionFailure) {
+  const calls = { update: 0, revoke: 0, audit: 0 };
+  txTransaction.mockReset();
+  txTransaction.mockImplementation(async (fn: (tx: any) => Promise<unknown>) => {
+    const ops: Array<() => Promise<unknown>> = [];
+    const tx = {
+      adminUser: {
+        update: vi.fn(async (args: any) => {
+          calls.update += 1;
+          if (failure === 'update') throw new Error('password update failed');
+          ops.push(() => mockPrisma.adminUser.update(args));
+          return { id: 'admin-1', passwordHash: 'staged-hash' };
+        }),
+      },
+      adminSession: {
+        updateMany: vi.fn(async (args: any) => {
+          calls.revoke += 1;
+          if (failure === 'revoke') throw new Error('session revocation failed');
+          ops.push(() => mockPrisma.adminSession.updateMany(args));
+          return { count: 2 };
+        }),
+      },
+      auditLog: {
+        create: vi.fn(async (args: any) => {
+          calls.audit += 1;
+          if (failure === 'audit') throw new Error('audit insert failed');
+          ops.push(() => mockPrisma.auditLog.create(args));
+          return { id: 'audit-1' };
+        }),
+      },
+    };
+    try {
+      const result = await fn(tx);
+      for (const op of ops) await op();
+      return result;
+    } catch (error) {
+      // Rollback: staged writes are discarded and the mocked Prisma state stays unchanged.
+      throw error;
+    }
+  });
+  return calls;
+}
+
+async function changePasswordRequest(token: string, currentPassword: string, newPassword: string) {
+  return app.inject({
+    method: 'POST',
+    url: '/api/v1/auth/change-password',
+    ...jsonOptions({ ...sessionCookieHeader(token), ...csrfHeaders }, { currentPassword, newPassword }),
+  });
+}
 
 let app: Awaited<ReturnType<typeof buildApp>>;
 
 const allowedOrigin = 'http://localhost:3000';
 const csrfHeaders = { origin: allowedOrigin, referer: `${allowedOrigin}/` };
 const testPassword = 'TestPassword12345678';
+const pngBase64 = 'iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAQAAAC1HAwCAAAAC0lEQVR42mNk+A8AAQUBAScY42YAAAAASUVORK5CYII=';
+const jpgBase64 = '/9j/4AAQSkZJRgABAQEAYABgAAD/2wBDAP//////////////////////////////////////////////////////////////////////////////////////2wBDAf//////////////////////////////////////////////////////////////////////////////////////wAARCAABAAEDASIAAhEBAxEB/8QAFQABAQAAAAAAAAAAAAAAAAAAAAX/xAAUEAEAAAAAAAAAAAAAAAAAAAAA/9oADAMBAAIQAxAAAAF//8QAFBABAAAAAAAAAAAAAAAAAAAAAP/aAAgBAQABBQJ//8QAFBEBAAAAAAAAAAAAAAAAAAAAAP/aAAgBAwEBPwF//8QAFBEBAAAAAAAAAAAAAAAAAAAAAP/aAAgBAgEBPwF//8QAFBABAAAAAAAAAAAAAAAAAAAAAP/aAAgBAQABPyF//9oADAMBAAIAAwAAABD/xAAUEQEAAAAAAAAAAAAAAAAAAAAA/9oACAEDAQE/EH//xAAUEQEAAAAAAAAAAAAAAAAAAAAA/9oACAECAQE/EH//xAAUEAEAAAAAAAAAAAAAAAAAAAAA/9oACAEBAAE/EH//2Q==';
+const validWebpPath = fileURLToPath(new URL('../../public/media/site/responsive__33d1dl4y0grkc-400.webp', import.meta.url));
 const validUuid = crypto.randomUUID();
 
 const modelKey: Record<string, string> = {
@@ -160,11 +225,13 @@ function resetPrismaMocks(): void {
 
 beforeEach(() => {
   resetPrismaMocks();
+  installDefaultTransaction();
   mockPrisma.auditLog.create.mockResolvedValue({ id: 'audit-1' });
 });
 
 afterEach(() => {
   resetPrismaMocks();
+  installDefaultTransaction();
 });
 
 afterAll(async () => {
@@ -477,6 +544,168 @@ describe('Authentication', () => {
     expect(JSON.stringify(res.body)).not.toContain(testPassword);
     expect(JSON.stringify(res.body)).not.toContain('NewPassword12345678');
   });
+
+  it('change-password rejects a new password shorter than 12 characters with 400 and writes nothing', async () => {
+    const token = crypto.randomBytes(32).toString('hex');
+    await mockValidSession(token);
+    const res = await changePasswordRequest(token, testPassword, 'Short12345');
+    expect(res.statusCode).toBe(400);
+    expect(res.json().issues.some((issue: { path: string }) => issue.path === 'newPassword')).toBe(true);
+    expect(mockPrisma.adminUser.update).not.toHaveBeenCalled();
+    expect(mockPrisma.adminSession.updateMany).not.toHaveBeenCalled();
+    expect(mockPrisma.auditLog.create).not.toHaveBeenCalled();
+  });
+
+  it('change-password rejects a new password equal to the current password with 400 and writes nothing', async () => {
+    const token = crypto.randomBytes(32).toString('hex');
+    await mockValidSession(token);
+    const res = await changePasswordRequest(token, testPassword, testPassword);
+    expect(res.statusCode).toBe(400);
+    expect(res.json().issues.some((issue: { path: string }) => issue.path === 'newPassword')).toBe(true);
+    expect(mockPrisma.adminUser.update).not.toHaveBeenCalled();
+    expect(mockPrisma.adminSession.updateMany).not.toHaveBeenCalled();
+    expect(mockPrisma.auditLog.create).not.toHaveBeenCalled();
+  });
+
+  it('change-password with wrong current password returns 401 and changes nothing', async () => {
+    const token = crypto.randomBytes(32).toString('hex');
+    await mockValidSession(token);
+    const res = await changePasswordRequest(token, 'WrongPassword12345678', 'NewPassword12345678');
+    expect(res.statusCode).toBe(401);
+    expect(res.json()).toEqual({ error: 'Invalid credentials' });
+    expect(mockPrisma.adminUser.update).not.toHaveBeenCalled();
+    expect(mockPrisma.adminSession.updateMany).not.toHaveBeenCalled();
+    expect(mockPrisma.auditLog.create).not.toHaveBeenCalled();
+  });
+
+  it('change-password with valid credentials updates the password, revokes all sessions, and audits', async () => {
+    const token = crypto.randomBytes(32).toString('hex');
+    const admin = await buildValidAdmin();
+    await mockValidSession(token);
+    mockPrisma.adminSession.updateMany.mockResolvedValue({ count: 2 });
+
+    const res = await changePasswordRequest(token, testPassword, 'NewPassword12345678');
+
+    expect(res.statusCode).toBe(200);
+    expect(res.json()).toMatchObject({ ok: true });
+    expect(mockPrisma.adminUser.update).toHaveBeenCalledWith({
+      where: { id: admin.id },
+      data: { passwordHash: expect.any(String) },
+    });
+    expect(mockPrisma.adminSession.updateMany).toHaveBeenCalledWith({
+      where: { adminId: admin.id },
+      data: { revokedAt: expect.any(Date) },
+    });
+    expect(mockPrisma.auditLog.create).toHaveBeenCalledWith({
+      data: expect.objectContaining({
+        adminId: admin.id,
+        action: 'change_password',
+        entity: 'admin',
+        entityId: admin.id,
+      }),
+    });
+    const newHash = mockPrisma.adminUser.update.mock.calls[0][0].data.passwordHash;
+    expect(newHash).not.toBe(admin.passwordHash);
+    const setCookie = res.headers['set-cookie'];
+    const cookieHeader = Array.isArray(setCookie) ? setCookie.join('; ') : setCookie;
+    expect(cookieHeader).toMatch(/session=;/);
+    expect(cookieHeader).toMatch(/Expires=Thu, 01 Jan 1970|Max-Age=0/);
+    expect(JSON.stringify(res.body)).not.toContain('NewPassword12345678');
+    expect(JSON.stringify(res.body)).not.toContain(newHash);
+  });
+
+  it('change-password clears the current session cookie and revokes the current session', async () => {
+    const token = crypto.randomBytes(32).toString('hex');
+    await mockValidSession(token);
+    const res = await changePasswordRequest(token, testPassword, 'NewPassword12345678');
+    expect(res.statusCode).toBe(200);
+    expect(mockPrisma.adminSession.updateMany).toHaveBeenCalledWith({
+      where: { adminId: 'admin-1' },
+      data: { revokedAt: expect.any(Date) },
+    });
+    const setCookie = res.headers['set-cookie'];
+    const cookieHeader = Array.isArray(setCookie) ? setCookie.join('; ') : setCookie;
+    expect(cookieHeader).toMatch(/session=;/);
+    expect(cookieHeader).toMatch(/Expires=Thu, 01 Jan 1970|Max-Age=0/);
+  });
+
+  it('change-password revokes every session for the admin by adminId, not just the current token', async () => {
+    const token = crypto.randomBytes(32).toString('hex');
+    await mockValidSession(token);
+    const res = await changePasswordRequest(token, testPassword, 'NewPassword12345678');
+    expect(res.statusCode).toBe(200);
+    const revokeArgs = mockPrisma.adminSession.updateMany.mock.calls[0][0];
+    expect(revokeArgs.where).toEqual({ adminId: 'admin-1' });
+    expect(revokeArgs.where).not.toHaveProperty('tokenHash');
+    expect(revokeArgs.data.revokedAt).toBeInstanceOf(Date);
+  });
+
+  it('login succeeds with the new password after a password change', async () => {
+    const token = crypto.randomBytes(32).toString('hex');
+    const admin = await buildValidAdmin();
+    await mockValidSession(token);
+    mockPrisma.adminSession.updateMany.mockResolvedValue({ count: 1 });
+    const changeRes = await changePasswordRequest(token, testPassword, 'NewPassword12345678');
+    expect(changeRes.statusCode).toBe(200);
+    const newHash = mockPrisma.adminUser.update.mock.calls[0][0].data.passwordHash;
+    mockPrisma.adminUser.findUnique.mockResolvedValue({ id: admin.id, email: env.ADMIN_EMAIL, passwordHash: newHash });
+    mockPrisma.adminSession.create.mockResolvedValue({ id: 'session-new' });
+
+    const loginRes = await app.inject({
+      method: 'POST',
+      url: '/api/v1/auth/login',
+      ...jsonOptions(csrfHeaders, { email: env.ADMIN_EMAIL, password: 'NewPassword12345678' }),
+    });
+
+    expect(loginRes.statusCode).toBe(200);
+    expect(loginRes.headers['set-cookie']).toMatch(/session=/);
+    expect(mockPrisma.adminSession.create).toHaveBeenCalled();
+  });
+
+  it('login fails with the old password after a password change', async () => {
+    const token = crypto.randomBytes(32).toString('hex');
+    const admin = await buildValidAdmin();
+    await mockValidSession(token);
+    mockPrisma.adminSession.updateMany.mockResolvedValue({ count: 1 });
+    const changeRes = await changePasswordRequest(token, testPassword, 'NewPassword12345678');
+    expect(changeRes.statusCode).toBe(200);
+    const newHash = mockPrisma.adminUser.update.mock.calls[0][0].data.passwordHash;
+    mockPrisma.adminUser.findUnique.mockResolvedValue({ id: admin.id, email: env.ADMIN_EMAIL, passwordHash: newHash });
+    mockPrisma.adminSession.create.mockResolvedValue({ id: 'session-new' });
+
+    const loginRes = await app.inject({
+      method: 'POST',
+      url: '/api/v1/auth/login',
+      ...jsonOptions(csrfHeaders, { email: env.ADMIN_EMAIL, password: testPassword }),
+    });
+
+    expect(loginRes.statusCode).toBe(401);
+    expect(mockPrisma.adminSession.create).not.toHaveBeenCalled();
+  });
+
+  it('change-password update failure revokes no sessions and writes no audit', async () => {
+    const token = crypto.randomBytes(32).toString('hex');
+    await mockValidSession(token);
+    const calls = installRollbackTransaction('update');
+    const res = await changePasswordRequest(token, testPassword, 'NewPassword12345678');
+    expect(res.statusCode).toBe(500);
+    expect(calls).toEqual({ update: 1, revoke: 0, audit: 0 });
+    expect(mockPrisma.adminUser.update).not.toHaveBeenCalled();
+    expect(mockPrisma.adminSession.updateMany).not.toHaveBeenCalled();
+    expect(mockPrisma.auditLog.create).not.toHaveBeenCalled();
+  });
+
+  it('change-password audit failure rolls back the password update and session revocation', async () => {
+    const token = crypto.randomBytes(32).toString('hex');
+    await mockValidSession(token);
+    const calls = installRollbackTransaction('audit');
+    const res = await changePasswordRequest(token, testPassword, 'NewPassword12345678');
+    expect(res.statusCode).toBe(500);
+    expect(calls).toEqual({ update: 1, revoke: 1, audit: 1 });
+    expect(mockPrisma.adminUser.update).not.toHaveBeenCalled();
+    expect(mockPrisma.adminSession.updateMany).not.toHaveBeenCalled();
+    expect(mockPrisma.auditLog.create).not.toHaveBeenCalled();
+  });
 });
 
 describe('Site Content', () => {
@@ -769,9 +998,75 @@ describe('Resource CRUD', () => {
   }
 });
 
+async function uploadMedia(token: string, filename: string, mime: string, content: Buffer) {
+  return app.inject({
+    method: 'POST',
+    url: '/api/v1/admin/media',
+    headers: { ...sessionCookieHeader(token), ...csrfHeaders, 'content-type': 'multipart/form-data; boundary=----CaadeTestBoundary' },
+    body: multipartBody([{ name: 'file', filename, mime, content }]),
+  });
+}
+
+function mockMediaCreate(): void {
+  mockPrisma.mediaFile.create.mockImplementation(async (args: any) => ({ id: validUuid, ...args.data }));
+}
+
+async function withUploadLimit<T>(limit: number, fn: () => Promise<T>): Promise<T> {
+  const original = env.MAX_UPLOAD_BYTES;
+  env.MAX_UPLOAD_BYTES = limit;
+  try {
+    return await fn();
+  } finally {
+    env.MAX_UPLOAD_BYTES = original;
+  }
+}
+
+async function writeStorageFile(relativePath: string, content: Buffer | string): Promise<string> {
+  const filePath = join('storage', relativePath);
+  await fs.mkdir(dirname(filePath), { recursive: true });
+  await fs.writeFile(filePath, content);
+  return filePath;
+}
+
+async function removeStorageFile(relativePath: string): Promise<void> {
+  await fs.rm(join('storage', relativePath), { force: true });
+}
+
+function mediaRecord(path: string, overrides: Record<string, unknown> = {}) {
+  return { id: validUuid, filename: basename(path), mime: 'image/jpeg', size: 10, path, ...overrides };
+}
+
+async function createOutsideFixture(): Promise<{ dir: string; file: string; content: string }> {
+  const dir = await fs.mkdtemp(join(tmpdir(), 'caade-media-outside-'));
+  const content = 'SECRET_OUTSIDE_STORAGE_CONTENT';
+  const file = join(dir, 'secret.txt');
+  await fs.writeFile(file, content);
+  return { dir, file, content };
+}
+
+async function createDirectoryLink(target: string, linkPath: string): Promise<void> {
+  await fs.mkdir(dirname(linkPath), { recursive: true });
+  await fs.symlink(resolve(target), linkPath, process.platform === 'win32' ? 'junction' : 'dir');
+}
+
+async function removeDirectoryLink(linkPath: string): Promise<void> {
+  try {
+    await fs.unlink(linkPath);
+  } catch {
+    await fs.rm(linkPath, { force: true }).catch(() => undefined);
+  }
+}
+
 describe('Media', () => {
+  const originalMaxUploadBytes = env.MAX_UPLOAD_BYTES;
+
   beforeAll(async () => {
+    env.MAX_UPLOAD_BYTES = 100000;
     app = await buildApp();
+  });
+
+  afterAll(() => {
+    env.MAX_UPLOAD_BYTES = originalMaxUploadBytes;
   });
 
   it('POST /admin/media without session returns 401', async () => {
@@ -797,24 +1092,47 @@ describe('Media', () => {
     expect(JSON.stringify(res.body)).not.toContain(env.ADMIN_EMAIL);
   });
 
-  it('POST /admin/media valid image returns 201', async () => {
+  it('POST /admin/media valid PNG returns 201 and stores the detected type', async () => {
     const token = crypto.randomBytes(32).toString('hex');
-    const admin = await buildValidAdmin();
     await mockValidSession(token);
-    const record = { id: validUuid, filename: 'a.jpg', mime: 'image/jpeg', size: 10, path: 'a.jpg' };
-    mockPrisma.mediaFile.create.mockResolvedValue(record);
+    mockMediaCreate();
+    const content = Buffer.from(pngBase64, 'base64');
 
-    const res = await app.inject({
-      method: 'POST',
-      url: '/api/v1/admin/media',
-      headers: { ...sessionCookieHeader(token), ...csrfHeaders, 'content-type': 'multipart/form-data; boundary=----CaadeTestBoundary' },
-      body: multipartBody([{ name: 'file', filename: 'a.jpg', mime: 'image/jpeg', content: Buffer.alloc(10) }]),
-    });
+    const res = await uploadMedia(token, 'pixel.png', 'image/png', content);
 
     expect(res.statusCode).toBe(201);
-    expect(res.json().id).toBe(validUuid);
+    expect(res.json()).toMatchObject({ id: validUuid, mime: 'image/png', size: content.length });
+    expect(res.json().filename).toMatch(/\.png$/);
     expect(mockPrisma.mediaFile.create).toHaveBeenCalledWith({
-      data: { filename: expect.any(String), mime: 'image/jpeg', size: 10, path: expect.any(String) },
+      data: expect.objectContaining({ mime: 'image/png', size: content.length, filename: expect.stringMatching(/\.png$/) }),
+    });
+  });
+
+  it('POST /admin/media accepts a valid JPEG and stores the detected type', async () => {
+    const token = crypto.randomBytes(32).toString('hex');
+    await mockValidSession(token);
+    mockMediaCreate();
+    const content = Buffer.from(jpgBase64, 'base64');
+
+    await withUploadLimit(100000, async () => {
+      const res = await uploadMedia(token, 'photo.jpg', 'image/jpeg', content);
+      expect(res.statusCode).toBe(201);
+      expect(res.json()).toMatchObject({ id: validUuid, mime: 'image/jpeg', size: content.length });
+      expect(res.json().filename).toMatch(/\.jpg$/);
+    });
+  });
+
+  it('POST /admin/media accepts a valid WebP and stores the detected type', async () => {
+    const token = crypto.randomBytes(32).toString('hex');
+    await mockValidSession(token);
+    mockMediaCreate();
+    const content = await fs.readFile(validWebpPath);
+
+    await withUploadLimit(100000, async () => {
+      const res = await uploadMedia(token, 'site.webp', 'image/webp', content);
+      expect(res.statusCode).toBe(201);
+      expect(res.json()).toMatchObject({ id: validUuid, mime: 'image/webp', size: content.length });
+      expect(res.json().filename).toMatch(/\.webp$/);
     });
   });
 
@@ -830,29 +1148,110 @@ describe('Media', () => {
     expect(res.statusCode).toBe(400);
   });
 
+  it('POST /admin/media rejects SVG even with a fake MIME and extension', async () => {
+    const token = crypto.randomBytes(32).toString('hex');
+    await mockValidSession(token);
+    const svg = Buffer.from('<svg xmlns="http://www.w3.org/2000/svg"><script>alert(1)</script></svg>', 'utf8');
+
+    const fake = await uploadMedia(token, 'fake.png', 'image/png', svg);
+    const declared = await uploadMedia(token, 'real.svg', 'image/svg+xml', svg);
+
+    expect(fake.statusCode).toBe(400);
+    expect(declared.statusCode).toBe(400);
+    expect(mockPrisma.mediaFile.create).not.toHaveBeenCalled();
+  });
+
+  it('POST /admin/media rejects HTML disguised as an image', async () => {
+    const token = crypto.randomBytes(32).toString('hex');
+    await mockValidSession(token);
+    const html = Buffer.from('<!DOCTYPE html><html><body><script>alert(1)</script></body></html>', 'utf8');
+
+    const res = await uploadMedia(token, 'fake.png', 'image/png', html);
+
+    expect(res.statusCode).toBe(400);
+    expect(mockPrisma.mediaFile.create).not.toHaveBeenCalled();
+  });
+
+  it('POST /admin/media rejects an image whose declared MIME or extension contradicts its content', async () => {
+    const token = crypto.randomBytes(32).toString('hex');
+    await mockValidSession(token);
+    const content = Buffer.from(pngBase64, 'base64');
+
+    const res = await uploadMedia(token, 'fake.jpg', 'image/jpeg', content);
+
+    expect(res.statusCode).toBe(400);
+    expect(mockPrisma.mediaFile.create).not.toHaveBeenCalled();
+  });
+
+  it('POST /admin/media rejects a file with an unknown or corrupt signature', async () => {
+    const token = crypto.randomBytes(32).toString('hex');
+    await mockValidSession(token);
+    const res = await uploadMedia(token, 'broken.png', 'image/png', Buffer.from('not an image', 'utf8'));
+
+    expect(res.statusCode).toBe(400);
+    expect(mockPrisma.mediaFile.create).not.toHaveBeenCalled();
+  });
+
+  it('POST /admin/media rejects a truncated JPEG', async () => {
+    const token = crypto.randomBytes(32).toString('hex');
+    await mockValidSession(token);
+    const content = Buffer.from(jpgBase64, 'base64').subarray(0, -2);
+
+    await withUploadLimit(100000, async () => {
+      const res = await uploadMedia(token, 'truncated.jpg', 'image/jpeg', content);
+      expect(res.statusCode).toBe(400);
+      expect(mockPrisma.mediaFile.create).not.toHaveBeenCalled();
+    });
+  });
+
+  it('POST /admin/media rejects a truncated PNG', async () => {
+    const token = crypto.randomBytes(32).toString('hex');
+    await mockValidSession(token);
+    const content = Buffer.from(pngBase64, 'base64').subarray(0, -20);
+
+    await withUploadLimit(100000, async () => {
+      const res = await uploadMedia(token, 'truncated.png', 'image/png', content);
+      expect(res.statusCode).toBe(400);
+      expect(mockPrisma.mediaFile.create).not.toHaveBeenCalled();
+    });
+  });
+
+  it('POST /admin/media rejects a truncated WebP', async () => {
+    const token = crypto.randomBytes(32).toString('hex');
+    await mockValidSession(token);
+    const content = (await fs.readFile(validWebpPath)).subarray(0, -20);
+
+    await withUploadLimit(100000, async () => {
+      const res = await uploadMedia(token, 'truncated.webp', 'image/webp', content);
+      expect(res.statusCode).toBe(400);
+      expect(mockPrisma.mediaFile.create).not.toHaveBeenCalled();
+    });
+  });
+
   it('POST /admin/media oversized file returns 413', async () => {
     const token = crypto.randomBytes(32).toString('hex');
     await mockValidSession(token);
-    const res = await app.inject({
-      method: 'POST',
-      url: '/api/v1/admin/media',
-      headers: { ...sessionCookieHeader(token), ...csrfHeaders, 'content-type': 'multipart/form-data; boundary=----CaadeTestBoundary' },
-      body: multipartBody([{ name: 'file', filename: 'a.jpg', mime: 'image/jpeg', content: Buffer.alloc(200) }]),
+    await withUploadLimit(100, async () => {
+      const res = await uploadMedia(token, 'big.jpg', 'image/jpeg', Buffer.from(jpgBase64, 'base64').subarray(0, 200));
+      expect(res.statusCode).toBe(413);
+      expect(mockPrisma.mediaFile.create).not.toHaveBeenCalled();
     });
-    expect(res.statusCode).toBeGreaterThanOrEqual(400);
   });
 
-  it('GET /media/:id valid returns file', async () => {
+  it('GET /media/:id valid returns file with safe headers', async () => {
     await fs.mkdir('storage', { recursive: true });
     const filePath = join('storage', 'valid.jpg');
-    await fs.writeFile(filePath, Buffer.alloc(10));
+    const content = Buffer.from(jpgBase64, 'base64');
+    await fs.writeFile(filePath, content);
     try {
-      mockPrisma.mediaFile.findUnique.mockResolvedValue({ id: validUuid, filename: 'valid.jpg', mime: 'image/jpeg', size: 10, path: 'valid.jpg' });
+      mockPrisma.mediaFile.findUnique.mockResolvedValue({ id: validUuid, filename: 'valid.jpg', mime: 'image/jpeg', size: content.length, path: 'valid.jpg' });
 
       const res = await app.inject({ method: 'GET', url: `/api/v1/media/${validUuid}`, headers: { origin: allowedOrigin } });
       expect(res.statusCode).toBe(200);
       expect(res.headers['content-type']).toBe('image/jpeg');
-      expect(res.body.length).toBe(10);
+      expect(res.headers['x-content-type-options']).toBe('nosniff');
+      expect(res.headers['content-disposition']).toMatch(/^inline/);
+      expect(Buffer.from((res as any).rawPayload)).toEqual(content);
     } finally {
       await fs.unlink(filePath).catch(() => undefined);
     }
@@ -870,6 +1269,26 @@ describe('Media', () => {
     expect(res.statusCode).toBe(400);
   });
 
+  it('GET /media/:id serves a legacy SVG as an attachment instead of active SVG', async () => {
+    await fs.mkdir('storage', { recursive: true });
+    const filePath = join('storage', 'legacy-f4.svg');
+    const svg = Buffer.from('<svg xmlns="http://www.w3.org/2000/svg"><script>alert(1)</script></svg>', 'utf8');
+    await fs.writeFile(filePath, svg);
+    try {
+      mockPrisma.mediaFile.findUnique.mockResolvedValue({ id: validUuid, filename: 'legacy-f4.svg', mime: 'image/svg+xml', size: svg.length, path: 'legacy-f4.svg' });
+
+      const res = await app.inject({ method: 'GET', url: `/api/v1/media/${validUuid}`, headers: { origin: allowedOrigin } });
+
+      expect(res.statusCode).toBe(200);
+      expect(res.headers['content-type']).toBe('application/octet-stream');
+      expect(res.headers['content-disposition']).toMatch(/^attachment/);
+      expect(res.headers['x-content-type-options']).toBe('nosniff');
+      expect(Buffer.from((res as any).rawPayload)).toEqual(svg);
+    } finally {
+      await fs.unlink(filePath).catch(() => undefined);
+    }
+  });
+
   it('DELETE /admin/media/:id without session returns 401', async () => {
     const res = await app.inject({ method: 'DELETE', url: `/api/v1/admin/media/${validUuid}`, headers: { ...csrfHeaders } });
     expect(res.statusCode).toBe(401);
@@ -879,7 +1298,130 @@ describe('Media', () => {
     const token = crypto.randomBytes(32).toString('hex');
     const admin = await buildValidAdmin();
     await mockValidSession(token);
-    mockPrisma.mediaFile.findUnique.mockResolvedValue({ id: validUuid, filename: 'todelete.jpg', mime: 'image/jpeg', size: 10, path: 'todelete.jpg' });
+    const content = Buffer.from(jpgBase64, 'base64');
+    const filePath = await writeStorageFile('todelete.jpg', content);
+    mockPrisma.mediaFile.findUnique.mockResolvedValue({ id: validUuid, filename: 'todelete.jpg', mime: 'image/jpeg', size: content.length, path: 'todelete.jpg' });
+    mockPrisma.mediaFile.delete.mockResolvedValue({ id: validUuid });
+
+    try {
+      const res = await app.inject({
+        method: 'DELETE',
+        url: `/api/v1/admin/media/${validUuid}`,
+        headers: { ...sessionCookieHeader(token), ...csrfHeaders },
+      });
+
+      expect(res.statusCode).toBe(200);
+      expect(mockPrisma.mediaFile.delete).toHaveBeenCalledWith({ where: { id: validUuid } });
+      await expect(fs.access(filePath)).rejects.toMatchObject({ code: 'ENOENT' });
+    } finally {
+      await removeStorageFile('todelete.jpg');
+    }
+  });
+
+  it('GET /media/:id rejects a relative path outside storage', async () => {
+    const outside = await createOutsideFixture();
+    try {
+      mockPrisma.mediaFile.findUnique.mockResolvedValue(mediaRecord(relative('storage', outside.file)));
+      const res = await app.inject({
+        method: 'GET',
+        url: `/api/v1/media/${validUuid}`,
+        headers: { origin: allowedOrigin },
+      });
+      expect(res.statusCode).toBe(400);
+      expect(res.body).not.toContain(outside.content);
+      expect(await fs.readFile(outside.file, 'utf8')).toBe(outside.content);
+    } finally {
+      await fs.rm(outside.dir, { recursive: true, force: true });
+    }
+  });
+
+  it('GET /media/:id rejects an absolute path outside storage', async () => {
+    const outside = await createOutsideFixture();
+    try {
+      mockPrisma.mediaFile.findUnique.mockResolvedValue(mediaRecord(outside.file));
+      const res = await app.inject({
+        method: 'GET',
+        url: `/api/v1/media/${validUuid}`,
+        headers: { origin: allowedOrigin },
+      });
+      expect(res.statusCode).toBe(400);
+      expect(res.body).not.toContain(outside.content);
+      expect(await fs.readFile(outside.file, 'utf8')).toBe(outside.content);
+    } finally {
+      await fs.rm(outside.dir, { recursive: true, force: true });
+    }
+  });
+
+  it.skipIf(process.platform !== 'win32')('GET /media/:id rejects backslash traversal', async () => {
+    mockPrisma.mediaFile.findUnique.mockResolvedValue(mediaRecord('..\\..\\Windows\\win.ini'));
+    const res = await app.inject({
+      method: 'GET',
+      url: `/api/v1/media/${validUuid}`,
+      headers: { origin: allowedOrigin },
+    });
+    expect(res.statusCode).toBe(400);
+  });
+
+  it('GET /media/:id rejects a symlink/junction pointing outside storage', async () => {
+    const outside = await createOutsideFixture();
+    const linkName = `outside-get-link-${crypto.randomUUID()}`;
+    const linkPath = join('storage', linkName);
+    await createDirectoryLink(outside.dir, linkPath);
+    try {
+      mockPrisma.mediaFile.findUnique.mockResolvedValue(mediaRecord(join(linkName, 'secret.txt')));
+      const res = await app.inject({
+        method: 'GET',
+        url: `/api/v1/media/${validUuid}`,
+        headers: { origin: allowedOrigin },
+      });
+      expect(res.statusCode).toBe(400);
+      expect(res.body).not.toContain(outside.content);
+      expect(await fs.readFile(outside.file, 'utf8')).toBe(outside.content);
+    } finally {
+      await removeDirectoryLink(linkPath);
+      await fs.rm(outside.dir, { recursive: true, force: true });
+    }
+  });
+
+  it('GET /media/:id allows a symlink/junction inside storage', async () => {
+    const content = Buffer.from(jpgBase64, 'base64');
+    const targetDir = join('storage', `inside-target-${crypto.randomUUID()}`);
+    await fs.mkdir(targetDir, { recursive: true });
+    const targetFile = join(targetDir, 'real.jpg');
+    await fs.writeFile(targetFile, content);
+    const linkName = `inside-link-${crypto.randomUUID()}`;
+    const linkPath = join('storage', linkName);
+    await createDirectoryLink(targetDir, linkPath);
+    try {
+      mockPrisma.mediaFile.findUnique.mockResolvedValue(mediaRecord(join(linkName, 'real.jpg')));
+      const res = await app.inject({
+        method: 'GET',
+        url: `/api/v1/media/${validUuid}`,
+        headers: { origin: allowedOrigin },
+      });
+      expect(res.statusCode).toBe(200);
+      expect(res.headers['content-type']).toBe('image/jpeg');
+      expect(Buffer.from((res as any).rawPayload)).toEqual(content);
+    } finally {
+      await removeDirectoryLink(linkPath);
+      await fs.rm(targetDir, { recursive: true, force: true });
+    }
+  });
+
+  it('GET /media/:id missing file returns 404', async () => {
+    mockPrisma.mediaFile.findUnique.mockResolvedValue(mediaRecord('missing-file.jpg'));
+    const res = await app.inject({
+      method: 'GET',
+      url: `/api/v1/media/${validUuid}`,
+      headers: { origin: allowedOrigin },
+    });
+    expect(res.statusCode).toBe(404);
+  });
+
+  it('DELETE /admin/media/:id missing file returns 404 and keeps DB record', async () => {
+    const token = crypto.randomBytes(32).toString('hex');
+    await mockValidSession(token);
+    mockPrisma.mediaFile.findUnique.mockResolvedValue(mediaRecord('missing-delete.jpg'));
     mockPrisma.mediaFile.delete.mockResolvedValue({ id: validUuid });
 
     const res = await app.inject({
@@ -888,7 +1430,179 @@ describe('Media', () => {
       headers: { ...sessionCookieHeader(token), ...csrfHeaders },
     });
 
-    expect(res.statusCode).toBe(200);
+    expect(res.statusCode).toBe(404);
+    expect(mockPrisma.mediaFile.delete).not.toHaveBeenCalled();
+  });
+
+  it('DELETE /admin/media/:id rejects a relative path outside storage', async () => {
+    const token = crypto.randomBytes(32).toString('hex');
+    await mockValidSession(token);
+    const outside = await createOutsideFixture();
+    try {
+      mockPrisma.mediaFile.findUnique.mockResolvedValue(mediaRecord(relative('storage', outside.file)));
+      mockPrisma.mediaFile.delete.mockResolvedValue({ id: validUuid });
+      const res = await app.inject({
+        method: 'DELETE',
+        url: `/api/v1/admin/media/${validUuid}`,
+        headers: { ...sessionCookieHeader(token), ...csrfHeaders },
+      });
+      expect(res.statusCode).toBe(400);
+      expect(mockPrisma.mediaFile.delete).not.toHaveBeenCalled();
+      expect(await fs.readFile(outside.file, 'utf8')).toBe(outside.content);
+    } finally {
+      await fs.rm(outside.dir, { recursive: true, force: true });
+    }
+  });
+
+  it('DELETE /admin/media/:id rejects an absolute path outside storage', async () => {
+    const token = crypto.randomBytes(32).toString('hex');
+    await mockValidSession(token);
+    const outside = await createOutsideFixture();
+    try {
+      mockPrisma.mediaFile.findUnique.mockResolvedValue(mediaRecord(outside.file));
+      mockPrisma.mediaFile.delete.mockResolvedValue({ id: validUuid });
+      const res = await app.inject({
+        method: 'DELETE',
+        url: `/api/v1/admin/media/${validUuid}`,
+        headers: { ...sessionCookieHeader(token), ...csrfHeaders },
+      });
+      expect(res.statusCode).toBe(400);
+      expect(mockPrisma.mediaFile.delete).not.toHaveBeenCalled();
+      expect(await fs.readFile(outside.file, 'utf8')).toBe(outside.content);
+    } finally {
+      await fs.rm(outside.dir, { recursive: true, force: true });
+    }
+  });
+
+  it.skipIf(process.platform !== 'win32')('DELETE /admin/media/:id rejects backslash traversal', async () => {
+    const token = crypto.randomBytes(32).toString('hex');
+    await mockValidSession(token);
+    mockPrisma.mediaFile.findUnique.mockResolvedValue(mediaRecord('..\\..\\Windows\\win.ini'));
+    mockPrisma.mediaFile.delete.mockResolvedValue({ id: validUuid });
+
+    const res = await app.inject({
+      method: 'DELETE',
+      url: `/api/v1/admin/media/${validUuid}`,
+      headers: { ...sessionCookieHeader(token), ...csrfHeaders },
+    });
+
+    expect(res.statusCode).toBe(400);
+    expect(mockPrisma.mediaFile.delete).not.toHaveBeenCalled();
+  });
+
+  it('DELETE /admin/media/:id rejects a symlink/junction outside storage', async () => {
+    const token = crypto.randomBytes(32).toString('hex');
+    await mockValidSession(token);
+    const outside = await createOutsideFixture();
+    const linkName = `outside-delete-link-${crypto.randomUUID()}`;
+    const linkPath = join('storage', linkName);
+    await createDirectoryLink(outside.dir, linkPath);
+    try {
+      mockPrisma.mediaFile.findUnique.mockResolvedValue(mediaRecord(join(linkName, 'secret.txt')));
+      mockPrisma.mediaFile.delete.mockResolvedValue({ id: validUuid });
+      const res = await app.inject({
+        method: 'DELETE',
+        url: `/api/v1/admin/media/${validUuid}`,
+        headers: { ...sessionCookieHeader(token), ...csrfHeaders },
+      });
+      expect(res.statusCode).toBe(400);
+      expect(mockPrisma.mediaFile.delete).not.toHaveBeenCalled();
+      expect(await fs.readFile(outside.file, 'utf8')).toBe(outside.content);
+    } finally {
+      await removeDirectoryLink(linkPath);
+      await fs.rm(outside.dir, { recursive: true, force: true });
+    }
+  });
+
+  it('DELETE unlink failure returns 500 and keeps DB record', async () => {
+    const token = crypto.randomBytes(32).toString('hex');
+    await mockValidSession(token);
+    const content = Buffer.from(jpgBase64, 'base64');
+    const filePath = await writeStorageFile('unlink-failure.jpg', content);
+    mockPrisma.mediaFile.findUnique.mockResolvedValue(mediaRecord('unlink-failure.jpg', { size: content.length }));
+    mockPrisma.mediaFile.delete.mockResolvedValue({ id: validUuid });
+    const unlinkSpy = vi.spyOn(fs, 'unlink').mockRejectedValue(new Error('unlink failed'));
+
+    try {
+      const res = await app.inject({
+        method: 'DELETE',
+        url: `/api/v1/admin/media/${validUuid}`,
+        headers: { ...sessionCookieHeader(token), ...csrfHeaders },
+      });
+
+      expect(res.statusCode).toBe(500);
+      expect(mockPrisma.mediaFile.delete).not.toHaveBeenCalled();
+      await expect(fs.access(filePath)).resolves.toBeUndefined();
+    } finally {
+      unlinkSpy.mockRestore();
+      await removeStorageFile('unlink-failure.jpg');
+    }
+  });
+
+  it('DELETE DB delete failure returns 500 and leaves file removed', async () => {
+    const token = crypto.randomBytes(32).toString('hex');
+    await mockValidSession(token);
+    const content = Buffer.from(jpgBase64, 'base64');
+    const filePath = await writeStorageFile('db-failure.jpg', content);
+    mockPrisma.mediaFile.findUnique.mockResolvedValue(mediaRecord('db-failure.jpg', { size: content.length }));
+    mockPrisma.mediaFile.delete.mockRejectedValue(new Error('db delete failed'));
+
+    try {
+      const res = await app.inject({
+        method: 'DELETE',
+        url: `/api/v1/admin/media/${validUuid}`,
+        headers: { ...sessionCookieHeader(token), ...csrfHeaders },
+      });
+
+      expect(res.statusCode).toBe(500);
+      expect(mockPrisma.mediaFile.delete).toHaveBeenCalledWith({ where: { id: validUuid } });
+      await expect(fs.access(filePath)).rejects.toMatchObject({ code: 'ENOENT' });
+    } finally {
+      await removeStorageFile('db-failure.jpg');
+    }
+  });
+
+  it('GET /media/:id remains unauthenticated in the current implementation', async () => {
+    const content = Buffer.from(jpgBase64, 'base64');
+    const filePath = await writeStorageFile('public-get.jpg', content);
+    mockPrisma.mediaFile.findUnique.mockResolvedValue(mediaRecord('public-get.jpg', { size: content.length }));
+    try {
+      const res = await app.inject({
+        method: 'GET',
+        url: `/api/v1/media/${validUuid}`,
+        headers: { origin: allowedOrigin },
+      });
+      expect(res.statusCode).toBe(200);
+      expect(Buffer.from((res as any).rawPayload)).toEqual(content);
+    } finally {
+      await removeStorageFile('public-get.jpg');
+    }
+  });
+
+  it('uploaded media can be fetched and deleted through the existing routes', async () => {
+    const token = crypto.randomBytes(32).toString('hex');
+    await mockValidSession(token);
+    mockMediaCreate();
+    const content = Buffer.from(pngBase64, 'base64');
+
+    const uploadRes = await uploadMedia(token, 'roundtrip.png', 'image/png', content);
+    expect(uploadRes.statusCode).toBe(201);
+
+    const created = mockPrisma.mediaFile.create.mock.calls[0][0].data;
+    mockPrisma.mediaFile.findUnique.mockResolvedValue({ id: validUuid, ...created });
+
+    const getRes = await app.inject({ method: 'GET', url: `/api/v1/media/${validUuid}`, headers: { origin: allowedOrigin } });
+    expect(getRes.statusCode).toBe(200);
+    expect(getRes.headers['content-type']).toBe('image/png');
+    expect(getRes.headers['x-content-type-options']).toBe('nosniff');
+    expect(Buffer.from((getRes as any).rawPayload)).toEqual(content);
+
+    const deleteRes = await app.inject({
+      method: 'DELETE',
+      url: `/api/v1/admin/media/${validUuid}`,
+      headers: { ...sessionCookieHeader(token), ...csrfHeaders },
+    });
+    expect(deleteRes.statusCode).toBe(200);
     expect(mockPrisma.mediaFile.delete).toHaveBeenCalledWith({ where: { id: validUuid } });
   });
 });
@@ -1072,7 +1786,7 @@ describe('CSRF origin validation', () => {
         referer: 'https://localhost:3000/page',
         'content-type': 'multipart/form-data; boundary=----CaadeTestBoundary',
       },
-      body: multipartBody([{ name: 'file', filename: 'a.jpg', mime: 'image/jpeg', content: Buffer.alloc(10) }]),
+      body: multipartBody([{ name: 'file', filename: 'pixel.png', mime: 'image/png', content: Buffer.from(pngBase64, 'base64') }]),
     });
     expect(res.statusCode).toBe(403);
     expect(mockPrisma.mediaFile.create).not.toHaveBeenCalled();

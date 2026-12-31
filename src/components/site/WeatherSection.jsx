@@ -163,26 +163,17 @@ function HeroWeatherSummary({ language, status, data, error, onRetry }) {
   const isEn = language === 'en';
   const reading = Array.isArray(data) ? data[1] || data[0] : data;
   const current = reading && reading.current;
-  const hourly = (reading && reading.hourly) || {};
-  const hourlyTimes = Array.isArray(hourly.time) ? hourly.time : [];
-  const hourIndex = current && current.time
-    ? Math.max(0, hourlyTimes.findIndex((time) => time.slice(0, 13) === current.time.slice(0, 13)))
-    : 0;
-  const soilMoisture = hourly.soil_moisture_1_to_3cm && hourly.soil_moisture_1_to_3cm[hourIndex];
-  const soilTemperature = hourly.soil_temperature_0cm && hourly.soil_temperature_0cm[hourIndex];
   const weatherDescription = current
     ? WEATHER[current.weather_code] || { ar: '—', en: '—' }
     : { ar: 'جارٍ التحميل', en: 'Loading' };
   const temperature = current ? Math.round(current.temperature_2m) + '°' : '—';
   const humidity = current ? current.relative_humidity_2m + '%' : '—';
   const wind = current ? Math.round(current.wind_speed_10m) + (isEn ? ' km/h' : ' كم/س') : '—';
-  const soilMoistureText = Number.isFinite(soilMoisture) ? Math.round(soilMoisture * 100) + '%' : '—';
-  const soilTemperatureText = Number.isFinite(soilTemperature) ? Math.round(soilTemperature) + '°' : '—';
   const summary = status === 'error'
-    ? (isEn ? 'Weather and soil conditions are currently unavailable.' : 'حالة الطقس والتربة غير متاحة حالياً.')
+    ? (isEn ? 'Weather conditions are currently unavailable.' : 'حالة الطقس غير متاحة حالياً.')
     : (isEn
-      ? `Gaza weather: ${temperature}, ${weatherDescription.en}; humidity ${humidity}; wind ${wind}. Soil moisture ${soilMoistureText}, soil temperature ${soilTemperatureText}.`
-      : `طقس غزة: ${temperature}، ${weatherDescription.ar}؛ رطوبة الهواء ${humidity}؛ الرياح ${wind}. رطوبة التربة ${soilMoistureText}، وحرارتها ${soilTemperatureText}.`);
+      ? `Gaza weather: ${temperature}, ${weatherDescription.en}; humidity ${humidity}; wind ${wind}.`
+      : `طقس غزة: ${temperature}، ${weatherDescription.ar}؛ رطوبة الهواء ${humidity}؛ الرياح ${wind}.`);
 
   const renderTickerGroup = (key, hidden = false) => (
     <div className="hero-weather-ticker-group" key={key} aria-hidden={hidden || undefined}>
@@ -199,10 +190,6 @@ function HeroWeatherSummary({ language, status, data, error, onRetry }) {
         <span className="hero-weather-ticker-label">{isEn ? 'Wind' : 'الرياح'}</span>
         <strong dir="ltr">{wind}</strong>
       </span>
-      <span className="hero-weather-ticker-entry">
-        <span className="hero-weather-ticker-label">{isEn ? 'Soil moisture' : 'رطوبة التربة'}</span>
-        <strong dir="ltr">{soilMoistureText}</strong>
-      </span>
     </div>
   );
 
@@ -210,14 +197,14 @@ function HeroWeatherSummary({ language, status, data, error, onRetry }) {
     <div
       className="hero-weather-ticker"
       role="group"
-      aria-label={isEn ? 'Gaza weather and soil conditions' : 'حالة الطقس والتربة في غزة'}
+      aria-label={isEn ? 'Gaza weather' : 'طقس غزة'}
       aria-busy={status === 'loading'}
       dir={isEn ? 'ltr' : 'rtl'}
     >
       <span className="hero-weather-ticker-badge" aria-hidden="true">
         <span className="hero-weather-ticker-dot" />
         <span className="hero-weather-ticker-badge-label">
-          {isEn ? 'Weather & soil' : 'الطقس والتربة'}
+          {isEn ? 'Weather' : 'الطقس'}
         </span>
       </span>
       <div className="hero-weather-ticker-window" aria-hidden="true">

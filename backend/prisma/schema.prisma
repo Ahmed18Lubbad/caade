@@ -63,8 +63,12 @@ model Project {
   gallery     String?
   url         String?
   sdgs        Json?
+  programId   String?
+  program     Program? @relation(fields: [programId], references: [id], onDelete: SetNull)
   createdAt   DateTime @default(now())
   updatedAt   DateTime @updatedAt
+
+  @@index([programId])
 }
 
 model Program {
@@ -76,6 +80,7 @@ model Program {
   descriptionEn String?
   sdgs        Json?
   order       Int      @default(0)
+  projects    Project[]
   createdAt   DateTime @default(now())
   updatedAt   DateTime @updatedAt
 }

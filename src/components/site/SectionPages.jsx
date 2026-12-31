@@ -35,6 +35,10 @@ export function Subpage({ language, section, data, staticIds, onOpenImage }) {
       <section className="subpage-hero">
         <div className="container">
           <div className="subpage-hero-copy">
+            <Link className="subpage-home-button" href={'/' + language + '/'}>
+              <span aria-hidden="true">⌂</span>
+              {language === 'en' ? 'Back to home' : 'العودة للرئيسية'}
+            </Link>
             <KashidaJustify as="h1" id="pageTitle" language={language}>
               {title}
             </KashidaJustify>
@@ -47,11 +51,21 @@ export function Subpage({ language, section, data, staticIds, onOpenImage }) {
       <div id="pageContent" className="container subpage-content" aria-live="polite">
         {section === 'about' && <AboutSubpage data={data} language={language} />}
         {section === 'programs' && (
-          <ProgramsSubpage items={data.programs || []} language={language} />
+          <ProgramsSubpage
+            items={data.programs || []}
+            projects={data.projects || []}
+            language={language}
+            staticIds={staticIds}
+          />
         )}
         {section === 'weather' && <WeatherSection language={language} variant="page" />}
         {section === 'projects' && (
-          <ProjectsSubpage items={data.projects || []} language={language} staticIds={staticIds} />
+          <ProjectsSubpage
+            items={data.projects || []}
+            programs={data.programs || []}
+            language={language}
+            staticIds={staticIds}
+          />
         )}
         {section === 'partners' && (
           <PartnersSubpage items={data.partners || []} language={language} />
@@ -157,7 +171,13 @@ export function AboutSubpage({ data, language }) {
           <h2>{textFor(language, 'board')}</h2>
           <div className="board-grid board-profile-grid">
             {data.board.map((member) => (
-              <BoardCard member={member} language={language} subpage key={member.id} />
+              <BoardCard
+                member={member}
+                language={language}
+                subpage
+                href={'/' + language + '/about/#person-' + encodeURIComponent(member.id)}
+                key={member.id}
+              />
             ))}
           </div>
         </section>
@@ -167,7 +187,13 @@ export function AboutSubpage({ data, language }) {
           <h2>{language === 'en' ? 'Supervisory Committee' : 'لجنة الرقابة'}</h2>
           <div className="board-grid board-profile-grid oversight-profile-grid">
             {data.oversightCommittee.map((member) => (
-              <BoardCard member={member} language={language} subpage key={member.id} />
+              <BoardCard
+                member={member}
+                language={language}
+                subpage
+                href={'/' + language + '/about/#person-' + encodeURIComponent(member.id)}
+                key={member.id}
+              />
             ))}
           </div>
         </section>
@@ -176,8 +202,14 @@ export function AboutSubpage({ data, language }) {
   );
 }
 
-export function ProgramsSubpage({ items, language }) {
+export function ProgramsSubpage({ items, projects = [], language, staticIds }) {
   const programs = uniquePrograms(items);
+  const projectGroups = programs
+    .map((program) => ({
+      program,
+      projects: projects.filter((project) => String(project.programId || '') === String(program.id || '')),
+    }))
+    .filter(({ projects: linkedProjects }) => linkedProjects.length > 0);
   return (
     <section className="subpage-section subpage-program-section" id="programs">
       <h2>{textFor(language, 'strategicProgrammes')}</h2>
@@ -188,11 +220,37 @@ export function ProgramsSubpage({ items, language }) {
           ))}
         </div>
       </div>
+      {projectGroups.length > 0 && (
+        <div className="program-project-groups">
+          {projectGroups.map(({ program, projects: linkedProjects }) => (
+            <section className="program-project-group" key={program.id}>
+              <h3>
+                {language === 'en' ? 'Projects under ' : 'مشاريع ضمن برنامج '}
+                {getText(program, 'title', language)}
+              </h3>
+              <div className="project-placeholder-grid subpage-home-project-grid program-related-project-grid">
+                <div className="project-stack">
+                  {linkedProjects.map((item, index) => (
+                    <ProjectCard
+                      item={item}
+                      language={language}
+                      index={index}
+                      staticIds={staticIds}
+                      stacked
+                      key={item.id}
+                    />
+                  ))}
+                </div>
+              </div>
+            </section>
+          ))}
+        </div>
+      )}
     </section>
   );
 }
 
-export function ProjectsSubpage({ items, language, staticIds }) {
+export function ProjectsSubpage({ items, programs = [], language, staticIds }) {
   return (
     <section className="subpage-section projects-section" id="projects">
       <h2>{textFor(language, 'interventions')}</h2>
@@ -205,6 +263,11 @@ export function ProjectsSubpage({ items, language, staticIds }) {
                 language={language}
                 index={index}
                 staticIds={staticIds}
+                program={
+                  item.programId
+                    ? programs.find((program) => String(program.id || '') === String(item.programId))
+                    : undefined
+                }
                 stacked
                 key={item.id}
               />
@@ -225,27 +288,44 @@ export function PartnersSubpage({ items, language }) {
         {textFor(language, 'organizationsNote')}
       </KashidaParagraph>
       <div className="subpage-cards">
-        {items.map((partner) => (
-          <article
-            className={
-              'subpage-card partner-logo partner-subpage-card partner-subpage-' + partner.id
-            }
-            key={partner.id}
-          >
-            {safeImage(partner.logo) && (
-              <img
-                className="partner-subpage-logo"
-                src={safeImage(partner.logo)}
-                {...responsiveImageProps(safeImage(partner.logo), '(max-width: 700px) 45vw, 25vw')}
-                alt={getText(partner, 'name', language)}
-                loading="lazy"
-                decoding="async"
-              />
-            )}
-            <h2>{getText(partner, 'name', language)}</h2>
-            {getText(partner, 'role', language) && <p>{getText(partner, 'role', language)}</p>}
-          </article>
-        ))}
+        {items.map((partner) => {
+          const href = safeHref(partner.url);
+          const card = (
+            <>
+              {safeImage(partner.logo) && (
+                <img
+                  className="partner-subpage-logo"
+                  src={safeImage(partner.logo)}
+                  {...responsiveImageProps(safeImage(partner.logo), '(max-width: 700px) 45vw, 25vw')}
+                  alt={getText(partner, 'name', language)}
+                  loading="lazy"
+                  decoding="async"
+                />
+              )}
+              <h2>{getText(partner, 'name', language)}</h2>
+              {getText(partner, 'role', language) && <p>{getText(partner, 'role', language)}</p>}
+            </>
+          );
+          const className =
+            'subpage-card partner-logo partner-subpage-card partner-subpage-' + partner.id;
+          const isExternal = /^https?:\/\//i.test(href);
+          return href ? (
+            <a
+              className={className + ' partner-subpage-card-link'}
+              id={partner.id}
+              href={href}
+              target={isExternal ? '_blank' : undefined}
+              rel={isExternal ? 'noopener noreferrer' : undefined}
+              key={partner.id}
+            >
+              {card}
+            </a>
+          ) : (
+            <article className={className} id={partner.id} key={partner.id}>
+              {card}
+            </article>
+          );
+        })}
       </div>
     </section>
   );
@@ -281,7 +361,7 @@ export function StoriesSubpage({ items, language }) {
       {items.length ? (
         <div className="subpage-cards">
           {items.map((item) => (
-            <article className="subpage-card subpage-story story-card" key={item.id}>
+            <article className="subpage-card subpage-story story-card" id={item.id} key={item.id}>
               <span className="quote-mark" aria-hidden="true">
                 “
               </span>
@@ -450,6 +530,8 @@ export function ContactSubpage({ data, language }) {
         <div className="contact-details">
           <div className="subpage-cards contact-cards">
             {entries.map(([icon, label, value, href]) => {
+              const entryHref = href || (icon === 'location' ? map : '');
+              const isExternal = /^https?:\/\//i.test(entryHref);
               const content = (
                 <>
                   <span className="contact-icon" aria-hidden="true">
@@ -459,8 +541,14 @@ export function ContactSubpage({ data, language }) {
                   <strong>{value}</strong>
                 </>
               );
-              return href ? (
-                <a className="contact-entry subpage-card" href={href} key={icon}>
+              return entryHref ? (
+                <a
+                  className="contact-entry subpage-card"
+                  href={entryHref}
+                  target={isExternal ? '_blank' : undefined}
+                  rel={isExternal ? 'noopener noreferrer' : undefined}
+                  key={icon}
+                >
                   {content}
                 </a>
               ) : (

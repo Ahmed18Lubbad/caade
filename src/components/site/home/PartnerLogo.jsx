@@ -1,4 +1,4 @@
-import { getText, responsiveImageProps } from '../site-shared';
+import { getText, Link, responsiveImageProps } from '../site-shared';
 import { safeHref, safeImage } from '../../../lib/site-content';
 
 export function PartnerLogo({ partner, language }) {
@@ -27,8 +27,13 @@ export function PartnerLogo({ partner, language }) {
       {content}
     </a>
   ) : (
-    <div className={'partner-logo partner-' + partner.id} key={partner.id}>
+    <Link
+      className={'partner-logo partner-' + partner.id}
+      href={'/' + language + '/partners/#' + encodeURIComponent(partner.id)}
+      key={partner.id}
+      aria-label={name}
+    >
       {content}
-    </div>
+    </Link>
   );
 }

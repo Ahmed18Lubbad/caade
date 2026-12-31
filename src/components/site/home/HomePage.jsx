@@ -387,7 +387,12 @@ export function HomePage({ language, data, staticIds, onOpenImage }) {
                 tabIndex={data.board.length > 1 ? 0 : -1}
               >
                 {data.board.map((member) => (
-                  <BoardCard member={member} language={language} key={member.id} />
+                  <BoardCard
+                    member={member}
+                    language={language}
+                    href={'/' + language + '/about/#person-' + encodeURIComponent(member.id)}
+                    key={member.id}
+                  />
                 ))}
               </div>
               {data.board.length > 1 && (

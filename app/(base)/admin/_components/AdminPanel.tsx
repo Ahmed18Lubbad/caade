@@ -248,6 +248,8 @@ export default function AdminPanel({ initialPayload, initialConfig }: AdminPanel
             englishFields[englishKey] = String(formData.get(`en.${field.key}`) || '').trim();
           } else if (field.type === 'sdgs') {
             sharedFields[field.key] = parseSdgGoals(formData.get(`shared.${field.key}`));
+          } else if (field.type === 'program') {
+            sharedFields[field.key] = String(formData.get(`shared.${field.key}`) || '').trim() || null;
           } else {
             let value = String(formData.get(`shared.${field.key}`) || '').trim();
             const file = formData.get(`file.${field.key}`);
@@ -326,6 +328,13 @@ export default function AdminPanel({ initialPayload, initialConfig }: AdminPanel
         const enRoot = recordOf(nextPayload.en);
         arRoot[active.key] = rowsOf(arRoot[active.key]).filter((item) => item.id !== id);
         enRoot[active.key] = rowsOf(enRoot[active.key]).filter((item) => item.id !== id);
+        if (active.key === 'programs') {
+          for (const root of [arRoot, enRoot]) {
+            root.projects = rowsOf(root.projects).map((project) =>
+              project.programId === id ? { ...project, programId: null } : project,
+            );
+          }
+        }
         nextPayload.ar = arRoot;
         nextPayload.en = enRoot;
       }

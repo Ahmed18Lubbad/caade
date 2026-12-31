@@ -1,9 +1,24 @@
-import { getText, KashidaParagraph } from '../site-shared';
+import { getText, KashidaParagraph, Link } from '../site-shared';
 import { SdgList } from '../ContentCards';
 
 export function ProgramCard({ item, language, showContactLink = false }) {
   return (
-    <article className="program-card" id={item.id}>
+    <article
+      className="program-card"
+      id={item.id}
+      onClick={(event) => {
+        if (event.target instanceof Element && event.target.closest('a, button')) return;
+        event.currentTarget.querySelector('.program-card-full-link')?.click();
+      }}
+    >
+      <Link
+        className="program-card-full-link"
+        href={'/' + language + '/programs/#' + encodeURIComponent(item.id)}
+        aria-label={
+          (language === 'en' ? 'View programme: ' : 'عرض البرنامج: ') +
+          getText(item, 'title', language)
+        }
+      />
       <div className="program-content">
         <h3>{getText(item, 'title', language)}</h3>
         <KashidaParagraph

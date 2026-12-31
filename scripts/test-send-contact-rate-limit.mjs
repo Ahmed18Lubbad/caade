@@ -24,6 +24,10 @@ const original = fs.readFileSync(
   path.join(root, 'supabase/migrations/20261225153500_create_contact_rate_limits.sql'),
   'utf8',
 );
+const subjectMigration = fs.readFileSync(
+  path.join(root, 'supabase/migrations/20261231120000_add_contact_message_subject.sql'),
+  'utf8',
+);
 
 const transpiled = ts.transpileModule(source, {
   compilerOptions: { module: ts.ModuleKind.CommonJS, target: ts.ScriptTarget.ES2022 },
@@ -44,7 +48,6 @@ const mock = {
   buckets: new Map(),
   calls: [],
   inserts: [],
-  resend: 0,
   failRpc: false,
   lock: Promise.resolve(),
   lastEvaluationOrder: [],
@@ -52,7 +55,6 @@ const mock = {
     this.buckets.clear();
     this.calls.length = 0;
     this.inserts.length = 0;
-    this.resend = 0;
     this.failRpc = false;
     this.lock = Promise.resolve();
     this.lastEvaluationOrder = [];
@@ -168,19 +170,7 @@ fs.writeFileSync(path.join(work, 'index.cjs'), stubbed);
 global.__env = {
   SUPABASE_URL: 'https://test.supabase.co',
   SUPABASE_SERVICE_ROLE_KEY: 'service-test-key',
-  RESEND_API_KEY: 'resend-test-key',
-  CONTACT_TO: 'test@example.com',
-  CONTACT_FROM: 'CAADE <contact@example.com>',
   RATE_LIMIT_PEPPER: TEST_PEPPER,
-};
-
-const realFetch = globalThis.fetch;
-global.fetch = async (url, options) => {
-  if (String(url).startsWith('https://api.resend.com')) {
-    mock.resend += 1;
-    return { ok: true, status: 200 };
-  }
-  return realFetch(url, options);
 };
 
 global.Deno = {
@@ -317,7 +307,19 @@ async function main() {
   }
   if (!global.__port) throw new Error('server did not start');
 
-  await test('valid request uses one atomic email-only RPC, inserts, and sends', async () => {
+  await test('CORS accepts the production and both local development origins', async () => {
+    for (const origin of [
+      ORIGIN,
+      'http://localhost:3000',
+      'http://127.0.0.1:3000',
+    ]) {
+      const response = await post('{}', { method: 'OPTIONS', origin });
+      assert.strictEqual(response.status, 204);
+      assert.strictEqual(response.headers['access-control-allow-origin'], origin);
+    }
+  });
+
+  await test('valid request rate-limits by email and saves each field to messages', async () => {
     const response = await post(payload({ email: 'valid@example.com' }));
     assert.strictEqual(response.status, 200);
     assert.strictEqual(mock.calls.length, 1);
@@ -326,8 +328,12 @@ async function main() {
     assert.strictEqual(mock.calls[0].args.p_ip_3600_key, null);
     assert.match(mock.calls[0].args.p_email_key, /^[0-9a-f]{64}$/);
     assert.strictEqual(mock.inserts.length, 1);
-    assert.strictEqual(mock.resend, 1);
-    assert.match(mock.inserts[0].message, /^Subject: Hello\n\nHello message$/);
+    assert.deepStrictEqual(mock.inserts[0], {
+      name: 'Test User',
+      email: 'valid@example.com',
+      subject: 'Hello',
+      message: 'Hello message',
+    });
   });
 
   await test('email limit allows three and rejects the fourth without consuming more quota', async () => {
@@ -346,10 +352,9 @@ async function main() {
     assert.deepStrictEqual(statuses, [200, 200, 200, 429]);
     assert.strictEqual(mock.getHits('email_3600', emailKey(email)), 3);
     assert.strictEqual(mock.inserts.length, 3);
-    assert.strictEqual(mock.resend, 3);
   });
 
-  await test('honeypot returns generic success without any quota RPC, insert, or email', async () => {
+  await test('honeypot returns generic success without quota RPC or database insert', async () => {
     const email = 'honeypot@example.com';
     mock.setHits('email_3600', emailKey(email), 3);
     const response = await post(payload({ email, website: 'spam' }));
@@ -357,7 +362,6 @@ async function main() {
     assert.strictEqual(response.body, JSON.stringify({ success: true }));
     assert.strictEqual(mock.calls.length, 0);
     assert.strictEqual(mock.inserts.length, 0);
-    assert.strictEqual(mock.resend, 0);
     assert.strictEqual(mock.getHits('email_3600', emailKey(email)), 3);
   });
 
@@ -368,7 +372,6 @@ async function main() {
     assert.strictEqual(response.body, JSON.stringify({ success: true }));
     assert.strictEqual(mock.calls.length, 0);
     assert.strictEqual(mock.inserts.length, 0);
-    assert.strictEqual(mock.resend, 0);
   });
 
   await test('untrusted IP mode skips IP buckets and ignores IP headers', async () => {
@@ -387,30 +390,27 @@ async function main() {
     assert.strictEqual(mock.getHits('ip_3600', ip), 20);
   });
 
-  await test('missing pepper fails closed without RPC, insert, or email', async () => {
+  await test('missing pepper fails closed without RPC or insert', async () => {
     global.__env.RATE_LIMIT_PEPPER = '';
     const response = await post(payload({ email: 'no-pepper@example.com' }));
     assert.strictEqual(response.status, 500);
     assert.strictEqual(mock.calls.length, 0);
     assert.strictEqual(mock.inserts.length, 0);
-    assert.strictEqual(mock.resend, 0);
   });
 
-  await test('short pepper fails closed without RPC, insert, or email', async () => {
+  await test('short pepper fails closed without RPC or insert', async () => {
     global.__env.RATE_LIMIT_PEPPER = 'short';
     const response = await post(payload({ email: 'short-pepper@example.com' }));
     assert.strictEqual(response.status, 500);
     assert.strictEqual(mock.calls.length, 0);
     assert.strictEqual(mock.inserts.length, 0);
-    assert.strictEqual(mock.resend, 0);
   });
 
-  await test('RPC failure returns 503 without insert or email', async () => {
+  await test('RPC failure returns 503 without insert', async () => {
     mock.failRpc = true;
     const response = await post(payload({ email: 'rpc-failure@example.com' }));
     assert.strictEqual(response.status, 503);
     assert.strictEqual(mock.inserts.length, 0);
-    assert.strictEqual(mock.resend, 0);
   });
 
   await test('existing validation and response compatibility', async () => {
@@ -541,11 +541,18 @@ async function main() {
     assert.match(migrated, /'email_3600'/);
   });
 
+  await test('messages subject migration adds a separate optional subject column', async () => {
+    assert.match(subjectMigration, /alter table public\.messages/i);
+    assert.match(subjectMigration, /add column if not exists subject text not null default ''/i);
+    assert.match(subjectMigration, /char_length\(btrim\(subject\)\) <= 160/i);
+  });
+
   await test('function source has no IP header trust, global limit, or service-key pepper fallback', async () => {
     const fn = source;
     assert.doesNotMatch(fn, /cf-connecting-ip|x-forwarded-for|getClientIp/);
     assert.doesNotMatch(fn, /global_3600|increment_contact_rate_limit/);
     assert.doesNotMatch(fn, /RATE_LIMIT_PEPPER'\) \|\|\s*serviceKey/);
+    assert.doesNotMatch(fn, /RESEND_API_KEY|CONTACT_TO|CONTACT_FROM|api\.resend\.com/i);
     assert.match(fn, /const pepper = readRateLimitPepper\(\);/);
     assert.match(fn, /function readRateLimitPepper/);
     const honeypotAt = fn.indexOf('if (valid.website)');

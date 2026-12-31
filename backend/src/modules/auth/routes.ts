@@ -1,14 +1,42 @@
-import { FastifyInstance } from 'fastify';
+import { FastifyInstance, FastifyReply } from 'fastify';
 import { z } from 'zod';
 import { prisma } from '../../database/prisma.js';
 import argon2 from 'argon2';
 import crypto from 'node:crypto';
 import { env } from '../../config/env.js';
 import { requireAdmin } from '../../middleware/auth.js';
+import { isValidPassword, MIN_PASSWORD_LENGTH } from '../../password-policy.js';
 import { logAudit } from '../../utils/audit.js';
 
 const loginSchema = z.object({ email: z.string().email(), password: z.string().min(8) });
-const changeSchema = z.object({ currentPassword: z.string().min(8), newPassword: z.string().min(8) });
+const changeSchema = z
+  .object({
+    currentPassword: z.string().min(1),
+    newPassword: z.string().min(1),
+  })
+  .superRefine((value, ctx) => {
+    if (!isValidPassword(value.newPassword)) {
+      ctx.addIssue({
+        code: z.ZodIssueCode.custom,
+        message: `New password must be at least ${MIN_PASSWORD_LENGTH} characters`,
+        path: ['newPassword'],
+      });
+    }
+    if (value.newPassword === value.currentPassword) {
+      ctx.addIssue({
+        code: z.ZodIssueCode.custom,
+        message: 'New password must be different from the current password',
+        path: ['newPassword'],
+      });
+    }
+  });
+
+function validationResponse(reply: FastifyReply, error: z.ZodError) {
+  return reply.code(400).send({
+    error: 'Validation failed',
+    issues: error.issues.map((issue) => ({ path: issue.path.join('.'), message: issue.message })),
+  });
+}
 
 export async function authRoutes(app: FastifyInstance) {
   app.post('/login', { config: { rateLimit: { max: 5, timeWindow: '1 minute' } } }, async (request, reply) => {
@@ -67,16 +95,26 @@ export async function authRoutes(app: FastifyInstance) {
   });
 
   app.post('/change-password', { preHandler: requireAdmin }, async (request, reply) => {
-    const body = changeSchema.parse(request.body);
+    const parsed = changeSchema.safeParse(request.body);
+    if (!parsed.success) return validationResponse(reply, parsed.error);
     const admin = (request as any).admin;
-    const ok = await argon2.verify(admin.passwordHash, body.currentPassword);
+    const ok = await argon2.verify(admin.passwordHash, parsed.data.currentPassword);
     if (!ok) {
       reply.code(401).send({ error: 'Invalid credentials' });
       return;
     }
-    const hash = await argon2.hash(body.newPassword, { type: argon2.argon2id, memoryCost: 19456, timeCost: 2, parallelism: 1 });
-    await prisma.adminUser.update({ where: { id: admin.id }, data: { passwordHash: hash } });
-    await logAudit(admin.id, 'change_password', 'admin', admin.id, request.ip);
-    reply.send({ ok: true });
+    const hash = await argon2.hash(parsed.data.newPassword, { type: argon2.argon2id, memoryCost: 19456, timeCost: 2, parallelism: 1 });
+    try {
+      await prisma.$transaction(async (tx) => {
+        await tx.adminUser.update({ where: { id: admin.id }, data: { passwordHash: hash } });
+        await tx.adminSession.updateMany({ where: { adminId: admin.id }, data: { revokedAt: new Date() } });
+        await tx.auditLog.create({ data: { adminId: admin.id, action: 'change_password', entity: 'admin', entityId: admin.id, ip: request.ip } });
+      });
+    } catch {
+      reply.code(500).send({ error: 'Could not change password' });
+      return;
+    }
+    reply.clearCookie('session', { httpOnly: true, sameSite: 'lax', secure: env.NODE_ENV === 'production', path: '/' });
+    reply.code(200).send({ ok: true, message: 'Password changed. Please log in again.' });
   });
 }

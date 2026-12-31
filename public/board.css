@@ -67,6 +67,7 @@
 }
 .board-profile-card,
 .subpage-section .board-profile-card {
+  position: relative;
   display: flex;
   width: 100%;
   max-width: 260px;
@@ -87,6 +88,8 @@
   transform: none;
   transition: none;
 }
+.board-profile-full-link{position:absolute;z-index:3;inset:0;border-radius:inherit}
+.board-profile-full-link:focus-visible{outline:3px solid #c08d38;outline-offset:5px}
 .board-profile-card::before { content: none; }
 .board-profile-card > .board-profile-image {
   position: relative;

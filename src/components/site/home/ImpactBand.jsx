@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState } from 'react';
-import { getText, textFor } from '../site-shared';
+import { getText, Link, textFor } from '../site-shared';
 
 const digitMap = new Map(Array.from('٠١٢٣٤٥٦٧٨٩', (digit, index) => [digit, String(index)]));
 const metricFormatter = new Intl.NumberFormat('en-US', { maximumFractionDigits: 0 });
@@ -41,9 +41,9 @@ export function ImpactBand({ language, profile }) {
     .replace(/\{beneficiaries\}/g, String(profile.statBeneficiaries || ''))
     .replace(/\{years\}/g, String(profile.statYears || ''));
   const metrics = [
-    ['years', profile.statYears, '/media/site/impact-icons__years.png'],
-    ['implemented', profile.statProjects, '/media/site/impact-icons__projects.png'],
-    ['beneficiaries', profile.statBeneficiaries, '/media/site/impact-icons__beneficiaries.png'],
+    ['years', profile.statYears, '/media/site/impact-icons__years.png', 'about'],
+    ['implemented', profile.statProjects, '/media/site/impact-icons__projects.png', 'projects'],
+    ['beneficiaries', profile.statBeneficiaries, '/media/site/impact-icons__beneficiaries.png', 'stories'],
   ];
 
   useEffect(() => {
@@ -118,8 +118,13 @@ export function ImpactBand({ language, profile }) {
           </p>
         </div>
         <div className="impact-grid" ref={impactGridRef}>
-          {metrics.map(([label, value, image]) => (
+          {metrics.map(([label, value, image, page]) => (
             <article className="impact-card" key={label}>
+              <Link
+                className="impact-card-full-link"
+                href={'/' + language + '/' + page + '/'}
+                aria-label={t(label)}
+              />
               <span className="impact-card-border" aria-hidden="true">
                 <svg viewBox="0 0 100 100" focusable="false">
                   <circle

@@ -7,8 +7,61 @@ import { logAudit } from '../../utils/audit.js';
 import fs from 'node:fs/promises';
 import path from 'node:path';
 import crypto from 'node:crypto';
+import {
+  detectImageMime,
+  looksLikeActiveMarkup,
+  extensionForMime,
+  isCompatibleDeclaredMime,
+  hasAllowedExtension,
+} from './file-type.js';
 
-const allowedMime = new Set(['image/jpeg', 'image/png', 'image/webp', 'image/svg+xml']);
+type ResolvedMediaFile =
+  | { kind: 'ok'; filePath: string }
+  | { kind: 'outside' }
+  | { kind: 'not_found' };
+
+function isInside(root: string, candidate: string): boolean {
+  const relative = path.relative(root, candidate);
+  if (path.isAbsolute(relative)) return false;
+  const normalized = process.platform === 'win32' ? relative.toLowerCase() : relative;
+  return normalized !== '' && normalized !== '..' && !normalized.startsWith(`..${path.sep}`);
+}
+
+async function resolveMediaFile(storageDir: string, recordPath: string): Promise<ResolvedMediaFile> {
+  const root = path.resolve(storageDir);
+  const candidate = path.resolve(root, recordPath);
+  if (!isInside(root, candidate)) return { kind: 'outside' };
+
+  let realRoot: string;
+  try {
+    realRoot = await fs.realpath(root);
+  } catch {
+    return { kind: 'not_found' };
+  }
+
+  let realFile: string;
+  try {
+    realFile = await fs.realpath(candidate);
+  } catch (error) {
+    const code = (error as NodeJS.ErrnoException).code;
+    if (code === 'ENOENT' || code === 'ENOTDIR') return { kind: 'not_found' };
+    if (code === 'ELOOP') return { kind: 'outside' };
+    throw error;
+  }
+
+  if (!isInside(realRoot, realFile)) return { kind: 'outside' };
+
+  try {
+    const stat = await fs.stat(realFile);
+    if (!stat.isFile()) return { kind: 'not_found' };
+  } catch (error) {
+    const code = (error as NodeJS.ErrnoException).code;
+    if (code === 'ENOENT' || code === 'ENOTDIR') return { kind: 'not_found' };
+    throw error;
+  }
+
+  return { kind: 'ok', filePath: realFile };
+}
 
 export async function mediaRoutes(app: FastifyInstance) {
   await fs.mkdir(env.STORAGE_DIR, { recursive: true });
@@ -19,10 +72,6 @@ export async function mediaRoutes(app: FastifyInstance) {
       reply.code(400).send({ error: 'No file' });
       return;
     }
-    if (!allowedMime.has(file.mimetype)) {
-      reply.code(400).send({ error: 'Unsupported mime type' });
-      return;
-    }
     const chunks: Buffer[] = [];
     for await (const c of file.file) chunks.push(c);
     const buffer = Buffer.concat(chunks);
@@ -30,12 +79,29 @@ export async function mediaRoutes(app: FastifyInstance) {
       reply.code(413).send({ error: 'File too large' });
       return;
     }
-    const ext = file.mimetype.split('/')[1];
+    if (looksLikeActiveMarkup(buffer)) {
+      reply.code(400).send({ error: 'Unsupported or active content' });
+      return;
+    }
+    const detected = detectImageMime(buffer);
+    if (!detected) {
+      reply.code(400).send({ error: 'Unsupported or corrupt image' });
+      return;
+    }
+    if (!isCompatibleDeclaredMime(file.mimetype, detected)) {
+      reply.code(400).send({ error: 'Declared MIME type does not match file content' });
+      return;
+    }
+    if (!hasAllowedExtension(detected, file.filename)) {
+      reply.code(400).send({ error: 'File extension does not match file content' });
+      return;
+    }
+    const ext = extensionForMime(detected);
     const filename = `${crypto.randomUUID()}.${ext}`;
     const fullPath = path.join(env.STORAGE_DIR, filename);
     await fs.writeFile(fullPath, buffer);
     const record = await prisma.mediaFile.create({
-      data: { filename, mime: file.mimetype, size: buffer.length, path: filename },
+      data: { filename, mime: detected, size: buffer.length, path: filename },
     });
     await logAudit((request as any).admin.id, 'upload', 'media', record.id, request.ip);
     reply.code(201).send(record);
@@ -48,14 +114,27 @@ export async function mediaRoutes(app: FastifyInstance) {
       reply.code(404).send({ error: 'Not found' });
       return;
     }
-    const fullPath = path.resolve(env.STORAGE_DIR, record.path);
-    const storageRoot = path.resolve(env.STORAGE_DIR);
-    if (!fullPath.startsWith(storageRoot + path.sep)) {
+    const resolved = await resolveMediaFile(env.STORAGE_DIR, record.path);
+    if (resolved.kind === 'outside') {
       reply.code(400).send({ error: 'Invalid path' });
       return;
     }
-    const data = await fs.readFile(fullPath);
-    reply.header('Content-Type', record.mime);
+    if (resolved.kind === 'not_found') {
+      reply.code(404).send({ error: 'Not found' });
+      return;
+    }
+    const data = await fs.readFile(resolved.filePath);
+    const detected = detectImageMime(data);
+    const safeImage = detected !== null && !looksLikeActiveMarkup(data);
+    const filename = path.basename(record.filename || 'attachment').replace(/[\r\n"]/g, '_');
+    reply.header('X-Content-Type-Options', 'nosniff');
+    if (safeImage && detected) {
+      reply.header('Content-Type', detected);
+      reply.header('Content-Disposition', `inline; filename="${filename}"`);
+    } else {
+      reply.header('Content-Type', 'application/octet-stream');
+      reply.header('Content-Disposition', `attachment; filename="${filename}"`);
+    }
     reply.send(data);
   });
 
@@ -66,14 +145,32 @@ export async function mediaRoutes(app: FastifyInstance) {
       reply.code(404).send({ error: 'Not found' });
       return;
     }
-    const fullPath = path.resolve(env.STORAGE_DIR, record.path);
-    const storageRoot = path.resolve(env.STORAGE_DIR);
-    if (!fullPath.startsWith(storageRoot + path.sep)) {
+    const resolved = await resolveMediaFile(env.STORAGE_DIR, record.path);
+    if (resolved.kind === 'outside') {
       reply.code(400).send({ error: 'Invalid path' });
       return;
     }
-    await fs.unlink(fullPath).catch(() => undefined);
-    await prisma.mediaFile.delete({ where: { id } });
+    if (resolved.kind === 'not_found') {
+      reply.code(404).send({ error: 'Not found' });
+      return;
+    }
+    try {
+      await fs.unlink(resolved.filePath);
+    } catch (error) {
+      const code = (error as NodeJS.ErrnoException).code;
+      if (code === 'ENOENT') {
+        reply.code(404).send({ error: 'Not found' });
+        return;
+      }
+      reply.code(500).send({ error: 'Could not delete file' });
+      return;
+    }
+    try {
+      await prisma.mediaFile.delete({ where: { id } });
+    } catch {
+      reply.code(500).send({ error: 'Could not delete media' });
+      return;
+    }
     await logAudit((request as any).admin.id, 'delete', 'media', id, request.ip);
     reply.send({ ok: true });
   });

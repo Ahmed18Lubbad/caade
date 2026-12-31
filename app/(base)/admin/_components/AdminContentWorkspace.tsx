@@ -30,9 +30,10 @@ interface RenderFieldContext {
   arabicRecord: RecordMap | null;
   englishRecord: RecordMap | null;
   galleryRecord: RecordMap;
+  payload: SitePayload;
 }
 
-function renderField(field: Field, { active, arabicRecord, englishRecord, galleryRecord }: RenderFieldContext) {
+function renderField(field: Field, { active, arabicRecord, englishRecord, galleryRecord, payload }: RenderFieldContext) {
   const renderInput = (name: string, label: string, value: unknown, type = 'text') => (
     <label
       className={field.type === 'textarea' || field.type === 'sdgs' ? 'wide-field' : ''}
@@ -87,6 +88,31 @@ function renderField(field: Field, { active, arabicRecord, englishRecord, galler
       : active.gallery
         ? galleryRecord[field.key]
         : (arabicRecord?.[field.key] ?? englishRecord?.[field.key]);
+
+  if (field.type === 'program') {
+    const arabicPrograms = (payload.ar?.programs as ContentItem[] | undefined) || [];
+    const englishPrograms = (payload.en?.programs as ContentItem[] | undefined) || [];
+    return (
+      <label className="wide-field" key={field.key}>
+        {field.label}
+        <select name={`shared.${field.key}`} defaultValue={String(value || '')}>
+          <option value="">دون برنامج</option>
+          {arabicPrograms.map((program) => {
+            const id = String(program.id || '');
+            if (!id) return null;
+            const englishProgram = englishPrograms.find((candidate) => candidate.id === id);
+            const arabicTitle = String(program.title || program.titleEn || id);
+            const englishTitle = String(englishProgram?.title || englishProgram?.titleEn || '');
+            const title = englishTitle && englishTitle !== arabicTitle
+              ? `${arabicTitle} — ${englishTitle}`
+              : arabicTitle;
+            return <option key={id} value={id}>{title}</option>;
+          })}
+        </select>
+      </label>
+    );
+  }
+
   return renderInput(
     `shared.${field.key}`,
     field.label,
@@ -130,7 +156,7 @@ export default function AdminContentWorkspace({
   const galleryRecord: RecordMap = active.gallery ? records.find((item) => item.id === editingId) || {} : {};
   const shouldShowForm = active.kind === 'profile' || editing;
   const renderActiveField = (field: Field) =>
-    renderField(field, { active, arabicRecord, englishRecord, galleryRecord });
+    renderField(field, { active, arabicRecord, englishRecord, galleryRecord, payload });
 
   return (
     <>

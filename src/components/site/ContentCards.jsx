@@ -72,6 +72,11 @@ export function NewsCard({ item, language, index, staticIds }) {
   const summary = getText(item, 'excerpt', language) || getText(item, 'description', language);
   return (
     <article className="news-card" key={item.id || index}>
+      <Link
+        className="news-card-full-link"
+        href={detailHref(language, 'news', item, staticIds)}
+        aria-label={(language === 'en' ? 'Read news: ' : 'اقرأ الخبر: ') + title}
+      />
       <div className="news-card-art">
         {image ? (
           <img
@@ -125,7 +130,7 @@ export function NewsCard({ item, language, index, staticIds }) {
   );
 }
 
-export function ProjectCard({ item, language, index, staticIds, stacked }) {
+export function ProjectCard({ item, language, index, staticIds, stacked, program }) {
   const number = Number(String(item.id || '').match(/(\d+)$/)?.[1]) || index + 1;
   const image =
     safeImage(item.image) ||
@@ -143,7 +148,19 @@ export function ProjectCard({ item, language, index, staticIds, stacked }) {
           ? { '--stack-top': 98 + Math.min(index, 3) * 12 + 'px', zIndex: index + 1 }
           : undefined
       }
+      onClick={(event) => {
+        if (event.target instanceof Element && event.target.closest('a, button')) return;
+        event.currentTarget.querySelector('.project-card-full-link')?.click();
+      }}
     >
+      <Link
+        className="project-card-full-link"
+        href={detailHref(language, 'projects', item, staticIds)}
+        aria-label={
+          (language === 'en' ? 'Open project: ' : 'فتح صفحة المشروع: ') +
+          getText(item, 'title', language)
+        }
+      />
       <div className={'project-card-art' + (image ? '' : ' project-card-art--placeholder')}>
         {image ? (
           <img
@@ -166,6 +183,15 @@ export function ProjectCard({ item, language, index, staticIds, stacked }) {
         <span className="project-card-number" aria-hidden="true">
           {String(number).padStart(2, '0')}
         </span>
+        {program && (
+          <Link
+            className="project-program-link"
+            href={'/' + language + '/programs/#' + encodeURIComponent(program.id)}
+          >
+            {language === 'en' ? 'Part of programme: ' : 'ضمن برنامج: '}
+            {getText(program, 'title', language)}
+          </Link>
+        )}
         <span className="project-card-category">
           {getText(item, 'category', language) || textFor(language, 'project')}
         </span>
@@ -196,7 +222,7 @@ export function ProjectCard({ item, language, index, staticIds, stacked }) {
   );
 }
 
-export function BoardCard({ member, language, subpage = false }) {
+export function BoardCard({ member, language, subpage = false, href }) {
   const name = getText(member, 'name', language);
   const role = getText(member, 'role', language);
   const image = safeImage(member.image);
@@ -207,7 +233,18 @@ export function BoardCard({ member, language, subpage = false }) {
       .filter(Boolean)[0]
       ?.slice(0, 2) || '';
   return (
-    <article className={'board-profile-card' + (subpage ? ' board-card' : '')} key={member.id}>
+    <article
+      className={'board-profile-card' + (subpage ? ' board-card' : '')}
+      id={'person-' + member.id}
+      key={member.id}
+    >
+      {href && (
+        <Link
+          className="board-profile-full-link"
+          href={href}
+          aria-label={(language === 'en' ? 'View board member: ' : 'عرض عضو مجلس الإدارة: ') + name}
+        />
+      )}
       {image ? (
         <img
           className="board-profile-image"
@@ -250,6 +287,11 @@ export function SupportCards({ language }) {
           id={'support-' + ['financial', 'partnership', 'technical'][index]}
           key={item.image}
         >
+          <Link
+            className="support-gallery-full-link"
+            href={'/' + language + '/contact/'}
+            aria-label={language === 'en' ? item.enAction : item.arAction}
+          />
           <img
             src={item.image}
             {...responsiveImageProps(item.image, '(max-width: 700px) 100vw, 33vw')}

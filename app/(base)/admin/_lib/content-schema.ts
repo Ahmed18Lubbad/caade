@@ -1,4 +1,4 @@
-export type FieldType = 'text' | 'textarea' | 'image' | 'sdgs' | 'date' | 'tel' | 'email' | 'url';
+export type FieldType = 'text' | 'textarea' | 'image' | 'sdgs' | 'date' | 'tel' | 'email' | 'url' | 'program';
 
 export interface Field {
   key: string;
@@ -119,6 +119,7 @@ export const sections: Section[] = [
       },
       { key: 'category', label: 'التصنيف', enLabel: 'Category', localized: true },
       { key: 'description', label: 'نبذة', enLabel: 'Summary', type: 'textarea', localized: true },
+      { key: 'programId', label: 'البرنامج المرتبط', type: 'program', shared: true },
       { key: 'date', label: 'التاريخ', type: 'date', shared: true },
       { key: 'image', label: 'الصورة الرئيسية', type: 'image', shared: true },
       {

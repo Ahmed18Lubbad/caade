@@ -25,7 +25,15 @@ export function StoriesSection({ language, stories }) {
         </div>
         <div className="story-placeholder" id="storyList">
           {stories.map((item) => (
-            <article className="story-card" key={item.id}>
+            <article className="story-card story-card-linked" key={item.id}>
+              <Link
+                className="story-card-full-link"
+                href={'/' + language + '/stories/#' + encodeURIComponent(item.id)}
+                aria-label={
+                  (language === 'en' ? 'Read story by ' : 'اقرأ قصة ') +
+                  (getText(item, 'attribution', language) || getText(item, 'title', language))
+                }
+              />
               <span className="quote-mark" aria-hidden="true">
                 “
               </span>

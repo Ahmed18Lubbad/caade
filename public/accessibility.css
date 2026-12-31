@@ -1637,6 +1637,28 @@ html[dir="ltr"] .hero.has-hero-photos .hero-photo {
   transition: none;
 }
 
+/* Keep the active slide visible when the English page sets the LTR wipe direction. */
+html[dir="ltr"] .hero.has-hero-photos .hero-photo.is-active,
+html[dir="ltr"] .hero.has-hero-photos .hero-photo.is-outgoing {
+  clip-path: inset(0);
+}
+
+@media (min-width: 701px) {
+  html[dir="ltr"] .hero.has-hero-photos .hero-copy h1 {
+    max-width: 100%;
+    white-space: normal;
+    overflow-wrap: normal;
+    text-wrap: balance;
+  }
+
+  html[dir="ltr"] .hero.has-hero-photos .hero-copy .hero-description {
+    max-width: min(100%, 60ch);
+    white-space: normal;
+    overflow-wrap: normal;
+    text-wrap: balance;
+  }
+}
+
 .hero.has-hero-photos .hero-photo:is(.is-active, .is-outgoing) img {
   animation: caade-hero-photo-drift 11s linear both;
 }

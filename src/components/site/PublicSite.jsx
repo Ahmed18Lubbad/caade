@@ -62,6 +62,11 @@ export default function PublicSite({
       : pageKind === 'query-detail'
         ? (data[queryCollection] || []).find((item) => item.id === queryId)
         : null;
+  const detailCollection = pageKind === 'query-detail' ? queryCollection : collection;
+  const relatedProgram =
+    detailCollection === 'projects' && pageDetail?.programId
+      ? (data.programs || []).find((program) => String(program.id) === String(pageDetail.programId))
+      : null;
   const validQueryCollection =
     queryCollection === 'news' || queryCollection === 'projects' ? queryCollection : 'news';
   const pageMode = pageKind === 'query-detail' ? 'query-detail' : mode;
@@ -102,8 +107,8 @@ export default function PublicSite({
           language={language}
           collection={collection || validQueryCollection}
           item={pageDetail}
-          staticIds={staticIds}
           onOpenImage={openImage}
+          relatedProgram={relatedProgram}
         />
       )}
       <SiteFooter language={language} data={data} />

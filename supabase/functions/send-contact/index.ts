@@ -1,6 +1,10 @@
 import { createClient } from 'npm:@supabase/supabase-js@2.112.3';
 
-const SITE_ORIGIN = 'https://caade.vercel.app';
+const ALLOWED_ORIGINS = new Set([
+  'https://caade.vercel.app',
+  'http://localhost:3000',
+  'http://127.0.0.1:3000',
+]);
 const MAX_BODY_BYTES = 16_384;
 const MIN_PEPPER_BYTES = 32;
 const ALLOWED_HEADERS =
@@ -53,19 +57,6 @@ function rateLimitResponse(origin: string, retryAfter: number) {
     JSON.stringify({ error: 'Too many requests. Please try again later.' }),
     { status: 429, headers },
   );
-}
-
-function escapeHtml(value: string) {
-  return value.replace(/[&<>"']/gu, (character) => {
-    const entities: Record<string, string> = {
-      '&': '&amp;',
-      '<': '&lt;',
-      '>': '&gt;',
-      '"': '&quot;',
-      "'": '&#39;',
-    };
-    return entities[character];
-  });
 }
 
 function readServiceKey() {
@@ -215,7 +206,7 @@ async function enforceRateLimit(
 
 Deno.serve(async (request: Request) => {
   const origin = request.headers.get('Origin');
-  if (origin !== SITE_ORIGIN) {
+  if (!origin || !ALLOWED_ORIGINS.has(origin)) {
     return new Response('Origin not allowed', {
       status: 403,
       headers: { 'Content-Type': 'text/plain; charset=utf-8', Vary: 'Origin' },
@@ -264,10 +255,7 @@ Deno.serve(async (request: Request) => {
   const pepper = readRateLimitPepper();
   const serviceKey = readServiceKey();
   const supabaseUrl = Deno.env.get('SUPABASE_URL');
-  const resendApiKey = Deno.env.get('RESEND_API_KEY');
-  const contactTo = Deno.env.get('CONTACT_TO');
-  const contactFrom = Deno.env.get('CONTACT_FROM');
-  if (!pepper || !serviceKey || !supabaseUrl || !resendApiKey || !contactTo || !contactFrom) {
+  if (!pepper || !serviceKey || !supabaseUrl) {
     console.error('Contact function configuration is incomplete.');
     return jsonResponse(500, { error: 'Contact service is not configured.' }, origin);
   }
@@ -301,7 +289,8 @@ Deno.serve(async (request: Request) => {
     const result = await supabase.from('messages').insert({
       name: valid.name,
       email: valid.email,
-      message: valid.subject ? `Subject: ${valid.subject}\n\n${valid.message}` : valid.message,
+      subject: valid.subject,
+      message: valid.message,
     });
     insertError = result.error;
   } catch {
@@ -310,37 +299,6 @@ Deno.serve(async (request: Request) => {
   if (insertError) {
     console.error('Contact message could not be saved.', insertError.code || 'database error');
     return jsonResponse(500, { error: 'Message could not be saved.' }, origin);
-  }
-
-  const escapedName = escapeHtml(valid.name);
-  const escapedEmail = escapeHtml(valid.email);
-  const escapedMessage = escapeHtml(valid.message);
-  let emailResponse: Response;
-  try {
-    emailResponse = await fetch('https://api.resend.com/emails', {
-      method: 'POST',
-      headers: {
-        Authorization: `Bearer ${resendApiKey}`,
-        'Content-Type': 'application/json',
-      },
-      body: JSON.stringify({
-        from: contactFrom,
-        to: [contactTo],
-        reply_to: valid.email,
-        subject: valid.subject
-          ? `Contact form: ${valid.subject}`
-          : `Contact form message from ${valid.name}`,
-        text: `Name: ${valid.name}\nEmail: ${valid.email}${valid.subject ? `\nSubject: ${valid.subject}` : ''}\n\n${valid.message}`,
-        html: `<h2>New contact message</h2><p><strong>Name:</strong> ${escapedName}</p><p><strong>Email:</strong> ${escapedEmail}</p>${valid.subject ? `<p><strong>Subject:</strong> ${escapeHtml(valid.subject)}</p>` : ''}<p>${escapedMessage.replace(/\n/gu, '<br>')}</p>`,
-      }),
-    });
-  } catch {
-    return jsonResponse(502, { error: 'Notification email could not be sent.' }, origin);
-  }
-
-  if (!emailResponse.ok) {
-    console.error('Resend rejected a contact notification.', emailResponse.status);
-    return jsonResponse(502, { error: 'Notification email could not be sent.' }, origin);
   }
 
   return jsonResponse(200, { success: true }, origin);
