@@ -1,53 +1,51 @@
 # Contact form setup
 
-The public contact form invokes the `send-contact` Edge Function. The function saves each message using a server-side Supabase key, then sends an email through Resend. The browser receives only the existing public Supabase URL and publishable key.
+The browser form uses the public Supabase URL and publishable/anon key to invoke the `send-contact` Edge Function. The function validates the payload, checks the honeypot and rate limit, and inserts `name`, `email`, `subject`, and `message` directly into `public.messages`. It does not call an email provider.
 
-## Configure and apply
+## Local frontend configuration
 
-1. Create a Resend API key and verify the domain or sender address used for `CONTACT_FROM`.
-2. Set the Edge Function secrets:
+Create `.env.local` in the repository root:
 
-   ```sh
-   supabase secrets set --project-ref qhlalmufishtydodarzf \
-     RESEND_API_KEY="your-resend-api-key" \
-     CONTACT_TO="caade.coop@gmail.com" \
-     CONTACT_FROM="CAADE <contact@your-verified-domain.example>"
-   ```
-
-   Supabase provides its secret API key to hosted Edge Functions through `SUPABASE_SECRET_KEYS`. The handler also accepts the legacy `SUPABASE_SERVICE_ROLE_KEY` if the project needs it. Never set either key in a `NEXT_PUBLIC_` variable.
-
-3. Apply the database migration:
-
-   ```sh
-   supabase link --project-ref qhlalmufishtydodarzf
-   supabase db push
-   ```
-
-   The migration creates `public.messages`, enables RLS, and grants table access only to `service_role`. It creates no public policies.
-
-4. Deploy the function after reviewing the code:
-
-   ```sh
-   supabase functions deploy send-contact --project-ref qhlalmufishtydodarzf
-   ```
-
-5. Build and publish the site through the normal Vercel workflow. The site must have `NEXT_PUBLIC_SUPABASE_URL` and `NEXT_PUBLIC_SUPABASE_ANON_KEY` or `NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY` configured.
-
-## Local function testing
-
-For local Supabase, create an ignored `supabase/functions/.env` file with `RESEND_API_KEY`, `CONTACT_TO`, `CONTACT_FROM`, and `SUPABASE_SERVICE_ROLE_KEY`. Serve the function with:
-
-```sh
-supabase functions serve send-contact --env-file supabase/functions/.env
+```dotenv
+NEXT_PUBLIC_SUPABASE_URL=https://qhlalmufishtydodarzf.supabase.co
+NEXT_PUBLIC_SUPABASE_ANON_KEY=<publishable-or-anon-key-from-the-Supabase-dashboard>
 ```
 
-The function currently accepts browser requests only from `https://caade.vercel.app`, so local browser submission is intentionally rejected until a local origin is temporarily added for development.
+Only use a publishable key (or the legacy anon key) in `NEXT_PUBLIC_` variables. Never put a service-role key or secret key in frontend configuration.
 
-## Rate-limit and migration notes
+## Database and function deployment
 
-- The `send-contact` function uses the contact rate-limit RPC (`check_contact_rate_limit`).
-- `RATE_LIMIT_PEPPER` is required for non-honeypot submissions; valid honeypot submissions return success before reading it. Configure it as a secret in the deployment environment, with at least 32 bytes. Never commit, print, or expose it to the client.
-- The current email-based rate limit is not a complete defense against distributed spam; IP limits are intentionally disabled in untrusted mode.
-- The contact migrations have not been verified as applied remotely; remote migration history is UNKNOWN.
-- Verify migration order and compatibility before deployment. Do not remove the old RPC until the deployed Edge Function is confirmed to use the new RPC.
-- `supabase/schema.sql` documents CMS/content setup and is not a complete representation of contact endpoint migrations.
+Link the project and apply all migrations, including the message subject column and the atomic rate-limit RPC:
+
+```sh
+supabase link --project-ref qhlalmufishtydodarzf
+supabase db push
+```
+
+Generate at least 32 random bytes and save the result as a Supabase Edge Function secret. For example, with Node.js:
+
+```sh
+PEPPER=$(node -e "process.stdout.write(require('node:crypto').randomBytes(48).toString('base64url'))")
+supabase secrets set --project-ref qhlalmufishtydodarzf "RATE_LIMIT_PEPPER=$PEPPER"
+unset PEPPER
+```
+
+Then deploy the function:
+
+```sh
+supabase functions deploy send-contact --project-ref qhlalmufishtydodarzf
+```
+
+Supabase supplies `SUPABASE_URL` and the server-side key to the Edge Function. The function accepts browser origins `https://caade.vercel.app`, `http://localhost:3000`, and `http://127.0.0.1:3000`.
+
+## Local development
+
+Start the Next.js site with `npm run dev` and open `http://localhost:3000/ar/contact/`. The public frontend key is required for the browser client; the Edge Function must also be deployed with its database and `RATE_LIMIT_PEPPER` secrets configured for a real submission.
+
+The form keeps entered values after a failed request and clears them only after the function confirms a successful database insert. The function applies field validation, a hidden honeypot, and per-email rate limiting. IP-based limits remain disabled because request IP headers are untrusted in this deployment.
+
+Run the local function checks with:
+
+```sh
+node scripts/test-send-contact-rate-limit.mjs
+```

@@ -5,16 +5,12 @@ import { fileURLToPath } from 'node:url';
 import fs from 'node:fs/promises';
 import { tmpdir } from 'node:os';
 import argon2 from 'argon2';
-import { Resend } from 'resend';
 
 vi.mock('../src/config/env.js', () => ({
   env: {
     DATABASE_URL: 'postgresql://localhost:5432/caade_test',
     SESSION_SECRET: 'test-secret-01234567890123456789012345678901',
     ADMIN_EMAIL: 'admin@example.com',
-    RESEND_API_KEY: 'test-resend-key',
-    CONTACT_TO: 'to@example.com',
-    CONTACT_FROM: 'from@example.com',
     STORAGE_DIR: 'storage',
     MAX_UPLOAD_BYTES: 100,
     PORT: 4000,
@@ -56,16 +52,10 @@ vi.mock('../src/database/prisma.js', () => {
 
 vi.mock('@fastify/rate-limit', () => ({ default: async () => {} }));
 
-vi.mock('resend', () => ({
-  Resend: vi.fn(() => ({ emails: { send: vi.fn().mockResolvedValue({ id: 'email-test' }) } })),
-}));
-
-import { Resend as ResendClass } from 'resend';
 import { buildApp } from '../src/app.js';
 import { prisma } from '../src/database/prisma.js';
 import { env } from '../src/config/env.js';
 
-const ResendMock = vi.mocked(ResendClass);
 const mockPrisma = prisma as unknown as Record<string, Record<string, ReturnType<typeof vi.fn>>>;
 const txTransaction = (mockPrisma as any).$transaction as vi.fn;
 
@@ -1646,22 +1636,18 @@ describe('Contact', () => {
     expectNoLeak(res);
   });
 
-  it('POST /contact email service failure returns 502 and does not leak secrets', async () => {
-    mockPrisma.contactMessage.create.mockResolvedValue({ id: validUuid });
-    ResendMock.mockImplementation(() => ({ emails: { send: vi.fn().mockRejectedValueOnce(new Error('mail service failure')) } }));
-
+  it('POST /contact database failure returns 500 without leaking submitted values', async () => {
+    mockPrisma.contactMessage.create.mockRejectedValueOnce(new Error('database failure'));
     const res = await app.inject({
       method: 'POST',
       url: '/api/v1/contact',
-      ...jsonOptions({ origin: allowedOrigin }, { name: 'أحمد', email: 'user@example.com', message: 'مرحبا' }),
+      ...jsonOptions({ origin: allowedOrigin }, { name: 'Member', email: 'user@example.com', message: 'hello' }),
     });
 
-    expect(res.statusCode).toBe(502);
+    expect(res.statusCode).toBe(500);
     const text = JSON.stringify(res.body);
-    expect(text).not.toContain('test-resend-key');
     expect(text).not.toContain('user@example.com');
-    expect(text).not.toContain('مرحبا');
-    expect(text).not.toContain('mail service failure');
+    expect(text).not.toContain('hello');
     expectNoLeak(res);
   });
 });
@@ -1732,10 +1718,6 @@ describe('Security', () => {
 describe('CSRF origin validation', () => {
   beforeAll(async () => {
     app = await buildApp();
-  });
-
-  beforeEach(() => {
-    ResendMock.mockImplementation(() => ({ emails: { send: vi.fn().mockResolvedValue({ id: 'email-test' }) } }));
   });
 
   const evilOrigin = 'https://caade.vercel.app.evil.com';

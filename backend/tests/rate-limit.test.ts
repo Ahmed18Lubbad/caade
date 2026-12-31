@@ -5,9 +5,6 @@ vi.mock('../src/config/env.js', () => ({
     DATABASE_URL: 'postgresql://localhost:5432/caade_test',
     SESSION_SECRET: 'test-secret-01234567890123456789012345678901',
     ADMIN_EMAIL: 'admin@example.com',
-    RESEND_API_KEY: 'test-resend-key',
-    CONTACT_TO: 'to@example.com',
-    CONTACT_FROM: 'from@example.com',
     STORAGE_DIR: 'storage',
     MAX_UPLOAD_BYTES: 100,
     PORT: 4000,
@@ -39,10 +36,6 @@ vi.mock('../src/database/prisma.js', () => {
     },
   };
 });
-
-vi.mock('resend', () => ({
-  Resend: vi.fn(() => ({ emails: { send: vi.fn().mockResolvedValue({ id: 'email-test' }) } })),
-}));
 
 import { buildApp } from '../src/app.js';
 
