@@ -1326,3 +1326,260 @@ main .subpage-content { background-color: transparent !important; }
   .contact-form-field textarea{min-height:94px}
   .contact-form-submit{justify-self:stretch}
 }
+
+/* Give the About page a clear reading order and enough space for its Arabic copy. */
+body.subpage-body #pageContent > #about.about {
+  padding-block: 8px 42px;
+}
+body.subpage-body #pageContent > #about .about-wrap {
+  display: grid;
+  width: 100%;
+  max-width: none;
+  grid-template-columns: minmax(0, 1.08fr) minmax(300px, .92fr);
+  gap: clamp(18px, 2.4vw, 34px);
+  align-items: stretch;
+  margin-inline: 0;
+}
+body.subpage-body #pageContent > #about .about-copy,
+body.subpage-body #pageContent > #about .creed {
+  min-width: 0;
+  border: 1px solid var(--palette-line, #dedbce);
+  border-radius: 18px;
+  box-shadow: 0 14px 36px rgba(23, 61, 44, .08);
+}
+body.subpage-body #pageContent > #about .about-copy {
+  padding: clamp(22px, 3vw, 38px);
+  background: var(--palette-60-surface, #fcfbf6);
+}
+body.subpage-body #pageContent > #about .about-copy h2 {
+  margin: 0 0 12px;
+  color: var(--palette-30-deep, #173d2c);
+  font-size: clamp(28px, 3vw, 40px);
+  line-height: 1.35;
+}
+body.subpage-body #pageContent > #about .about-copy p {
+  margin: 0 0 14px;
+  color: #425449;
+  font-size: clamp(15px, 1.08vw, 17px);
+  line-height: 1.95;
+  text-align: start;
+}
+body.subpage-body #pageContent > #about .about-copy .lead {
+  margin-bottom: 14px;
+  color: var(--palette-30, #245a39);
+  font-size: clamp(17px, 1.25vw, 20px);
+  font-weight: 700;
+  line-height: 1.8;
+}
+body.subpage-body #pageContent > #about .mask {
+  margin: 22px 0 0;
+  border-radius: 12px;
+  background: #e7eee4;
+}
+body.subpage-body #pageContent > #about .mask img {
+  display: block;
+  width: 100%;
+  height: clamp(190px, 22vw, 280px);
+  object-fit: cover;
+  object-position: center;
+}
+body.subpage-body #pageContent > #about .creed {
+  display: flex;
+  min-height: 100%;
+  flex-direction: column;
+  padding: clamp(25px, 3vw, 40px);
+  border-color: rgba(255, 255, 255, .12);
+  background: linear-gradient(145deg, #176441, #0d432e 74%, #0a3527);
+  color: #fff;
+}
+body.subpage-body #pageContent > #about .pat {
+  opacity: .075;
+}
+body.subpage-body #pageContent > #about .tabs {
+  z-index: 1;
+  display: flex;
+  justify-content: space-between;
+  gap: 8px;
+  margin: 0 0 24px;
+  border-bottom-color: rgba(255, 255, 255, .25);
+}
+body.subpage-body #pageContent > #about .tabs button {
+  min-width: 0;
+  padding: 0 5px 12px;
+  color: #d8e9dd;
+  font-size: clamp(14px, 1.1vw, 17px);
+  line-height: 1.5;
+}
+body.subpage-body #pageContent > #about .tabs button[aria-selected="true"] {
+  color: #ffe29a;
+}
+body.subpage-body #pageContent > #about .pane {
+  z-index: 1;
+  flex: 1;
+}
+body.subpage-body #pageContent > #about .pane p {
+  margin: 0;
+  color: #fff;
+  font-size: clamp(16px, 1.2vw, 19px);
+  line-height: 1.95;
+  overflow-wrap: anywhere;
+}
+body.subpage-body #pageContent > #about .pane .big {
+  font-size: clamp(22px, 2vw, 29px);
+  line-height: 1.75;
+}
+
+body.subpage-body #pageContent > .about-membership-section,
+body.subpage-body #pageContent > .about-priorities-section,
+body.subpage-body #pageContent > .about-objectives-section,
+body.subpage-body #pageContent > .about-manuals-section {
+  width: 100%;
+  margin: 0 auto 26px;
+  padding: clamp(22px, 3vw, 36px);
+  border: 1px solid var(--palette-line, #dedbce);
+  border-radius: 18px;
+  background: var(--palette-60-surface, #fcfbf6);
+  box-shadow: 0 12px 32px rgba(23, 61, 44, .055);
+  text-align: start;
+}
+body.subpage-body #pageContent > :is(.about-membership-section, .about-priorities-section, .about-objectives-section, .about-manuals-section) h2 {
+  margin: 0 0 20px;
+  color: var(--palette-30-deep, #173d2c);
+  font-size: clamp(23px, 2.25vw, 30px);
+  line-height: 1.45;
+  text-align: start;
+}
+body.subpage-body #pageContent > .about-membership-section .feature-story-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 210px), 1fr));
+  gap: 14px;
+  margin: 0;
+  column-count: initial;
+  column-gap: 0;
+}
+body.subpage-body #pageContent > .about-membership-section .feature-story-card {
+  display: block;
+  min-width: 0;
+  min-height: 122px;
+  margin: 0;
+  padding: 20px;
+  border-radius: 13px;
+  background: #f2f5ed;
+  box-shadow: none;
+}
+body.subpage-body #pageContent > .about-membership-section .feature-story-copy {
+  display: block;
+}
+body.subpage-body #pageContent > .about-membership-section .feature-story-card h3 {
+  margin: 0 0 9px;
+  color: var(--palette-30-deep, #173d2c);
+  font-size: 16px;
+  line-height: 1.55;
+}
+body.subpage-body #pageContent > .about-membership-section .feature-story-card p {
+  color: #45584a;
+  font-size: 15px;
+  line-height: 1.75;
+}
+body.subpage-body #pageContent > .about-priorities-section > ul,
+body.subpage-body #pageContent > .about-manuals-section > ul {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 285px), 1fr));
+  gap: 11px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+body.subpage-body #pageContent > .about-priorities-section > ul > li,
+body.subpage-body #pageContent > .about-manuals-section > ul > li {
+  position: relative;
+  min-width: 0;
+  padding: 15px 18px;
+  border: 1px solid #e5e9dd;
+  border-radius: 11px;
+  background: #f7f8f2;
+  color: #3f5145;
+  font-size: 15px;
+  line-height: 1.8;
+}
+body.subpage-body #pageContent > .about-priorities-section > ul > li::before,
+body.subpage-body #pageContent > .about-manuals-section > ul > li::before {
+  display: inline-block;
+  width: 8px;
+  height: 8px;
+  margin-inline-end: 10px;
+  border-radius: 50%;
+  background: var(--palette-10-strong, #a27a2e);
+  content: "";
+  vertical-align: .12em;
+}
+body.subpage-body #pageContent > .about-objectives-section > ol {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 330px), 1fr));
+  gap: 12px;
+  margin: 0;
+  padding: 0;
+  counter-reset: objectives;
+  list-style: none;
+}
+body.subpage-body #pageContent > .about-objectives-section > ol > li {
+  position: relative;
+  min-width: 0;
+  min-height: 82px;
+  padding-block: 17px;
+  padding-inline: 58px 17px;
+  border: 1px solid #e5e9dd;
+  border-radius: 11px;
+  background: #f7f8f2;
+  color: #3f5145;
+  font-size: 15px;
+  line-height: 1.85;
+  counter-increment: objectives;
+}
+body.subpage-body #pageContent > .about-objectives-section > ol > li::before {
+  position: absolute;
+  inset-block-start: 17px;
+  inset-inline-start: 16px;
+  display: grid;
+  width: 30px;
+  height: 30px;
+  place-items: center;
+  border-radius: 50%;
+  background: var(--palette-30, #245a39);
+  color: #fff;
+  content: counter(objectives, decimal-leading-zero);
+  font-size: 12px;
+  font-weight: 700;
+}
+body.subpage-body #pageContent > .about-manuals-section > p {
+  margin: -5px 0 18px;
+  color: var(--palette-muted, #68766b);
+  font-size: 15px;
+  line-height: 1.8;
+}
+
+@media (max-width: 800px) {
+  body.subpage-body #pageContent > #about.about { padding-block-end: 28px; }
+  body.subpage-body #pageContent > #about .about-wrap { grid-template-columns: minmax(0, 1fr); gap: 16px; }
+  body.subpage-body #pageContent > #about .about-copy,
+  body.subpage-body #pageContent > #about .creed { padding: 24px; }
+  body.subpage-body #pageContent > #about .mask img { height: clamp(190px, 40vw, 270px); }
+  body.subpage-body #pageContent > #about .creed { min-height: 280px; }
+}
+@media (max-width: 560px) {
+  body.subpage-body #pageContent > #about .about-copy,
+  body.subpage-body #pageContent > #about .creed,
+  body.subpage-body #pageContent > :is(.about-membership-section, .about-priorities-section, .about-objectives-section, .about-manuals-section) {
+    padding: 20px 17px;
+    border-radius: 14px;
+  }
+  body.subpage-body #pageContent > #about .about-copy h2 { font-size: 27px; }
+  body.subpage-body #pageContent > #about .about-copy p,
+  body.subpage-body #pageContent > #about .pane p,
+  body.subpage-body #pageContent > .about-priorities-section > ul > li,
+  body.subpage-body #pageContent > .about-manuals-section > ul > li,
+  body.subpage-body #pageContent > .about-objectives-section > ol > li { font-size: 14px; }
+  body.subpage-body #pageContent > #about .tabs { margin-bottom: 18px; }
+  body.subpage-body #pageContent > #about .tabs button { font-size: 14px; }
+  body.subpage-body #pageContent > .about-objectives-section > ol > li { padding-inline-start: 54px; }
+}

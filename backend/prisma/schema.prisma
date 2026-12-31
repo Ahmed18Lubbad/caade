@@ -1,0 +1,160 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+model AdminUser {
+  id           String   @id @default(uuid())
+  singleton    Int      @unique @default(1)
+  email        String   @unique
+  passwordHash String
+  createdAt    DateTime @default(now())
+  lastLoginAt  DateTime?
+  sessions     AdminSession[]
+  auditLogs    AuditLog[]
+}
+
+model AdminSession {
+  id        String   @id @default(uuid())
+  adminId   String
+  admin     AdminUser @relation(fields: [adminId], references: [id], onDelete: Cascade)
+  tokenHash String   @unique
+  expiresAt DateTime
+  revokedAt DateTime?
+  createdAt DateTime @default(now())
+}
+
+model SiteContent {
+  id        Int      @id @default(1)
+  payload   Json
+  updatedAt DateTime @updatedAt
+  updatedBy String?
+}
+
+model NewsItem {
+  id          String   @id @default(uuid())
+  titleAr     String
+  titleEn     String?
+  excerptAr   String?
+  excerptEn   String?
+  descriptionAr String?
+  descriptionEn String?
+  date        String?
+  category    String?
+  image       String?
+  images      String[] @default([])
+  createdAt   DateTime @default(now())
+  updatedAt   DateTime @updatedAt
+}
+
+model Project {
+  id          String   @id @default(uuid())
+  category    String?
+  titleAr     String
+  titleEn     String?
+  descriptionAr String?
+  descriptionEn String?
+  date        String?
+  image       String?
+  gallery     String?
+  url         String?
+  sdgs        Json?
+  createdAt   DateTime @default(now())
+  updatedAt   DateTime @updatedAt
+}
+
+model Program {
+  id          String   @id @default(uuid())
+  icon        String?
+  titleAr     String
+  titleEn     String?
+  descriptionAr String?
+  descriptionEn String?
+  sdgs        Json?
+  order       Int      @default(0)
+  createdAt   DateTime @default(now())
+  updatedAt   DateTime @updatedAt
+}
+
+model Partner {
+  id     String @id @default(uuid())
+  nameAr String
+  nameEn String?
+  logo   String?
+  url    String?
+  order  Int    @default(0)
+}
+
+model BoardMember {
+  id    String @id @default(uuid())
+  name  String
+  role  String?
+  image String?
+  order Int    @default(0)
+}
+
+model OversightMember {
+  id    String @id @default(uuid())
+  name  String
+  role  String?
+  order Int    @default(0)
+}
+
+model GalleryItem {
+  id      String @id @default(uuid())
+  titleAr String?
+  titleEn String?
+  image   String
+  year    String?
+}
+
+model HeroImage {
+  id          String @id @default(uuid())
+  titleAr     String?
+  titleEn     String?
+  headlineAr  String?
+  headlineEn  String?
+  descriptionAr String?
+  descriptionEn String?
+  image       String
+  order       Int    @default(0)
+}
+
+model InstitutionFact {
+  id    String @id @default(uuid())
+  label String
+  value String
+  order Int    @default(0)
+}
+
+model MediaFile {
+  id        String   @id @default(uuid())
+  filename  String
+  mime      String
+  size      Int
+  path      String
+  createdAt DateTime @default(now())
+}
+
+model ContactMessage {
+  id        String   @id @default(uuid())
+  name      String
+  email     String
+  message   String
+  createdAt DateTime @default(now())
+}
+
+model AuditLog {
+  id        String   @id @default(uuid())
+  adminId   String?
+  admin     AdminUser? @relation(fields: [adminId], references: [id])
+  action    String
+  entity    String?
+  entityId  String?
+  ip        String?
+  createdAt DateTime @default(now())
+}

@@ -9,6 +9,7 @@ export const BREADCRUMB_LABELS = {
     home: 'الرئيسية',
     about: 'من نحن',
     programs: 'البرامج',
+    weather: 'الطقس',
     projects: 'المشاريع',
     news: 'الأخبار',
     gallery: 'معرض الصور',
@@ -20,6 +21,7 @@ export const BREADCRUMB_LABELS = {
     home: 'Home',
     about: 'About us',
     programs: 'Programmes',
+    weather: 'Weather',
     projects: 'Projects',
     news: 'News',
     gallery: 'Photo gallery',
@@ -32,6 +34,7 @@ export const BREADCRUMB_LABELS = {
 const SECTIONS_WITH_BREADCRUMB = [
   'about',
   'programs',
+  'weather',
   'projects',
   'news',
   'gallery',

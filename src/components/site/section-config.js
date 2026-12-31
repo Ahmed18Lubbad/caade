@@ -3,6 +3,7 @@ export function sectionTitle(section, t) {
     {
       about: t('about'),
       programs: t('strategicProgrammes'),
+      weather: t('weatherDashboardTitle'),
       projects: t('interventions'),
       partners: t('partnersTitle'),
       news: t('news'),
@@ -22,6 +23,10 @@ export function sectionIntro(section, language, t) {
         language === 'en'
           ? 'Programmes supporting agriculture, the environment, and community resilience.'
           : 'برامج تدعم التنمية الزراعية والبيئية والصمود المجتمعي.',
+      weather:
+        language === 'en'
+          ? 'Current weather conditions in Gaza and the forecast for the next three days.'
+          : 'حالة الطقس الحالية في غزة وتوقعات الأيام الثلاثة القادمة.',
       projects:
         language === 'en'
           ? 'Selected projects supporting households, farmers, and food security in Gaza.'

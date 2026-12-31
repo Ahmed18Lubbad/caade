@@ -397,3 +397,35 @@ html body .shared-page-footer a:hover,
 html body .subpage-footer a:hover {
   color: #ffdf84 !important;
 }
+
+/* Home sections requested without a section-colored surface */
+html body main>section.feature-story:not(.hero):not(.subpage-hero):not(.stories-section):not(.contact-banner):not(.impact-band),
+html body main>section.impact-band:not(.hero):not(.subpage-hero):not(.stories-section):not(.contact-banner):not(.impact-band),
+html body main>section.program-section:not(.hero):not(.subpage-hero):not(.stories-section):not(.contact-banner):not(.impact-band),
+html body main>section.news-section:not(.hero):not(.subpage-hero):not(.stories-section):not(.contact-banner):not(.impact-band),
+html body main>section.projects-section:not(.hero):not(.subpage-hero):not(.stories-section):not(.contact-banner):not(.impact-band),
+html body main>section.stories-section:not(.hero):not(.subpage-hero):not(.stories-section):not(.contact-banner):not(.impact-band),
+html body main>section.board-showcase-section:not(.hero):not(.subpage-hero):not(.stories-section):not(.contact-banner):not(.impact-band),
+html body main>section.partners-section:not(.hero):not(.subpage-hero):not(.stories-section):not(.contact-banner):not(.impact-band),
+html body main>section.support-section:not(.hero):not(.subpage-hero):not(.stories-section):not(.contact-banner):not(.impact-band){
+  background:transparent!important;
+  background-color:transparent!important;
+  background-image:none!important;
+}
+html body main>section#board.board-showcase-section::before,
+html body main>section#board.board-showcase-section::after{
+  display:none!important;
+  content:none!important;
+  background:none!important;
+}
+html body main>section.stories-section,
+html body main>section.impact-band{
+  background:transparent!important;
+  background-color:transparent!important;
+  background-image:none!important;
+}
+html body main>section.weather-section--home:not(.hero):not(.subpage-hero):not(.stories-section):not(.contact-banner):not(.impact-band){
+  background:transparent!important;
+  background-color:transparent!important;
+  background-image:none!important;
+}

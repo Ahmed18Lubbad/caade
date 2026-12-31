@@ -16,74 +16,25 @@ function formatMetric(number) {
   return metricFormatter.format(number);
 }
 
-function ImpactNumber({ value }) {
+function ImpactNumber({ value, progress }) {
   const finalText = String(value || '—');
   const target = parseMetric(value);
-  const [displayed, setDisplayed] = useState(finalText);
-  const elementRef = useRef(null);
-
-  useEffect(() => {
-    if (target === null) return undefined;
-
-    const motionPreference = window.matchMedia('(prefers-reduced-motion: reduce)');
-    if (motionPreference.matches || !('IntersectionObserver' in window)) return undefined;
-
-    let frame = 0;
-    let startedAt = 0;
-    let hasStarted = false;
-    let finished = false;
-    let observer;
-    const duration = 1350;
-    const finishForReducedMotion = (event) => {
-      if (!event.matches) return;
-      finished = true;
-      observer?.disconnect();
-      if (frame) window.cancelAnimationFrame(frame);
-      setDisplayed(finalText);
-    };
-    const animate = (now) => {
-      if (!hasStarted) {
-        startedAt = now;
-        hasStarted = true;
-        setDisplayed(formatMetric(0));
-      }
-      const progress = Math.min(1, (now - startedAt) / duration);
-      const eased = 1 - Math.pow(1 - progress, 3);
-      setDisplayed(formatMetric(Math.round(target * eased)));
-      if (progress < 1) frame = window.requestAnimationFrame(animate);
-      else finished = true;
-    };
-    observer = new IntersectionObserver(
-      (entries) => {
-        if (!entries.some((entry) => entry.isIntersecting) || finished) return;
-        observer.disconnect();
-        frame = window.requestAnimationFrame(animate);
-      },
-      { rootMargin: '0px 0px -25% 0px', threshold: 0 },
-    );
-    if (elementRef.current) observer.observe(elementRef.current);
-    if (motionPreference.addEventListener)
-      motionPreference.addEventListener('change', finishForReducedMotion);
-    else motionPreference.addListener?.(finishForReducedMotion);
-
-    return () => {
-      observer.disconnect();
-      if (frame) window.cancelAnimationFrame(frame);
-      if (motionPreference.removeEventListener)
-        motionPreference.removeEventListener('change', finishForReducedMotion);
-      else motionPreference.removeListener?.(finishForReducedMotion);
-    };
-  }, [finalText, target]);
+  const displayed = target === null
+    ? finalText
+    : progress === null
+      ? formatMetric(target)
+      : formatMetric(Math.round(target * progress));
 
   return (
-    <span className="impact-number" ref={elementRef} aria-label={finalText}>
+    <span className="impact-number" aria-label={finalText}>
       {displayed}
     </span>
   );
 }
-
 export function ImpactBand({ language, profile }) {
   const t = (key) => textFor(language, key);
+  const impactGridRef = useRef(null);
+  const [impactProgress, setImpactProgress] = useState(null);
   const note = getText(profile, 'impactNote', language);
   const impactNote = String(note || '')
     .replace(/\{projects\}/g, String(profile.statProjects || ''))
@@ -94,6 +45,61 @@ export function ImpactBand({ language, profile }) {
     ['implemented', profile.statProjects, '/media/site/impact-icons__projects.png'],
     ['beneficiaries', profile.statBeneficiaries, '/media/site/impact-icons__beneficiaries.png'],
   ];
+
+  useEffect(() => {
+    const grid = impactGridRef.current;
+    if (!grid) return undefined;
+
+    const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    if (reducedMotion || !('IntersectionObserver' in window)) {
+      setImpactProgress(1);
+      return undefined;
+    }
+
+    let active = false;
+    let frame = 0;
+    let startedAt = 0;
+    const duration = 1350;
+    const animate = (now) => {
+      if (!active) return;
+      if (!startedAt) startedAt = now;
+      const linearProgress = Math.min(1, (now - startedAt) / duration);
+      const progress = 1 - Math.pow(1 - linearProgress, 3);
+      setImpactProgress(progress);
+      if (linearProgress < 1) frame = window.requestAnimationFrame(animate);
+      else frame = 0;
+    };
+    const enter = () => {
+      if (active) return;
+      active = true;
+      startedAt = 0;
+      setImpactProgress(0);
+      frame = window.requestAnimationFrame(animate);
+    };
+    const leave = () => {
+      active = false;
+      if (frame) window.cancelAnimationFrame(frame);
+      frame = 0;
+      startedAt = 0;
+      setImpactProgress(null);
+    };
+    const observer = new IntersectionObserver(
+      (entries) => {
+        entries.forEach((entry) => {
+          if (entry.isIntersecting) enter();
+          else leave();
+        });
+      },
+      { rootMargin: '0px 0px -18% 0px', threshold: 0 },
+    );
+    observer.observe(grid);
+    return () => {
+      observer.disconnect();
+      active = false;
+      if (frame) window.cancelAnimationFrame(frame);
+    };
+  }, []);
+
   return (
     <section className="impact-band" id="impact" aria-labelledby="impactTitle">
       <div className="container impact-inner">
@@ -111,13 +117,34 @@ export function ImpactBand({ language, profile }) {
               : 'مؤشرات موجزة عن مسيرة الجمعية ومشاريعها وخدمة المجتمع.'}
           </p>
         </div>
-        <div className="impact-grid">
+        <div className="impact-grid" ref={impactGridRef}>
           {metrics.map(([label, value, image]) => (
             <article className="impact-card" key={label}>
+              <span className="impact-card-border" aria-hidden="true">
+                <svg viewBox="0 0 100 100" focusable="false">
+                  <circle
+                    className="impact-card-track"
+                    cx="50"
+                    cy="50"
+                    r="47.5"
+                    transform="rotate(126 50 50)"
+                  />
+                  <circle
+                    className="impact-card-progress"
+                    cx="50"
+                    cy="50"
+                    r="47.5"
+                    transform="rotate(126 50 50)"
+                    style={{
+                      strokeDasharray: `${238.76 * (impactProgress ?? 0)} ${298.45 - 238.76 * (impactProgress ?? 0)}`,
+                    }}
+                  />
+                </svg>
+              </span>
               <span className="impact-icon" aria-hidden="true">
                 <img src={image} alt="" loading="lazy" decoding="async" />
               </span>
-              <ImpactNumber key={String(value)} value={value} />
+              <ImpactNumber key={String(value)} value={value} progress={impactProgress} />
               <span className="impact-label">{t(label)}</span>
             </article>
           ))}

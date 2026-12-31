@@ -3,6 +3,7 @@ import styles from './admin.module.css';
 export default function AdminAccessForms({
   isConfigured,
   loading,
+  token,
   recoveryAccessToken,
   updateRecoveryPassword,
   newPin,

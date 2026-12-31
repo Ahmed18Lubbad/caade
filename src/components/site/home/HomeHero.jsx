@@ -5,7 +5,7 @@ import { safeImage } from '../../../lib/site-content';
 export function getHomepageHeroHeadline(item, language) {
   const headline = String(getText(item, 'headline', language) || '').trim();
   const existingGeneric =
-    language === 'en' ? 'Participatory governance creates impact' : 'حوكمة تشاركية تصنع أثرًا';
+    language === 'en' ? 'Participatory governance creates impact' : 'حوكمة تشاركية تصنع أثراً';
   if (headline && headline !== existingGeneric) return headline;
   return language === 'en'
     ? 'We support Gaza’s farmers to restore food security and livelihoods'

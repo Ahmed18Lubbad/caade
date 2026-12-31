@@ -126,7 +126,7 @@ export default function PublicSite({
         <span className="sr-only" role="status">
           {language === 'en'
             ? 'Showing the latest available local content.'
-            : 'يتم عرض آخر محتوى محفوظ محليًا.'}
+            : 'يتم عرض آخر محتوى محفوظ محلياً.'}
         </span>
       )}
     </div>

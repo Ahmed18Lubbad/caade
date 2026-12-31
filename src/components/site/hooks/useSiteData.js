@@ -27,7 +27,10 @@ export function useSiteData(initialPayload, cmsConfig) {
       .then((rows) => {
         const published = rows[0]?.payload;
         if (published?.ar && published?.en && Array.isArray(published.fieldGallery)) {
-          setData(combineSitePayload(published));
+          const combined = combineSitePayload(published);
+          const fallbackProfile = initialPayload?.profile || initialPayload?.ar?.profile || initialPayload?.en?.profile || {};
+          combined.profile = fallbackProfile;
+          setData(combined);
           setLoadError(false);
         }
       })

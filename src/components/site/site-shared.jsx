@@ -8,6 +8,7 @@ export { KashidaJustify, KashidaParagraph };
 export const SECTIONS = [
   'about',
   'programs',
+  'weather',
   'projects',
   'news',
   'gallery',
@@ -42,6 +43,8 @@ export const TEXT = {
     home: 'الرئيسية',
     about: 'من نحن',
     programs: 'البرامج',
+    weather: 'الطقس',
+    weatherDashboardTitle: 'حال الأرض اليوم',
     projects: 'المشاريع',
     news: 'الأخبار',
     gallery: 'معرض الصور',
@@ -53,10 +56,10 @@ export const TEXT = {
     readMore: 'اقرأ المزيد',
     projectDetails: 'تفاصيل المشروع',
     external: 'رابط خارجي',
-    noNews: 'لا توجد أخبار منشورة حاليًا.',
-    noProjects: 'لا توجد مشاريع منشورة حاليًا.',
-    noStories: 'لا توجد قصص منشورة حاليًا.',
-    noGallery: 'لا توجد صور منشورة في المعرض حاليًا.',
+    noNews: 'لا توجد أخبار منشورة حالياً.',
+    noProjects: 'لا توجد مشاريع منشورة حالياً.',
+    noStories: 'لا توجد قصص منشورة حالياً.',
+    noGallery: 'لا توجد صور منشورة في المعرض حالياً.',
     allTypes: 'كل الأنواع',
     allYears: 'كل السنوات',
     search: 'بحث',
@@ -83,9 +86,9 @@ export const TEXT = {
     board: 'مجلس الإدارة',
     partnersTitle: 'الشركاء والداعمون',
     impactTitle: 'مسيرة تنموية',
-    impactAccent: 'تُثمر أثرًا',
-    years: 'عامًا من العمل',
-    implemented: 'مشروعًا تم تنفيذه',
+    impactAccent: 'تُثمر أثراً',
+    years: 'عاماً من العمل',
+    implemented: 'مشروعاً تم تنفيذه',
     beneficiaries: 'مستفيد مباشر',
     phone: 'الاتصال الهاتفي',
     email: 'البريد الإلكتروني',
@@ -124,6 +127,8 @@ export const TEXT = {
     home: 'Home',
     about: 'About us',
     programs: 'Programmes',
+    weather: 'Weather',
+    weatherDashboardTitle: "Today's weather",
     projects: 'Projects',
     news: 'News',
     gallery: 'Photo gallery',
@@ -293,12 +298,17 @@ export const DEFAULT_SDGS = {
   'strategic-5': ['SDG 6', 'SDG 12', 'SDG 13', 'SDG 15'],
 };
 
+function normalizeArabicTanween(value) {
+  if (typeof value !== 'string') return value;
+  return value.replace(/\u064B\u0627/g, '\u0627\u064B');
+}
+
 export function textFor(language, key) {
-  return TEXT[language]?.[key] || TEXT.ar[key] || key;
+  return normalizeArabicTanween(TEXT[language]?.[key] || TEXT.ar[key] || key);
 }
 
 export function getText(item, key, language) {
-  return getLocalizedValue(item, key, language);
+  return normalizeArabicTanween(getLocalizedValue(item, key, language));
 }
 
 export function uniquePrograms(items) {

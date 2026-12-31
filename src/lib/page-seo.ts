@@ -4,6 +4,7 @@ export const SITE_SOCIAL_IMAGE = '/media/site/og__caade-social.jpg';
 export const PUBLIC_SECTIONS = [
   'about',
   'programs',
+  'weather',
   'projects',
   'news',
   'gallery',
@@ -23,6 +24,7 @@ export interface SectionMetadataMap {
   [key: string]: SectionMeta;
   about: SectionMeta;
   programs: SectionMeta;
+  weather: SectionMeta;
   projects: SectionMeta;
   news: SectionMeta;
   gallery: SectionMeta;
@@ -50,6 +52,16 @@ export const SECTION_METADATA = {
     en: [
       'Agriculture and Development Programmes – CAADE Gaza',
       'Explore CAADE programmes in sustainable agriculture, farmer support, governance, and capacity building.',
+    ],
+  },
+  weather: {
+    ar: [
+      'الطقس في غزة – الحالة الحالية والتوقعات | CAADE',
+      'تابع حالة الطقس الحالية في غزة ودرجات الحرارة والرطوبة والرياح وتوقعات الأيام الثلاثة القادمة.',
+    ],
+    en: [
+      'Weather in Gaza – Current Conditions and Forecast | CAADE',
+      'Follow current weather conditions in Gaza, including temperature, humidity, wind, and the three-day forecast.',
     ],
   },
   projects: {

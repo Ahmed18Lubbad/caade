@@ -14,6 +14,7 @@ export function useScrollMotion(data, pageKind, section) {
       'main > .hero',
       'main > .subpage-hero',
       'main .section-heading',
+      'main .weather-dashboard',
       'main .impact-heading',
       'main .impact-note',
       'main article',
@@ -40,7 +41,7 @@ export function useScrollMotion(data, pageKind, section) {
       document.querySelectorAll(`.site-page-shell ${textSelector}`),
     ).filter((element) => {
       const text = element.textContent?.replace(/\s+/gu, ' ').trim() || '';
-      return text && !/^[\p{P}\p{S}\s]+$/u.test(text) && !element.querySelector(textSelector);
+      return text && !/^[\p{P}\p{S}\s]+$/u.test(text) && !element.querySelector(textSelector) && !element.closest('.site-footer');
     });
     textTargets.forEach((element) => {
       const characterCount = [...element.textContent.replace(/\s+/gu, ' ').trim()].length;

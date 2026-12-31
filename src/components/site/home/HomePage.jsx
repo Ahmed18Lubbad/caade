@@ -1,9 +1,7 @@
 import { useEffect, useRef, useState } from 'react';
 import {
   getText,
-  KashidaParagraph,
   Link,
-  paragraphs,
   previewText,
   textFor,
   uniquePrograms,
@@ -16,6 +14,7 @@ import { ProgramCard } from './ProgramCard';
 import { PartnerLogo } from './PartnerLogo';
 import { StoriesSection } from './StoriesSection';
 import { SupportSection } from './SupportSection';
+import WeatherSection from '../WeatherSection';
 import { useBoardCarousel } from './hooks/useBoardCarousel';
 import { useProgramTreeLayout } from './hooks/useProgramTreeLayout';
 
@@ -23,7 +22,11 @@ export function HomePage({ language, data, staticIds, onOpenImage }) {
   const t = (key) => textFor(language, key);
   const boardGridRef = useRef(null);
   const boardControlsRef = useRef(null);
+  const aboutCopyRef = useRef(null);
+  const aboutImageRef = useRef(null);
+  const aboutValuesCardRef = useRef(null);
   const [activeHeroIndex, setActiveHeroIndex] = useState(0);
+  const [activeAboutTab, setActiveAboutTab] = useState('origin');
   const profile = data.profile || {};
   const heroImages = (data.heroImages || []).filter((item) => safeImage(item.image));
   const activeHeroImage = heroImages[activeHeroIndex] || heroImages[0];
@@ -36,15 +39,37 @@ export function HomePage({ language, data, staticIds, onOpenImage }) {
       return left - right;
     })
     .slice(0, 4);
-  const about = getText(profile, 'about', language);
+  const aboutSummary = language === 'en'
+    ? 'An independent Palestinian cooperative founded in 2021, empowering farmers and local communities. It advances food security and sustainable agricultural development in Gaza.'
+    : 'جمعية فلسطينية مستقلة تأسست عام 2021، تمكّن المزارعين والمجتمعات المحلية. وتدعم الأمن الغذائي والتنمية الزراعية المستدامة في غزة.';
+  const origin = getText(profile, 'origin', language);
+  const aboutTabs = [
+    {
+      id: 'origin',
+      label: language === 'en' ? 'Origins' : 'النشأة',
+      items: [{ id: 'origin-copy', label: t('origin'), copy: origin }],
+    },
+    {
+      id: 'vision-values',
+      label: language === 'en' ? 'Vision & Values' : 'الرؤية والقيم',
+      items: [
+        { id: 'vision-copy', label: t('vision'), copy: getText(profile, 'vision', language) },
+        { id: 'values-copy', label: t('values'), copy: getText(profile, 'values', language) },
+      ],
+    },
+    {
+      id: 'mission',
+      label: t('mission'),
+      items: [{ id: 'mission-copy', label: t('mission'), copy: getText(profile, 'mission', language) }],
+    },
+  ].map((tab) => ({ ...tab, items: tab.items.filter((item) => item.copy) }))
+    .filter((tab) => tab.items.length);
+  const selectedAboutTab = aboutTabs.find((item) => item.id === activeAboutTab) || aboutTabs[0];
+  const aboutProject =
+    (data.projects || []).find((item) => item.id === 'caade-project-08' && safeImage(item.image)) ||
+    (data.projects || []).find((item) => safeImage(item.image));
+  const aboutImage = safeImage(aboutProject?.image || heroImages[0]?.image);
   const heroHeadline = activeHeroImage ? getHomepageHeroHeadline(activeHeroImage, language) : '';
-  const storyCards = [
-    [t('about'), about],
-    [t('origin'), getText(profile, 'origin', language)],
-    [t('mission'), getText(profile, 'mission', language)],
-    [t('values'), getText(profile, 'values', language)],
-    [t('vision'), getText(profile, 'vision', language)],
-  ];
 
   useEffect(() => {
     if (heroImages.length < 2) return undefined;
@@ -54,6 +79,36 @@ export function HomePage({ language, data, staticIds, onOpenImage }) {
     const timer = window.setTimeout(() => hero.classList.remove('is-changing'), 450);
     return () => window.clearTimeout(timer);
   }, [activeHeroIndex, heroImages.length]);
+
+  useEffect(() => {
+    const copy = aboutCopyRef.current;
+    const image = aboutImageRef.current;
+    const card = aboutValuesCardRef.current;
+    if (!copy || !card) return undefined;
+
+    const syncCardHeight = () => {
+      if (window.innerWidth <= 900 || !image) {
+        card.style.removeProperty('height');
+        return;
+      }
+      const height = image.getBoundingClientRect().bottom - card.getBoundingClientRect().top;
+      if (height > 0 && Math.abs(card.getBoundingClientRect().height - height) > 0.5) {
+        card.style.height = `${height}px`;
+      }
+    };
+
+    syncCardHeight();
+    const observer = typeof ResizeObserver === 'undefined'
+      ? null
+      : new ResizeObserver(syncCardHeight);
+    observer?.observe(copy);
+    if (image) observer?.observe(image);
+    window.addEventListener('resize', syncCardHeight);
+    return () => {
+      observer?.disconnect();
+      window.removeEventListener('resize', syncCardHeight);
+    };
+  }, [aboutImage]);
 
   useBoardCarousel(boardGridRef, boardControlsRef, data.board, language);
   useProgramTreeLayout(data.programs, language);
@@ -88,39 +143,84 @@ export function HomePage({ language, data, staticIds, onOpenImage }) {
               </p>
             </div>
           </div>
+          {heroImages.length > 0 && <WeatherSection language={language} variant="hero" />}
         </section>
 
         <section className="feature-story section-pad" id="about" aria-label={t('about')}>
           <div className="container">
-            <div className="feature-story-grid">
-              {storyCards.map(([heading, copy], index) => (
-                <article
-                  className="feature-story-card"
-                  data-index={String(index + 1).padStart(2, '0')}
-                  key={heading}
-                >
-                  <span className="feature-story-index" aria-hidden="true">
-                    {String(index + 1).padStart(2, '0')}
-                  </span>
-                  <div className="feature-story-copy">
-                    <h2>{heading}</h2>
-                    <KashidaParagraph className="feature-story-preview" language={language}>
-                      {previewText(copy, language === 'en' ? 210 : 190)}
-                    </KashidaParagraph>
-                    <div className="feature-story-full-copy">
-                      {paragraphs(copy, undefined, language, index === 0 || index === 1 ? false : true)}
-                    </div>
+            <div className="about-layout" dir={language === 'en' ? 'ltr' : 'rtl'}>
+              <div className="about-copy" ref={aboutCopyRef}>
+                <h2 className="about-section-title">{t('about')}</h2>
+                <p className="about-summary" lang={language}>
+                  {aboutSummary}
+                </p>
+                {aboutImage && (
+                  <figure className="about-image" ref={aboutImageRef}>
+                    <img
+                      src={aboutImage}
+                      alt={getText(aboutProject || heroImages[0] || {}, 'title', language)}
+                      loading="lazy"
+                      decoding="async"
+                    />
+                  </figure>
+                )}
+              </div>
+
+              {selectedAboutTab && (
+                <section className="about-values-card" ref={aboutValuesCardRef} aria-label={t('about')}>
+                  <div className="about-tabs" role="tablist" aria-label={t('about')}>
+                    {aboutTabs.map((item) => (
+                      <button
+                        className={'about-tab' + (item.id === selectedAboutTab.id ? ' is-active' : '')}
+                        id={'about-tab-' + item.id}
+                        type="button"
+                        role="tab"
+                        aria-selected={item.id === selectedAboutTab.id}
+                        aria-controls="about-tab-panel"
+                        tabIndex={item.id === selectedAboutTab.id ? 0 : -1}
+                        key={item.id}
+                        onClick={() => setActiveAboutTab(item.id)}
+                        onKeyDown={(event) => {
+                          const currentIndex = aboutTabs.findIndex((tab) => tab.id === item.id);
+                          const step = language === 'en' ? 1 : -1;
+                          let nextIndex = currentIndex;
+                          if (event.key === 'ArrowRight') nextIndex = currentIndex + step;
+                          if (event.key === 'ArrowLeft') nextIndex = currentIndex - step;
+                          if (event.key === 'Home') nextIndex = 0;
+                          if (event.key === 'End') nextIndex = aboutTabs.length - 1;
+                          if (nextIndex === currentIndex) return;
+                          event.preventDefault();
+                          nextIndex = (nextIndex + aboutTabs.length) % aboutTabs.length;
+                          setActiveAboutTab(aboutTabs[nextIndex].id);
+                          event.currentTarget.parentElement
+                            ?.querySelectorAll('[role="tab"]')
+                            [nextIndex]?.focus();
+                        }}
+                      >
+                        {item.label}
+                      </button>
+                    ))}
                   </div>
-                </article>
-              ))}
+                  <div
+                    className="about-tab-panel"
+                    id="about-tab-panel"
+                    role="tabpanel"
+                    tabIndex={0}
+                    aria-labelledby={'about-tab-' + selectedAboutTab.id}
+                    lang={language}
+                  >
+                    {selectedAboutTab.items.map((item) => (
+                      <div className="about-tab-item" key={item.id}>
+                        {selectedAboutTab.id === 'vision-values' && (
+                          <h3 className="about-tab-item-title">{item.label}</h3>
+                        )}
+                        <p>{item.copy}</p>
+                      </div>
+                    ))}
+                  </div>
+                </section>
+              )}
             </div>
-            <Link
-              className="button button-outline about-more-link"
-              id="aboutMore"
-              href={'/' + language + '/about/'}
-            >
-              {language === 'en' ? 'Learn about the Association' : 'تعرّف على الجمعية'}
-            </Link>
           </div>
         </section>
 
@@ -169,6 +269,8 @@ export function HomePage({ language, data, staticIds, onOpenImage }) {
             </div>
           </section>
         )}
+
+        <WeatherSection language={language} variant="home" />
 
         <section className="news-section section-pad" id="news">
           <div className="container">
@@ -331,7 +433,7 @@ export function HomePage({ language, data, staticIds, onOpenImage }) {
             <div className="container partners-layout">
               <div>
                 <p className="eyebrow">
-                  {language === 'en' ? 'Creating impact together' : 'أثر نصنعه معًا'}
+                  {language === 'en' ? 'Creating impact together' : 'أثر نصنعه معاً'}
                 </p>
                 <h2>{t('partnersTitle')}</h2>
                 <p

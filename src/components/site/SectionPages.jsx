@@ -12,6 +12,7 @@ import {
 } from './site-shared';
 import { BoardCard, NewsCard, ProjectCard, SdgList } from './ContentCards';
 import ContactForm from './ContactForm';
+import WeatherSection from './WeatherSection';
 import { PartnerLogo, ProgramCard, StoriesSection, SupportSection } from './home';
 import { sectionIntro, sectionTitle } from './section-config';
 import {
@@ -48,8 +49,9 @@ export function Subpage({ language, section, data, staticIds, onOpenImage }) {
         {section === 'programs' && (
           <ProgramsSubpage items={data.programs || []} language={language} />
         )}
+        {section === 'weather' && <WeatherSection language={language} variant="page" />}
         {section === 'projects' && (
-          <ProjectsSubpage items={data.projects || []} language={language} staticIds={staticIds} data={data} />
+          <ProjectsSubpage items={data.projects || []} language={language} staticIds={staticIds} />
         )}
         {section === 'partners' && (
           <PartnersSubpage items={data.partners || []} language={language} />
@@ -84,30 +86,46 @@ export function AboutSubpage({ data, language }) {
     [textFor(language, 'values'), getText(p, 'values', language)],
     [textFor(language, 'vision'), getText(p, 'vision', language)],
   ];
+  const [aboutTab, setAboutTab] = useState(0);
   return (
     <>
-      <section className="subpage-section">
-        <h2>{textFor(language, 'aboutUs')}</h2>
-        <div className="feature-story-grid subpage-feature-story-grid">
-          {cards.map(([heading, copy], index) => (
-            <article
-              className="feature-story-card subpage-feature-story-card"
-              data-index={String(index + 1).padStart(2, '0')}
-              key={heading}
-            >
-              <span className="feature-story-index" aria-hidden="true">
-                {String(index + 1).padStart(2, '0')}
-              </span>
-              <div className="feature-story-copy">
-                <h3>{heading}</h3>
-                {paragraphs(copy, undefined, language)}
-              </div>
-            </article>
-          ))}
+      <section className="about section-pad" id="about" aria-label={textFor(language, 'aboutUs')}>
+        <div className="container about-wrap">
+          <div className="about-copy">
+            <h2 className="t" data-r>{textFor(language, 'aboutUs')}</h2>
+            <p className="lead" data-r>{getText(p, 'about', language)}</p>
+            <p data-r>{getText(p, 'origin', language)}</p>
+            <figure className="mask" data-r>
+              <img src="/media/site/hero__farmers-greenhouse1.jpg" alt="" />
+            </figure>
+          </div>
+          <div className="creed" data-r>
+            <img className="pat" src="/media/site/tatreez.svg" alt="" />
+            <div className="tabs" role="tablist" aria-label={language === 'en' ? 'Vision, mission and values' : 'الرؤية والرسالة والقيم'}>
+              <button type="button" role="tab" aria-selected={aboutTab === 0} onClick={() => setAboutTab(0)}>
+                {language === 'en' ? 'Vision' : 'الرؤية'}
+              </button>
+              <button type="button" role="tab" aria-selected={aboutTab === 1} onClick={() => setAboutTab(1)}>
+                {language === 'en' ? 'Mission' : 'الرسالة'}
+              </button>
+              <button type="button" role="tab" aria-selected={aboutTab === 2} onClick={() => setAboutTab(2)}>
+                {language === 'en' ? 'Values' : 'القيم'}
+              </button>
+            </div>
+            <div className={'pane' + (aboutTab === 0 ? ' on' : '')} role="tabpanel">
+              <p className="big">{getText(p, 'vision', language)}</p>
+            </div>
+            <div className={'pane' + (aboutTab === 1 ? ' on' : '')} role="tabpanel">
+              <p>{getText(p, 'mission', language)}</p>
+            </div>
+            <div className={'pane' + (aboutTab === 2 ? ' on' : '')} role="tabpanel">
+              <p>{getText(p, 'values', language)}</p>
+            </div>
+          </div>
         </div>
       </section>
       {(p.memberCount || p.strategicPlanPeriod) && (
-        <section className="subpage-section">
+        <section className="subpage-section about-membership-section">
           <h2>{language === 'en' ? 'Membership and Strategic Plan' : 'العضوية والخطة الاستراتيجية'}</h2>
           <div className="feature-story-grid subpage-feature-story-grid">
             {p.memberCount && (
@@ -154,7 +172,7 @@ export function AboutSubpage({ data, language }) {
         </section>
       )}
       {priorities.length > 0 && (
-        <section className="subpage-section">
+        <section className="subpage-section about-priorities-section">
           <h2>{language === 'en' ? 'Partnership Priority Areas' : 'أولويات الشراكة والتعاون'}</h2>
           <ul>
             {priorities.map((item, i) => (
@@ -164,7 +182,7 @@ export function AboutSubpage({ data, language }) {
         </section>
       )}
       {objectives.length > 0 && (
-        <section className="subpage-section">
+        <section className="subpage-section about-objectives-section">
           <h2>{language === 'en' ? 'Strategic Objectives' : 'الأهداف الاستراتيجية'}</h2>
           <ol>
             {objectives.map((item, i) => (
@@ -174,7 +192,7 @@ export function AboutSubpage({ data, language }) {
         </section>
       )}
       {manuals.length > 0 && (
-        <section className="subpage-section">
+        <section className="subpage-section about-manuals-section">
           <h2>{language === 'en' ? 'Institutional Manuals and Policies (14)' : 'الكتيبات والسياسات المؤسسية (14)'}</h2>
           <p>{language === 'en' ? 'The Association is working to update 14 institutional manuals, policies and procedures. Documented coverage areas:' : 'تعمل الجمعية على تحديث 14 كتيباً وسياسة وإجراء مؤسسي. مجالات التغطية الموثقة:'}</p>
           <ul>
@@ -224,24 +242,10 @@ export function ProgramsSubpage({ items, language }) {
   );
 }
 
-export function ProjectsSubpage({ items, language, staticIds, data }) {
-  const p = (data && data.profile) || {};
-  const dist = Array.isArray(p.projectDistribution) ? p.projectDistribution : [];
+export function ProjectsSubpage({ items, language, staticIds }) {
   return (
     <section className="subpage-section projects-section" id="projects">
       <h2>{textFor(language, 'interventions')}</h2>
-      {dist.length > 0 && (
-        <div className="feature-story-grid subpage-feature-story-grid">
-          {dist.map((d, i) => (
-            <article className="feature-story-card subpage-feature-story-card" key={i}>
-              <div className="feature-story-copy">
-                <h3>{d.type}</h3>
-                <p>{d.count} ({d.percentage})</p>
-              </div>
-            </article>
-          ))}
-        </div>
-      )}
       {items.length ? (
         <div className="project-placeholder-grid subpage-home-project-grid" id="projectGrid">
           <div className="project-stack">

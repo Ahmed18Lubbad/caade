@@ -485,7 +485,7 @@ function renderCollection(collection, kind) {
     if(kind==='news'){const link=node('a','detail-link',text('التفاصيل ←','Read more →'));link.href=`/news/${encodeURIComponent(item.id||index+1)}`;card.append(link);}
     grid.append(card);
   });
-  if(!items.length)grid.append(node('p','empty-page',text('لا يوجد محتوى منشور في هذا القسم حاليًا.','There is no published content in this section yet.')));
+  if(!items.length)grid.append(node('p','empty-page',text('لا يوجد محتوى منشور في هذا القسم حالياً.','There is no published content in this section yet.')));
   if(kind==='gallery') enhanceGallery(items, s, grid);
 }
 function renderSupport(){

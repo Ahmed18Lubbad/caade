@@ -26,6 +26,7 @@ export function QuerySubpageClient({ language, initialPayload, cmsConfig }) {
   const supported = [
     'about',
     'programs',
+    'weather',
     'projects',
     'news',
     'gallery',

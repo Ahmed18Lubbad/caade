@@ -1326,6 +1326,284 @@ html body #siteHeader .header-weather-description {
   }
 }
 
+/* Rebuild the homepage about section around the project profile and its vision tabs. */
+#about.feature-story {
+  padding-block: clamp(54px, 7vw, 92px);
+  border-top: 0;
+  background: #fff;
+}
+
+#about.feature-story::before {
+  display: none;
+}
+
+#about .about-layout {
+  display: grid;
+  grid-template-columns: minmax(0, 1.1fr) minmax(0, .9fr);
+  align-items: stretch;
+  gap: clamp(30px, 5.5vw, 82px);
+}
+
+#about .about-copy {
+  display: flex;
+  min-width: 0;
+  flex-direction: column;
+}
+
+#about .about-section-title {
+  margin: 0 0 14px;
+  color: #a67815;
+  font-size: clamp(27px, 3vw, 39px);
+  font-weight: 800;
+  line-height: 1.35;
+}
+
+#about .about-intro-title {
+  margin: 0 0 12px;
+  color: #263f31;
+  font-size: clamp(17px, 1.7vw, 22px);
+  font-weight: 700;
+  line-height: 1.7;
+}
+
+#about .about-summary {
+  margin: 0;
+  color: #68776b;
+  font-size: clamp(13px, 1.15vw, 15px);
+  line-height: 1.9;
+}
+
+#about .about-image {
+  width: 100%;
+  aspect-ratio: 2.05 / 1;
+  margin: 22px 0 0;
+  overflow: hidden;
+  border-radius: 17px;
+  background: #e8eee7;
+}
+
+#about .about-image img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center;
+}
+
+#about .about-values-card {
+  display: flex;
+  height: auto;
+  min-width: 0;
+  min-height: 0;
+  flex-direction: column;
+  padding: 18px clamp(24px, 3.5vw, 44px) clamp(24px, 3.5vw, 44px);
+  border: 1px solid rgba(255, 255, 255, .12);
+  border-radius: 24px;
+  background: linear-gradient(145deg, #0b3927, #075b36);
+  box-shadow: 0 18px 38px rgba(12, 54, 36, .14);
+  color: #fff;
+}
+
+#about .about-tabs {
+  display: flex;
+  align-items: center;
+  gap: clamp(14px, 2vw, 26px);
+  border-bottom: 1px solid rgba(255, 255, 255, .15);
+}
+
+#about .about-tab {
+  position: relative;
+  display: inline-flex;
+  min-height: 44px;
+  align-items: center;
+  justify-content: center;
+  padding: 5px 0;
+  border: 0;
+  border-radius: 0;
+  background: transparent;
+  color: rgba(255, 255, 255, .76);
+  font: inherit;
+  font-size: 14px;
+  font-weight: 700;
+  white-space: nowrap;
+  cursor: pointer;
+  transition: color .18s ease;
+}
+
+#about .about-tab:hover,
+#about .about-tab.is-active {
+  color: #ffda6d;
+}
+
+#about .about-tab.is-active::after {
+  position: absolute;
+  right: 0;
+  bottom: -1px;
+  left: 0;
+  height: 2px;
+  background: #ffda6d;
+  content: '';
+}
+
+#about .about-tab:focus-visible {
+  outline: 2px solid #ffda6d;
+  outline-offset: 3px;
+}
+
+#about .about-tab-panel {
+  flex: 1;
+  min-height: 0;
+  padding-top: clamp(10px, 1.5vw, 16px);
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  scrollbar-color: rgba(255, 255, 255, .4) transparent;
+  scrollbar-width: thin;
+}
+
+#about .about-tab-item + .about-tab-item {
+  margin-top: 23px;
+  padding-top: 20px;
+  border-top: 1px solid rgba(255, 255, 255, .2);
+}
+
+#about .about-tab-item-title {
+  margin: 0 0 8px;
+  color: #ffe381;
+  -webkit-text-fill-color: #ffe381;
+  font-size: 16px;
+  font-weight: 800;
+  line-height: 1.5;
+  text-shadow: 0 1px 2px rgba(0, 0, 0, .28);
+}
+
+#about .about-tab-item p {
+  margin: 0;
+  color: #fffdf4 !important;
+  -webkit-text-fill-color: #fffdf4;
+  font-size: clamp(17px, 1.8vw, 23px);
+  font-weight: 650;
+  line-height: 1.9;
+  text-shadow: 0 1px 2px rgba(0, 0, 0, .22);
+}
+
+@media (max-width: 900px) {
+  #about .about-layout {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 24px;
+  }
+
+  #about .about-values-card {
+    height: 430px;
+  }
+}
+
+@media (max-width: 600px) {
+  #about.feature-story {
+    padding-block: 42px;
+  }
+
+  #about .about-image {
+    display: none;
+  }
+
+  #about .about-values-card {
+    display: flex !important;
+    height: 430px !important;
+    min-height: 430px !important;
+    padding: 14px 18px 23px;
+    border-radius: 18px;
+  }
+
+  #about .about-tabs {
+    justify-content: flex-start;
+    gap: 12px;
+  }
+
+  #about .about-tab {
+    flex-shrink: 0;
+    font-size: 13px;
+  }
+
+  #about .about-tab-panel {
+    display: block;
+    height: auto;
+    min-height: 0;
+    padding-top: 10px;
+  }
+
+  #about .about-tab-item-title {
+    font-size: 14px;
+  }
+
+  #about .about-tab-item p {
+    font-size: 16px;
+    line-height: 1.8;
+  }
+}
+
+/* Draw the emblem-inspired impact circles when their section enters the viewport. */
+#impact .impact-card {
+  border-color: transparent;
+  border-width: 1px;
+  box-shadow: 0 10px 28px rgba(0, 0, 0, .12);
+}
+
+#impact .impact-card-border {
+  position: absolute;
+  z-index: 4;
+  inset: 0;
+  display: block;
+  pointer-events: none;
+}
+
+#impact .impact-card-border svg {
+  display: block;
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+}
+
+#impact .impact-card-border circle {
+  fill: none;
+}
+
+#impact .impact-card-track {
+  stroke: rgba(255, 218, 109, .28);
+  stroke-width: .7;
+  stroke-dasharray: 238.76 59.69;
+}
+
+#impact .impact-card-progress {
+  stroke: #ffda6d;
+  stroke-width: 1;
+  stroke-dasharray: 0 298.45;
+  stroke-linecap: round;
+}
+
+/* Alternate image and copy sides across the featured project cards. */
+#projectGrid .project-featured-card:nth-child(odd) {
+  grid-template-areas: "media copy";
+}
+
+#projectGrid .project-featured-card:nth-child(even) {
+  grid-template-areas: "copy media";
+}
+
+@media (max-width: 700px) {
+  #projectGrid .project-featured-card:nth-child(odd),
+  #projectGrid .project-featured-card:nth-child(even) {
+    grid-template-areas: "media" "copy";
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+@media (min-width: 701px) {
+  #projectGrid:dir(rtl) .project-featured-card:nth-child(odd) .project-card-number {
+    inset-inline-start: auto;
+    inset-inline-end: clamp(14px, 3vw, 42px);
+  }
+}
+
 /* Match the source prototype's wipe transition: the incoming photo reveals over the previous one. */
 .hero.has-hero-photos .hero-photo {
   z-index: 0;

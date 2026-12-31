@@ -9,6 +9,7 @@ export function usePageLocale(language, pageKind, section) {
     document.body.classList.toggle('detail-body', pageKind.indexOf('detail') === 0);
     document.body.classList.toggle('subpage-projects-page', section === 'projects');
     document.body.classList.toggle('subpage-programs-page', section === 'programs');
+    document.body.classList.toggle('subpage-weather-page', section === 'weather');
     document.body.classList.toggle('subpage-news-page', section === 'news');
     return () => {
       document.body.classList.remove(
@@ -17,6 +18,7 @@ export function usePageLocale(language, pageKind, section) {
         'english-layout',
         'subpage-projects-page',
         'subpage-programs-page',
+        'subpage-weather-page',
         'subpage-news-page',
       );
     };

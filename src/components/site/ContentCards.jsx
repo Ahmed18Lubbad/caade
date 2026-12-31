@@ -18,6 +18,13 @@ import {
   safeImage,
 } from '../../lib/site-content';
 
+function sdgIconPath(number, language) {
+  const goalNumber = Number(number);
+  if (!Number.isInteger(goalNumber) || goalNumber < 1 || goalNumber > 17) return '';
+  const iconLanguage = language === 'en' ? 'en' : 'ar';
+  return `/media/site/sdg/goal-${iconLanguage}-${String(goalNumber).padStart(2, '0')}.png`;
+}
+
 export function SdgList({ item, language }) {
   const goals =
     Array.isArray(item?.sdgs) && item.sdgs.length ? item.sdgs : DEFAULT_SDGS[item?.id] || [];
@@ -33,11 +40,7 @@ export function SdgList({ item, language }) {
             : language === 'en'
               ? goal.nameEn || goal.name || code
               : goal.name || goal.nameEn || code;
-        const src = number
-          ? 'https://www.un.org/sustainabledevelopment/ar/wp-content/uploads/sites/2/2018/07/A_SDG-goals_icons-individual-rgb-' +
-            number +
-            '.png'
-          : '';
+        const src = number ? sdgIconPath(number, language) : '';
         return (
           <li className="sdg-badge" key={code || index} title={label} aria-label={label}>
             {src && (
@@ -141,9 +144,6 @@ export function ProjectCard({ item, language, index, staticIds, stacked }) {
           : undefined
       }
     >
-      <span className="project-card-number" aria-hidden="true">
-        {String(number).padStart(2, '0')}
-      </span>
       <div className={'project-card-art' + (image ? '' : ' project-card-art--placeholder')}>
         {image ? (
           <img
@@ -163,6 +163,9 @@ export function ProjectCard({ item, language, index, staticIds, stacked }) {
         )}
       </div>
       <div className="project-card-copy" dir={language === 'en' ? 'ltr' : 'rtl'}>
+        <span className="project-card-number" aria-hidden="true">
+          {String(number).padStart(2, '0')}
+        </span>
         <span className="project-card-category">
           {getText(item, 'category', language) || textFor(language, 'project')}
         </span>

@@ -387,6 +387,7 @@ export default function AdminPanel({ initialPayload, initialConfig }: AdminPanel
           <AdminAccessForms
             isConfigured={isConfigured}
             loading={loading}
+            token={token}
             recoveryAccessToken={recoveryAccessToken}
             updateRecoveryPassword={updateRecoveryPassword}
             newPin={newPin}

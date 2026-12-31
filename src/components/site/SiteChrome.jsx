@@ -38,6 +38,13 @@ export function SiteHeader({
         ? 'site-header detail-header'
         : 'site-header';
   const home = '/' + language + '/';
+  const currentSection =
+    pageKind === 'section'
+      ? section
+      : pageKind === 'detail' || pageKind === 'query-detail'
+        ? collection
+        : '';
+  const navLinkClass = (key) => 'nav-link' + (currentSection === key ? ' is-current' : '');
   const languageHref = languagePath(
     language === 'ar' ? 'en' : 'ar',
     pageKind,
@@ -54,12 +61,12 @@ export function SiteHeader({
     setOpenDropdown((current) => (current === key ? null : key));
   };
   const aboutLinks = [
-    [t('about'), home + '#about'],
+    [t('about'), home + 'about/'],
     [t('board'), home + 'about/#board'],
-    [t('partners'), home + '#partners'],
+    [t('partners'), home + 'partners/'],
   ];
   const projectLinks = [
-    [t('featuredProjects'), home + '#projects'],
+    [t('featuredProjects'), home + 'projects/'],
     [t('projects'), home + 'projects/'],
     [t('impactTitle'), home + '#impact'],
   ];
@@ -116,7 +123,13 @@ export function SiteHeader({
         }}
       >
         <button
-          className="nav-link nav-dropdown-trigger"
+          className={
+            'nav-link nav-dropdown-trigger' +
+            ((key === 'about' && ['about', 'partners'].includes(currentSection)) ||
+            currentSection === key
+              ? ' is-current'
+              : '')
+          }
           type="button"
           aria-expanded={isOpen}
           aria-controls={panelId}
@@ -143,8 +156,13 @@ export function SiteHeader({
           aria-hidden={!isOpen}
           inert={!isOpen}
         >
-          {links.map(([itemLabel, href]) => (
-            <Link className="dropdown-link" key={href} href={href} onClick={closeNavigation}>
+          {links.map(([itemLabel, href], index) => (
+            <Link
+              className="dropdown-link"
+              key={`${key}-${index}`}
+              href={href}
+              onClick={closeNavigation}
+            >
               {itemLabel}
             </Link>
           ))}
@@ -161,10 +179,10 @@ export function SiteHeader({
             className="header-utility-links"
             aria-label={language === 'en' ? 'Quick links' : 'روابط سريعة'}
           >
-            <Link href={home + '#news'} data-nav="news">
+            <Link href={home + 'news/'} data-nav="news">
               {t('news')}
             </Link>
-            <Link href={home + '#contact'} data-nav="contact">
+            <Link href={home + 'contact/'} data-nav="contact">
               {t('contact')}
             </Link>
           </nav>
@@ -212,7 +230,7 @@ export function SiteHeader({
       <div className="header-inner">
         <Link
           className="brand"
-          href={home + '#home'}
+          href={home}
           aria-label={
             language === 'en'
               ? `CAADE homepage: ${organizationName}`
@@ -260,31 +278,39 @@ export function SiteHeader({
           <Link
             className="nav-link"
             data-nav="home"
-            href={home + '#home'}
+            href={home}
             onClick={closeNavigation}
           >
             {t('home')}
           </Link>
           {renderDropdown('about', t('about'), aboutLinks)}
           <Link
-            className="nav-link"
+            className={navLinkClass('programs')}
             data-nav="programs"
-            href={home + '#programs'}
+            href={home + 'programs/'}
             onClick={closeNavigation}
           >
             {t('programs')}
           </Link>
           <Link
-            className="nav-link"
+            className={navLinkClass('weather')}
+            data-nav="weather"
+            href={home + 'weather/'}
+            onClick={closeNavigation}
+          >
+            {t('weather')}
+          </Link>
+          <Link
+            className={navLinkClass('news')}
             data-nav="news"
-            href={home + '#news'}
+            href={home + 'news/'}
             onClick={closeNavigation}
           >
             {t('news')}
           </Link>
           {renderDropdown('projects', t('projects'), projectLinks)}
           <Link
-            className="nav-link"
+            className={navLinkClass('gallery')}
             data-nav="gallery"
             href={home + 'gallery/'}
             onClick={closeNavigation}
@@ -292,9 +318,9 @@ export function SiteHeader({
             {t('gallery')}
           </Link>
           <Link
-            className="nav-cta"
+            className={'nav-cta' + (currentSection === 'support' ? ' is-current' : '')}
             data-nav="support"
-            href={home + '#support'}
+            href={home + 'support/'}
             onClick={closeNavigation}
           >
             {t('support')}
@@ -329,12 +355,14 @@ export function SiteFooter({ language, data }) {
     language === 'en'
       ? [
           ['Strategic programmes 2026–2030', '/' + language + '/programs/'],
+          ['Weather in Gaza', '/' + language + '/weather/'],
           ['Board and Oversight Committee', '/' + language + '/about/#board'],
           ['News and activities', '/' + language + '/news/'],
           ['Contact us', '/' + language + '/contact/'],
         ]
       : [
           ['البرامج الاستراتيجية 2026–2030', '/' + language + '/programs/'],
+          ['الطقس في غزة', '/' + language + '/weather/'],
           ['مجلس الإدارة ولجنة الرقابة', '/' + language + '/about/#board'],
           ['الأخبار والفعاليات', '/' + language + '/news/'],
           ['تواصل معنا', '/' + language + '/contact/'],
