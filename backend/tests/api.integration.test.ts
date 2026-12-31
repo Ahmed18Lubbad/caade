@@ -1014,3 +1014,111 @@ describe('Security', () => {
 // ملاحظة: تقييد المعدل (rate limiting) مغطى في tests/rate-limit.test.ts بالمكوّن الحقيقي (5 محاولات ثم 429).
 // هنا في api.integration.test.ts يتم mock المكوّن no-op لتجنب تداخل 429 بين اختبارات الموارد التي تشترك في تطبيق واحد.
 // التكوين: app.ts:25 (max 100/دقيقة) و auth/routes.ts:14 (login max 5/دقيقة).
+
+describe('CSRF origin validation', () => {
+  beforeAll(async () => {
+    app = await buildApp();
+  });
+
+  const evilOrigin = 'https://caade.vercel.app.evil.com';
+  const evilReferer = `${evilOrigin}/page`;
+  const evilPortOrigin = 'http://localhost:30000';
+  const evilPortReferer = `${evilPortOrigin}/page`;
+
+  it('POST /contact allows an exact allowed origin', async () => {
+    const res = await app.inject({
+      method: 'POST',
+      url: '/api/v1/contact',
+      ...jsonOptions({ origin: allowedOrigin }, { name: 'أحمد', email: 'user@example.com', message: 'مرحبا' }),
+    });
+    expect(res.statusCode).toBe(200);
+  });
+
+  it('POST /contact rejects a suffix lookalike origin with a matching referer', async () => {
+    const res = await app.inject({
+      method: 'POST',
+      url: '/api/v1/contact',
+      ...jsonOptions({ origin: evilOrigin, referer: evilReferer }, { name: 'أحمد', email: 'user@example.com', message: 'مرحبا' }),
+    });
+    expect(res.statusCode).toBe(403);
+    expect(mockPrisma.contactMessage.create).not.toHaveBeenCalled();
+  });
+
+  it('PUT /admin/content/:section rejects a different port even with a valid session', async () => {
+    const token = crypto.randomBytes(32).toString('hex');
+    await mockValidSession(token);
+    const res = await app.inject({
+      method: 'PUT',
+      url: '/api/v1/admin/content/hero',
+      ...jsonOptions({ cookie: `session=${token}`, origin: evilPortOrigin, referer: evilPortReferer }, { payload: { ar: 'نص' } }),
+    });
+    expect(res.statusCode).toBe(403);
+    expect(mockPrisma.siteContent.upsert).not.toHaveBeenCalled();
+  });
+
+  it('POST /admin/media rejects a different protocol even with a valid session and valid file', async () => {
+    const token = crypto.randomBytes(32).toString('hex');
+    await mockValidSession(token);
+    const res = await app.inject({
+      method: 'POST',
+      url: '/api/v1/admin/media',
+      headers: {
+        cookie: `session=${token}`,
+        origin: 'https://localhost:3000',
+        referer: 'https://localhost:3000/page',
+        'content-type': 'multipart/form-data; boundary=----CaadeTestBoundary',
+      },
+      body: multipartBody([{ name: 'file', filename: 'a.jpg', mime: 'image/jpeg', content: Buffer.alloc(10) }]),
+    });
+    expect(res.statusCode).toBe(403);
+    expect(mockPrisma.mediaFile.create).not.toHaveBeenCalled();
+  });
+
+  it('POST /auth/login rejects an invalid origin even when the referer is valid', async () => {
+    const res = await app.inject({
+      method: 'POST',
+      url: '/api/v1/auth/login',
+      ...jsonOptions({ origin: evilOrigin, referer: `${allowedOrigin}/login` }, { email: env.ADMIN_EMAIL, password: testPassword }),
+    });
+    expect(res.statusCode).toBe(403);
+  });
+
+  it('POST /contact rejects a valid origin with a referer from a different source', async () => {
+    const res = await app.inject({
+      method: 'POST',
+      url: '/api/v1/contact',
+      ...jsonOptions({ origin: allowedOrigin, referer: evilReferer }, { name: 'أحمد', email: 'user@example.com', message: 'مرحبا' }),
+    });
+    expect(res.statusCode).toBe(403);
+    expect(mockPrisma.contactMessage.create).not.toHaveBeenCalled();
+  });
+
+  it('POST /contact rejects when both origin and referer are missing', async () => {
+    const res = await app.inject({
+      method: 'POST',
+      url: '/api/v1/contact',
+      ...jsonOptions({}, { name: 'أحمد', email: 'user@example.com', message: 'مرحبا' }),
+    });
+    expect(res.statusCode).toBe(403);
+  });
+
+  it('GET /health without headers is allowed', async () => {
+    const res = await app.inject({ method: 'GET', url: '/health' });
+    expect(res.statusCode).toBe(200);
+  });
+
+  it('HEAD /health without headers is allowed', async () => {
+    const res = await app.inject({ method: 'HEAD', url: '/health' });
+    expect(res.statusCode).toBe(200);
+  });
+
+  it('OPTIONS preflight is allowed', async () => {
+    const res = await app.inject({
+      method: 'OPTIONS',
+      url: '/api/v1/auth/login',
+      headers: { origin: allowedOrigin, 'access-control-request-method': 'POST' },
+    });
+    expect(res.statusCode).toBeGreaterThanOrEqual(200);
+    expect(res.statusCode).toBeLessThan(300);
+  });
+});

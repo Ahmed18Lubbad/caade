@@ -44,7 +44,6 @@ export function SiteHeader({
       : pageKind === 'detail' || pageKind === 'query-detail'
         ? collection
         : '';
-  const navLinkClass = (key) => 'nav-link' + (currentSection === key ? ' is-current' : '');
   const languageHref = languagePath(
     language === 'ar' ? 'en' : 'ar',
     pageKind,
@@ -60,15 +59,47 @@ export function SiteHeader({
   const toggleDropdown = (key) => {
     setOpenDropdown((current) => (current === key ? null : key));
   };
+  const homeLinks = [
+    [t('home'), home],
+    [t('about'), home + 'about/'],
+    [t('projects'), home + 'projects/'],
+    [t('news'), home + 'news/'],
+  ];
   const aboutLinks = [
     [t('about'), home + 'about/'],
     [t('board'), home + 'about/#board'],
     [t('partners'), home + 'partners/'],
   ];
-  const projectLinks = [
-    [t('featuredProjects'), home + 'projects/'],
+  const programLinks = [
+    [t('programs'), home + 'programs/'],
     [t('projects'), home + 'projects/'],
+    [t('stories'), home + 'stories/'],
+    [t('partners'), home + 'partners/'],
+  ];
+  const weatherLinks = [
+    [t('weather'), home + 'weather/'],
+    [t('programs'), home + 'programs/'],
+    [t('projects'), home + 'projects/'],
+  ];
+  const newsLinks = [
+    [t('news'), home + 'news/'],
+    [t('stories'), home + 'stories/'],
+    [t('gallery'), home + 'gallery/'],
+  ];
+  const projectLinks = [
+    [t('projects'), home + 'projects/'],
+    [t('featuredProjects'), home + 'projects/#projectGrid'],
     [t('impactTitle'), home + '#impact'],
+  ];
+  const galleryLinks = [
+    [t('gallery'), home + 'gallery/'],
+    [t('stories'), home + 'stories/'],
+    [t('news'), home + 'news/'],
+  ];
+  const supportLinks = [
+    [t('support'), home + 'support/'],
+    [t('contact'), home + 'contact/'],
+    [t('partners'), home + 'partners/'],
   ];
 
   useEffect(() => {
@@ -97,8 +128,15 @@ export function SiteHeader({
     };
   }, [menuOpen, openDropdown, setMenuOpen]);
 
-  const renderDropdown = (key, label, links) => {
+  const renderDropdown = (
+    key,
+    label,
+    links,
+    { activeSections = [key], cta = false } = {},
+  ) => {
     const isOpen = openDropdown === key;
+    const isCurrent =
+      activeSections.includes(currentSection) || (key === 'home' && pageKind === 'home');
     const panelId = 'mainNav-' + key;
     return (
       <div
@@ -125,12 +163,11 @@ export function SiteHeader({
         <button
           className={
             'nav-link nav-dropdown-trigger' +
-            ((key === 'about' && ['about', 'partners'].includes(currentSection)) ||
-            currentSection === key
-              ? ' is-current'
-              : '')
+            (cta ? ' nav-cta' : '') +
+            (isCurrent ? ' is-current' : '')
           }
           type="button"
+          data-nav={key}
           aria-expanded={isOpen}
           aria-controls={panelId}
           ref={(element) => {
@@ -275,56 +312,21 @@ export function SiteHeader({
           id="mainNav"
           aria-label={language === 'en' ? 'Main navigation' : 'القائمة الرئيسية'}
         >
-          <Link
-            className="nav-link"
-            data-nav="home"
-            href={home}
-            onClick={closeNavigation}
-          >
-            {t('home')}
-          </Link>
-          {renderDropdown('about', t('about'), aboutLinks)}
-          <Link
-            className={navLinkClass('programs')}
-            data-nav="programs"
-            href={home + 'programs/'}
-            onClick={closeNavigation}
-          >
-            {t('programs')}
-          </Link>
-          <Link
-            className={navLinkClass('weather')}
-            data-nav="weather"
-            href={home + 'weather/'}
-            onClick={closeNavigation}
-          >
-            {t('weather')}
-          </Link>
-          <Link
-            className={navLinkClass('news')}
-            data-nav="news"
-            href={home + 'news/'}
-            onClick={closeNavigation}
-          >
-            {t('news')}
-          </Link>
+          {renderDropdown('home', t('home'), homeLinks)}
+          {renderDropdown('about', t('about'), aboutLinks, {
+            activeSections: ['about', 'partners'],
+          })}
+          {renderDropdown('programs', t('programs'), programLinks)}
+          {renderDropdown('weather', t('weather'), weatherLinks)}
+          {renderDropdown('news', t('news'), newsLinks, {
+            activeSections: ['news', 'stories'],
+          })}
           {renderDropdown('projects', t('projects'), projectLinks)}
-          <Link
-            className={navLinkClass('gallery')}
-            data-nav="gallery"
-            href={home + 'gallery/'}
-            onClick={closeNavigation}
-          >
-            {t('gallery')}
-          </Link>
-          <Link
-            className={'nav-cta' + (currentSection === 'support' ? ' is-current' : '')}
-            data-nav="support"
-            href={home + 'support/'}
-            onClick={closeNavigation}
-          >
-            {t('support')}
-          </Link>
+          {renderDropdown('gallery', t('gallery'), galleryLinks)}
+          {renderDropdown('support', t('support'), supportLinks, {
+            activeSections: ['support', 'contact'],
+            cta: true,
+          })}
         </nav>
       </div>
     </header>
