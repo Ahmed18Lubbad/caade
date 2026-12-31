@@ -76,6 +76,7 @@ export function Subpage({ language, section, data, staticIds, onOpenImage }) {
 
 export function AboutSubpage({ data, language }) {
   const p = data.profile || {};
+  const aboutHeading = language === 'en' ? 'About Us' : 'من نحن';
   const priorities = getLocalizedStringArray(p, 'partnershipPriorities', language);
   const objectives = getLocalizedStringArray(p, 'strategicObjectives', language);
   const manuals = getLocalizedStringArray(p, 'institutionalManualAreas', language);
@@ -86,91 +87,38 @@ export function AboutSubpage({ data, language }) {
     [textFor(language, 'values'), getText(p, 'values', language)],
     [textFor(language, 'vision'), getText(p, 'vision', language)],
   ];
-  const [aboutTab, setAboutTab] = useState(0);
   return (
     <>
-      <section className="about section-pad" id="about" aria-label={textFor(language, 'aboutUs')}>
+      <section className="about section-pad" id="about" aria-label={aboutHeading}>
         <div className="container about-wrap">
           <div className="about-copy">
-            <h2 className="t" data-r>{textFor(language, 'aboutUs')}</h2>
+            <h2 className="t" data-r>{aboutHeading}</h2>
             <p className="lead" data-r>{getText(p, 'about', language)}</p>
-            <p data-r>{getText(p, 'origin', language)}</p>
+            <h3 className="about-vision-heading" data-r>{textFor(language, 'vision')}</h3>
+            <p data-r>{getText(p, 'vision', language)}</p>
             <figure className="mask" data-r>
               <img src="/media/site/hero__farmers-greenhouse1.jpg" alt="" />
             </figure>
           </div>
           <div className="creed" data-r>
             <img className="pat" src="/media/site/tatreez.svg" alt="" />
-            <div className="tabs" role="tablist" aria-label={language === 'en' ? 'Vision, mission and values' : 'الرؤية والرسالة والقيم'}>
-              <button type="button" role="tab" aria-selected={aboutTab === 0} onClick={() => setAboutTab(0)}>
-                {language === 'en' ? 'Vision' : 'الرؤية'}
-              </button>
-              <button type="button" role="tab" aria-selected={aboutTab === 1} onClick={() => setAboutTab(1)}>
-                {language === 'en' ? 'Mission' : 'الرسالة'}
-              </button>
-              <button type="button" role="tab" aria-selected={aboutTab === 2} onClick={() => setAboutTab(2)}>
-                {language === 'en' ? 'Values' : 'القيم'}
-              </button>
-            </div>
-            <div className={'pane' + (aboutTab === 0 ? ' on' : '')} role="tabpanel">
-              <p className="big">{getText(p, 'vision', language)}</p>
-            </div>
-            <div className={'pane' + (aboutTab === 1 ? ' on' : '')} role="tabpanel">
-              <p>{getText(p, 'mission', language)}</p>
-            </div>
-            <div className={'pane' + (aboutTab === 2 ? ' on' : '')} role="tabpanel">
-              <p>{getText(p, 'values', language)}</p>
+            <div className="creed-sections">
+              <section className="creed-section" aria-labelledby="about-origin-heading">
+                <h3 id="about-origin-heading">{textFor(language, 'origin')}</h3>
+                <p>{getText(p, 'origin', language)}</p>
+              </section>
+              <section className="creed-section" aria-labelledby="about-mission-heading">
+                <h3 id="about-mission-heading">{language === 'en' ? 'Mission' : 'الرسالة'}</h3>
+                <p>{getText(p, 'mission', language)}</p>
+              </section>
+              <section className="creed-section" aria-labelledby="about-values-heading">
+                <h3 id="about-values-heading">{language === 'en' ? 'Values' : 'القيم'}</h3>
+                <p>{getText(p, 'values', language)}</p>
+              </section>
             </div>
           </div>
         </div>
       </section>
-      {(p.memberCount || p.strategicPlanPeriod) && (
-        <section className="subpage-section about-membership-section">
-          <h2>{language === 'en' ? 'Membership and Strategic Plan' : 'العضوية والخطة الاستراتيجية'}</h2>
-          <div className="feature-story-grid subpage-feature-story-grid">
-            {p.memberCount && (
-              <article className="feature-story-card subpage-feature-story-card">
-                <div className="feature-story-copy">
-                  <h3>{language === 'en' ? 'Total Members' : 'عدد الأعضاء'}</h3>
-                  <p>{p.memberCount} ({language === 'en' ? '19 male, 9 female' : '19 ذكور، 9 إناث'})</p>
-                </div>
-              </article>
-            )}
-            {p.foundingMembers && (
-              <article className="feature-story-card subpage-feature-story-card">
-                <div className="feature-story-copy">
-                  <h3>{language === 'en' ? 'Founding Members' : 'الأعضاء المؤسسون'}</h3>
-                  <p>{p.foundingMembers}</p>
-                </div>
-              </article>
-            )}
-            {p.strategicPlanPeriod && (
-              <article className="feature-story-card subpage-feature-story-card">
-                <div className="feature-story-copy">
-                  <h3>{language === 'en' ? 'Strategic Plan Period' : 'فترة الخطة الاستراتيجية'}</h3>
-                  <p>{p.strategicPlanPeriod}</p>
-                </div>
-              </article>
-            )}
-            {p.lastElectionDate && (
-              <article className="feature-story-card subpage-feature-story-card">
-                <div className="feature-story-copy">
-                  <h3>{language === 'en' ? 'Last Election Date' : 'تاريخ آخر انتخابات'}</h3>
-                  <p>{p.lastElectionDate}</p>
-                </div>
-              </article>
-            )}
-            {p.boardTermEndDate && (
-              <article className="feature-story-card subpage-feature-story-card">
-                <div className="feature-story-copy">
-                  <h3>{language === 'en' ? 'Board Term Valid Until' : 'صلاحية مجلس الإدارة حتى'}</h3>
-                  <p>{p.boardTermEndDate}</p>
-                </div>
-              </article>
-            )}
-          </div>
-        </section>
-      )}
       {priorities.length > 0 && (
         <section className="subpage-section about-priorities-section">
           <h2>{language === 'en' ? 'Partnership Priority Areas' : 'أولويات الشراكة والتعاون'}</h2>

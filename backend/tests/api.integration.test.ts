@@ -532,6 +532,42 @@ describe('Site Content', () => {
     expect(upsertCall.update.payload).toEqual({ existing: 1, hero: { ar: 'نص', en: 'text' } });
     expect(JSON.stringify(upsertCall)).not.toContain(admin.passwordHash);
   });
+
+  it('PUT /admin/content/:section invalid body (non-object) returns 400', async () => {
+    const token = crypto.randomBytes(32).toString('hex');
+    await mockValidSession(token);
+    const res = await app.inject({
+      method: 'PUT',
+      url: '/api/v1/admin/content/hero',
+      ...jsonOptions({ ...sessionCookieHeader(token), ...csrfHeaders }, []),
+    });
+    expect(res.statusCode).toBe(400);
+    expectNoLeak(res);
+  });
+
+  it('PUT /admin/content/:section missing required payload returns 400', async () => {
+    const token = crypto.randomBytes(32).toString('hex');
+    await mockValidSession(token);
+    const res = await app.inject({
+      method: 'PUT',
+      url: '/api/v1/admin/content/hero',
+      ...jsonOptions({ ...sessionCookieHeader(token), ...csrfHeaders }, {}),
+    });
+    expect(res.statusCode).toBe(400);
+    expectNoLeak(res);
+  });
+
+  it('PUT /admin/content/:section unknown fields returns 400', async () => {
+    const token = crypto.randomBytes(32).toString('hex');
+    await mockValidSession(token);
+    const res = await app.inject({
+      method: 'PUT',
+      url: '/api/v1/admin/content/hero',
+      ...jsonOptions({ ...sessionCookieHeader(token), ...csrfHeaders }, { payload: { ar: 'نص' }, unknownField: 'x' }),
+    });
+    expect(res.statusCode).toBe(400);
+    expectNoLeak(res);
+  });
 });
 
 describe('Resource CRUD', () => {

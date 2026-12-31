@@ -3,11 +3,21 @@ import path from 'node:path';
 
 let cachedPayload;
 
-// Read the editable content files once at build time so every page can embed them.
+// Keep development data fresh and cache the payload for production builds.
 export async function readContentPayload() {
+  const read = async (name) =>
+    JSON.parse(await readFile(path.join(process.cwd(), 'public', 'data', name), 'utf8'));
+
+  if (process.env.NODE_ENV !== 'production') {
+    const [ar, en, fieldGallery] = await Promise.all([
+      read('ar.json'),
+      read('en.json'),
+      read('field-gallery.json'),
+    ]);
+    return { ar, en, fieldGallery };
+  }
+
   if (!cachedPayload) {
-    const read = async (name) =>
-      JSON.parse(await readFile(path.join(process.cwd(), 'public', 'data', name), 'utf8'));
     cachedPayload = Promise.all([
       read('ar.json'),
       read('en.json'),
