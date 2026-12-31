@@ -570,6 +570,16 @@ export default function WeatherSection({ language, variant }) {
   const retryRef = useRef(null);
 
   useEffect(() => {
+    const selectTabFromHash = () => {
+      const match = window.location.hash.match(/^#weather-land-tab-(weather|soil|farm)$/);
+      if (match) setActiveTab(match[1]);
+    };
+    selectTabFromHash();
+    window.addEventListener('hashchange', selectTabFromHash);
+    return () => window.removeEventListener('hashchange', selectTabFromHash);
+  }, []);
+
+  useEffect(() => {
     let active = true;
     let retryTimer = null;
     let requestController = null;

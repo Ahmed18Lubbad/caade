@@ -94,7 +94,9 @@ export function AboutSubpage({ data, language }) {
           <div className="about-copy">
             <h2 className="t" data-r>{aboutHeading}</h2>
             <p className="lead" data-r>{getText(p, 'about', language)}</p>
-            <h3 className="about-vision-heading" data-r>{textFor(language, 'vision')}</h3>
+            <h3 className="about-vision-heading" id="about-vision-heading" data-r>
+              {textFor(language, 'vision')}
+            </h3>
             <p data-r>{getText(p, 'vision', language)}</p>
             <figure className="mask" data-r>
               <img src="/media/site/hero__farmers-greenhouse1.jpg" alt="" />
@@ -120,7 +122,7 @@ export function AboutSubpage({ data, language }) {
         </div>
       </section>
       {priorities.length > 0 && (
-        <section className="subpage-section about-priorities-section">
+        <section className="subpage-section about-priorities-section" id="priorities">
           <h2>{language === 'en' ? 'Partnership Priority Areas' : 'أولويات الشراكة والتعاون'}</h2>
           <ul>
             {priorities.map((item, i) => (
@@ -130,7 +132,7 @@ export function AboutSubpage({ data, language }) {
         </section>
       )}
       {objectives.length > 0 && (
-        <section className="subpage-section about-objectives-section">
+        <section className="subpage-section about-objectives-section" id="objectives">
           <h2>{language === 'en' ? 'Strategic Objectives' : 'الأهداف الاستراتيجية'}</h2>
           <ol>
             {objectives.map((item, i) => (
@@ -140,7 +142,7 @@ export function AboutSubpage({ data, language }) {
         </section>
       )}
       {manuals.length > 0 && (
-        <section className="subpage-section about-manuals-section">
+        <section className="subpage-section about-manuals-section" id="manuals">
           <h2>{language === 'en' ? 'Institutional Manuals and Policies (14)' : 'الكتيبات والسياسات المؤسسية (14)'}</h2>
           <p>{language === 'en' ? 'The Association is working to update 14 institutional manuals, policies and procedures. Documented coverage areas:' : 'تعمل الجمعية على تحديث 14 كتيباً وسياسة وإجراء مؤسسي. مجالات التغطية الموثقة:'}</p>
           <ul>
@@ -161,7 +163,7 @@ export function AboutSubpage({ data, language }) {
         </section>
       )}
       {!!(data.oversightCommittee || []).length && (
-        <section className="subpage-section leadership-section oversight-section">
+        <section className="subpage-section leadership-section oversight-section" id="oversight">
           <h2>{language === 'en' ? 'Supervisory Committee' : 'لجنة الرقابة'}</h2>
           <div className="board-grid board-profile-grid oversight-profile-grid">
             {data.oversightCommittee.map((member) => (
@@ -324,7 +326,7 @@ export function GallerySubpage({ items, language, onOpenImage }) {
       ).startsWith(year),
   );
   return (
-    <section className="subpage-section gallery-section">
+    <section className="subpage-section gallery-section" id="gallery">
       <h2>{textFor(language, 'photoGallery')}</h2>
       {items.length === 0 ? (
         <p className="empty-content">{textFor(language, 'noGallery')}</p>
@@ -332,6 +334,7 @@ export function GallerySubpage({ items, language, onOpenImage }) {
         <>
           <div
             className="gallery-filters"
+            id="gallery-filters"
             role="toolbar"
             aria-label={textFor(language, 'photoGallery')}
           >
@@ -355,7 +358,7 @@ export function GallerySubpage({ items, language, onOpenImage }) {
               </button>
             ))}
           </div>
-          <div className="subpage-gallery subpage-home-gallery">
+          <div className="subpage-gallery subpage-home-gallery" id="gallery-items">
             {filtered.map((item) => (
               <figure className="subpage-gallery-item gallery-tile" key={item.id}>
                 <button

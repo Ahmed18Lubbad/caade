@@ -1,5 +1,13 @@
 import { useEffect, useRef, useState } from 'react';
-import { getText, KashidaParagraph, languagePath, Link, textFor } from './site-shared';
+import {
+  getText,
+  KashidaParagraph,
+  languagePath,
+  Link,
+  SUPPORT_CARDS,
+  textFor,
+  uniquePrograms,
+} from './site-shared';
 import { safeHref, safeImage } from '../../lib/site-content';
 import WeatherSection from './WeatherSection';
 
@@ -60,46 +68,83 @@ export function SiteHeader({
     setOpenDropdown((current) => (current === key ? null : key));
   };
   const homeLinks = [
-    [t('home'), home],
-    [t('about'), home + 'about/'],
-    [t('projects'), home + 'projects/'],
-    [t('news'), home + 'news/'],
+    [t('home'), home + '#home'],
+    [t('about'), home + '#about'],
+    [t('impactTitle'), home + '#impact'],
+    ...(Array.isArray(data.programs) && data.programs.length
+      ? [[t('strategicProgrammes'), home + '#programs']]
+      : []),
+    [t('weather'), home + '#weather'],
+    [t('news'), home + '#news'],
+    [t('featuredProjects'), home + '#projects'],
+    ...(Array.isArray(data.stories) && data.stories.length
+      ? [[t('stories'), home + '#stories']]
+      : []),
+    ...(Array.isArray(data.board) && data.board.length ? [[t('board'), home + '#board']] : []),
+    ...(Array.isArray(data.partners) && data.partners.length
+      ? [[t('partners'), home + '#partners']]
+      : []),
+    [t('support'), home + '#support'],
   ];
+  const hasAboutList = (key) =>
+    (Array.isArray(profile[key]) && profile[key].length > 0) ||
+    (Array.isArray(profile[key + 'En']) && profile[key + 'En'].length > 0);
   const aboutLinks = [
-    [t('about'), home + 'about/'],
-    [t('board'), home + 'about/#board'],
-    [t('partners'), home + 'partners/'],
+    [language === 'en' ? 'About Us' : 'من نحن', home + 'about/#about'],
+    [t('vision'), home + 'about/#about-vision-heading'],
+    [t('origin'), home + 'about/#about-origin-heading'],
+    [t('mission'), home + 'about/#about-mission-heading'],
+    [t('values'), home + 'about/#about-values-heading'],
+    ...(hasAboutList('partnershipPriorities')
+      ? [[language === 'en' ? 'Partnership Priority Areas' : 'أولويات الشراكة والتعاون', home + 'about/#priorities']]
+      : []),
+    ...(hasAboutList('strategicObjectives')
+      ? [[language === 'en' ? 'Strategic Objectives' : 'الأهداف الاستراتيجية', home + 'about/#objectives']]
+      : []),
+    ...(hasAboutList('institutionalManualAreas')
+      ? [[language === 'en' ? 'Institutional Manuals and Policies' : 'الكتيبات والسياسات المؤسسية', home + 'about/#manuals']]
+      : []),
+    ...(Array.isArray(data.board) && data.board.length ? [[t('board'), home + 'about/#board']] : []),
+    ...(Array.isArray(data.oversightCommittee) && data.oversightCommittee.length
+      ? [[language === 'en' ? 'Supervisory Committee' : 'لجنة الرقابة', home + 'about/#oversight']]
+      : []),
   ];
   const programLinks = [
-    [t('programs'), home + 'programs/'],
-    [t('projects'), home + 'projects/'],
-    [t('stories'), home + 'stories/'],
-    [t('partners'), home + 'partners/'],
+    [t('strategicProgrammes'), home + 'programs/#programs'],
+    ...uniquePrograms(data.programs || [])
+      .filter((item) => item.id && getText(item, 'title', language))
+      .map((item) => [getText(item, 'title', language), home + 'programs/#' + encodeURIComponent(item.id)]),
   ];
   const weatherLinks = [
-    [t('weather'), home + 'weather/'],
-    [t('programs'), home + 'programs/'],
-    [t('projects'), home + 'projects/'],
+    [language === 'en' ? 'Current weather' : 'الطقس الحالي', home + 'weather/#weather-land-tab-weather'],
+    [language === 'en' ? 'Soil profile' : 'مقطع التربة', home + 'weather/#weather-land-tab-soil'],
+    [language === 'en' ? 'Agricultural land status' : 'حال الأراضي الزراعية', home + 'weather/#weather-land-tab-farm'],
   ];
   const newsLinks = [
-    [t('news'), home + 'news/'],
-    [t('stories'), home + 'stories/'],
-    [t('gallery'), home + 'gallery/'],
+    [t('latestNews'), home + 'news/#news'],
+    [t('allNews'), home + 'news/#newsGrid'],
   ];
   const projectLinks = [
-    [t('projects'), home + 'projects/'],
-    [t('featuredProjects'), home + 'projects/#projectGrid'],
-    [t('impactTitle'), home + '#impact'],
+    [t('interventions'), home + 'projects/#projects'],
+    ...(Array.isArray(data.projects) && data.projects.length
+      ? [[t('projects'), home + 'projects/#projectGrid']]
+      : []),
   ];
   const galleryLinks = [
-    [t('gallery'), home + 'gallery/'],
-    [t('stories'), home + 'stories/'],
-    [t('news'), home + 'news/'],
+    [t('photoGallery'), home + 'gallery/#gallery'],
+    ...(Array.isArray(data.gallery) && data.gallery.length
+      ? [
+          [language === 'en' ? 'Gallery filters' : 'مرشحات المعرض', home + 'gallery/#gallery-filters'],
+          [language === 'en' ? 'Photo collection' : 'مجموعة الصور', home + 'gallery/#gallery-items'],
+        ]
+      : []),
   ];
   const supportLinks = [
-    [t('support'), home + 'support/'],
-    [t('contact'), home + 'contact/'],
-    [t('partners'), home + 'partners/'],
+    [t('supportTitle'), home + 'support/#support'],
+    ...SUPPORT_CARDS.map((item, index) => [
+      language === 'en' ? item.enTitle : item.arTitle,
+      home + 'support/#support-' + ['financial', 'partnership', 'technical'][index],
+    ]),
   ];
 
   useEffect(() => {
@@ -314,17 +359,17 @@ export function SiteHeader({
         >
           {renderDropdown('home', t('home'), homeLinks)}
           {renderDropdown('about', t('about'), aboutLinks, {
-            activeSections: ['about', 'partners'],
+            activeSections: ['about'],
           })}
           {renderDropdown('programs', t('programs'), programLinks)}
           {renderDropdown('weather', t('weather'), weatherLinks)}
           {renderDropdown('news', t('news'), newsLinks, {
-            activeSections: ['news', 'stories'],
+            activeSections: ['news'],
           })}
           {renderDropdown('projects', t('projects'), projectLinks)}
           {renderDropdown('gallery', t('gallery'), galleryLinks)}
           {renderDropdown('support', t('support'), supportLinks, {
-            activeSections: ['support', 'contact'],
+            activeSections: ['support'],
             cta: true,
           })}
         </nav>

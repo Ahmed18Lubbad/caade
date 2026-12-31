@@ -4,7 +4,7 @@ import { SupportCards } from '../ContentCards';
 export function SupportSection({ language, subpage = false }) {
   const t = (key) => textFor(language, key);
   return (
-    <section className="support-section section-pad" id={subpage ? undefined : 'support'}>
+    <section className="support-section section-pad" id="support">
       <div className="container">
         <div className="section-heading">
           <div>

@@ -247,6 +247,7 @@ export function SupportCards({ language }) {
             'support-gallery-item support-gallery-item--' +
             ['financial', 'partnership', 'technical'][index]
           }
+          id={'support-' + ['financial', 'partnership', 'technical'][index]}
           key={item.image}
         >
           <img

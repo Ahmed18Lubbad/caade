@@ -1020,6 +1020,10 @@ describe('CSRF origin validation', () => {
     app = await buildApp();
   });
 
+  beforeEach(() => {
+    ResendMock.mockImplementation(() => ({ emails: { send: vi.fn().mockResolvedValue({ id: 'email-test' }) } }));
+  });
+
   const evilOrigin = 'https://caade.vercel.app.evil.com';
   const evilReferer = `${evilOrigin}/page`;
   const evilPortOrigin = 'http://localhost:30000';
