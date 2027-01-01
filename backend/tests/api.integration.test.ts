@@ -109,6 +109,51 @@ function installRollbackTransaction(failure?: TransactionFailure) {
   return calls;
 }
 
+type MediaTransactionFailure = 'delete' | 'audit';
+
+function installMediaRollbackTransaction(failure?: MediaTransactionFailure) {
+  const calls = { delete: 0, audit: 0 };
+  txTransaction.mockReset();
+  txTransaction.mockImplementation(async (fn: (tx: any) => Promise<unknown>) => {
+    const ops: Array<() => Promise<unknown>> = [];
+    const tx = {
+      mediaFile: {
+        delete: vi.fn(async (args: any) => {
+          calls.delete += 1;
+          if (failure === 'delete') throw new Error('media delete failed');
+          ops.push(() => mockPrisma.mediaFile.delete(args));
+          return { id: validUuid };
+        }),
+      },
+      auditLog: {
+        create: vi.fn(async (args: any) => {
+          calls.audit += 1;
+          if (failure === 'audit') throw new Error('audit insert failed');
+          ops.push(() => mockPrisma.auditLog.create(args));
+          return { id: 'audit-1' };
+        }),
+      },
+    };
+    try {
+      const result = await fn(tx);
+      for (const op of ops) await op();
+      return result;
+    } catch (error) {
+      throw error;
+    }
+  });
+  return calls;
+}
+
+async function quarantineEntries(): Promise<string[]> {
+  try {
+    return await fs.readdir(join('storage', '.quarantine'));
+  } catch (error) {
+    if ((error as NodeJS.ErrnoException).code === 'ENOENT') return [];
+    throw error;
+  }
+}
+
 async function changePasswordRequest(token: string, currentPassword: string, newPassword: string) {
   return app.inject({
     method: 'POST',
@@ -1338,10 +1383,23 @@ describe('Media', () => {
       });
 
       expect(res.statusCode).toBe(200);
+      expect(res.json()).toEqual({ ok: true });
+      expect(txTransaction).toHaveBeenCalledTimes(1);
       expect(mockPrisma.mediaFile.delete).toHaveBeenCalledWith({ where: { id: validUuid } });
+      expect(mockPrisma.auditLog.create).toHaveBeenCalledWith({
+        data: expect.objectContaining({
+          adminId: admin.id,
+          action: 'delete',
+          entity: 'media',
+          entityId: validUuid,
+          ip: expect.any(String),
+        }),
+      });
       await expect(fs.access(filePath)).rejects.toMatchObject({ code: 'ENOENT' });
+      expect(await quarantineEntries()).toEqual([]);
     } finally {
       await removeStorageFile('todelete.jpg');
+      await fs.rm(join('storage', '.quarantine'), { recursive: true, force: true });
     }
   });
 
@@ -1459,6 +1517,35 @@ describe('Media', () => {
 
     expect(res.statusCode).toBe(404);
     expect(mockPrisma.mediaFile.delete).not.toHaveBeenCalled();
+    expect(mockPrisma.auditLog.create).not.toHaveBeenCalled();
+  });
+
+  it('DELETE quarantine rename failure returns 500 and keeps file and DB record', async () => {
+    const token = crypto.randomBytes(32).toString('hex');
+    await mockValidSession(token);
+    const content = Buffer.from(jpgBase64, 'base64');
+    const filePath = await writeStorageFile('rename-failure.jpg', content);
+    mockPrisma.mediaFile.findUnique.mockResolvedValue(mediaRecord('rename-failure.jpg', { size: content.length }));
+    mockPrisma.mediaFile.delete.mockResolvedValue({ id: validUuid });
+    const renameSpy = vi.spyOn(fs, 'rename').mockRejectedValue(new Error('rename failed'));
+
+    try {
+      const res = await app.inject({
+        method: 'DELETE',
+        url: `/api/v1/admin/media/${validUuid}`,
+        headers: { ...sessionCookieHeader(token), ...csrfHeaders },
+      });
+
+      expect(res.statusCode).toBe(500);
+      expect(mockPrisma.mediaFile.delete).not.toHaveBeenCalled();
+      expect(mockPrisma.auditLog.create).not.toHaveBeenCalled();
+      await expect(fs.access(filePath)).resolves.toBeUndefined();
+      expect(await quarantineEntries()).toEqual([]);
+    } finally {
+      renameSpy.mockRestore();
+      await removeStorageFile('rename-failure.jpg');
+      await fs.rm(join('storage', '.quarantine'), { recursive: true, force: true });
+    }
   });
 
   it('DELETE /admin/media/:id rejects a relative path outside storage', async () => {
@@ -1541,14 +1628,14 @@ describe('Media', () => {
     }
   });
 
-  it('DELETE unlink failure returns 500 and removes DB record, leaving file', async () => {
+  it('DELETE quarantine cleanup failure after DB success reports cleanupRequired and keeps orphan', async () => {
     const token = crypto.randomBytes(32).toString('hex');
     await mockValidSession(token);
     const content = Buffer.from(jpgBase64, 'base64');
-    const filePath = await writeStorageFile('unlink-failure.jpg', content);
-    mockPrisma.mediaFile.findUnique.mockResolvedValue(mediaRecord('unlink-failure.jpg', { size: content.length }));
+    const filePath = await writeStorageFile('quarantine-cleanup.jpg', content);
+    mockPrisma.mediaFile.findUnique.mockResolvedValue(mediaRecord('quarantine-cleanup.jpg', { size: content.length }));
     mockPrisma.mediaFile.delete.mockResolvedValue({ id: validUuid });
-    const unlinkSpy = vi.spyOn(fs, 'unlink').mockRejectedValue(new Error('unlink failed'));
+    const unlinkSpy = vi.spyOn(fs, 'unlink').mockRejectedValue(new Error('quarantine cleanup failed'));
 
     try {
       const res = await app.inject({
@@ -1557,23 +1644,30 @@ describe('Media', () => {
         headers: { ...sessionCookieHeader(token), ...csrfHeaders },
       });
 
-      expect(res.statusCode).toBe(500);
+      expect(res.statusCode).toBe(200);
+      expect(res.json()).toEqual({ ok: true, cleanupRequired: true });
       expect(mockPrisma.mediaFile.delete).toHaveBeenCalledWith({ where: { id: validUuid } });
-      await expect(fs.access(filePath)).resolves.toBeUndefined();
+      expect(mockPrisma.auditLog.create).toHaveBeenCalledWith({
+        data: expect.objectContaining({ action: 'delete', entity: 'media', entityId: validUuid }),
+      });
+      await expect(fs.access(filePath)).rejects.toMatchObject({ code: 'ENOENT' });
+      const entries = await quarantineEntries();
+      expect(entries).toHaveLength(1);
+      expect(await fs.readFile(join('storage', '.quarantine', entries[0]))).toEqual(content);
     } finally {
       unlinkSpy.mockRestore();
-      await removeStorageFile('unlink-failure.jpg');
+      await fs.rm(join('storage', '.quarantine'), { recursive: true, force: true });
+      await removeStorageFile('quarantine-cleanup.jpg');
     }
   });
 
-  it('DELETE DB delete failure returns 500 and keeps file and DB record', async () => {
+  it('DELETE DB transaction failure restores file and writes no audit', async () => {
     const token = crypto.randomBytes(32).toString('hex');
     await mockValidSession(token);
     const content = Buffer.from(jpgBase64, 'base64');
-    const filePath = await writeStorageFile('db-failure.jpg', content);
-    mockPrisma.mediaFile.findUnique.mockResolvedValue(mediaRecord('db-failure.jpg', { size: content.length }));
-    mockPrisma.mediaFile.delete.mockRejectedValue(new Error('db delete failed'));
-    const unlinkSpy = vi.spyOn(fs, 'unlink');
+    const filePath = await writeStorageFile('db-transaction-failure.jpg', content);
+    mockPrisma.mediaFile.findUnique.mockResolvedValue(mediaRecord('db-transaction-failure.jpg', { size: content.length }));
+    const calls = installMediaRollbackTransaction('delete');
 
     try {
       const res = await app.inject({
@@ -1583,12 +1677,112 @@ describe('Media', () => {
       });
 
       expect(res.statusCode).toBe(500);
-      expect(mockPrisma.mediaFile.delete).toHaveBeenCalledWith({ where: { id: validUuid } });
-      expect(unlinkSpy).not.toHaveBeenCalled();
+      expect(calls).toEqual({ delete: 1, audit: 0 });
+      expect(mockPrisma.mediaFile.delete).not.toHaveBeenCalled();
+      expect(mockPrisma.auditLog.create).not.toHaveBeenCalled();
       await expect(fs.access(filePath)).resolves.toBeUndefined();
+      expect(await quarantineEntries()).toEqual([]);
     } finally {
-      unlinkSpy.mockRestore();
-      await removeStorageFile('db-failure.jpg');
+      await removeStorageFile('db-transaction-failure.jpg');
+      await fs.rm(join('storage', '.quarantine'), { recursive: true, force: true });
+    }
+  });
+
+  it('DELETE audit failure inside transaction rolls back delete and restores file', async () => {
+    const token = crypto.randomBytes(32).toString('hex');
+    await mockValidSession(token);
+    const content = Buffer.from(jpgBase64, 'base64');
+    const filePath = await writeStorageFile('db-audit-failure.jpg', content);
+    mockPrisma.mediaFile.findUnique.mockResolvedValue(mediaRecord('db-audit-failure.jpg', { size: content.length }));
+    const calls = installMediaRollbackTransaction('audit');
+
+    try {
+      const res = await app.inject({
+        method: 'DELETE',
+        url: `/api/v1/admin/media/${validUuid}`,
+        headers: { ...sessionCookieHeader(token), ...csrfHeaders },
+      });
+
+      expect(res.statusCode).toBe(500);
+      expect(calls).toEqual({ delete: 1, audit: 1 });
+      expect(mockPrisma.mediaFile.delete).not.toHaveBeenCalled();
+      expect(mockPrisma.auditLog.create).not.toHaveBeenCalled();
+      await expect(fs.access(filePath)).resolves.toBeUndefined();
+      expect(await quarantineEntries()).toEqual([]);
+    } finally {
+      await removeStorageFile('db-audit-failure.jpg');
+      await fs.rm(join('storage', '.quarantine'), { recursive: true, force: true });
+    }
+  });
+
+  it('DELETE restore failure keeps quarantine and returns a generic error', async () => {
+    const token = crypto.randomBytes(32).toString('hex');
+    await mockValidSession(token);
+    const content = Buffer.from(jpgBase64, 'base64');
+    const filePath = await writeStorageFile('restore-failure.jpg', content);
+    mockPrisma.mediaFile.findUnique.mockResolvedValue(mediaRecord('restore-failure.jpg', { size: content.length }));
+    const calls = installMediaRollbackTransaction('delete');
+    const realRename = fs.rename.bind(fs);
+    let attempts = 0;
+    const renameSpy = vi.spyOn(fs, 'rename').mockImplementation(async (from, to) => {
+      attempts += 1;
+      if (attempts === 1) return realRename(from, to);
+      throw new Error('restore failed');
+    });
+
+    try {
+      const res = await app.inject({
+        method: 'DELETE',
+        url: `/api/v1/admin/media/${validUuid}`,
+        headers: { ...sessionCookieHeader(token), ...csrfHeaders },
+      });
+
+      expect(res.statusCode).toBe(500);
+      expect(res.body).not.toContain('restore-failure.jpg');
+      expect(calls).toEqual({ delete: 1, audit: 0 });
+      expect(mockPrisma.mediaFile.delete).not.toHaveBeenCalled();
+      expect(mockPrisma.auditLog.create).not.toHaveBeenCalled();
+      await expect(fs.access(filePath)).rejects.toMatchObject({ code: 'ENOENT' });
+      const entries = await quarantineEntries();
+      expect(entries).toHaveLength(1);
+      expect(await fs.readFile(join('storage', '.quarantine', entries[0]))).toEqual(content);
+    } finally {
+      renameSpy.mockRestore();
+      await fs.rm(join('storage', '.quarantine'), { recursive: true, force: true });
+      await removeStorageFile('restore-failure.jpg').catch(() => undefined);
+    }
+  });
+
+  it('DELETE only removes the target file and record', async () => {
+    const token = crypto.randomBytes(32).toString('hex');
+    await mockValidSession(token);
+    const targetContent = Buffer.from(jpgBase64, 'base64');
+    const otherContent = Buffer.from(pngBase64, 'base64');
+    const targetPath = await writeStorageFile('target-only-delete.jpg', targetContent);
+    const otherPath = await writeStorageFile('other-only-delete.png', otherContent);
+    mockPrisma.mediaFile.findUnique.mockResolvedValue(mediaRecord('target-only-delete.jpg', { size: targetContent.length }));
+    mockPrisma.mediaFile.delete.mockResolvedValue({ id: validUuid });
+
+    try {
+      const res = await app.inject({
+        method: 'DELETE',
+        url: `/api/v1/admin/media/${validUuid}`,
+        headers: { ...sessionCookieHeader(token), ...csrfHeaders },
+      });
+
+      expect(res.statusCode).toBe(200);
+      await expect(fs.access(targetPath)).rejects.toMatchObject({ code: 'ENOENT' });
+      await expect(fs.access(otherPath)).resolves.toBeUndefined();
+      expect(await fs.readFile(otherPath)).toEqual(otherContent);
+      expect(mockPrisma.mediaFile.delete).toHaveBeenCalledTimes(1);
+      expect(mockPrisma.mediaFile.delete).toHaveBeenCalledWith({ where: { id: validUuid } });
+      expect(mockPrisma.auditLog.create).toHaveBeenCalledWith({
+        data: expect.objectContaining({ action: 'delete', entity: 'media', entityId: validUuid }),
+      });
+    } finally {
+      await removeStorageFile('target-only-delete.jpg');
+      await removeStorageFile('other-only-delete.png');
+      await fs.rm(join('storage', '.quarantine'), { recursive: true, force: true });
     }
   });
 

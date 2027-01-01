@@ -64,6 +64,8 @@ async function resolveMediaFile(storageDir: string, recordPath: string): Promise
   return { kind: 'ok', filePath: realFile };
 }
 
+const QUARANTINE_SUBDIR = '.quarantine';
+
 export async function mediaRoutes(app: FastifyInstance) {
   await fs.mkdir(env.STORAGE_DIR, { recursive: true });
 
@@ -175,25 +177,76 @@ export async function mediaRoutes(app: FastifyInstance) {
       reply.code(404).send({ error: 'Not found' });
       return;
     }
+    // Filesystem and DB are not one atomic operation. A crash after the quarantine rename
+    // but before commit can leave the DB record with the file quarantined; a crash after
+    // commit but before quarantine cleanup can leave an orphan quarantine file. Normal
+    // failures restore the file, or retain and report the quarantine when restore fails.
+    const quarantineDir = path.join(env.STORAGE_DIR, QUARANTINE_SUBDIR);
+    const originalPath = resolved.filePath;
+    const quarantinePath = path.join(
+      quarantineDir,
+      `${crypto.randomUUID()}${path.extname(originalPath)}`,
+    );
+
     try {
-      await prisma.mediaFile.delete({ where: { id } });
-    } catch {
-      reply.code(500).send({ error: 'Could not delete media' });
-      return;
-    }
-    try {
-      await fs.unlink(resolved.filePath);
+      await fs.mkdir(quarantineDir, { recursive: true });
+      await fs.rename(originalPath, quarantinePath);
     } catch (error) {
       const code = (error as NodeJS.ErrnoException).code;
       if (code === 'ENOENT') {
-        await logAudit((request as any).admin.id, 'delete', 'media', id, request.ip);
+        reply.code(404).send({ error: 'Not found' });
+        return;
+      }
+      request.log.error({ err: error, mediaId: id, originalPath }, 'Media DELETE quarantine move failed');
+      reply.code(500).send({ error: 'Could not delete media' });
+      return;
+    }
+
+    try {
+      await prisma.$transaction(async (tx) => {
+        await tx.mediaFile.delete({ where: { id } });
+        await tx.auditLog.create({
+          data: {
+            adminId: (request as any).admin.id,
+            action: 'delete',
+            entity: 'media',
+            entityId: id,
+            ip: request.ip,
+          },
+        });
+      });
+    } catch (error) {
+      try {
+        await fs.rename(quarantinePath, originalPath);
+        request.log.warn({ err: error, mediaId: id, originalPath }, 'Media DELETE transaction failed; file restored');
+        reply.code(500).send({ error: 'Could not delete media' });
+        return;
+      } catch (restoreError) {
+        request.log.error(
+          { err: restoreError, cause: error, mediaId: id, originalPath, quarantinePath },
+          'Media DELETE transaction failed and file restore failed; quarantine retained',
+        );
+        reply.code(500).send({ error: 'Could not delete media' });
+        return;
+      }
+    }
+
+    try {
+      await fs.unlink(quarantinePath);
+    } catch (error) {
+      const code = (error as NodeJS.ErrnoException).code;
+      if (code === 'ENOENT') {
         reply.send({ ok: true });
         return;
       }
-      reply.code(500).send({ error: 'Could not delete file' });
+      request.log.error(
+        { err: error, mediaId: id, originalPath, quarantinePath },
+        'Media DELETE committed but quarantine cleanup failed; orphan file retained',
+      );
+      reply.send({ ok: true, cleanupRequired: true });
       return;
     }
-    await logAudit((request as any).admin.id, 'delete', 'media', id, request.ip);
+
     reply.send({ ok: true });
   });
 }
