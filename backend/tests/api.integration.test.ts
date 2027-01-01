@@ -123,7 +123,7 @@ const allowedOrigin = 'http://localhost:3000';
 const csrfHeaders = { origin: allowedOrigin, referer: `${allowedOrigin}/` };
 const testPassword = 'TestPassword12345678';
 const pngBase64 = 'iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAQAAAC1HAwCAAAAC0lEQVR42mNk+A8AAQUBAScY42YAAAAASUVORK5CYII=';
-const jpgBase64 = '/9j/4AAQSkZJRgABAQEAYABgAAD/2wBDAP//////////////////////////////////////////////////////////////////////////////////////2wBDAf//////////////////////////////////////////////////////////////////////////////////////wAARCAABAAEDASIAAhEBAxEB/8QAFQABAQAAAAAAAAAAAAAAAAAAAAX/xAAUEAEAAAAAAAAAAAAAAAAAAAAA/9oADAMBAAIQAxAAAAF//8QAFBABAAAAAAAAAAAAAAAAAAAAAP/aAAgBAQABBQJ//8QAFBEBAAAAAAAAAAAAAAAAAAAAAP/aAAgBAwEBPwF//8QAFBEBAAAAAAAAAAAAAAAAAAAAAP/aAAgBAgEBPwF//8QAFBABAAAAAAAAAAAAAAAAAAAAAP/aAAgBAQABPyF//9oADAMBAAIAAwAAABD/xAAUEQEAAAAAAAAAAAAAAAAAAAAA/9oACAEDAQE/EH//xAAUEQEAAAAAAAAAAAAAAAAAAAAA/9oACAECAQE/EH//xAAUEAEAAAAAAAAAAAAAAAAAAAAA/9oACAEBAAE/EH//2Q==';
+const jpgBase64 = '/9j/2wBDAAMCAgMCAgMDAwMEAwMEBQgFBQQEBQoHBwYIDAoMDAsKCwsNDhIQDQ4RDgsLEBYQERMUFRUVDA8XGBYUGBIUFRT/2wBDAQMEBAUEBQkFBQkUDQsNFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBT/wAARCAAEAAQDASIAAhEBAxEB/8QAFQABAQAAAAAAAAAAAAAAAAAAAAj/xAAUEAEAAAAAAAAAAAAAAAAAAAAA/8QAFQEBAQAAAAAAAAAAAAAAAAAABwn/xAAUEQEAAAAAAAAAAAAAAAAAAAAA/9oADAMBAAIRAxEAPwCdAAYqm//Z';
 const validWebpPath = fileURLToPath(new URL('../../public/media/site/responsive__33d1dl4y0grkc-400.webp', import.meta.url));
 const validUuid = crypto.randomUUID();
 
@@ -1034,6 +1034,22 @@ async function createOutsideFixture(): Promise<{ dir: string; file: string; cont
   return { dir, file, content };
 }
 
+function corruptPngCrc(input: Buffer): Buffer {
+  const out = Buffer.from(input);
+  let offset = 8;
+  while (offset + 12 <= out.length) {
+    const length = out.readUInt32BE(offset);
+    const type = out.subarray(offset + 4, offset + 8).toString('latin1');
+    const dataEnd = offset + 8 + length;
+    if (type === 'IDAT') {
+      out[dataEnd + 3] ^= 0xff;
+      break;
+    }
+    offset = dataEnd + 4;
+  }
+  return out;
+}
+
 async function createDirectoryLink(target: string, linkPath: string): Promise<void> {
   await fs.mkdir(dirname(linkPath), { recursive: true });
   await fs.symlink(resolve(target), linkPath, process.platform === 'win32' ? 'junction' : 'dir');
@@ -1091,10 +1107,13 @@ describe('Media', () => {
     const res = await uploadMedia(token, 'pixel.png', 'image/png', content);
 
     expect(res.statusCode).toBe(201);
-    expect(res.json()).toMatchObject({ id: validUuid, mime: 'image/png', size: content.length });
-    expect(res.json().filename).toMatch(/\.png$/);
+    const created = res.json();
+    const stored = await fs.readFile(join('storage', created.filename));
+    expect(created).toMatchObject({ id: validUuid, mime: 'image/png' });
+    expect(created.size).toBe(stored.length);
+    expect(created.filename).toMatch(/\.png$/);
     expect(mockPrisma.mediaFile.create).toHaveBeenCalledWith({
-      data: expect.objectContaining({ mime: 'image/png', size: content.length, filename: expect.stringMatching(/\.png$/) }),
+      data: expect.objectContaining({ mime: 'image/png', size: stored.length, filename: expect.stringMatching(/\.png$/) }),
     });
   });
 
@@ -1107,8 +1126,11 @@ describe('Media', () => {
     await withUploadLimit(100000, async () => {
       const res = await uploadMedia(token, 'photo.jpg', 'image/jpeg', content);
       expect(res.statusCode).toBe(201);
-      expect(res.json()).toMatchObject({ id: validUuid, mime: 'image/jpeg', size: content.length });
-      expect(res.json().filename).toMatch(/\.jpg$/);
+      const created = res.json();
+      const stored = await fs.readFile(join('storage', created.filename));
+      expect(created).toMatchObject({ id: validUuid, mime: 'image/jpeg' });
+      expect(created.size).toBe(stored.length);
+      expect(created.filename).toMatch(/\.jpg$/);
     });
   });
 
@@ -1121,8 +1143,11 @@ describe('Media', () => {
     await withUploadLimit(100000, async () => {
       const res = await uploadMedia(token, 'site.webp', 'image/webp', content);
       expect(res.statusCode).toBe(201);
-      expect(res.json()).toMatchObject({ id: validUuid, mime: 'image/webp', size: content.length });
-      expect(res.json().filename).toMatch(/\.webp$/);
+      const created = res.json();
+      const stored = await fs.readFile(join('storage', created.filename));
+      expect(created).toMatchObject({ id: validUuid, mime: 'image/webp' });
+      expect(created.size).toBe(stored.length);
+      expect(created.filename).toMatch(/\.webp$/);
     });
   });
 
@@ -1189,6 +1214,18 @@ describe('Media', () => {
 
     await withUploadLimit(100000, async () => {
       const res = await uploadMedia(token, 'truncated.jpg', 'image/jpeg', content);
+      expect(res.statusCode).toBe(400);
+      expect(mockPrisma.mediaFile.create).not.toHaveBeenCalled();
+    });
+  });
+
+  it('POST /admin/media rejects an image with a corrupt chunk CRC', async () => {
+    const token = crypto.randomBytes(32).toString('hex');
+    await mockValidSession(token);
+    const content = corruptPngCrc(Buffer.from(pngBase64, 'base64'));
+
+    await withUploadLimit(100000, async () => {
+      const res = await uploadMedia(token, 'bad-crc.png', 'image/png', content);
       expect(res.statusCode).toBe(400);
       expect(mockPrisma.mediaFile.create).not.toHaveBeenCalled();
     });
@@ -1504,7 +1541,7 @@ describe('Media', () => {
     }
   });
 
-  it('DELETE unlink failure returns 500 and keeps DB record', async () => {
+  it('DELETE unlink failure returns 500 and removes DB record, leaving file', async () => {
     const token = crypto.randomBytes(32).toString('hex');
     await mockValidSession(token);
     const content = Buffer.from(jpgBase64, 'base64');
@@ -1521,7 +1558,7 @@ describe('Media', () => {
       });
 
       expect(res.statusCode).toBe(500);
-      expect(mockPrisma.mediaFile.delete).not.toHaveBeenCalled();
+      expect(mockPrisma.mediaFile.delete).toHaveBeenCalledWith({ where: { id: validUuid } });
       await expect(fs.access(filePath)).resolves.toBeUndefined();
     } finally {
       unlinkSpy.mockRestore();
@@ -1529,13 +1566,14 @@ describe('Media', () => {
     }
   });
 
-  it('DELETE DB delete failure returns 500 and leaves file removed', async () => {
+  it('DELETE DB delete failure returns 500 and keeps file and DB record', async () => {
     const token = crypto.randomBytes(32).toString('hex');
     await mockValidSession(token);
     const content = Buffer.from(jpgBase64, 'base64');
     const filePath = await writeStorageFile('db-failure.jpg', content);
     mockPrisma.mediaFile.findUnique.mockResolvedValue(mediaRecord('db-failure.jpg', { size: content.length }));
     mockPrisma.mediaFile.delete.mockRejectedValue(new Error('db delete failed'));
+    const unlinkSpy = vi.spyOn(fs, 'unlink');
 
     try {
       const res = await app.inject({
@@ -1546,8 +1584,10 @@ describe('Media', () => {
 
       expect(res.statusCode).toBe(500);
       expect(mockPrisma.mediaFile.delete).toHaveBeenCalledWith({ where: { id: validUuid } });
-      await expect(fs.access(filePath)).rejects.toMatchObject({ code: 'ENOENT' });
+      expect(unlinkSpy).not.toHaveBeenCalled();
+      await expect(fs.access(filePath)).resolves.toBeUndefined();
     } finally {
+      unlinkSpy.mockRestore();
       await removeStorageFile('db-failure.jpg');
     }
   });
@@ -1579,13 +1619,14 @@ describe('Media', () => {
     expect(uploadRes.statusCode).toBe(201);
 
     const created = mockPrisma.mediaFile.create.mock.calls[0][0].data;
+    const stored = await fs.readFile(join('storage', created.filename));
     mockPrisma.mediaFile.findUnique.mockResolvedValue({ id: validUuid, ...created });
 
     const getRes = await app.inject({ method: 'GET', url: `/api/v1/media/${validUuid}`, headers: { origin: allowedOrigin } });
     expect(getRes.statusCode).toBe(200);
     expect(getRes.headers['content-type']).toBe('image/png');
     expect(getRes.headers['x-content-type-options']).toBe('nosniff');
-    expect(Buffer.from((getRes as any).rawPayload)).toEqual(content);
+    expect(Buffer.from((getRes as any).rawPayload)).toEqual(stored);
 
     const deleteRes = await app.inject({
       method: 'DELETE',

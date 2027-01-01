@@ -7,6 +7,7 @@ import { logAudit } from '../../utils/audit.js';
 import fs from 'node:fs/promises';
 import path from 'node:path';
 import crypto from 'node:crypto';
+import sharp from 'sharp';
 import {
   detectImageMime,
   looksLikeActiveMarkup,
@@ -96,12 +97,32 @@ export async function mediaRoutes(app: FastifyInstance) {
       reply.code(400).send({ error: 'File extension does not match file content' });
       return;
     }
+    let encoded: Buffer;
+    try {
+      const pipeline = sharp(buffer);
+      encoded = detected === 'image/png'
+        ? await pipeline.png({ compressionLevel: 9 }).toBuffer()
+        : detected === 'image/jpeg'
+          ? await pipeline.jpeg({ quality: 90 }).toBuffer()
+          : await pipeline.webp({ quality: 90 }).toBuffer();
+    } catch {
+      reply.code(400).send({ error: 'Unsupported or corrupt image' });
+      return;
+    }
+    if (detectImageMime(encoded) !== detected) {
+      reply.code(400).send({ error: 'Unsupported or corrupt image' });
+      return;
+    }
+    if (encoded.length > env.MAX_UPLOAD_BYTES) {
+      reply.code(413).send({ error: 'File too large' });
+      return;
+    }
     const ext = extensionForMime(detected);
     const filename = `${crypto.randomUUID()}.${ext}`;
     const fullPath = path.join(env.STORAGE_DIR, filename);
-    await fs.writeFile(fullPath, buffer);
+    await fs.writeFile(fullPath, encoded);
     const record = await prisma.mediaFile.create({
-      data: { filename, mime: detected, size: buffer.length, path: filename },
+      data: { filename, mime: detected, size: encoded.length, path: filename },
     });
     await logAudit((request as any).admin.id, 'upload', 'media', record.id, request.ip);
     reply.code(201).send(record);
@@ -155,20 +176,21 @@ export async function mediaRoutes(app: FastifyInstance) {
       return;
     }
     try {
+      await prisma.mediaFile.delete({ where: { id } });
+    } catch {
+      reply.code(500).send({ error: 'Could not delete media' });
+      return;
+    }
+    try {
       await fs.unlink(resolved.filePath);
     } catch (error) {
       const code = (error as NodeJS.ErrnoException).code;
       if (code === 'ENOENT') {
-        reply.code(404).send({ error: 'Not found' });
+        await logAudit((request as any).admin.id, 'delete', 'media', id, request.ip);
+        reply.send({ ok: true });
         return;
       }
       reply.code(500).send({ error: 'Could not delete file' });
-      return;
-    }
-    try {
-      await prisma.mediaFile.delete({ where: { id } });
-    } catch {
-      reply.code(500).send({ error: 'Could not delete media' });
       return;
     }
     await logAudit((request as any).admin.id, 'delete', 'media', id, request.ip);
